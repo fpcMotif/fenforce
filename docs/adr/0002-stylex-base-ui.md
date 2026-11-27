@@ -1,50 +1,43 @@
-# Retain existing styling and Base UI for M1
+# Adopt StyleX in fenforce-web and retain Linaria in Twenty baseline
 
-Status: M1 direction aligned with [#45](https://github.com/fpcMotif/fenforce/issues/45); StyleX adoption is deferred.
+Status: accepted for `packages/fenforce-web` under [#78](https://github.com/fpcMotif/fenforce/issues/78) and [#79](https://github.com/fpcMotif/fenforce/issues/79); `Twenty baseline` retains Linaria and Base UI until cutover.
 
-Retain existing Linaria styling and reuse Twenty UI and Base UI primitives for M1.
-StyleX is not a pilot prerequisite. Any later adoption needs a separately scoped proof and the checks below; no styling migration is implemented by this decision.
-Keep Lingui under [ADR 0001](0001-retain-lingui.md).
+The existing M1 preview in `Twenty baseline` ships 863 lines of unscoped global CSS locked to light mode. We adopt StyleX with `@effect/ui-kit` inside the standalone `packages/fenforce-web` package, while keeping Linaria and Base UI untouched in `Twenty baseline`. The isolated `Account` surface proof passes contrast, extracted CSS, multi-locale RTL, and lazy-chunk checks without disrupting live M1 routes.
 
-## Why the build log does not require migration
+## Considered options
 
-The [Linaria profiler](../../packages/twenty-shared/src/vite/createWywProfilingPlugin.ts) skips modules without matching Linaria imports.
-Zero transformed files and five skipped files describe that plugin invocation only.
-The reported transform time excludes warmup and is not total build time.
-Those counters establish neither broken styling nor whole-application migration readiness.
+We compared three paths before opening follow-up migration work on `packages/fenforce-web`:
 
-## Boundaries and trade-offs
+1. Keep Linaria and Base UI inside the new `@effect/ui` package. That choice adds CSS-in-JS transform wiring to a non-React runtime without adding dark-mode tokens.
+2. Rewrite all styles in `Twenty baseline` at once. That choice stalls active CRM work and mixes styling risk with ongoing M1 feature delivery.
+3. Adopt StyleX in `packages/fenforce-web` after a one-surface proof while staging migration. This isolates build risk behind strict compiler gates and leaves `Twenty baseline` intact until route cutover.
 
-StyleX handles styles and theme tokens; Base UI supplies unstyled interaction primitives.
-Neither provides a complete CRM interface or replaces record grids, charts, rich-text editors, or permission logic.
-Base UI already participates in the [locale direction provider](../../packages/twenty-front/src/modules/app/components/LocaleDirectionProvider.tsx).
-Reuse existing primitives and contracts before adding another component abstraction.
+## Proof evidence and remaining gates
 
-Retaining Linaria throughout has the lowest immediate migration cost.
-StyleX introduces compiler integration, styling conversion, and temporary coexistence costs.
-A wholesale rewrite would combine visual, behavioral, and build risks before proving one migrated surface.
-Prefer an incremental proof with existing [feature and acceptance maps](../migration/README.md).
+The proof suite in [`verify-stylex-proof.ts`](../../packages/fenforce-web/scripts/verify-stylex-proof.ts) measures built output and dev-server CSS serving across `packages/fenforce-web`:
 
-## Required proof before adoption
+- Light tokens reach `6.70` text contrast and `4.83` UI contrast. Dark tokens reach `7.64` text contrast and `4.39` UI contrast against WCAG AA thresholds (`4.5` and `3.0`).
+- Vite `8.4.0` completes a clean build in `736 ms` and a warm build in `634 ms`.
+- Production CSS extracts to `11,903` bytes (`2,925` bytes gzip) across `646` lines versus `863` lines in [`ConvexCompaniesPreview.css`](../../packages/twenty-front/src/pages/convex-preview/ConvexCompaniesPreview.css) and [`SalesProjects.css`](../../packages/twenty-front/src/pages/convex-preview/SalesProjects.css).
+- Production JavaScript outputs a `530,926`-byte entry chunk (`171,929` bytes gzip) alongside lazy chunks (`805` bytes and `1,210` bytes).
+- The Vite dev server returns `/virtual:stylex.css` (`8,013` bytes) with HTTP `200` on HTML and module requests.
+- Six Lingui catalogs (`en`, `zh-CN`, `zh-TW`, `pseudo-en`, `ar-SA`, `he-IL`) pass with RTL `DirectionProvider` and invariant `Format preferences`.
+- Package verification passes `49` `bun test` tests, `bun lint --type-aware`, `@effect/tsgo`, and `fallow`.
 
-1. Build one representative record surface using StyleX and existing Base UI primitives.
-2. Verify the official StyleX Vite integration against our pinned Vite+, React, Lingui, and shared-package build.
-3. Check development refresh, extracted production CSS, lazy routes, portals, and Cloudflare delivery.
-4. Compare light and dark themes, density, responsive layout, keyboard actions, focus, and accessible names.
-5. Verify Chinese text, pseudo-localization, RTL, and preserved format preferences under ADR 0001.
-6. Measure matched clean and warm builds, CSS size, and interaction behavior before claiming improvement.
-7. Resolve StyleX-specific lint coverage while preserving existing Oxlint, formatting, complexity, and type-check requirements.
-8. Expand component by component only after the representative surface passes review.
+Three ADR 0002 gates stay open for later migration slices:
 
-Keep Linaria for surfaces that still use it.
-Remove its plugins and dependencies only after checking imports, shared components, themes, Storybook, tests, and extension rendering.
-Do not remove active styling dependencies merely to silence profiling output.
+1. Wire `@stylexjs/eslint-plugin` rules alongside `bun lint` and `oxlint`.
+2. Automate a live file-edit HMR refresh check in the Vite dev server.
+3. Verify extracted static CSS and lazy route chunks through `deployments/cloudflare-front` in [#87](https://github.com/fpcMotif/fenforce/issues/87).
 
-The design review should prioritize readable record tables, clear hierarchy, efficient editing, and predictable navigation.
-Any intentional departure from Twenty's appearance needs explicit comparison against preserved behavior and accessibility.
+## Consequences and trade-offs
+
+Lingui remains the translation layer across both frontends under [ADR 0001](0001-retain-lingui.md). `Twenty baseline` retains Linaria and Base UI until every consumer reaches `Feature parity` and moves off React. This plan accepts dual styling toolchains during transition until [#87](https://github.com/fpcMotif/fenforce/issues/87) and [#90](https://github.com/fpcMotif/fenforce/issues/90) remove legacy assets. We reverse this choice back to Linaria if Cloudflare delivery, live HMR refresh, or StyleX lint gaps block M1 cutover.
 
 ## References
 
+- [StyleX proof runner](../../packages/fenforce-web/scripts/verify-stylex-proof.ts).
+- [fenforce-web Bun runtime notes](../../packages/fenforce-web/README.md).
+- [Feature and acceptance migration maps](../migration/README.md).
 - [Official StyleX Vite and React integration](https://stylexjs.com/docs/learn/installation/vite/vite-react).
-- [StyleX installation and style validation](https://stylexjs.com/docs/learn/installation/).
 - [Base UI scope and styling independence](https://base-ui.com/react/overview/about).
