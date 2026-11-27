@@ -1,0 +1,334 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pseudo-en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. js-lingui-explicit-id
+msgid "brand.name"
+msgstr "Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Create account"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sign in with your invited employee identity to enter your workspace."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Continue with employee identity"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Use preview email and password"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sign in with your preview email and password."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter your invited email, password, and invitation code."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Email"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Password"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Invitation code"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Have an invitation code? Create an account"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Already have an account? Sign in"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Use employee identity instead"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Use a password with at least 12 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation code and try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. This email is not invited for preview access."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Preview email access is disabled."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your Convex connection and try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation or try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Signing in…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Connecting to Fenforce…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Fenforce sign in"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Checking your session…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Your session has ended"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load Fenforce"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sign in again to continue."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Check your connection and try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Reload"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sign in again"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sign out"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Signing out…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to complete sign-out"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Try signing out again"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Connection lost. Reconnecting to Fenforce…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading your workspaces…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Create workspace"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Create a workspace to start using Fenforce."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Workspace name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a workspace name between 1 and 120 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Role"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sales manager"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Seller"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Administrator"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to create workspace. Contact your administrator or try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Workspace unavailable"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Choose an assigned workspace or contact your administrator."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more workspaces"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Workspace"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Administration"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Objects"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Workspace navigation"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Members"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Companies"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "People"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sales projects"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sales pipeline"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Language"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Theme"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Dark mode"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Light mode"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Density"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Comfortable"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Compact"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Search companies"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No companies match your filter."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Account preview"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Representative StyleX and @effect/ui-kit surface with light and dark parity."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Domain"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Pipeline value"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Last updated"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Inspect tokens"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "StyleX proof tokens"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Close"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Page not found"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Back to companies"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Deferred route"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This route is registered for M1 migration."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Trash"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Administrator access is required."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sales access is required."
+msgstr ""

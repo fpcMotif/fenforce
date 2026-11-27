@@ -1,0 +1,334 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. js-lingui-explicit-id
+msgid "brand.name"
+msgstr "Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in"
+msgstr "登录"
+
+#. js-lingui-explicit-id
+msgid "Create account"
+msgstr "创建账号"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your invited employee identity to enter your workspace."
+msgstr "请使用受邀员工身份登录以进入工作区。"
+
+#. js-lingui-explicit-id
+msgid "Continue with employee identity"
+msgstr "使用员工身份继续"
+
+#. js-lingui-explicit-id
+msgid "Use preview email and password"
+msgstr "使用预览邮箱和密码"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your preview email and password."
+msgstr "使用您的预览邮箱和密码登录。"
+
+#. js-lingui-explicit-id
+msgid "Enter your invited email, password, and invitation code."
+msgstr "输入受邀邮箱、密码和邀请码。"
+
+#. js-lingui-explicit-id
+msgid "Email"
+msgstr "电子邮件"
+
+#. js-lingui-explicit-id
+msgid "Password"
+msgstr "密码"
+
+#. js-lingui-explicit-id
+msgid "Invitation code"
+msgstr "邀请码"
+
+#. js-lingui-explicit-id
+msgid "Have an invitation code? Create an account"
+msgstr "已有邀请码？创建账号"
+
+#. js-lingui-explicit-id
+msgid "Already have an account? Sign in"
+msgstr "已有账号？登录"
+
+#. js-lingui-explicit-id
+msgid "Use employee identity instead"
+msgstr "改用员工身份登录"
+
+#. js-lingui-explicit-id
+msgid "Use a password with at least 12 characters."
+msgstr "请使用至少 12 个字符的密码。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation code and try again."
+msgstr "无法登录。请检查您的邀请码后重试。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. This email is not invited for preview access."
+msgstr "无法登录。此邮箱尚未受邀体验预览。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Preview email access is disabled."
+msgstr "无法登录。预览邮箱登录已停用。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your Convex connection and try again."
+msgstr "无法登录。请检查 Convex 连接后重试。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation or try again."
+msgstr "无法登录。请检查您的邀请信息后重试。"
+
+#. js-lingui-explicit-id
+msgid "Signing in…"
+msgstr "正在登录…"
+
+#. js-lingui-explicit-id
+msgid "Connecting to Fenforce…"
+msgstr "正在连接到 Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Fenforce sign in"
+msgstr "Fenforce 登录"
+
+#. js-lingui-explicit-id
+msgid "Checking your session…"
+msgstr "正在验证您的会话…"
+
+#. js-lingui-explicit-id
+msgid "Your session has ended"
+msgstr "您的会话已结束"
+
+#. js-lingui-explicit-id
+msgid "Unable to load Fenforce"
+msgstr "无法加载 Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in again to continue."
+msgstr "请重新登录以继续。"
+
+#. js-lingui-explicit-id
+msgid "Check your connection and try again."
+msgstr "请检查您的网络连接后重试。"
+
+#. js-lingui-explicit-id
+msgid "Reload"
+msgstr "重新加载"
+
+#. js-lingui-explicit-id
+msgid "Sign in again"
+msgstr "重新登录"
+
+#. js-lingui-explicit-id
+msgid "Sign out"
+msgstr "退出登录"
+
+#. js-lingui-explicit-id
+msgid "Signing out…"
+msgstr "正在退出登录…"
+
+#. js-lingui-explicit-id
+msgid "Unable to complete sign-out"
+msgstr "无法完成退出登录"
+
+#. js-lingui-explicit-id
+msgid "Try signing out again"
+msgstr "再次尝试退出登录"
+
+#. js-lingui-explicit-id
+msgid "Connection lost. Reconnecting to Fenforce…"
+msgstr "连接已断开。正在重新连接到 Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Loading your workspaces…"
+msgstr "正在加载工作区…"
+
+#. js-lingui-explicit-id
+msgid "Create workspace"
+msgstr "创建工作区"
+
+#. js-lingui-explicit-id
+msgid "Create a workspace to start using Fenforce."
+msgstr "创建一个工作区以开始使用 Fenforce。"
+
+#. js-lingui-explicit-id
+msgid "Workspace name"
+msgstr "工作区名称"
+
+#. js-lingui-explicit-id
+msgid "Enter a workspace name between 1 and 120 characters."
+msgstr "请输入 1 到 120 个字符的工作区名称。"
+
+#. js-lingui-explicit-id
+msgid "Role"
+msgstr "角色"
+
+#. js-lingui-explicit-id
+msgid "Sales manager"
+msgstr "销售经理"
+
+#. js-lingui-explicit-id
+msgid "Seller"
+msgstr "销售"
+
+#. js-lingui-explicit-id
+msgid "Administrator"
+msgstr "管理员"
+
+#. js-lingui-explicit-id
+msgid "Unable to create workspace. Contact your administrator or try again."
+msgstr "无法创建工作区。请联系管理员或重试。"
+
+#. js-lingui-explicit-id
+msgid "Workspace unavailable"
+msgstr "工作区不可用"
+
+#. js-lingui-explicit-id
+msgid "Choose an assigned workspace or contact your administrator."
+msgstr "请选择已分配的工作区或联系管理员。"
+
+#. js-lingui-explicit-id
+msgid "Load more workspaces"
+msgstr "加载更多工作区"
+
+#. js-lingui-explicit-id
+msgid "Workspace"
+msgstr "工作区"
+
+#. js-lingui-explicit-id
+msgid "Administration"
+msgstr "管理"
+
+#. js-lingui-explicit-id
+msgid "Objects"
+msgstr "对象"
+
+#. js-lingui-explicit-id
+msgid "Workspace navigation"
+msgstr "工作区导航"
+
+#. js-lingui-explicit-id
+msgid "Members"
+msgstr "成员"
+
+#. js-lingui-explicit-id
+msgid "Companies"
+msgstr "公司"
+
+#. js-lingui-explicit-id
+msgid "People"
+msgstr "联系人"
+
+#. js-lingui-explicit-id
+msgid "Sales projects"
+msgstr "销售项目"
+
+#. js-lingui-explicit-id
+msgid "Sales pipeline"
+msgstr "销售管道"
+
+#. js-lingui-explicit-id
+msgid "Language"
+msgstr "语言"
+
+#. js-lingui-explicit-id
+msgid "Theme"
+msgstr "主题"
+
+#. js-lingui-explicit-id
+msgid "Dark mode"
+msgstr "深色模式"
+
+#. js-lingui-explicit-id
+msgid "Light mode"
+msgstr "浅色模式"
+
+#. js-lingui-explicit-id
+msgid "Density"
+msgstr "密度"
+
+#. js-lingui-explicit-id
+msgid "Comfortable"
+msgstr "舒适"
+
+#. js-lingui-explicit-id
+msgid "Compact"
+msgstr "紧凑"
+
+#. js-lingui-explicit-id
+msgid "Search companies"
+msgstr "搜索公司"
+
+#. js-lingui-explicit-id
+msgid "No companies match your filter."
+msgstr "没有匹配筛选条件的公司。"
+
+#. js-lingui-explicit-id
+msgid "Account preview"
+msgstr "客户预览"
+
+#. js-lingui-explicit-id
+msgid "Representative StyleX and @effect/ui-kit surface with light and dark parity."
+msgstr "具备浅色与深色一致性验证的 StyleX 与 @effect/ui-kit 代表界面。"
+
+#. js-lingui-explicit-id
+msgid "Domain"
+msgstr "域名"
+
+#. js-lingui-explicit-id
+msgid "Owner"
+msgstr "负责人"
+
+#. js-lingui-explicit-id
+msgid "Pipeline value"
+msgstr "管道金额"
+
+#. js-lingui-explicit-id
+msgid "Last updated"
+msgstr "最后更新"
+
+#. js-lingui-explicit-id
+msgid "Inspect tokens"
+msgstr "查看令牌"
+
+#. js-lingui-explicit-id
+msgid "StyleX proof tokens"
+msgstr "StyleX 验证令牌"
+
+#. js-lingui-explicit-id
+msgid "Close"
+msgstr "关闭"
+
+#. js-lingui-explicit-id
+msgid "Page not found"
+msgstr "页面未找到"
+
+#. js-lingui-explicit-id
+msgid "Back to companies"
+msgstr "返回公司列表"
+
+#. js-lingui-explicit-id
+msgid "Deferred route"
+msgstr "待迁移路由"
+
+#. js-lingui-explicit-id
+msgid "This route is registered for M1 migration."
+msgstr "该路由已注册用于 M1 迁移。"
+
+#. js-lingui-explicit-id
+msgid "Trash"
+msgstr "回收站"
+
+#. js-lingui-explicit-id
+msgid "Administrator access is required."
+msgstr "需要管理员权限。"
+
+#. js-lingui-explicit-id
+msgid "Sales access is required."
+msgstr "需要销售权限。"

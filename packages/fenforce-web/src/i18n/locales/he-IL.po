@@ -1,0 +1,334 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he-IL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. js-lingui-explicit-id
+msgid "brand.name"
+msgstr "Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in"
+msgstr "התחברות"
+
+#. js-lingui-explicit-id
+msgid "Create account"
+msgstr "יצירת חשבון"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your invited employee identity to enter your workspace."
+msgstr "התחבר עם זהות העובד המוזמנת כדי להיכנס לסביבת העבודה."
+
+#. js-lingui-explicit-id
+msgid "Continue with employee identity"
+msgstr "המשך עם זהות עובד"
+
+#. js-lingui-explicit-id
+msgid "Use preview email and password"
+msgstr "השתמש באימייל תצוגה מקדימה וסיסמה"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your preview email and password."
+msgstr "התחבר עם אימייל התצוגה המקדימה והסיסמה שלך."
+
+#. js-lingui-explicit-id
+msgid "Enter your invited email, password, and invitation code."
+msgstr "הזן את האימייל המוזמן, הסיסמה וקוד ההזמנה."
+
+#. js-lingui-explicit-id
+msgid "Email"
+msgstr "דוא\"ל"
+
+#. js-lingui-explicit-id
+msgid "Password"
+msgstr "סיסמה"
+
+#. js-lingui-explicit-id
+msgid "Invitation code"
+msgstr "קוד הזמנה"
+
+#. js-lingui-explicit-id
+msgid "Have an invitation code? Create an account"
+msgstr "יש לך קוד הזמנה? צור חשבון"
+
+#. js-lingui-explicit-id
+msgid "Already have an account? Sign in"
+msgstr "כבר יש לך חשבון? התחבר"
+
+#. js-lingui-explicit-id
+msgid "Use employee identity instead"
+msgstr "השתמש בזהות עובד במקום זאת"
+
+#. js-lingui-explicit-id
+msgid "Use a password with at least 12 characters."
+msgstr "השתמש בסיסמה של לפחות 12 תווים."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation code and try again."
+msgstr "לא ניתן להתחבר. בדוק את קוד ההזמנה ונסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. This email is not invited for preview access."
+msgstr "לא ניתן להתחבר. כתובת אימייל זו אינה מוזמנת לתצוגה מקדימה."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Preview email access is disabled."
+msgstr "לא ניתן להתחבר. גישת אימייל לתצוגה מקדימה מושבתת."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your Convex connection and try again."
+msgstr "לא ניתן להתחבר. בדוק את חיבור Convex ונסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation or try again."
+msgstr "לא ניתן להתחבר. בדוק את ההזמנה שלך ונסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Signing in…"
+msgstr "מתחבר…"
+
+#. js-lingui-explicit-id
+msgid "Connecting to Fenforce…"
+msgstr "מתחבר ל-Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Fenforce sign in"
+msgstr "התחברות ל-Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Checking your session…"
+msgstr "בודק את ההפעלה שלך…"
+
+#. js-lingui-explicit-id
+msgid "Your session has ended"
+msgstr "ההפעלה שלך הסתיימה"
+
+#. js-lingui-explicit-id
+msgid "Unable to load Fenforce"
+msgstr "לא ניתן לטעון את Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in again to continue."
+msgstr "התחבר שוב כדי להמשיך."
+
+#. js-lingui-explicit-id
+msgid "Check your connection and try again."
+msgstr "בדוק את החיבור ונסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Reload"
+msgstr "טען מחדש"
+
+#. js-lingui-explicit-id
+msgid "Sign in again"
+msgstr "התחבר שוב"
+
+#. js-lingui-explicit-id
+msgid "Sign out"
+msgstr "התנתק"
+
+#. js-lingui-explicit-id
+msgid "Signing out…"
+msgstr "מתנתק…"
+
+#. js-lingui-explicit-id
+msgid "Unable to complete sign-out"
+msgstr "לא ניתן להשלים את ההתנתקות"
+
+#. js-lingui-explicit-id
+msgid "Try signing out again"
+msgstr "נסה להתנתק שוב"
+
+#. js-lingui-explicit-id
+msgid "Connection lost. Reconnecting to Fenforce…"
+msgstr "החיבור אבד. מתחבר מחדש ל-Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Loading your workspaces…"
+msgstr "טוען את סביבות העבודה שלך…"
+
+#. js-lingui-explicit-id
+msgid "Create workspace"
+msgstr "צור סביבת עבודה"
+
+#. js-lingui-explicit-id
+msgid "Create a workspace to start using Fenforce."
+msgstr "צור סביבת עבודה כדי להתחיל להשתמש ב-Fenforce."
+
+#. js-lingui-explicit-id
+msgid "Workspace name"
+msgstr "שם סביבת העבודה"
+
+#. js-lingui-explicit-id
+msgid "Enter a workspace name between 1 and 120 characters."
+msgstr "הזן שם סביבת עבודה באורך 1 עד 120 תווים."
+
+#. js-lingui-explicit-id
+msgid "Role"
+msgstr "תפקיד"
+
+#. js-lingui-explicit-id
+msgid "Sales manager"
+msgstr "מנהל מכירות"
+
+#. js-lingui-explicit-id
+msgid "Seller"
+msgstr "מוכר"
+
+#. js-lingui-explicit-id
+msgid "Administrator"
+msgstr "מנהל מערכת"
+
+#. js-lingui-explicit-id
+msgid "Unable to create workspace. Contact your administrator or try again."
+msgstr "לא ניתן ליצור סביבת עבודה. פנה למנהל המערכת או נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Workspace unavailable"
+msgstr "סביבת העבודה אינה זמינה"
+
+#. js-lingui-explicit-id
+msgid "Choose an assigned workspace or contact your administrator."
+msgstr "בחר סביבת עבודה משויכת או פנה למנהל המערכת."
+
+#. js-lingui-explicit-id
+msgid "Load more workspaces"
+msgstr "טען עוד סביבות עבודה"
+
+#. js-lingui-explicit-id
+msgid "Workspace"
+msgstr "סביבת עבודה"
+
+#. js-lingui-explicit-id
+msgid "Administration"
+msgstr "ניהול"
+
+#. js-lingui-explicit-id
+msgid "Objects"
+msgstr "אובייקטים"
+
+#. js-lingui-explicit-id
+msgid "Workspace navigation"
+msgstr "ניווט סביבת עבודה"
+
+#. js-lingui-explicit-id
+msgid "Members"
+msgstr "חברים"
+
+#. js-lingui-explicit-id
+msgid "Companies"
+msgstr "חברות"
+
+#. js-lingui-explicit-id
+msgid "People"
+msgstr "אנשים"
+
+#. js-lingui-explicit-id
+msgid "Sales projects"
+msgstr "פרויקטי מכירות"
+
+#. js-lingui-explicit-id
+msgid "Sales pipeline"
+msgstr "צינור מכירות"
+
+#. js-lingui-explicit-id
+msgid "Language"
+msgstr "שפה"
+
+#. js-lingui-explicit-id
+msgid "Theme"
+msgstr "ערכת נושא"
+
+#. js-lingui-explicit-id
+msgid "Dark mode"
+msgstr "מצב כהה"
+
+#. js-lingui-explicit-id
+msgid "Light mode"
+msgstr "מצב בהיר"
+
+#. js-lingui-explicit-id
+msgid "Density"
+msgstr "צפיפות"
+
+#. js-lingui-explicit-id
+msgid "Comfortable"
+msgstr "נוח"
+
+#. js-lingui-explicit-id
+msgid "Compact"
+msgstr "קומפקטי"
+
+#. js-lingui-explicit-id
+msgid "Search companies"
+msgstr "חפש חברות"
+
+#. js-lingui-explicit-id
+msgid "No companies match your filter."
+msgstr "אין חברות התואמות למסנן."
+
+#. js-lingui-explicit-id
+msgid "Account preview"
+msgstr "תצוגה מקדימה של חשבון"
+
+#. js-lingui-explicit-id
+msgid "Representative StyleX and @effect/ui-kit surface with light and dark parity."
+msgstr "משטח StyleX ו-@effect/ui-kit מייצג עם תאימות בהירה וכהה."
+
+#. js-lingui-explicit-id
+msgid "Domain"
+msgstr "דומיין"
+
+#. js-lingui-explicit-id
+msgid "Owner"
+msgstr "בעלים"
+
+#. js-lingui-explicit-id
+msgid "Pipeline value"
+msgstr "ערך צינור"
+
+#. js-lingui-explicit-id
+msgid "Last updated"
+msgstr "עודכן לאחרונה"
+
+#. js-lingui-explicit-id
+msgid "Inspect tokens"
+msgstr "בדוק אסימונים"
+
+#. js-lingui-explicit-id
+msgid "StyleX proof tokens"
+msgstr "אסימוני הוכחת StyleX"
+
+#. js-lingui-explicit-id
+msgid "Close"
+msgstr "סגור"
+
+#. js-lingui-explicit-id
+msgid "Page not found"
+msgstr "הדף לא נמצא"
+
+#. js-lingui-explicit-id
+msgid "Back to companies"
+msgstr "חזרה לחברות"
+
+#. js-lingui-explicit-id
+msgid "Deferred route"
+msgstr "נתיב נדחה"
+
+#. js-lingui-explicit-id
+msgid "This route is registered for M1 migration."
+msgstr "נתיב זה רשום להעברת M1."
+
+#. js-lingui-explicit-id
+msgid "Trash"
+msgstr "אשפה"
+
+#. js-lingui-explicit-id
+msgid "Administrator access is required."
+msgstr "נדרשת הרשאת מנהל."
+
+#. js-lingui-explicit-id
+msgid "Sales access is required."
+msgstr "נדרשת הרשאת מכירות."
