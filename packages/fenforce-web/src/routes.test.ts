@@ -29,4 +29,25 @@ describe('AppRoute', () => {
       Option.getOrThrow(AppRoute.resolve('/unknown/path')).route._tag,
     ).toBe('NotFound');
   });
+
+  it('round-trips Companies query parameters and drops invalid industry or sort values', () => {
+    const fullUrl =
+      '/objects/companies?workspace=ws-1&q=acme&industry=none&owner=owner-1&sort=desc&view=view-1';
+
+    const resolved = Option.getOrThrow(AppRoute.resolve(fullUrl));
+
+    expect(resolved.route._tag).toBe('Companies');
+    expect(AppRoute.print(resolved.route)).toBe(fullUrl);
+
+    const invalidResolved = Option.getOrThrow(
+      AppRoute.resolve(
+        '/objects/companies?workspace=ws-1&industry=bogus&sort=weird&q=acme',
+      ),
+    );
+
+    expect(invalidResolved.invalid).toEqual(['industry', 'sort']);
+    expect(invalidResolved.route).toEqual(
+      AppRoute.Companies({ search: { workspace: 'ws-1', q: 'acme' } }),
+    );
+  });
 });

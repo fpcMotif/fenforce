@@ -266,42 +266,6 @@ msgid "Search companies"
 msgstr ""
 
 #. js-lingui-explicit-id
-msgid "No companies match your filter."
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Account preview"
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Representative StyleX and @effect/ui-kit surface with light and dark parity."
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Domain"
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Owner"
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Pipeline value"
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Last updated"
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "Inspect tokens"
-msgstr ""
-
-#. js-lingui-explicit-id
-msgid "StyleX proof tokens"
-msgstr ""
-
-#. js-lingui-explicit-id
 msgid "Close"
 msgstr ""
 
@@ -331,4 +295,257 @@ msgstr ""
 
 #. js-lingui-explicit-id
 msgid "Sales access is required."
+msgstr ""
+
+
+#. js-lingui-explicit-id
+msgid "Manage the companies in your workspace."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "New company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Filtered companies"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "All companies"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "loaded"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Industry"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Domain Name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Account Owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Created by"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Creation date"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Services"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Manufacturing"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No industry"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading companies…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No companies match"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Change the search or filters to see more companies."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No companies yet"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Create a company to start building your records."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "That owner filter is unavailable, so all companies are shown."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Search"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Search by name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Clear search"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 200 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Filter by industry"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "All industries"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Filter by account owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "All owners"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Selected owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more owners"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sort: Name A–Z"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Sort: Name Z–A"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Selected company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more companies"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load companies. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Select a company."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Saved views"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Shared"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Delete view"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more views"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Save current view"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Save view"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "View name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Share with workspace"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Cancel"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Saving…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a view name of up to 100 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to save this view. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Confirm delete view"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Delete the view"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Deleting…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This view changed. Cancel and try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to delete this view. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "You (default owner)"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more members"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Reconnecting… Your change will be confirmed when the connection returns."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Create company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a company name between 1 and 200 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a valid domain name such as example.com."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This company changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to save this company. Check the details and try again."
 msgstr ""

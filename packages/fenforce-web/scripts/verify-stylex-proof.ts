@@ -242,7 +242,7 @@ const fetchDevServerProof = async (baseUrl: string) => {
     '/src/main.ts',
     '/@id/virtual:stylex:css-only',
     '/src/theme/tokens.stylex.ts',
-    '/src/pages/objects/companies-proof-page.ts',
+    '/src/pages/objects/companies-page.ts',
   ];
 
   const moduleResponses = await Promise.all(
@@ -299,7 +299,7 @@ const verifySourceRules = () => {
     'src/kit/input.ts',
     'src/kit/select.ts',
     'src/kit/switch.ts',
-    'src/pages/objects/companies-proof-page.ts',
+    'src/pages/objects/companies-page.ts',
   ];
 
   const contents = filesToScan.map(readSourceFile);

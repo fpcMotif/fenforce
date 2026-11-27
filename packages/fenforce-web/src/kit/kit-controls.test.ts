@@ -6,6 +6,7 @@ import { Locator, TestHost } from '@effect/ui/testing';
 import { DirectionProvider } from '@effect/ui-kit';
 import { Effect, Layer, Schema } from 'effect';
 import { KitButton } from '#kit/button';
+import { KitCheckbox } from '#kit/checkbox';
 import { KitDialog } from '#kit/dialog';
 import { KitField } from '#kit/field';
 import { KitInput } from '#kit/input';
@@ -18,6 +19,7 @@ const KitTestMessage = UiSchema.TaggedEnum({
   SetSelectOpen: { open: Schema.Boolean },
   SetDialogOpen: { open: Schema.Boolean },
   SetDarkMode: { enabled: Schema.Boolean },
+  SetShared: { checked: Schema.Boolean },
   SetQuery: { query: Schema.String },
   Submitted: {},
 });
@@ -28,6 +30,7 @@ const KitTestModelSchema = Schema.Struct({
   selectOpen: Schema.Boolean,
   dialogOpen: Schema.Boolean,
   darkMode: Schema.Boolean,
+  shared: Schema.Boolean,
   query: Schema.String,
   submitCount: Schema.Finite,
 });
@@ -46,6 +49,7 @@ const KitHarness = Html.component({
     selectOpen: false,
     dialogOpen: false,
     darkMode: false,
+    shared: false,
     query: '',
     submitCount: 0,
   }),
@@ -55,6 +59,7 @@ const KitHarness = Html.component({
       SetSelectOpen: ({ open }) => $.evolve({ selectOpen: open }),
       SetDialogOpen: ({ open }) => $.evolve({ dialogOpen: open }),
       SetDarkMode: ({ enabled }) => $.evolve({ darkMode: enabled }),
+      SetShared: ({ checked }) => $.evolve({ shared: checked }),
       SetQuery: ({ query }) => $.evolve({ query }),
       Submitted: () => $.evolve({ submitCount: $.model.submitCount + 1 }),
     }),
@@ -96,6 +101,11 @@ const KitHarness = Html.component({
             label: 'Dark mode',
             checked: model.darkMode,
             onToggle: (enabled) => KitTestMessage.SetDarkMode({ enabled }),
+          }),
+          KitCheckbox(h, {
+            label: 'Share with workspace',
+            checked: model.shared,
+            onToggle: (checked) => KitTestMessage.SetShared({ checked }),
           }),
           KitDialog(h, {
             key: 'proof-dialog',
@@ -175,5 +185,19 @@ describe('Kit controls with StyleX and @effect/ui-kit', () => {
           .expect(HtmlLocator.role('alert'))
           .toHaveText('Invalid filter');
       }).pipe(Effect.scoped, Effect.provide(TestEnvLayer)),
+  );
+
+  itEffect('toggles Checkbox aria-checked between false and true', () =>
+    Effect.gen(function* runCheckboxTest() {
+      const play = yield* HtmlPlay.make(KitHarness, { direction: 'ltr' });
+
+      const checkbox = HtmlLocator.role('checkbox', {
+        name: 'Share with workspace',
+      });
+
+      yield* play.expect(checkbox).toHaveAttribute('aria-checked', 'false');
+      yield* play.click(checkbox);
+      yield* play.expect(checkbox).toHaveAttribute('aria-checked', 'true');
+    }).pipe(Effect.scoped, Effect.provide(TestEnvLayer)),
   );
 });

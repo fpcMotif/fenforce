@@ -266,42 +266,6 @@ msgid "Search companies"
 msgstr "搜索公司"
 
 #. js-lingui-explicit-id
-msgid "No companies match your filter."
-msgstr "没有匹配筛选条件的公司。"
-
-#. js-lingui-explicit-id
-msgid "Account preview"
-msgstr "客户预览"
-
-#. js-lingui-explicit-id
-msgid "Representative StyleX and @effect/ui-kit surface with light and dark parity."
-msgstr "具备浅色与深色一致性验证的 StyleX 与 @effect/ui-kit 代表界面。"
-
-#. js-lingui-explicit-id
-msgid "Domain"
-msgstr "域名"
-
-#. js-lingui-explicit-id
-msgid "Owner"
-msgstr "负责人"
-
-#. js-lingui-explicit-id
-msgid "Pipeline value"
-msgstr "管道金额"
-
-#. js-lingui-explicit-id
-msgid "Last updated"
-msgstr "最后更新"
-
-#. js-lingui-explicit-id
-msgid "Inspect tokens"
-msgstr "查看令牌"
-
-#. js-lingui-explicit-id
-msgid "StyleX proof tokens"
-msgstr "StyleX 验证令牌"
-
-#. js-lingui-explicit-id
 msgid "Close"
 msgstr "关闭"
 
@@ -332,3 +296,256 @@ msgstr "需要管理员权限。"
 #. js-lingui-explicit-id
 msgid "Sales access is required."
 msgstr "需要销售权限。"
+
+
+#. js-lingui-explicit-id
+msgid "Manage the companies in your workspace."
+msgstr "管理您工作区中的公司。"
+
+#. js-lingui-explicit-id
+msgid "New company"
+msgstr "新建公司"
+
+#. js-lingui-explicit-id
+msgid "Filtered companies"
+msgstr "已筛选的公司"
+
+#. js-lingui-explicit-id
+msgid "All companies"
+msgstr "全部公司"
+
+#. js-lingui-explicit-id
+msgid "Loading…"
+msgstr "加载中…"
+
+#. js-lingui-explicit-id
+msgid "loaded"
+msgstr "条已加载"
+
+#. js-lingui-explicit-id
+msgid "Name"
+msgstr "名称"
+
+#. js-lingui-explicit-id
+msgid "Industry"
+msgstr "行业"
+
+#. js-lingui-explicit-id
+msgid "Domain Name"
+msgstr "域名"
+
+#. js-lingui-explicit-id
+msgid "Account Owner"
+msgstr "客户负责人"
+
+#. js-lingui-explicit-id
+msgid "Created by"
+msgstr "创建人"
+
+#. js-lingui-explicit-id
+msgid "Creation date"
+msgstr "创建日期"
+
+#. js-lingui-explicit-id
+msgid "Services"
+msgstr "服务"
+
+#. js-lingui-explicit-id
+msgid "Manufacturing"
+msgstr "制造业"
+
+#. js-lingui-explicit-id
+msgid "No industry"
+msgstr "无行业"
+
+#. js-lingui-explicit-id
+msgid "Loading companies…"
+msgstr "正在加载公司…"
+
+#. js-lingui-explicit-id
+msgid "No companies match"
+msgstr "没有匹配的公司"
+
+#. js-lingui-explicit-id
+msgid "Change the search or filters to see more companies."
+msgstr "更改搜索词或筛选条件以查看更多公司。"
+
+#. js-lingui-explicit-id
+msgid "No companies yet"
+msgstr "暂无公司"
+
+#. js-lingui-explicit-id
+msgid "Create a company to start building your records."
+msgstr "创建公司以开始建立您的客户记录。"
+
+#. js-lingui-explicit-id
+msgid "Load more"
+msgstr "加载更多"
+
+#. js-lingui-explicit-id
+msgid "That owner filter is unavailable, so all companies are shown."
+msgstr "该负责人筛选条件不可用，已显示全部公司。"
+
+#. js-lingui-explicit-id
+msgid "Search"
+msgstr "搜索"
+
+#. js-lingui-explicit-id
+msgid "Search by name"
+msgstr "按名称搜索"
+
+#. js-lingui-explicit-id
+msgid "Clear search"
+msgstr "清除搜索"
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 200 characters."
+msgstr "请输入不超过 200 个字符的搜索词。"
+
+#. js-lingui-explicit-id
+msgid "Filter by industry"
+msgstr "按行业筛选"
+
+#. js-lingui-explicit-id
+msgid "All industries"
+msgstr "全部行业"
+
+#. js-lingui-explicit-id
+msgid "Filter by account owner"
+msgstr "按客户负责人筛选"
+
+#. js-lingui-explicit-id
+msgid "All owners"
+msgstr "全部负责人"
+
+#. js-lingui-explicit-id
+msgid "Selected owner"
+msgstr "已选负责人"
+
+#. js-lingui-explicit-id
+msgid "Load more owners"
+msgstr "加载更多负责人"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name A–Z"
+msgstr "排序：名称 A–Z"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name Z–A"
+msgstr "排序：名称 Z–A"
+
+#. js-lingui-explicit-id
+msgid "Selected company"
+msgstr "已选公司"
+
+#. js-lingui-explicit-id
+msgid "Load more companies"
+msgstr "加载更多公司"
+
+#. js-lingui-explicit-id
+msgid "Unable to load companies. Try again."
+msgstr "无法加载公司。请重试。"
+
+#. js-lingui-explicit-id
+msgid "Select a company."
+msgstr "请选择公司。"
+
+#. js-lingui-explicit-id
+msgid "Saved views"
+msgstr "已保存视图"
+
+#. js-lingui-explicit-id
+msgid "Shared"
+msgstr "已共享"
+
+#. js-lingui-explicit-id
+msgid "Delete view"
+msgstr "删除视图"
+
+#. js-lingui-explicit-id
+msgid "Load more views"
+msgstr "加载更多视图"
+
+#. js-lingui-explicit-id
+msgid "Save current view"
+msgstr "保存当前视图"
+
+#. js-lingui-explicit-id
+msgid "Save view"
+msgstr "保存视图"
+
+#. js-lingui-explicit-id
+msgid "View name"
+msgstr "视图名称"
+
+#. js-lingui-explicit-id
+msgid "Share with workspace"
+msgstr "与工作区共享"
+
+#. js-lingui-explicit-id
+msgid "Cancel"
+msgstr "取消"
+
+#. js-lingui-explicit-id
+msgid "Saving…"
+msgstr "正在保存…"
+
+#. js-lingui-explicit-id
+msgid "Enter a view name of up to 100 characters."
+msgstr "请输入不超过 100 个字符的视图名称。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this view. Try again."
+msgstr "无法保存此视图。请重试。"
+
+#. js-lingui-explicit-id
+msgid "Confirm delete view"
+msgstr "确认删除视图"
+
+#. js-lingui-explicit-id
+msgid "Delete the view"
+msgstr "删除视图"
+
+#. js-lingui-explicit-id
+msgid "Deleting…"
+msgstr "正在删除…"
+
+#. js-lingui-explicit-id
+msgid "This view changed. Cancel and try again."
+msgstr "此视图已变更。请取消后重试。"
+
+#. js-lingui-explicit-id
+msgid "Unable to delete this view. Try again."
+msgstr "无法删除此视图。请重试。"
+
+#. js-lingui-explicit-id
+msgid "You (default owner)"
+msgstr "您（默认负责人）"
+
+#. js-lingui-explicit-id
+msgid "Load more members"
+msgstr "加载更多成员"
+
+#. js-lingui-explicit-id
+msgid "Reconnecting… Your change will be confirmed when the connection returns."
+msgstr "正在重新连接…连接恢复后将确认您的更改。"
+
+#. js-lingui-explicit-id
+msgid "Create company"
+msgstr "创建公司"
+
+#. js-lingui-explicit-id
+msgid "Enter a company name between 1 and 200 characters."
+msgstr "请输入 1 到 200 个字符的公司名称。"
+
+#. js-lingui-explicit-id
+msgid "Enter a valid domain name such as example.com."
+msgstr "请输入有效的域名，例如 example.com。"
+
+#. js-lingui-explicit-id
+msgid "This company changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "此公司在您编辑期间发生了变更。请取消并重新打开以加载最新版本。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this company. Check the details and try again."
+msgstr "无法保存此公司。请检查详情后重试。"

@@ -47,6 +47,7 @@ const HostComponent = Html.component({
         ToggledTheme: Fn.constUndefined,
         ToggledDensity: Fn.constUndefined,
         RequestedSignOut: Fn.constUndefined,
+        ActiveWorkspaceChanged: Fn.constUndefined,
       },
       slots: {
         page: h.div

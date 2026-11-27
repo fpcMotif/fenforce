@@ -12,7 +12,7 @@ import type { Translator } from '../i18n/lingui-service.ts';
 import { makeTranslator } from '../i18n/lingui-service.ts';
 import { KitButton } from '../kit/button.ts';
 import { sx } from '../kit/sx.ts';
-import { ConvexClientService } from '../services/convex-client-service.ts';
+import { convexConnectionStream } from '../services/convex-client-service.ts';
 import { tokens } from '../theme/tokens.stylex.ts';
 import { ClearCacheCommand } from './cache-command.ts';
 import {
@@ -184,18 +184,9 @@ export const SessionGate = Html.component({
   subscriptions: ({ model }) => [
     Subscription.make(
       'connection',
-      ConvexClientService.use((client) =>
-        client.isConnected.pipe(
-          Effect.map((initial) =>
-            Stream.fromIterable([initial]).pipe(
-              Stream.concat(client.connectionChanges),
-              Stream.map((connected) =>
-                SessionGateMessage.ConnectionChanged({ connected }),
-              ),
-            ),
-          ),
-        ),
-      ).pipe(Stream.unwrap),
+      convexConnectionStream((connected) =>
+        SessionGateMessage.ConnectionChanged({ connected }),
+      ),
     ),
     (model.status === 'checking' || model.status === 'active') &&
       Subscription.make(

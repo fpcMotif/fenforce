@@ -1,11 +1,89 @@
 export { App, AppCommandsLayer } from './src/app.ts';
 
-export {
-  ACCOUNT_PROOF_ROWS,
-  AccountPreviewRowSchema,
-} from './src/domain/account-preview.ts';
+export { AccountPicker } from './src/components/account-picker.ts';
 
-export type { AccountPreviewRow } from './src/domain/account-preview.ts';
+export { CompanyForm } from './src/components/company-form.ts';
+
+export { ListSearchForm } from './src/components/list-search-form.ts';
+
+export {
+  ACCOUNT_INDUSTRY_OPTIONS,
+  ACCOUNT_NAME_MAX_LENGTH,
+  ACCOUNT_OWNERS_PAGE_SIZE,
+  ACCOUNT_PAGE_SIZE,
+  AccountActionError,
+  AccountDomainNameSchema,
+  AccountFailureCodeSchema,
+  AccountIndustrySchema,
+  AccountListPageSchema,
+  AccountPermissionsSchema,
+  AccountRecordSchema,
+  decodeAccountListPage,
+  decodeEligibleOwnerListPage,
+  EligibleOwnerListPageSchema,
+  EligibleOwnerSchema,
+  isAccountIndustry,
+  isUnavailableOwnerFilterError,
+  SelectedAccountSchema,
+  toSafeDomainHref,
+  validateAccountDomain,
+  validateAccountName,
+  validateSelectedAccount,
+} from './src/domain/account.ts';
+
+export type {
+  AccountDomainName,
+  AccountFailureCode,
+  AccountIndustry,
+  AccountListPage,
+  AccountRecord,
+  EligibleOwner,
+  EligibleOwnerListPage,
+  SelectedAccount,
+} from './src/domain/account.ts';
+
+export {
+  ACCOUNT_VIEW_COLUMNS,
+  ACCOUNT_VIEW_NAME_MAX_LENGTH,
+  ACCOUNT_VIEW_PAGE_SIZE,
+  AccountIndustryFilterSchema,
+  AccountIndustrySearchSchema,
+  AccountListQuerySchema,
+  AccountSortDirectionSchema,
+  AccountViewActionError,
+  AccountViewColumnSchema,
+  AccountViewConfigurationSchema,
+  AccountViewFailureCodeSchema,
+  AccountViewListPageSchema,
+  AccountViewRecordSchema,
+  AccountViewScopeSchema,
+  CompaniesRouteSearchSchema,
+  decodeAccountViewListPage,
+  DEFAULT_ACCOUNT_LIST_QUERY,
+  fromAccountViewConfiguration,
+  isDefaultAccountListQuery,
+  isFilteredAccountListQuery,
+  NO_INDUSTRY_SEARCH_VALUE,
+  readAccountListQuery,
+  toAccountListSearchParams,
+  toAccountViewConfiguration,
+  toConvexAccountListArgs,
+  validateAccountSearch,
+  validateAccountViewName,
+} from './src/domain/account-query.ts';
+
+export type {
+  AccountIndustryFilter,
+  AccountIndustrySearch,
+  AccountListQuery,
+  AccountSortDirection,
+  AccountViewConfiguration,
+  AccountViewFailureCode,
+  AccountViewListPage,
+  AccountViewRecord,
+  AccountViewScope,
+  CompaniesRouteSearch,
+} from './src/domain/account-query.ts';
 
 export {
   AuthSessionError,
@@ -78,6 +156,8 @@ export type {
 
 export { LinguiService, makeTranslator } from './src/i18n/lingui-service.ts';
 
+export { CompaniesPage } from './src/pages/objects/companies-page.ts';
+
 export {
   AppRoute,
   getWorkspaceFromRoute,
@@ -85,6 +165,10 @@ export {
 } from './src/routes.ts';
 
 export type { AppRouteValue } from './src/routes.ts';
+
+export { AccountService } from './src/services/account-service.ts';
+
+export { AccountViewService } from './src/services/account-view-service.ts';
 
 export { AttemptStorage } from './src/services/attempt-storage.ts';
 

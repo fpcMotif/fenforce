@@ -1,5 +1,6 @@
 import { Route } from '@effect/ui';
 import { Option, Schema } from 'effect';
+import { COMPANIES_SEARCH_FIELDS } from './domain/account-query.ts';
 
 const WORKSPACE_SEARCH = {
   workspace: Schema.optional(Schema.String),
@@ -8,10 +9,7 @@ const WORKSPACE_SEARCH = {
 export const AppRoute = Route.union({
   Index: Route.make('/', { search: WORKSPACE_SEARCH }),
   Companies: Route.make('/objects/companies', {
-    search: {
-      workspace: Schema.optional(Schema.String),
-      q: Schema.optional(Schema.String),
-    },
+    search: COMPANIES_SEARCH_FIELDS,
   }),
   CompanyDetail: Route.make('/object/company/:companyId', {
     params: { companyId: Schema.String },

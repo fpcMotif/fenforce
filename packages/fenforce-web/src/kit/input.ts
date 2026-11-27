@@ -26,6 +26,10 @@ export type KitInputOptions<Msg, R = never> = {
   readonly type?: string | undefined;
   readonly name?: string | undefined;
   readonly autoComplete?: string | undefined;
+  readonly ariaLabel?: string | undefined;
+  readonly maxLength?: number | undefined;
+  readonly readOnly?: boolean | undefined;
+  readonly required?: boolean | undefined;
   readonly invalid?: boolean | undefined;
   readonly style?: StyleInput | undefined;
 };
@@ -68,6 +72,14 @@ const applyStringAttr = <
   val: string | undefined,
 ): Builder => (val === undefined ? builder : builder.attr(name, val));
 
+const applyFlagAttr = <
+  Builder extends { attr: (name: string, val: string) => Builder },
+>(
+  builder: Builder,
+  name: string,
+  enabled: boolean | undefined,
+): Builder => (enabled === true ? builder.attr(name, '') : builder);
+
 export const KitInput = <Msg, R = never>(
   h: Html.H<Msg>,
   options: KitInputOptions<Msg, R>,
@@ -82,6 +94,19 @@ export const KitInput = <Msg, R = never>(
   control = applyStringAttr(control, 'type', options.type);
   control = applyStringAttr(control, 'name', options.name);
   control = applyStringAttr(control, 'autocomplete', options.autoComplete);
+  control = applyStringAttr(control, 'aria-label', options.ariaLabel);
+  control = applyStringAttr(
+    control,
+    'maxlength',
+    options.maxLength === undefined ? undefined : String(options.maxLength),
+  );
+  control = applyStringAttr(
+    control,
+    'aria-invalid',
+    options.invalid === true ? 'true' : undefined,
+  );
+  control = applyFlagAttr(control, 'readonly', options.readOnly);
+  control = applyFlagAttr(control, 'required', options.required);
 
   return control.class(
     sx(styles.input, options.invalid === true && styles.invalid, options.style),

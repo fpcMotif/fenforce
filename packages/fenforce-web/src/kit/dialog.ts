@@ -7,15 +7,16 @@ import { tokens } from '../theme/tokens.stylex.ts';
 import { closeIcon } from './icons.ts';
 import { sx } from './sx.ts';
 
-export type KitDialogOptions<Msg> = {
+export type KitDialogOptions<Msg, R = never> = {
   readonly key: string;
   readonly open: boolean;
   readonly triggerLabel: string;
+  readonly triggerVariant?: 'primary' | 'secondary' | undefined;
   readonly title: string;
   readonly description?: string | undefined;
   readonly closeLabel: string;
   readonly onOpenChange: (open: boolean) => NoInfer<Msg>;
-  readonly body: () => View.Input<Msg>;
+  readonly body: () => View.Input<Msg, R>;
 };
 
 const styles = stylex.create({
@@ -23,6 +24,7 @@ const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: tokens.spaceSm,
     minHeight: tokens.controlHeight,
     paddingBlock: tokens.spaceRowY,
     paddingInline: tokens.spaceMd,
@@ -46,6 +48,14 @@ const styles = stylex.create({
       ':focus-visible': tokens.focusRing,
     },
     outlineOffset: { default: '0px', ':focus-visible': '2px' },
+  },
+  triggerPrimary: {
+    backgroundColor: {
+      default: tokens.accent,
+      ':hover': tokens.accentHover,
+    },
+    borderColor: tokens.accent,
+    color: tokens.accentContrast,
   },
   backdrop: {
     position: 'fixed',
@@ -125,9 +135,9 @@ const styles = stylex.create({
   },
 });
 
-export const KitDialog = <Msg>(
+export const KitDialog = <Msg, R = never>(
   h: Html.H<Msg>,
-  options: KitDialogOptions<Msg>,
+  options: KitDialogOptions<Msg, R>,
 ) =>
   Dialog(h, {
     key: options.key,
@@ -144,7 +154,12 @@ export const KitDialog = <Msg>(
       return h.div.children(
         dialog
           .trigger(h.button)
-          .class(sx(styles.trigger))
+          .class(
+            sx(
+              styles.trigger,
+              options.triggerVariant === 'primary' && styles.triggerPrimary,
+            ),
+          )
           .children(options.triggerLabel),
         portal === undefined
           ? undefined

@@ -32,9 +32,12 @@ import {
   SupportedLocaleSchema,
 } from './domain/locale.ts';
 import { DensityModeSchema, ResolvedThemeSchema } from './domain/theme.ts';
+import { WorkspaceSummarySchema } from './domain/workspace.ts';
 import { LinguiService, makeTranslator } from './i18n/lingui-service.ts';
 import { sx } from './kit/sx.ts';
-import { CompaniesProofPage } from './pages/objects/companies-proof-page.ts';
+import { AccountCommandsLayer } from './pages/objects/account-create-command.ts';
+import { AccountViewCommandsLayer } from './pages/objects/account-view-mutation-commands.ts';
+import { CompaniesPage } from './pages/objects/companies-page.ts';
 import { AppRoute } from './routes.ts';
 import { AuthSessionService } from './services/auth-session-service.ts';
 import { ThemeModeService } from './services/theme-mode-service.ts';
@@ -66,11 +69,15 @@ const AppMessage = UiSchema.TaggedEnum({
   RequestDensity: { compact: Schema.Boolean },
   RequestSignOut: {},
   ReceivedSignOut: { outcome: SignOutOutcome },
+  ActiveWorkspaceChanged: {
+    workspace: Schema.NullOr(WorkspaceSummarySchema),
+  },
 });
 
 const AppModelSchema = Schema.Struct({
   route: AppRoute,
   auth: AuthState,
+  activeWorkspace: Schema.NullOr(WorkspaceSummarySchema),
   locale: SupportedLocaleSchema,
   theme: ResolvedThemeSchema,
   density: DensityModeSchema,
@@ -97,6 +104,33 @@ const styles = stylex.create({
   },
 });
 
+const renderCompaniesRoute = (
+  h: Html.H<typeof AppMessage.Type>,
+  model: AppModel,
+  workspaceId: string | null,
+) => {
+  if (
+    model.activeWorkspace === null ||
+    (workspaceId !== null && model.activeWorkspace.workspaceId !== workspaceId)
+  ) {
+    return h.div
+      .class(sx(styles.centered))
+      .children(makeTranslator(model.locale)('Loading your workspaces…'));
+  }
+
+  return CompaniesPage(h, {
+    key: model.activeWorkspace.workspaceId,
+    props: {
+      locale: model.locale,
+      workspace: model.activeWorkspace,
+      search:
+        model.route._tag === 'Companies'
+          ? model.route.search
+          : { workspace: model.activeWorkspace.workspaceId },
+    },
+  });
+};
+
 const renderRoutedPage = (
   h: Html.H<typeof AppMessage.Type>,
   model: AppModel,
@@ -104,15 +138,7 @@ const renderRoutedPage = (
   const workspaceId = model.route.search.workspace ?? null;
 
   if (model.route._tag === 'Companies' || model.route._tag === 'Index') {
-    return CompaniesProofPage(h, {
-      props: {
-        locale: model.locale,
-        initialQuery:
-          model.route._tag === 'Companies' ? (model.route.search.q ?? '') : '',
-        resolvedTheme: model.theme,
-        density: model.density,
-      },
-    });
+    return renderCompaniesRoute(h, model, workspaceId);
   }
 
   if (model.route._tag === 'Members') {
@@ -191,6 +217,8 @@ const renderBody = (h: Html.H<typeof AppMessage.Type>, model: AppModel) => {
           ToggledDensity: ({ compact }) =>
             AppMessage.RequestDensity({ compact }),
           RequestedSignOut: () => AppMessage.RequestSignOut(),
+          ActiveWorkspaceChanged: ({ workspace }) =>
+            AppMessage.ActiveWorkspaceChanged({ workspace }),
         },
         slots: {
           page: renderRoutedPage(h, model),
@@ -209,6 +237,7 @@ export const App = Html.component({
   init: ($) => ({
     route: $.props.route,
     auth: AuthState.Loading(),
+    activeWorkspace: null,
     locale: 'en' as const,
     theme: 'light' as const,
     density: 'comfortable' as const,
@@ -273,9 +302,13 @@ export const App = Html.component({
     AuthChanged: ($, { snapshot }) =>
       $.evolve({
         auth: snapshot,
+        activeWorkspace:
+          snapshot._tag === 'Authenticated' ? $.model.activeWorkspace : null,
         signingOut: false,
         signOutFailed: false,
       }),
+    ActiveWorkspaceChanged: ($, { workspace }) =>
+      $.evolve({ activeWorkspace: workspace }),
     LocaleChanged: ($, { locale }) => $.evolve({ locale }),
     ThemeChanged: ($, { theme }) => $.evolve({ theme }),
     RequestLocale: ($, { locale }) => $.run(SetLocaleCommand.make({ locale })),
@@ -318,4 +351,6 @@ export const AppCommandsLayer = Layer.mergeAll(
   WorkspaceCommandsLayer,
   WorkspaceLookupLayer,
   AppPreferenceCommandsLayer,
+  AccountCommandsLayer,
+  AccountViewCommandsLayer,
 );

@@ -1,7 +1,13 @@
 import { describe, expect, itEffect } from '#testing/effect-test';
+import { it } from 'bun:test';
+import { ConvexError } from 'convex/values';
 import { Effect, Fiber, Stream } from 'effect';
 import type { ConvexMemoryController } from './convex-client-service.ts';
-import { ConvexClientService } from './convex-client-service.ts';
+import {
+  ConvexClientService,
+  ConvexRpcError,
+  toRpcError,
+} from './convex-client-service.ts';
 
 describe('ConvexClientService', () => {
   itEffect(
@@ -14,25 +20,28 @@ describe('ConvexClientService', () => {
           action: (name) => Effect.succeed({ ran: name }),
         });
 
-        const program = Effect.gen(function* runOps() {
+        const program = Effect.gen(function* runOperations() {
           const client = yield* ConvexClientService;
 
-          const qResult = yield* client.query('employeeIdentity:session', {});
+          const queryResult = yield* client.query(
+            'employeeIdentity:session',
+            {},
+          );
 
-          const mResult = yield* client.mutation('workspaces:create', {
+          const mutationResult = yield* client.mutation('workspaces:create', {
             name: 'Acme',
           });
 
-          const aResult = yield* client.action('auth:signOut', {});
+          const actionResult = yield* client.action('auth:signOut', {});
 
           yield* client.clearCache;
 
-          expect(qResult).toEqual({ ok: 'employeeIdentity:session' });
-          expect(mResult).toEqual({
+          expect(queryResult).toEqual({ ok: 'employeeIdentity:session' });
+          expect(mutationResult).toEqual({
             mutated: 'workspaces:create',
             args: { name: 'Acme' },
           });
-          expect(aResult).toEqual({ ran: 'auth:signOut' });
+          expect(actionResult).toEqual({ ran: 'auth:signOut' });
           expect(memory.clearCacheCount()).toBe(1);
         }).pipe(Effect.provide(memory.layer));
 
@@ -67,4 +76,42 @@ describe('ConvexClientService', () => {
       yield* program;
     }),
   );
+
+  itEffect(
+    'preserves ConvexError string codes through memory and RPC error conversion',
+    () =>
+      Effect.gen(function* verifyErrorCodes() {
+        const memory = ConvexClientService.makeMemory({
+          query: (name) =>
+            name === 'forbidden'
+              ? Effect.fail(new ConvexError('FORBIDDEN'))
+              : Effect.fail(new ConvexRpcError({ message: 'network down' })),
+        });
+
+        yield* Effect.gen(function* runFailures() {
+          const client = yield* ConvexClientService;
+
+          const forbiddenError = yield* Effect.flip(
+            client.query('forbidden', {}),
+          );
+
+          const plainError = yield* Effect.flip(client.query('plain', {}));
+
+          expect(forbiddenError.code).toBe('FORBIDDEN');
+          expect(forbiddenError.message).toBe('FORBIDDEN');
+          expect(plainError.code).toBeUndefined();
+          expect(plainError.message).toBe('network down');
+        }).pipe(Effect.provide(memory.layer));
+      }),
+  );
+
+  it('leaves plain Error codes undefined in toRpcError', () => {
+    const rpcFromPlain = toRpcError(new Error('network down'));
+    const rpcFromConvex = toRpcError(new ConvexError('INVALID_VIEW_NAME'));
+
+    expect(rpcFromPlain.code).toBeUndefined();
+    expect(rpcFromPlain.message).toBe('network down');
+    expect(rpcFromConvex.code).toBe('INVALID_VIEW_NAME');
+    expect(rpcFromConvex.message).toBe('INVALID_VIEW_NAME');
+  });
 });

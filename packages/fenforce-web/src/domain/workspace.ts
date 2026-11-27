@@ -1,6 +1,7 @@
 import { isNonEmptyString } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import { Data, Option, Schema } from 'effect';
+import { decodeConvexPage } from './convex-page.ts';
 
 const MembershipRoleSchema = Schema.Literals([
   'admin',
@@ -34,12 +35,6 @@ export const WorkspaceListPageSchema = Schema.Struct({
 });
 
 export type WorkspaceListPage = typeof WorkspaceListPageSchema.Type;
-
-const ConvexPaginationPageSchema = Schema.Struct({
-  page: Schema.Array(WorkspaceSummarySchema),
-  isDone: Schema.Boolean,
-  continueCursor: Schema.String,
-});
 
 export class WorkspaceActionError extends Data.TaggedError(
   'WorkspaceActionError',
@@ -96,20 +91,5 @@ export const decodeWorkspaceSummary = (
 
 export const decodeWorkspaceListPage = (
   raw: Value | null | undefined,
-): Option.Option<WorkspaceListPage> => {
-  if (raw === null || raw === undefined) {
-    return Option.none();
-  }
-
-  const decoded = Schema.decodeUnknownOption(ConvexPaginationPageSchema)(raw);
-
-  if (Option.isNone(decoded)) {
-    return Option.none();
-  }
-
-  return Option.some({
-    items: decoded.value.page,
-    isDone: decoded.value.isDone,
-    continueCursor: decoded.value.continueCursor,
-  });
-};
+): Option.Option<WorkspaceListPage> =>
+  decodeConvexPage(WorkspaceSummarySchema, raw);

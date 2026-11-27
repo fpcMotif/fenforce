@@ -5,6 +5,8 @@ import { Effect, Layer } from 'effect';
 import { App, AppCommandsLayer } from './app.ts';
 import { LinguiService } from './i18n/lingui-service.ts';
 import { AppRoute } from './routes.ts';
+import { AccountService } from './services/account-service.ts';
+import { AccountViewService } from './services/account-view-service.ts';
 import { AttemptStorage } from './services/attempt-storage.ts';
 import { AuthSessionService } from './services/auth-session-service.ts';
 import { ConvexClientService } from './services/convex-client-service.ts';
@@ -28,6 +30,8 @@ const coreLayer = Layer.mergeAll(
 const serviceLayer = Layer.mergeAll(
   AuthSessionService.layerLive,
   WorkspaceService.layerLive,
+  AccountService.layerLive,
+  AccountViewService.layerLive,
 ).pipe(Layer.provideMerge(coreLayer));
 
 const runtimeLayer = AppCommandsLayer.pipe(Layer.provideMerge(serviceLayer));

@@ -1,7 +1,9 @@
+import { isString } from '@sniptt/guards';
 import { ConvexClient } from 'convex/browser';
 import type { ConnectionState } from 'convex/browser';
 import { makeFunctionReference } from 'convex/server';
 import type { Value } from 'convex/values';
+import { ConvexError } from 'convex/values';
 import { Context, Data, Effect, Layer, Option, PubSub, Stream } from 'effect';
 import { extractErrorMessage } from '../domain/auth.ts';
 
@@ -9,6 +11,7 @@ export type ConvexArgs = Readonly<Record<string, Value | undefined>>;
 
 export class ConvexRpcError extends Data.TaggedError('ConvexRpcError')<{
   readonly message: string;
+  readonly code?: string | undefined;
 }> {}
 
 export type ConvexOperations = {
@@ -53,8 +56,18 @@ export type ConvexMemoryController = {
   readonly lastAuthToken: () => Option.Option<string>;
 };
 
-const toRpcError = (failure: Error | string | Value): ConvexRpcError =>
-  new ConvexRpcError({ message: extractErrorMessage(failure) });
+const extractConvexErrorCode = (
+  failure: Error | string | Value,
+): string | undefined =>
+  failure instanceof ConvexError && isString(failure.data)
+    ? failure.data
+    : undefined;
+
+export const toRpcError = (failure: Error | string | Value): ConvexRpcError =>
+  new ConvexRpcError({
+    message: extractErrorMessage(failure),
+    code: extractConvexErrorCode(failure),
+  });
 
 const callRpc = (
   promiseFactory: () => Promise<Value>,
@@ -230,3 +243,17 @@ export class ConvexClientService extends Context.Service<
     };
   };
 }
+
+export const convexConnectionStream = <Msg>(
+  mapConnected: (connected: boolean) => Msg,
+): Stream.Stream<Msg, never, ConvexClientService> =>
+  ConvexClientService.use((client) =>
+    client.isConnected.pipe(
+      Effect.map((initial) =>
+        Stream.fromIterable([initial]).pipe(
+          Stream.concat(client.connectionChanges),
+          Stream.map(mapConnected),
+        ),
+      ),
+    ),
+  ).pipe(Stream.unwrap);

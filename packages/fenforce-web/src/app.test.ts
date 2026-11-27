@@ -2,11 +2,14 @@ import { describe, expect, itEffect } from '#testing/effect-test';
 import { Router } from '@effect/ui';
 import { HtmlLocator, HtmlPlay } from '@effect/ui/html/testing';
 import { Locator, TestHost } from '@effect/ui/testing';
+import { isString } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import { Effect, Layer, Option, Schema } from 'effect';
 import { App, AppCommandsLayer } from './app.ts';
 import { NoopHtmlHost } from '#kit/noop-html-host';
 import { AppRoute } from './routes.ts';
+import { AccountService } from '#services/account-service';
+import { AccountViewService } from '#services/account-view-service';
 import { AttemptStorage } from '#services/attempt-storage';
 import { AuthSessionService } from '#services/auth-session-service';
 import type { ConvexArgs } from '#services/convex-client-service';
@@ -17,45 +20,135 @@ import { SUPPORTED_LOCALES } from '#domain/locale';
 import { ThemeModeService } from '#services/theme-mode-service';
 import { WorkspaceService } from '#services/workspace-service';
 
+const SEEDED_CREATED_AT = Date.parse('2026-10-15T12:00:00Z');
+
+const SEEDED_ACCOUNTS = [
+  {
+    _id: 'acc-northwind',
+    workspaceId: 'ws-sales',
+    revision: 1,
+    name: 'Northwind Industrial',
+    industry: 'manufacturing',
+    domainName: {
+      primaryLinkUrl: 'https://northwind.example.com',
+      primaryLinkLabel: 'northwind.example.com',
+      secondaryLinks: [],
+    },
+    accountOwnerId: 'owner-1',
+    accountOwnerName: 'Olivia Owner',
+    createdBy: 'owner-1',
+    createdByName: 'Olivia Owner',
+    createdAt: SEEDED_CREATED_AT,
+    updatedAt: SEEDED_CREATED_AT,
+    deletedAt: null,
+    permissions: { canUpdate: true, canReassign: true, canTrash: true },
+  },
+  {
+    _id: 'acc-solaris',
+    workspaceId: 'ws-sales',
+    revision: 1,
+    name: 'Solaris Precision',
+    industry: 'services',
+    domainName: {
+      primaryLinkUrl: 'https://solaris.example.com',
+      primaryLinkLabel: 'solaris.example.com',
+      secondaryLinks: [],
+    },
+    accountOwnerId: 'owner-1',
+    accountOwnerName: 'Olivia Owner',
+    createdBy: 'owner-1',
+    createdByName: 'Olivia Owner',
+    createdAt: SEEDED_CREATED_AT,
+    updatedAt: SEEDED_CREATED_AT,
+    deletedAt: null,
+    permissions: { canUpdate: true, canReassign: true, canTrash: true },
+  },
+];
+
+const listSeededCompanies = (args: ConvexArgs): Value => {
+  const search = isString(args.search) ? args.search.trim().toLowerCase() : '';
+
+  const page =
+    search === ''
+      ? SEEDED_ACCOUNTS
+      : SEEDED_ACCOUNTS.filter((account) =>
+          account.name.toLowerCase().includes(search),
+        );
+
+  return {
+    page,
+    isDone: true,
+    continueCursor: 'done',
+  };
+};
+
+const handleAppQuery = (name: string, args: ConvexArgs): Value => {
+  if (name === 'employeeIdentity:session') {
+    return { userId: 'emp-1', expiresAt: 9_999_999_999 };
+  }
+
+  if (name === 'workspaces:listMine') {
+    return {
+      page: [
+        { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' },
+        { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' },
+      ],
+      isDone: true,
+      continueCursor: 'done',
+    };
+  }
+
+  if (name === 'workspaces:getMine') {
+    return args.workspaceId === 'ws-admin'
+      ? { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' }
+      : { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' };
+  }
+
+  if (name === 'workspaceCompanies:list') {
+    return listSeededCompanies(args);
+  }
+
+  if (name === 'workspaceCompanies:listEligibleOwners') {
+    return {
+      page: [{ memberId: 'owner-1', displayName: 'Olivia Owner' }],
+      isDone: true,
+      continueCursor: 'done',
+    };
+  }
+
+  if (name === 'accountViews:list') {
+    return { page: [], isDone: true, continueCursor: 'done' };
+  }
+
+  return null;
+};
+
+const handleAppMutation = (name: string): Value => {
+  if (name === 'workspaceCompanies:create') {
+    return 'comp-app-1';
+  }
+
+  if (name === 'accountViews:save') {
+    return 'view-app-1';
+  }
+
+  return null;
+};
+
 const makeFullAppEnv = (url = '/objects/companies') => {
   const history = Router.memoryHistory(url);
   const routerLayer = Router.memory({ routes: AppRoute, url, history });
 
   const convex = ConvexClientService.makeMemory({
     initiallyConnected: true,
-    action: (name): Effect.Effect<Value> => {
-      if (name === 'auth:signIn') {
-        return Effect.succeed({ tokens: { token: 'session-tok-1' } });
-      }
-
-      return Effect.succeed(null);
-    },
-    query: (name, args: ConvexArgs): Effect.Effect<Value> => {
-      if (name === 'employeeIdentity:session') {
-        return Effect.succeed({ userId: 'emp-1', expiresAt: 9_999_999_999 });
-      }
-
-      if (name === 'workspaces:listMine') {
-        return Effect.succeed({
-          page: [
-            { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' },
-            { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' },
-          ],
-          isDone: true,
-          continueCursor: 'done',
-        });
-      }
-
-      if (name === 'workspaces:getMine') {
-        return Effect.succeed(
-          args.workspaceId === 'ws-admin'
-            ? { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' }
-            : { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' },
-        );
-      }
-
-      return Effect.succeed(null);
-    },
+    action: (name): Effect.Effect<Value> =>
+      Effect.succeed(
+        name === 'auth:signIn' ? { tokens: { token: 'session-tok-1' } } : null,
+      ),
+    query: (name, args: ConvexArgs): Effect.Effect<Value> =>
+      Effect.succeed(handleAppQuery(name, args)),
+    mutation: (name): Effect.Effect<Value> =>
+      Effect.succeed(handleAppMutation(name)),
   });
 
   const coreServices = Layer.mergeAll(
@@ -70,6 +163,8 @@ const makeFullAppEnv = (url = '/objects/companies') => {
   const domainServices = Layer.mergeAll(
     AuthSessionService.layerLive,
     WorkspaceService.layerLive,
+    AccountService.layerLive,
+    AccountViewService.layerLive,
   ).pipe(Layer.provideMerge(coreServices));
 
   const layer = AppCommandsLayer.pipe(
@@ -92,7 +187,7 @@ const readHtmlHead = (headValue: { readonly title?: string | undefined }) =>
 
 describe('App root integration', () => {
   itEffect(
-    'completes sign-in -> session gate -> workspace -> companies proof -> token dialog -> sign-out',
+    'completes sign-in -> session gate -> workspace -> companies list & search -> New company dialog -> sign-out',
     () => {
       const env = makeFullAppEnv('/objects/companies');
 
@@ -114,16 +209,14 @@ describe('App root integration', () => {
         );
 
         yield* play.expect(Locator.text('Northwind Industrial')).toExist();
-        yield* play.expect(Locator.text('$185,000')).toExist();
         yield* play.expect(Locator.text('Oct 15, 2026')).toExist();
 
         yield* play.type(HtmlLocator.label('Search companies'), 'Solaris');
+        yield* play.click(HtmlLocator.role('button', { name: 'Search' }));
         yield* play.expect(Locator.text('Solaris Precision')).toExist();
         yield* play.expect(Locator.text('Northwind Industrial')).toBeAbsent();
 
-        yield* play.click(
-          HtmlLocator.role('button', { name: 'Inspect tokens' }),
-        );
+        yield* play.click(HtmlLocator.role('button', { name: 'New company' }));
         yield* play.expect(HtmlLocator.role('dialog')).toExist();
         yield* play.keydown(HtmlLocator.role('dialog'), 'Escape');
         yield* play.expect(HtmlLocator.role('dialog')).toBeAbsent();
@@ -150,7 +243,7 @@ describe('App root integration', () => {
   );
 
   itEffect(
-    'switches to RTL Arabic and keeps FormatPreferences currency and dates invariant',
+    'switches to RTL Arabic and keeps FormatPreferences dates invariant across locales',
     () => {
       const env = makeFullAppEnv('/objects/companies?workspace=ws-sales');
 
@@ -162,7 +255,7 @@ describe('App root integration', () => {
             name: 'Continue with employee identity',
           }),
         );
-        yield* play.expect(Locator.text('$185,000')).toExist();
+        yield* play.expect(Locator.text('Oct 15, 2026')).toExist();
 
         const localesToCheck: readonly SupportedLocale[] = [
           'zh-CN',
@@ -190,7 +283,6 @@ describe('App root integration', () => {
         }
 
         yield* play.expect(Locator.attr('dir', 'rtl')).toExist();
-        yield* play.expect(Locator.text('$185,000')).toExist();
         yield* play.expect(Locator.text('Oct 15, 2026')).toExist();
         expect(readHtmlHead(play.root.head())?.html.dir).toBe('rtl');
       }).pipe(Effect.scoped, Effect.provide(env.layer));

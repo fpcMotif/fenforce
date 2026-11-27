@@ -1,4 +1,4 @@
-import type { View } from '@effect/ui';
+import type { Component, View } from '@effect/ui';
 import { Command, Router, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import * as stylex from '@stylexjs/stylex';
@@ -42,6 +42,9 @@ const WorkspaceGateEvents = UiSchema.TaggedEnum({
   ToggledTheme: { dark: Schema.Boolean },
   ToggledDensity: { compact: Schema.Boolean },
   RequestedSignOut: {},
+  ActiveWorkspaceChanged: {
+    workspace: Schema.NullOr(WorkspaceSummarySchema),
+  },
 });
 
 const GateMessage = UiSchema.TaggedEnum({
@@ -70,7 +73,10 @@ const GateModelSchema = Schema.Struct({
   continueCursor: Schema.NullOr(Schema.String),
   unavailableWorkspaceId: Schema.NullOr(Schema.String),
   lookingUpId: Schema.NullOr(Schema.String),
+  activeWorkspace: Schema.NullOr(WorkspaceSummarySchema),
 });
+
+type WorkspaceGateEventsValue = typeof WorkspaceGateEvents.Type;
 
 type GateModel = typeof GateModelSchema.Type;
 
@@ -375,6 +381,63 @@ const isPendingActiveWorkspace = (
   active !== undefined &&
   !(active.role === 'admin' && route._tag !== 'Members');
 
+const resolveVisibleWorkspace = (
+  model: GateModel,
+  route: AppRouteValue,
+): WorkspaceSummary | null => {
+  if (!model.loaded || model.loadFailed) {
+    return null;
+  }
+
+  const requested = getWorkspaceFromRoute(route);
+
+  if (
+    (model.workspaces.length === 0 && Option.isNone(requested)) ||
+    isUnavailableMatch(model, requested)
+  ) {
+    return null;
+  }
+
+  const active = findActiveWorkspace(model, route);
+
+  return isPendingActiveWorkspace(active, route) ? active : null;
+};
+
+const sameWorkspaceSummary = (
+  left: WorkspaceSummary | null,
+  right: WorkspaceSummary | null,
+): boolean => {
+  if (left === null || right === null) {
+    return left === right;
+  }
+
+  return (
+    left.workspaceId === right.workspaceId &&
+    left.name === right.name &&
+    left.role === right.role
+  );
+};
+
+const syncActiveWorkspace = <R>(
+  step: Component.Step<
+    GateModel,
+    GateMessageValue,
+    WorkspaceGateEventsValue,
+    R
+  >,
+  route: AppRouteValue,
+): Component.Step<GateModel, GateMessageValue, WorkspaceGateEventsValue, R> => {
+  const next = resolveVisibleWorkspace(step.model, route);
+
+  if (sameWorkspaceSummary(step.model.activeWorkspace, next)) {
+    return step;
+  }
+
+  return step
+    .evolve({ activeWorkspace: next })
+    .emit(WorkspaceGateEvents.ActiveWorkspaceChanged({ workspace: next }));
+};
+
 const renderResolvedWorkspaces = (
   h: Html.H<GateMessageValue>,
   model: GateModel,
@@ -433,6 +496,7 @@ export const WorkspaceGate = Html.component({
       continueCursor: null,
       unavailableWorkspaceId: null,
       lookingUpId: null,
+      activeWorkspace: null,
     }).run(issueListWorkspaces(null, false)),
   subscriptions: ({ props }) => [
     Subscription.make(
@@ -444,7 +508,10 @@ export const WorkspaceGate = Html.component({
   update: {
     RouteChanged: ($, { route }) => {
       if (!$.model.loaded) {
-        return $.evolve({ unavailableWorkspaceId: null });
+        return syncActiveWorkspace(
+          $.evolve({ unavailableWorkspaceId: null }),
+          route,
+        );
       }
 
       const action = resolveRouteAction(
@@ -454,19 +521,28 @@ export const WorkspaceGate = Html.component({
       );
 
       if (action._tag === 'Lookup') {
-        return $.evolve({
-          lookingUpId: action.workspaceId,
-          unavailableWorkspaceId: null,
-        }).run(issueLookupWorkspace(action.workspaceId));
-      }
-
-      if (action._tag === 'Redirect') {
-        return $.evolve({ unavailableWorkspaceId: null }).run(
-          Router.replace(AppRoute, action.target).pipe(Command.asNoop),
+        return syncActiveWorkspace(
+          $.evolve({
+            lookingUpId: action.workspaceId,
+            unavailableWorkspaceId: null,
+          }).run(issueLookupWorkspace(action.workspaceId)),
+          route,
         );
       }
 
-      return $.evolve({ unavailableWorkspaceId: null });
+      if (action._tag === 'Redirect') {
+        return syncActiveWorkspace(
+          $.evolve({ unavailableWorkspaceId: null }).run(
+            Router.replace(AppRoute, action.target).pipe(Command.asNoop),
+          ),
+          route,
+        );
+      }
+
+      return syncActiveWorkspace(
+        $.evolve({ unavailableWorkspaceId: null }),
+        route,
+      );
     },
     ReceivedListOutcome: ($, { outcome }) =>
       ListWorkspacesOutcome.match(outcome, {
@@ -491,21 +567,30 @@ export const WorkspaceGate = Html.component({
           );
 
           if (action._tag === 'Lookup') {
-            return step
-              .evolve({ lookingUpId: action.workspaceId })
-              .run(issueLookupWorkspace(action.workspaceId));
-          }
-
-          if (action._tag === 'Redirect') {
-            return step.run(
-              Router.replace(AppRoute, action.target).pipe(Command.asNoop),
+            return syncActiveWorkspace(
+              step
+                .evolve({ lookingUpId: action.workspaceId })
+                .run(issueLookupWorkspace(action.workspaceId)),
+              $.props.route,
             );
           }
 
-          return step;
+          if (action._tag === 'Redirect') {
+            return syncActiveWorkspace(
+              step.run(
+                Router.replace(AppRoute, action.target).pipe(Command.asNoop),
+              ),
+              $.props.route,
+            );
+          }
+
+          return syncActiveWorkspace(step, $.props.route);
         },
         ListFailed: () =>
-          $.evolve({ loaded: true, loadFailed: true, loadingMore: false }),
+          syncActiveWorkspace(
+            $.evolve({ loaded: true, loadFailed: true, loadingMore: false }),
+            $.props.route,
+          ),
       }),
     ReceivedLookupOutcome: ($, { outcome }) =>
       LookupWorkspaceOutcome.match(outcome, {
@@ -519,20 +604,29 @@ export const WorkspaceGate = Html.component({
 
           const target = redirectTargetForWorkspace(summary, $.props.route);
 
-          return target === null
-            ? step
-            : step.run(Router.replace(AppRoute, target).pipe(Command.asNoop));
+          return syncActiveWorkspace(
+            target === null
+              ? step
+              : step.run(Router.replace(AppRoute, target).pipe(Command.asNoop)),
+            $.props.route,
+          );
         },
         MissingWorkspace: ({ workspaceId }) =>
-          $.evolve({
-            lookingUpId: null,
-            unavailableWorkspaceId: workspaceId,
-          }),
+          syncActiveWorkspace(
+            $.evolve({
+              lookingUpId: null,
+              unavailableWorkspaceId: workspaceId,
+            }),
+            $.props.route,
+          ),
         LookupFailed: () =>
-          $.evolve({
-            lookingUpId: null,
-            loadFailed: true,
-          }),
+          syncActiveWorkspace(
+            $.evolve({
+              lookingUpId: null,
+              loadFailed: true,
+            }),
+            $.props.route,
+          ),
       }),
     CreatedFirstWorkspace: ($, { workspaceId, role }) =>
       $.evolve({ unavailableWorkspaceId: null })
@@ -563,12 +657,15 @@ export const WorkspaceGate = Html.component({
       );
     },
     ReloadWorkspaces: ($) =>
-      $.evolve({
-        loaded: false,
-        loadFailed: false,
-        lookingUpId: null,
-        unavailableWorkspaceId: null,
-      }).run(issueListWorkspaces(null, false)),
+      syncActiveWorkspace(
+        $.evolve({
+          loaded: false,
+          loadFailed: false,
+          lookingUpId: null,
+          unavailableWorkspaceId: null,
+        }).run(issueListWorkspaces(null, false)),
+        $.props.route,
+      ),
     RelayLocale: ($, { locale }) =>
       $.emit(WorkspaceGateEvents.RequestedLocale({ locale })),
     RelayTheme: ($, { dark }) =>
