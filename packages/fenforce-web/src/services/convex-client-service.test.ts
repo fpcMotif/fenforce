@@ -105,6 +105,45 @@ describe('ConvexClientService', () => {
       }),
   );
 
+  itEffect(
+    'streams live watchQuery updates across mutations and external invalidations',
+    () =>
+      Effect.gen(function* verifyWatchQuery() {
+        let revision = 1;
+
+        const memory: ConvexMemoryController = ConvexClientService.makeMemory({
+          query: () => Effect.succeed({ revision }),
+          mutation: () => {
+            revision += 1;
+
+            return Effect.succeed({ revision });
+          },
+        });
+
+        yield* Effect.gen(function* runWatch() {
+          const client = yield* ConvexClientService;
+
+          const fiber = yield* client
+            .watchQuery('workspaceCompanies:get', { companyId: 'comp-1' })
+            .pipe(Stream.take(3), Stream.runCollect, Effect.forkChild);
+
+          yield* Effect.yieldNow;
+          yield* client.mutation('workspaceCompanies:update', {});
+          yield* Effect.yieldNow;
+          revision = 3;
+          yield* memory.notifyQueries();
+
+          const updates = yield* Fiber.join(fiber);
+
+          expect(updates).toEqual([
+            { revision: 1 },
+            { revision: 2 },
+            { revision: 3 },
+          ]);
+        }).pipe(Effect.provide(memory.layer));
+      }),
+  );
+
   it('leaves plain Error codes undefined in toRpcError', () => {
     const rpcFromPlain = toRpcError(new Error('network down'));
     const rpcFromConvex = toRpcError(new ConvexError('INVALID_VIEW_NAME'));

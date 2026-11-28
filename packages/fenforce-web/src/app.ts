@@ -35,7 +35,24 @@ import { DensityModeSchema, ResolvedThemeSchema } from './domain/theme.ts';
 import { WorkspaceSummarySchema } from './domain/workspace.ts';
 import { LinguiService, makeTranslator } from './i18n/lingui-service.ts';
 import { sx } from './kit/sx.ts';
+import {
+  CreateAccountNoteCommand,
+  CreateAccountTaskCommand,
+} from './pages/objects/account-activity-commands.ts';
+import { ToggleAccountTaskCommand } from './pages/objects/account-activity-toggle-command.ts';
 import { AccountCommandsLayer } from './pages/objects/account-create-command.ts';
+import {
+  LoadAccountHistoryCommand,
+  LoadLinkedContactsCommand,
+} from './pages/objects/account-detail-commands.ts';
+import {
+  RestoreAccountCommand,
+  TrashAccountCommand,
+} from './pages/objects/account-lifecycle-commands.ts';
+import {
+  LoadMoreTrashedAccountsCommand,
+  ReassignTrashedAccountCommand,
+} from './pages/objects/account-trash-commands.ts';
 import { AccountViewCommandsLayer } from './pages/objects/account-view-mutation-commands.ts';
 import { CompaniesPage } from './pages/objects/companies-page.ts';
 import { AppRoute } from './routes.ts';
@@ -48,15 +65,27 @@ import { WorkspaceGate } from './workspace/workspace-gate.ts';
 import { WorkspaceLookupLayer } from './workspace/workspace-lookup-command.ts';
 
 const LazyMembersPage = Component.lazy('MembersPage', async () => {
-  const mod = await import('./pages/settings/members-page.ts');
+  const pageModule = await import('./pages/settings/members-page.ts');
 
-  return mod.MembersPage;
+  return pageModule.MembersPage;
+});
+
+const LazyCompanyDetailPage = Component.lazy('CompanyDetailPage', async () => {
+  const pageModule = await import('./pages/objects/company-detail-page.ts');
+
+  return pageModule.CompanyDetailPage;
+});
+
+const LazyCompanyTrashPage = Component.lazy('CompanyTrashPage', async () => {
+  const pageModule = await import('./pages/objects/company-trash-page.ts');
+
+  return pageModule.CompanyTrashPage;
 });
 
 const LazyDeferredRoutePage = Component.lazy('DeferredRoutePage', async () => {
-  const mod = await import('./pages/deferred-route-page.ts');
+  const pageModule = await import('./pages/deferred-route-page.ts');
 
-  return mod.DeferredRoutePage;
+  return pageModule.DeferredRoutePage;
 });
 
 const AppMessage = UiSchema.TaggedEnum({
@@ -104,18 +133,69 @@ const styles = stylex.create({
   },
 });
 
-const renderCompaniesRoute = (
+const isWorkspaceReady = (
+  model: AppModel,
+  workspaceId: string | null,
+): model is AppModel & {
+  readonly activeWorkspace: NonNullable<AppModel['activeWorkspace']>;
+} =>
+  model.activeWorkspace !== null &&
+  (workspaceId === null || model.activeWorkspace.workspaceId === workspaceId);
+
+const renderWorkspaceLoading = (
+  h: Html.H<typeof AppMessage.Type>,
+  locale: AppModel['locale'],
+) =>
+  h.div
+    .class(sx(styles.centered))
+    .children(makeTranslator(locale)('Loading your workspaces…'));
+
+const renderLazyFallback = (
+  h: Html.H<typeof AppMessage.Type>,
+  locale: AppModel['locale'],
+  result: { readonly _tag: string },
+) => {
+  const t = makeTranslator(locale);
+
+  return h.div
+    .class(sx(styles.centered))
+    .children(
+      result._tag === 'Failure'
+        ? t('Unable to load this page. Try reloading.')
+        : t('Loading…'),
+    );
+};
+
+const renderAccountObjectRoute = (
   h: Html.H<typeof AppMessage.Type>,
   model: AppModel,
   workspaceId: string | null,
 ) => {
-  if (
-    model.activeWorkspace === null ||
-    (workspaceId !== null && model.activeWorkspace.workspaceId !== workspaceId)
-  ) {
-    return h.div
-      .class(sx(styles.centered))
-      .children(makeTranslator(model.locale)('Loading your workspaces…'));
+  if (!isWorkspaceReady(model, workspaceId)) {
+    return renderWorkspaceLoading(h, model.locale);
+  }
+
+  if (model.route._tag === 'CompanyDetail') {
+    return LazyCompanyDetailPage(h, {
+      key: `${model.activeWorkspace.workspaceId}:${model.route.params.companyId}`,
+      props: {
+        locale: model.locale,
+        workspace: model.activeWorkspace,
+        companyId: model.route.params.companyId,
+      },
+      fallback: (result) => renderLazyFallback(h, model.locale, result),
+    });
+  }
+
+  if (model.route._tag === 'CompaniesTrash') {
+    return LazyCompanyTrashPage(h, {
+      key: model.activeWorkspace.workspaceId,
+      props: {
+        locale: model.locale,
+        workspace: model.activeWorkspace,
+      },
+      fallback: (result) => renderLazyFallback(h, model.locale, result),
+    });
   }
 
   return CompaniesPage(h, {
@@ -137,8 +217,13 @@ const renderRoutedPage = (
 ) => {
   const workspaceId = model.route.search.workspace ?? null;
 
-  if (model.route._tag === 'Companies' || model.route._tag === 'Index') {
-    return renderCompaniesRoute(h, model, workspaceId);
+  if (
+    model.route._tag === 'Companies' ||
+    model.route._tag === 'Index' ||
+    model.route._tag === 'CompanyDetail' ||
+    model.route._tag === 'CompaniesTrash'
+  ) {
+    return renderAccountObjectRoute(h, model, workspaceId);
   }
 
   if (model.route._tag === 'Members') {
@@ -147,14 +232,7 @@ const renderRoutedPage = (
         locale: model.locale,
         workspaceId: workspaceId ?? '',
       },
-      fallback: (result) =>
-        h.div
-          .class(sx(styles.centered))
-          .children(
-            result._tag === 'Failure'
-              ? `Failed loading MembersPage: ${String(result.cause)}`
-              : 'Loading…',
-          ),
+      fallback: (result) => renderLazyFallback(h, model.locale, result),
     });
   }
 
@@ -164,14 +242,7 @@ const renderRoutedPage = (
       routeTag: model.route._tag,
       workspaceId,
     },
-    fallback: (result) =>
-      h.div
-        .class(sx(styles.centered))
-        .children(
-          result._tag === 'Failure'
-            ? `Failed loading DeferredRoutePage: ${String(result.cause)}`
-            : 'Loading…',
-        ),
+    fallback: (result) => renderLazyFallback(h, model.locale, result),
   });
 };
 
@@ -353,4 +424,13 @@ export const AppCommandsLayer = Layer.mergeAll(
   AppPreferenceCommandsLayer,
   AccountCommandsLayer,
   AccountViewCommandsLayer,
+  LoadAccountHistoryCommand.layer,
+  LoadLinkedContactsCommand.layer,
+  TrashAccountCommand.layer,
+  RestoreAccountCommand.layer,
+  ReassignTrashedAccountCommand.layer,
+  LoadMoreTrashedAccountsCommand.layer,
+  CreateAccountTaskCommand.layer,
+  CreateAccountNoteCommand.layer,
+  ToggleAccountTaskCommand.layer,
 );

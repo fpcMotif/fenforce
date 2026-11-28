@@ -1,4 +1,4 @@
-import { Route } from '@effect/ui';
+import { Command, Route, Router } from '@effect/ui';
 import { Option, Schema } from 'effect';
 import { COMPANIES_SEARCH_FIELDS } from './domain/account-query.ts';
 
@@ -65,3 +65,6 @@ export const routeWithWorkspace = (
 
   return AppRoute.Companies({ search: { workspace: workspaceId } });
 };
+
+export const pushAppRoute = (route: AppRouteValue) =>
+  Router.push(AppRoute, route).pipe(Command.asNoop);

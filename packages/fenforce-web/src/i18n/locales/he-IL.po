@@ -549,3 +549,280 @@ msgstr "חברה זו השתנתה בזמן העריכה. בטל ופתח מחד
 #. js-lingui-explicit-id
 msgid "Unable to save this company. Check the details and try again."
 msgstr "לא ניתן לשמור חברה זו. בדוק את הפרטים ונסה שוב."
+
+
+#. js-lingui-explicit-id
+msgid "Save changes"
+msgstr "שמור שינויים"
+
+#. js-lingui-explicit-id
+msgid "Unassigned"
+msgstr "לא משויך"
+
+#. js-lingui-explicit-id
+msgid "Loading company…"
+msgstr "טוען חברה…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load company"
+msgstr "לא ניתן לטעון את החברה"
+
+#. js-lingui-explicit-id
+msgid "Company not found"
+msgstr "החברה לא נמצאה"
+
+#. js-lingui-explicit-id
+msgid "This company changed before your move to trash was saved. Your request was not applied."
+msgstr "חברה זו השתנתה לפני שהעברתה לאשפה נשמרה. הבקשה שלך לא הוחלה."
+
+#. js-lingui-explicit-id
+msgid "Edit company"
+msgstr "ערוך חברה"
+
+#. js-lingui-explicit-id
+msgid "Company details"
+msgstr "פרטי החברה"
+
+#. js-lingui-explicit-id
+msgid "Details"
+msgstr "פרטים"
+
+#. js-lingui-explicit-id
+msgid "Move to trash"
+msgstr "העבר לאשפה"
+
+#. js-lingui-explicit-id
+msgid "Confirm move to trash"
+msgstr "אשר העברה לאשפה"
+
+#. js-lingui-explicit-id
+msgid "Move this company to trash? You can restore it later."
+msgstr "להעביר את החברה הזו לאשפה? ניתן לשחזר אותה מאוחר יותר."
+
+#. js-lingui-explicit-id
+msgid "Moving…"
+msgstr "מעביר…"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Cancel and try again with the latest version."
+msgstr "חברה זו השתנתה. בטל ונסה שוב עם הגרסה העדכנית."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this company to trash. Try again."
+msgstr "לא ניתן להעביר חברה זו לאשפה. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Company restored. It is available in Companies."
+msgstr "החברה שוחזרה. היא זמינה כעת בחברות."
+
+#. js-lingui-explicit-id
+msgid "Restore"
+msgstr "שחזר"
+
+#. js-lingui-explicit-id
+msgid "Restoring…"
+msgstr "משחזר…"
+
+#. js-lingui-explicit-id
+msgid "Assign owner"
+msgstr "שייך בעלים"
+
+#. js-lingui-explicit-id
+msgid "Assigning…"
+msgstr "משייך…"
+
+#. js-lingui-explicit-id
+msgid "New owner"
+msgstr "בעלים חדש"
+
+#. js-lingui-explicit-id
+msgid "Choose an active owner"
+msgstr "בחר בעלים פעיל"
+
+#. js-lingui-explicit-id
+msgid "Loading trash…"
+msgstr "טוען אשפה…"
+
+#. js-lingui-explicit-id
+msgid "Trash is empty"
+msgstr "האשפה ריקה"
+
+#. js-lingui-explicit-id
+msgid "Unable to load trash. Try again."
+msgstr "לא ניתן לטעון את האשפה. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "The owner is unavailable. A manager must assign an active owner before restoring this company."
+msgstr "הבעלים אינו זמין. מנהל חייב לשייך בעלים פעיל לפני שחזור החברה."
+
+#. js-lingui-explicit-id
+msgid "changed before your restore was saved. Your request was not applied."
+msgstr "השתנתה לפני שהשחזור שלך נשמר. הבקשה שלך לא הוחלה."
+
+#. js-lingui-explicit-id
+msgid "Unable to update this company. Try again."
+msgstr "לא ניתן לעדכן חברה זו. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "This company changed. Review the latest details and try again."
+msgstr "חברה זו השתנתה. בדוק את הפרטים העדכניים ונסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Show history"
+msgstr "הצג היסטוריה"
+
+#. js-lingui-explicit-id
+msgid "Hide history"
+msgstr "הסתר היסטוריה"
+
+#. js-lingui-explicit-id
+msgid "Company history"
+msgstr "היסטוריית החברה"
+
+#. js-lingui-explicit-id
+msgid "Loading history…"
+msgstr "טוען היסטוריה…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load history. Try again."
+msgstr "לא ניתן לטעון את ההיסטוריה. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Revision"
+msgstr "גרסה"
+
+#. js-lingui-explicit-id
+msgid "Changed by"
+msgstr "שונה על ידי"
+
+#. js-lingui-explicit-id
+msgid "Before"
+msgstr "לפני"
+
+#. js-lingui-explicit-id
+msgid "After"
+msgstr "אחרי"
+
+#. js-lingui-explicit-id
+msgid "Not created yet"
+msgstr "טרם נוצר"
+
+#. js-lingui-explicit-id
+msgid "Additional domain"
+msgstr "דומיין נוסף"
+
+#. js-lingui-explicit-id
+msgid "State"
+msgstr "מצב"
+
+#. js-lingui-explicit-id
+msgid "Active"
+msgstr "פעיל"
+
+#. js-lingui-explicit-id
+msgid "Trashed"
+msgstr "באשפה"
+
+#. js-lingui-explicit-id
+msgid "No history yet"
+msgstr "אין היסטוריה עדיין"
+
+#. js-lingui-explicit-id
+msgid "Load more history"
+msgstr "טען עוד היסטוריה"
+
+#. js-lingui-explicit-id
+msgid "Loading people…"
+msgstr "טוען אנשי קשר…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load people. Try again."
+msgstr "לא ניתן לטעון אנשי קשר. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "No people linked to this company yet."
+msgstr "עדיין אין אנשי קשר המשויכים לחברה זו."
+
+#. js-lingui-explicit-id
+msgid "Load more people"
+msgstr "טען עוד אנשי קשר"
+
+#. js-lingui-explicit-id
+msgid "Activities"
+msgstr "פעילויות"
+
+#. js-lingui-explicit-id
+msgid "Loading activities…"
+msgstr "טוען פעילויות…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load activities. Try again."
+msgstr "לא ניתן לטעון פעילויות. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "No tasks or notes yet."
+msgstr "אין משימות או הערות עדיין."
+
+#. js-lingui-explicit-id
+msgid "Task title"
+msgstr "כותרת משימה"
+
+#. js-lingui-explicit-id
+msgid "Due date"
+msgstr "תאריך יעד"
+
+#. js-lingui-explicit-id
+msgid "Add task"
+msgstr "הוסף משימה"
+
+#. js-lingui-explicit-id
+msgid "Enter a task title between 1 and 200 characters."
+msgstr "הזן כותרת משימה באורך 1 עד 200 תווים."
+
+#. js-lingui-explicit-id
+msgid "Enter a due date as YYYY-MM-DD."
+msgstr "הזן תאריך יעד בפורמט YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+msgid "Note"
+msgstr "הערה"
+
+#. js-lingui-explicit-id
+msgid "Add note"
+msgstr "הוסף הערה"
+
+#. js-lingui-explicit-id
+msgid "Enter a note between 1 and 10,000 characters."
+msgstr "הזן הערה באורך 1 עד 10,000 תווים."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this activity. Try again."
+msgstr "לא ניתן לשמור פעילות זו. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Unable to update this task. Try again."
+msgstr "לא ניתן לעדכן משימה זו. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Task"
+msgstr "משימה"
+
+#. js-lingui-explicit-id
+msgid "Done"
+msgstr "הושלמה"
+
+#. js-lingui-explicit-id
+msgid "Open"
+msgstr "פתוחה"
+
+#. js-lingui-explicit-id
+msgid "Due"
+msgstr "יעד"
+
+#. js-lingui-explicit-id
+msgid "Unable to load this page. Try reloading."
+msgstr "לא ניתן לטעון דף זה. נסה לטעון מחדש."
+
+#. js-lingui-explicit-id
+msgid "Unable to assign that owner. Choose an active workspace member."
+msgstr "לא ניתן להקצות בעלים זה. בחר חבר פעיל בסביבת העבודה."

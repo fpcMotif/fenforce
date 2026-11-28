@@ -5,6 +5,7 @@ import { Effect, Layer } from 'effect';
 import { App, AppCommandsLayer } from './app.ts';
 import { LinguiService } from './i18n/lingui-service.ts';
 import { AppRoute } from './routes.ts';
+import { AccountActivityService } from './services/account-activity-service.ts';
 import { AccountService } from './services/account-service.ts';
 import { AccountViewService } from './services/account-view-service.ts';
 import { AttemptStorage } from './services/attempt-storage.ts';
@@ -32,6 +33,7 @@ const serviceLayer = Layer.mergeAll(
   WorkspaceService.layerLive,
   AccountService.layerLive,
   AccountViewService.layerLive,
+  AccountActivityService.layerLive,
 ).pipe(Layer.provideMerge(coreLayer));
 
 const runtimeLayer = AppCommandsLayer.pipe(Layer.provideMerge(serviceLayer));

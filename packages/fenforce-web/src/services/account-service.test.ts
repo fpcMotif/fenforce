@@ -1,7 +1,7 @@
 import { describe, expect, itEffect } from '#testing/effect-test';
 import { isNonEmptyString } from '@sniptt/guards';
 import { ConvexError } from 'convex/values';
-import { Effect, Layer, Option, Schema } from 'effect';
+import { Effect, Layer, Option, Schema, Stream } from 'effect';
 import {
   ACCOUNT_OWNERS_PAGE_SIZE,
   ACCOUNT_PAGE_SIZE,
@@ -41,6 +41,81 @@ const SAMPLE_ACCOUNT = {
   updatedAt: 100,
   deletedAt: null,
   permissions: { canUpdate: true, canReassign: true, canTrash: true },
+};
+
+const handleDetailQuery = (name: string, trashed: boolean) => {
+  if (name === 'workspaceCompanies:get') {
+    return Effect.succeed(trashed ? null : SAMPLE_ACCOUNT);
+  }
+
+  if (name === 'workspaceCompanies:history') {
+    return Effect.succeed({
+      page: [
+        {
+          _id: 'audit-1',
+          actorId: 'owner-1',
+          actorName: 'Olivia Owner',
+          beforeOwnerName: null,
+          afterOwnerName: 'Olivia Owner',
+          timestamp: 100,
+          before: null,
+          after: {
+            name: 'Acme',
+            industry: 'services',
+            accountOwnerId: 'owner-1',
+            domainName: SAMPLE_ACCOUNT.domainName,
+            revision: 1,
+            deletedAt: null,
+          },
+        },
+      ],
+      isDone: true,
+      continueCursor: 'done',
+    });
+  }
+
+  if (name === 'accountLifecycle:listTrash') {
+    return Effect.succeed({
+      page: trashed ? [{ ...SAMPLE_ACCOUNT, revision: 2, deletedAt: 200 }] : [],
+      isDone: true,
+      continueCursor: 'done',
+    });
+  }
+
+  if (name === 'workspaceContacts:list') {
+    return Effect.succeed({
+      page: [
+        {
+          _id: 'contact-1',
+          accountId: 'comp-1',
+          lastName: 'Synthetic',
+          email: null,
+        },
+      ],
+      isDone: true,
+      continueCursor: 'done',
+    });
+  }
+
+  return Effect.succeed(null);
+};
+
+const handleDetailMutation = (name: string, markTrashed: () => void) => {
+  if (name === 'accountLifecycle:trash') {
+    markTrashed();
+
+    return Effect.succeed({ revision: 2, changed: true });
+  }
+
+  if (name === 'accountLifecycle:restore') {
+    return Effect.fail(new ConvexError('INVALID_ACCOUNT_OWNER'));
+  }
+
+  return Effect.succeed(
+    name === 'accountLifecycle:reassignTrashed'
+      ? { revision: 3, changed: true }
+      : null,
+  );
 };
 
 describe('AccountService', () => {
@@ -299,5 +374,107 @@ describe('AccountService', () => {
         expect(seenCursors).toEqual(['cursor-1']);
       }).pipe(Effect.provide(layer));
     }),
+  );
+
+  itEffect(
+    'supports detail get/watchGet, revision-checked update/lifecycle, history, trash watch, and linked contacts',
+    () =>
+      Effect.gen(function* testDetailAndLifecycle() {
+        const mutations: { name: string; args: ConvexArgs }[] = [];
+        let trashed = false;
+
+        const memory = ConvexClientService.makeMemory({
+          query: (name) => handleDetailQuery(name, trashed),
+          mutation: (name, args) => {
+            mutations.push({ name, args });
+
+            return handleDetailMutation(name, () => {
+              trashed = true;
+            });
+          },
+        });
+
+        const layer = AccountService.layerLive.pipe(
+          Layer.provideMerge(memory.layer),
+        );
+
+        yield* Effect.gen(function* runChecks() {
+          const service = yield* AccountService;
+
+          const record = yield* service.get({
+            workspaceId: 'ws-1',
+            companyId: 'comp-1',
+          });
+
+          expect(record?._id).toBe('comp-1');
+
+          yield* service.update({
+            workspaceId: 'ws-1',
+            companyId: 'comp-1',
+            expectedRevision: 1,
+            name: '  Acme Updated  ',
+            industry: 'manufacturing',
+            domainName: '',
+            accountOwnerId: 'owner-1',
+          });
+
+          expect(mutations[0]?.name).toBe('workspaceCompanies:update');
+          expect(mutations[0]?.args.expectedRevision).toBe(1);
+          expect(mutations[0]?.args.domainName).toBe('');
+
+          const history = yield* service.history({
+            workspaceId: 'ws-1',
+            companyId: 'comp-1',
+          });
+
+          expect(history.items).toHaveLength(1);
+
+          const contacts = yield* service.listLinkedContacts({
+            workspaceId: 'ws-1',
+            companyId: 'comp-1',
+          });
+
+          expect(contacts.items[0]?.lastName).toBe('Synthetic');
+
+          const trashOutcome = yield* service.trash({
+            workspaceId: 'ws-1',
+            companyId: 'comp-1',
+            expectedRevision: 1,
+          });
+
+          expect(trashOutcome).toEqual({ revision: 2, changed: true });
+
+          const trashUpdates = yield* service
+            .watchListTrash({ workspaceId: 'ws-1' })
+            .pipe(Stream.take(1), Stream.runCollect);
+
+          const [firstTrash] = trashUpdates;
+
+          expect(firstTrash?._tag).toBe('Loaded');
+
+          if (firstTrash?._tag === 'Loaded') {
+            expect(firstTrash.page.items).toHaveLength(1);
+          }
+
+          const restoreError = yield* Effect.flip(
+            service.restore({
+              workspaceId: 'ws-1',
+              companyId: 'comp-1',
+              expectedRevision: 2,
+            }),
+          );
+
+          expect(restoreError.code).toBe('INVALID_ACCOUNT_OWNER');
+
+          const reassigned = yield* service.reassignTrashed({
+            workspaceId: 'ws-1',
+            companyId: 'comp-1',
+            expectedRevision: 2,
+            accountOwnerId: 'owner-2',
+          });
+
+          expect(reassigned).toEqual({ revision: 3, changed: true });
+        }).pipe(Effect.provide(layer));
+      }),
   );
 });

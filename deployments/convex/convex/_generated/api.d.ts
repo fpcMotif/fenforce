@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as accountActivities from "../accountActivities.js";
+import type * as accountActivityContract from "../accountActivityContract.js";
 import type * as accountAudit from "../accountAudit.js";
 import type * as accountContract from "../accountContract.js";
 import type * as accountFields from "../accountFields.js";
@@ -72,6 +74,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  accountActivities: typeof accountActivities;
+  accountActivityContract: typeof accountActivityContract;
   accountAudit: typeof accountAudit;
   accountContract: typeof accountContract;
   accountFields: typeof accountFields;

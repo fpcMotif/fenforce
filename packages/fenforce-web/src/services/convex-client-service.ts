@@ -4,7 +4,17 @@ import type { ConnectionState } from 'convex/browser';
 import { makeFunctionReference } from 'convex/server';
 import type { Value } from 'convex/values';
 import { ConvexError } from 'convex/values';
-import { Context, Data, Effect, Layer, Option, PubSub, Stream } from 'effect';
+import {
+  Cause,
+  Context,
+  Data,
+  Effect,
+  Layer,
+  Option,
+  PubSub,
+  Queue,
+  Stream,
+} from 'effect';
 import { extractErrorMessage } from '../domain/auth.ts';
 
 export type ConvexArgs = Readonly<Record<string, Value | undefined>>;
@@ -19,6 +29,10 @@ export type ConvexOperations = {
     name: string,
     args: ConvexArgs,
   ) => Effect.Effect<Value, ConvexRpcError>;
+  readonly watchQuery: (
+    name: string,
+    args: ConvexArgs,
+  ) => Stream.Stream<Value, ConvexRpcError>;
   readonly mutation: (
     name: string,
     args: ConvexArgs,
@@ -52,6 +66,7 @@ export type ConvexMemoryHandlers = {
 export type ConvexMemoryController = {
   readonly layer: Layer.Layer<ConvexClientService>;
   readonly setConnected: (connected: boolean) => Effect.Effect<void>;
+  readonly notifyQueries: () => Effect.Effect<void>;
   readonly clearCacheCount: () => number;
   readonly lastAuthToken: () => Option.Option<string>;
 };
@@ -108,35 +123,53 @@ const createBrowserClientResource = (url: string) =>
 
 const makeMemoryOperations = (
   handlers: ConvexMemoryHandlers,
-  pubsub: PubSub.PubSub<boolean>,
+  connectionPubSub: PubSub.PubSub<boolean>,
+  queryPubSub: PubSub.PubSub<null>,
   state: {
     connected: boolean;
     clearCount: number;
     authToken: Option.Option<string>;
   },
-): ConvexOperations => ({
-  query: (name, args) =>
+): ConvexOperations => {
+  const runQuery = (
+    name: string,
+    args: ConvexArgs,
+  ): Effect.Effect<Value, ConvexRpcError> =>
     handlers.query
       ? mapMemoryError(handlers.query(name, args))
-      : defaultHandler('query', name),
-  mutation: (name, args) =>
-    handlers.mutation
-      ? mapMemoryError(handlers.mutation(name, args))
-      : defaultHandler('mutation', name),
-  action: (name, args) =>
-    handlers.action
-      ? mapMemoryError(handlers.action(name, args))
-      : defaultHandler('action', name),
-  isConnected: Effect.sync(() => state.connected),
-  connectionChanges: Stream.fromPubSub(pubsub),
-  setAuthToken: (token) =>
-    Effect.sync(() => {
-      state.authToken = token;
+      : defaultHandler('query', name);
+
+  return {
+    query: runQuery,
+    watchQuery: (name, args) =>
+      Stream.concat(
+        Stream.fromEffect(runQuery(name, args)),
+        Stream.fromPubSub(queryPubSub).pipe(
+          Stream.mapEffect(() => runQuery(name, args)),
+        ),
+      ),
+    mutation: (name, args) =>
+      (handlers.mutation
+        ? mapMemoryError(handlers.mutation(name, args))
+        : defaultHandler('mutation', name)
+      ).pipe(
+        Effect.tap(() => PubSub.publish(queryPubSub, null).pipe(Effect.asVoid)),
+      ),
+    action: (name, args) =>
+      handlers.action
+        ? mapMemoryError(handlers.action(name, args))
+        : defaultHandler('action', name),
+    isConnected: Effect.sync(() => state.connected),
+    connectionChanges: Stream.fromPubSub(connectionPubSub),
+    setAuthToken: (token) =>
+      Effect.sync(() => {
+        state.authToken = token;
+      }),
+    clearCache: Effect.sync(() => {
+      state.clearCount += 1;
     }),
-  clearCache: Effect.sync(() => {
-    state.clearCount += 1;
-  }),
-});
+  };
+};
 
 export class ConvexClientService extends Context.Service<
   ConvexClientService,
@@ -182,6 +215,30 @@ export class ConvexClientService extends Context.Service<
                   args,
                 ),
             ),
+          watchQuery: (name, args) =>
+            Stream.callback<Value, ConvexRpcError>(
+              Effect.fnUntraced(function* registerConvexWatch(queue) {
+                const stopWatching = client.onUpdate(
+                  makeFunctionReference<'query', ConvexArgs, Value>(name),
+                  args,
+                  (value) => {
+                    Queue.offerUnsafe(queue, value);
+                  },
+                  (failure) => {
+                    Queue.failCauseUnsafe(
+                      queue,
+                      Cause.fail(toRpcError(failure)),
+                    );
+                  },
+                );
+
+                yield* Effect.addFinalizer(() =>
+                  Effect.sync(() => {
+                    stopWatching();
+                  }),
+                );
+              }),
+            ),
           mutation: (name, args) =>
             callRpc(
               async () =>
@@ -220,11 +277,12 @@ export class ConvexClientService extends Context.Service<
       authToken: Option.none<string>(),
     };
 
-    const pubsub = Effect.runSync(PubSub.unbounded<boolean>());
+    const connectionPubSub = Effect.runSync(PubSub.unbounded<boolean>());
+    const queryPubSub = Effect.runSync(PubSub.unbounded<null>());
 
     const layer = Layer.succeed(
       ConvexClientService,
-      makeMemoryOperations(handlers, pubsub, state),
+      makeMemoryOperations(handlers, connectionPubSub, queryPubSub, state),
     );
 
     return {
@@ -236,8 +294,10 @@ export class ConvexClientService extends Context.Service<
           }
 
           state.connected = connected;
-          yield* PubSub.publish(pubsub, connected);
+          yield* PubSub.publish(connectionPubSub, connected);
         }),
+      notifyQueries: () =>
+        PubSub.publish(queryPubSub, null).pipe(Effect.asVoid),
       clearCacheCount: () => state.clearCount,
       lastAuthToken: () => state.authToken,
     };

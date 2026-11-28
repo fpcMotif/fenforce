@@ -1,7 +1,11 @@
 import { Command, Router, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Schema, Stream } from 'effect';
+import { Function as Fn, Schema, Stream } from 'effect';
 import { PreviewErrorView } from '../../auth/preview-error-view.ts';
+import {
+  formatAccountIndustry,
+  renderAccountDomainLink,
+} from '../../components/account-display.ts';
 import { CompanyForm } from '../../components/company-form.ts';
 import { controlStyles } from '../../components/control-styles.ts';
 import type { AccountRecord } from '../../domain/account.ts';
@@ -9,7 +13,6 @@ import {
   ACCOUNT_PAGE_SIZE,
   AccountRecordSchema,
   EligibleOwnerSchema,
-  toSafeDomainHref,
 } from '../../domain/account.ts';
 import type {
   AccountListQuery,
@@ -36,17 +39,21 @@ import { makeTranslator } from '../../i18n/lingui-service.ts';
 import { KitButton } from '../../kit/button.ts';
 import { KitDialog } from '../../kit/dialog.ts';
 import { sx } from '../../kit/sx.ts';
-import { AppRoute } from '../../routes.ts';
+import { AppRoute, pushAppRoute } from '../../routes.ts';
 import { convexConnectionStream } from '../../services/convex-client-service.ts';
 import {
   ListAccountsCommand,
   ListAccountsOutcome,
-  ListEligibleOwnersCommand,
   ListEligibleOwnersOutcome,
 } from './account-list-commands.ts';
 import { companiesStyles } from './companies-styles.ts';
 import { CompanyListControls } from './company-list-controls.ts';
 import { CompanySavedViews } from './company-saved-views.ts';
+import {
+  handleOwnersCommandOutcome,
+  handleOwnersRequest,
+  INITIAL_ELIGIBLE_OWNERS_STATE,
+} from './eligible-owners-state.ts';
 
 const CompaniesMessage = UiSchema.TaggedEnum({
   ConnectionChanged: { connected: Schema.Boolean },
@@ -141,59 +148,6 @@ const issueListAccounts = (
     ),
   );
 
-const issueListOwners = (
-  workspaceId: string,
-  cursor: string | null,
-  append: boolean,
-  requestId: number,
-) =>
-  ListEligibleOwnersCommand.make({
-    workspaceId,
-    cursor,
-    append,
-    requestId,
-  }).pipe(
-    Command.map((outcome) =>
-      CompaniesMessage.ReceivedOwnersOutcome({ outcome }),
-    ),
-  );
-
-const formatIndustry = (
-  industry: AccountRecord['industry'],
-  t: Translator,
-): string => {
-  if (industry === 'services') {
-    return t('Services');
-  }
-
-  if (industry === 'manufacturing') {
-    return t('Manufacturing');
-  }
-
-  return t('No industry');
-};
-
-const renderDomainCell = (
-  h: Html.H<CompaniesMessageValue>,
-  domainName: AccountRecord['domainName'],
-) => {
-  const safeHref = toSafeDomainHref(domainName.primaryLinkUrl);
-  const label = domainName.primaryLinkLabel.trim();
-
-  if (safeHref === null) {
-    return '—';
-  }
-
-  return h.a
-    .attrs({
-      href: safeHref,
-      target: '_blank',
-      rel: 'noopener noreferrer',
-    })
-    .class(sx(companiesStyles.domainLink))
-    .children(label === '' ? safeHref : label);
-};
-
 const renderAccountRow = (
   h: Html.H<CompaniesMessageValue>,
   account: AccountRecord,
@@ -222,10 +176,10 @@ const renderAccountRow = (
       ),
       h.td
         .class(sx(companiesStyles.bodyCell))
-        .children(formatIndustry(account.industry, t)),
+        .children(formatAccountIndustry(account.industry, t)),
       h.td
         .class(sx(companiesStyles.bodyCell))
-        .children(renderDomainCell(h, account.domainName)),
+        .children(renderAccountDomainLink(h, account.domainName)),
       h.td
         .class(sx(companiesStyles.bodyCell))
         .children(account.accountOwnerName ?? '—'),
@@ -377,12 +331,7 @@ export const CompaniesPage = Html.component({
     accountsRequestId: 1,
     unavailableOwnerId: null,
     pendingUnavailableOwnerId: null,
-    owners: [],
-    ownersIsDone: true,
-    ownersCursor: null,
-    ownersLoading: false,
-    ownersLoadingMore: false,
-    ownersRequestId: 1,
+    ...INITIAL_ELIGIBLE_OWNERS_STATE,
     createDialogOpen: false,
     createFormGeneration: 1,
   }),
@@ -423,27 +372,13 @@ export const CompaniesPage = Html.component({
   update: {
     ConnectionChanged: ($, { connected }) => $.evolve({ connected }),
     OwnersScopeChanged: ($, { workspaceId, enabled }) => {
-      const requestId = $.model.ownersRequestId + 1;
+      const next = handleOwnersRequest(
+        $.model,
+        { workspaceId, reset: true, enabled },
+        (outcome) => CompaniesMessage.ReceivedOwnersOutcome({ outcome }),
+      );
 
-      if (!enabled) {
-        return $.evolve({
-          owners: [],
-          ownersIsDone: true,
-          ownersCursor: null,
-          ownersLoading: false,
-          ownersLoadingMore: false,
-          ownersRequestId: requestId,
-        });
-      }
-
-      return $.evolve({
-        owners: [],
-        ownersIsDone: true,
-        ownersCursor: null,
-        ownersLoading: true,
-        ownersLoadingMore: false,
-        ownersRequestId: requestId,
-      }).run(issueListOwners(workspaceId, null, false, requestId));
+      return $.evolve(next.fields).run(...next.commands);
     },
     QueryChanged: ($, { workspaceId, search }) => {
       const canFilterOwner = $.props.workspace.role === 'manager';
@@ -517,29 +452,8 @@ export const CompaniesPage = Html.component({
           }),
       });
     },
-    ReceivedOwnersOutcome: ($, { outcome }) => {
-      if (outcome.requestId !== $.model.ownersRequestId) {
-        return $.model;
-      }
-
-      return ListEligibleOwnersOutcome.match(outcome, {
-        ListedOwners: ({ page, append }) =>
-          $.evolve({
-            owners: append
-              ? mergeById($.model.owners, page.items, (owner) => owner.memberId)
-              : [...page.items],
-            ownersIsDone: page.isDone,
-            ownersCursor: page.isDone ? null : page.continueCursor,
-            ownersLoading: false,
-            ownersLoadingMore: false,
-          }),
-        ListOwnersFailed: () =>
-          $.evolve({
-            ownersLoading: false,
-            ownersLoadingMore: false,
-          }),
-      });
-    },
+    ReceivedOwnersOutcome: ($, { outcome }) =>
+      $.evolve(handleOwnersCommandOutcome($.model, outcome)),
     ControlsChangedQuery: ($, { query }) =>
       $.evolve({
         unavailableOwnerId: null,
@@ -584,28 +498,17 @@ export const CompaniesPage = Html.component({
       );
     },
     RequestedLoadMoreOwners: ($) => {
-      if (
-        $.props.workspace.role !== 'manager' ||
-        $.model.ownersIsDone ||
-        $.model.ownersCursor === null ||
-        $.model.ownersLoadingMore
-      ) {
-        return $.model;
-      }
-
-      const requestId = $.model.ownersRequestId + 1;
-
-      return $.evolve({
-        ownersLoadingMore: true,
-        ownersRequestId: requestId,
-      }).run(
-        issueListOwners(
-          $.props.workspace.workspaceId,
-          $.model.ownersCursor,
-          true,
-          requestId,
-        ),
+      const next = handleOwnersRequest(
+        $.model,
+        {
+          workspaceId: $.props.workspace.workspaceId,
+          reset: false,
+          enabled: $.props.workspace.role === 'manager',
+        },
+        (outcome) => CompaniesMessage.ReceivedOwnersOutcome({ outcome }),
       );
+
+      return $.evolve(next.fields).run(...next.commands);
     },
     ClickedReload: ($) => {
       const canFilterOwner = $.props.workspace.role === 'manager';
@@ -689,23 +592,21 @@ export const CompaniesPage = Html.component({
       }),
     CreatedCompany: ($, { companyId }) =>
       $.evolve({ createDialogOpen: false }).run(
-        Router.push(
-          AppRoute,
+        pushAppRoute(
           AppRoute.CompanyDetail({
             params: { companyId },
             search: { workspace: $.props.workspace.workspaceId },
           }),
-        ).pipe(Command.asNoop),
+        ),
       ),
     NavigateToCompany: ($, { companyId }) =>
       $.run(
-        Router.push(
-          AppRoute,
+        pushAppRoute(
           AppRoute.CompanyDetail({
             params: { companyId },
             search: { workspace: $.props.workspace.workspaceId },
           }),
-        ).pipe(Command.asNoop),
+        ),
       ),
   },
   view: (h, model) => {
@@ -765,6 +666,7 @@ export const CompaniesPage = Html.component({
               onEmit: {
                 CreatedCompany: ({ companyId }) =>
                   CompaniesMessage.CreatedCompany({ companyId }),
+                UpdatedCompany: Fn.constUndefined,
                 Cancelled: () =>
                   CompaniesMessage.ToggledCreateDialog({ open: false }),
                 RequestedLoadMoreOwners: () =>

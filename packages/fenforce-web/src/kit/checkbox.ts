@@ -6,6 +6,7 @@ import { checkIcon } from './icons.ts';
 import { sx } from './sx.ts';
 
 export type KitCheckboxOptions<Msg> = {
+  readonly key?: string | undefined;
   readonly label: string;
   readonly checked: boolean;
   readonly disabled?: boolean | undefined;
@@ -70,6 +71,7 @@ export const KitCheckbox = <Msg>(
   options: KitCheckboxOptions<Msg>,
 ) =>
   Checkbox(h, {
+    key: options.key,
     props: {
       checked: options.checked,
       disabled: options.disabled,

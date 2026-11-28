@@ -238,4 +238,40 @@ export const companiesStyles = stylex.create({
     gap: tokens.spaceSm,
     alignItems: 'center',
   },
+  detailList: {
+    margin: 0,
+    display: 'grid',
+    gap: tokens.spaceSm,
+  },
+  detailTerm: {
+    fontSize: tokens.fontSizeXs,
+    fontWeight: 600,
+    color: tokens.textMuted,
+    textAlign: 'start',
+  },
+  detailValue: {
+    margin: 0,
+    fontSize: tokens.fontSizeSm,
+    color: tokens.text,
+    textAlign: 'start',
+  },
+  recordList: {
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spaceSm,
+  },
+  recordRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: tokens.spaceSm,
+  },
+  textarea: {
+    minHeight: '88px',
+    resize: 'vertical',
+  },
 });

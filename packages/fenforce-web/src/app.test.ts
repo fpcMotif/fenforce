@@ -8,6 +8,7 @@ import { Effect, Layer, Option, Schema } from 'effect';
 import { App, AppCommandsLayer } from './app.ts';
 import { NoopHtmlHost } from '#kit/noop-html-host';
 import { AppRoute } from './routes.ts';
+import { AccountActivityService } from '#services/account-activity-service';
 import { AccountService } from '#services/account-service';
 import { AccountViewService } from '#services/account-view-service';
 import { AttemptStorage } from '#services/attempt-storage';
@@ -82,6 +83,32 @@ const listSeededCompanies = (args: ConvexArgs): Value => {
   };
 };
 
+const EMPTY_LIST_PAGE: Value = {
+  page: [],
+  isDone: true,
+  continueCursor: 'done',
+};
+
+const handleCompanyAppQuery = (name: string, args: ConvexArgs): Value => {
+  if (name === 'workspaceCompanies:list') {
+    return listSeededCompanies(args);
+  }
+
+  if (name === 'workspaceCompanies:get') {
+    return SEEDED_ACCOUNTS[0] ?? null;
+  }
+
+  if (name === 'workspaceCompanies:listEligibleOwners') {
+    return {
+      page: [{ memberId: 'owner-1', displayName: 'Olivia Owner' }],
+      isDone: true,
+      continueCursor: 'done',
+    };
+  }
+
+  return EMPTY_LIST_PAGE;
+};
+
 const handleAppQuery = (name: string, args: ConvexArgs): Value => {
   if (name === 'employeeIdentity:session') {
     return { userId: 'emp-1', expiresAt: 9_999_999_999 };
@@ -104,23 +131,7 @@ const handleAppQuery = (name: string, args: ConvexArgs): Value => {
       : { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' };
   }
 
-  if (name === 'workspaceCompanies:list') {
-    return listSeededCompanies(args);
-  }
-
-  if (name === 'workspaceCompanies:listEligibleOwners') {
-    return {
-      page: [{ memberId: 'owner-1', displayName: 'Olivia Owner' }],
-      isDone: true,
-      continueCursor: 'done',
-    };
-  }
-
-  if (name === 'accountViews:list') {
-    return { page: [], isDone: true, continueCursor: 'done' };
-  }
-
-  return null;
+  return handleCompanyAppQuery(name, args);
 };
 
 const handleAppMutation = (name: string): Value => {
@@ -165,6 +176,7 @@ const makeFullAppEnv = (url = '/objects/companies') => {
     WorkspaceService.layerLive,
     AccountService.layerLive,
     AccountViewService.layerLive,
+    AccountActivityService.layerLive,
   ).pipe(Layer.provideMerge(coreServices));
 
   const layer = AppCommandsLayer.pipe(
@@ -320,6 +332,43 @@ describe('App root integration', () => {
           yield* play.expect(Locator.text('Page not found')).toExist();
         }).pipe(Effect.scoped, Effect.provide(notFoundEnv.layer));
       });
+    },
+  );
+
+  itEffect(
+    'loads lazy Account detail and trash pages with dark mode tokens and localized labels',
+    () => {
+      const detailEnv = makeFullAppEnv(
+        '/object/company/acc-northwind?workspace=ws-sales',
+      );
+
+      return Effect.gen(function* runDetailAndTrashLazyRoutes() {
+        const play = yield* HtmlPlay.make(App, Router.props(AppRoute));
+
+        yield* play.click(
+          HtmlLocator.role('button', {
+            name: 'Continue with employee identity',
+          }),
+        );
+
+        yield* play
+          .expect(HtmlLocator.role('heading', { name: 'Northwind Industrial' }))
+          .toExist();
+        yield* play.expect(Locator.text('Activities')).toExist();
+
+        yield* play.click(HtmlLocator.role('switch', { name: 'Dark mode' }));
+        yield* play
+          .expect(HtmlLocator.role('switch', { name: 'Dark mode' }))
+          .toHaveAttribute('aria-checked', 'true');
+
+        yield* play.click(HtmlLocator.role('combobox', { name: 'Language' }));
+        yield* play.click(Locator.text('简体中文'));
+        yield* play.expect(Locator.text('活动动态')).toExist();
+        yield* play.expect(Locator.text('移至回收站')).toExist();
+
+        yield* play.click(HtmlLocator.role('button', { name: '回收站' }));
+        yield* play.expect(Locator.text('回收站为空')).toExist();
+      }).pipe(Effect.scoped, Effect.provide(detailEnv.layer));
     },
   );
 });

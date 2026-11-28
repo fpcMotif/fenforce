@@ -2,6 +2,22 @@ import { isNull, isUndefined } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import { Option, Schema } from 'effect';
 
+export const nextLoadMoreRequest = (state: {
+  readonly isDone: boolean;
+  readonly continueCursor: string | null;
+  readonly loadingMore: boolean;
+  readonly requestId: number;
+}): { readonly cursor: string; readonly requestId: number } | null => {
+  if (state.isDone || state.continueCursor === null || state.loadingMore) {
+    return null;
+  }
+
+  return {
+    cursor: state.continueCursor,
+    requestId: state.requestId + 1,
+  };
+};
+
 export const decodeConvexPage = <
   TSchema extends Schema.Top & { readonly DecodingServices: never },
 >(

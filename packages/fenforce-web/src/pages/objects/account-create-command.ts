@@ -9,6 +9,7 @@ import {
   ListAccountsCommand,
   ListEligibleOwnersCommand,
 } from './account-list-commands.ts';
+import { UpdateAccountCommand } from './account-update-command.ts';
 
 export const CreateAccountOutcome = UiSchema.TaggedEnum({
   CreatedAccount: { companyId: Schema.String },
@@ -59,4 +60,5 @@ export const AccountCommandsLayer = Layer.mergeAll(
   ListAccountsCommand.layer,
   ListEligibleOwnersCommand.layer,
   CreateAccountCommand.layer,
+  UpdateAccountCommand.layer,
 );

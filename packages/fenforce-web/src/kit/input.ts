@@ -80,6 +80,9 @@ const applyFlagAttr = <
   enabled: boolean | undefined,
 ): Builder => (enabled === true ? builder.attr(name, '') : builder);
 
+export const inputControlStyle = styles.input;
+export const inputInvalidStyle = styles.invalid;
+
 export const KitInput = <Msg, R = never>(
   h: Html.H<Msg>,
   options: KitInputOptions<Msg, R>,

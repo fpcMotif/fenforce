@@ -1,7 +1,7 @@
 import { Command, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { Option, Schema } from 'effect';
-import type { AccountFailureCode } from '../domain/account.ts';
+import type { AccountFailureCode, EligibleOwner } from '../domain/account.ts';
 import {
   ACCOUNT_NAME_MAX_LENGTH,
   AccountFailureCodeSchema,
@@ -23,12 +23,38 @@ import {
   CreateAccountCommand,
   CreateAccountOutcome,
 } from '../pages/objects/account-create-command.ts';
+import {
+  UpdateAccountCommand,
+  UpdateAccountOutcome,
+} from '../pages/objects/account-update-command.ts';
 import { controlStyles } from './control-styles.ts';
 
 const IndustryValueSchema = Schema.Literals(['', 'services', 'manufacturing']);
 
+const CompanyFormPropsSchema = Schema.Struct({
+  locale: SupportedLocaleSchema,
+  workspaceId: Schema.String,
+  canReassignOwner: Schema.Boolean,
+  connected: Schema.Boolean,
+  owners: Schema.Array(EligibleOwnerSchema),
+  ownersLoading: Schema.Boolean,
+  ownersCanLoadMore: Schema.Boolean,
+  ownersLoadingMore: Schema.Boolean,
+  mode: Schema.optional(Schema.Literals(['create', 'edit'])),
+  companyId: Schema.optional(Schema.String),
+  expectedRevision: Schema.optional(Schema.Finite),
+  initialName: Schema.optional(Schema.String),
+  initialIndustry: Schema.optional(IndustryValueSchema),
+  initialDomainName: Schema.optional(Schema.String),
+  initialAccountOwnerId: Schema.optional(Schema.String),
+  currentOwnerName: Schema.optional(Schema.NullOr(Schema.String)),
+});
+
+type CompanyFormProps = typeof CompanyFormPropsSchema.Type;
+
 const CompanyFormEvents = UiSchema.TaggedEnum({
   CreatedCompany: { companyId: Schema.String },
+  UpdatedCompany: {},
   Cancelled: {},
   RequestedLoadMoreOwners: {},
 });
@@ -44,6 +70,7 @@ const CompanyFormMessage = UiSchema.TaggedEnum({
   ClickedCancel: {},
   ClickedLoadMoreOwners: {},
   ReceivedCreateOutcome: { outcome: CreateAccountOutcome },
+  ReceivedUpdateOutcome: { outcome: UpdateAccountOutcome },
 });
 
 const CompanyFormModelSchema = Schema.Struct({
@@ -70,15 +97,37 @@ const buildIndustryItems = (t: Translator): readonly SelectOptionItem[] => [
 ];
 
 const buildOwnerItems = (
-  owners: readonly (typeof EligibleOwnerSchema.Type)[],
+  owners: readonly EligibleOwner[],
+  isEdit: boolean,
+  selectedOwnerId: string,
+  currentOwnerName: string | null | undefined,
   t: Translator,
-): readonly SelectOptionItem[] => [
-  { value: '', label: t('You (default owner)') },
-  ...owners.map((owner) => ({
-    value: owner.memberId,
-    label: owner.displayName,
-  })),
-];
+): readonly SelectOptionItem[] => {
+  const items: SelectOptionItem[] = isEdit
+    ? []
+    : [{ value: '', label: t('You (default owner)') }];
+
+  if (
+    isEdit &&
+    selectedOwnerId !== '' &&
+    !owners.some((owner) => owner.memberId === selectedOwnerId)
+  ) {
+    items.push({
+      value: selectedOwnerId,
+      label: currentOwnerName ?? t('Selected owner'),
+    });
+  }
+
+  for (const owner of owners) {
+    items.push({ value: owner.memberId, label: owner.displayName });
+  }
+
+  if (items.length === 0) {
+    items.push({ value: '', label: t('Unassigned') });
+  }
+
+  return items;
+};
 
 const resolveFormError = (
   code: AccountFailureCode | null,
@@ -102,25 +151,38 @@ const resolveFormError = (
     return t('Enter a valid domain name such as example.com.');
   }
 
+  if (code === 'INVALID_ACCOUNT_OWNER') {
+    return t('Unable to assign that owner. Choose an active workspace member.');
+  }
+
   return t('Unable to save this company. Check the details and try again.');
+};
+
+const resolveReadOnlyOwnerValue = (
+  props: CompanyFormProps,
+  t: Translator,
+): string => {
+  if (props.mode !== 'edit') {
+    return t('You (default owner)');
+  }
+
+  return props.currentOwnerName ?? t('Unassigned');
 };
 
 const renderOwnerControl = (
   h: Html.H<CompanyFormMessageValue>,
   model: CompanyFormModel,
-  canReassignOwner: boolean,
-  owners: readonly (typeof EligibleOwnerSchema.Type)[],
-  ownersLoading: boolean,
+  props: CompanyFormProps,
   t: Translator,
 ) => {
-  if (!canReassignOwner) {
+  if (!props.canReassignOwner) {
     return KitField(h, {
       key: 'company-owner-readonly',
       label: t('Account Owner'),
       control: (field) =>
         KitInput(h, {
           element: field.control(h.input),
-          props: { value: t('You (default owner)') },
+          props: { value: resolveReadOnlyOwnerValue(props, t) },
           readOnly: true,
         }),
     });
@@ -131,8 +193,14 @@ const renderOwnerControl = (
     label: t('Account Owner'),
     open: model.ownerOpen,
     value: model.accountOwnerId,
-    disabled: ownersLoading || model.saving,
-    items: buildOwnerItems(owners, t),
+    disabled: props.ownersLoading || model.saving,
+    items: buildOwnerItems(
+      props.owners,
+      props.mode === 'edit',
+      model.accountOwnerId,
+      props.currentOwnerName,
+      t,
+    ),
     onOpenChange: (open) => CompanyFormMessage.ToggledOwnerMenu({ open }),
     onValueChange: (ownerId) => CompanyFormMessage.ChangedOwner({ ownerId }),
   });
@@ -141,19 +209,17 @@ const renderOwnerControl = (
 const renderLoadMoreOwnersButton = (
   h: Html.H<CompanyFormMessageValue>,
   model: CompanyFormModel,
-  canReassignOwner: boolean,
-  ownersCanLoadMore: boolean,
-  ownersLoadingMore: boolean,
+  props: CompanyFormProps,
   t: Translator,
 ) => {
-  if (!canReassignOwner || !ownersCanLoadMore) {
+  if (!props.canReassignOwner || !props.ownersCanLoadMore) {
     return null;
   }
 
   return KitButton(h, {
     variant: 'ghost',
     size: 'sm',
-    disabled: ownersLoadingMore || model.saving,
+    disabled: props.ownersLoadingMore || model.saving,
     onPress: CompanyFormMessage.ClickedLoadMoreOwners(),
   }).children(t('Load more members'));
 };
@@ -178,27 +244,78 @@ const renderConnectionStatus = (
     );
 };
 
+const resolveSaveOwnerId = (
+  props: CompanyFormProps,
+  model: CompanyFormModel,
+): string | null => {
+  if (!props.canReassignOwner || model.accountOwnerId === '') {
+    return null;
+  }
+
+  if (
+    props.mode === 'edit' &&
+    model.accountOwnerId === (props.initialAccountOwnerId ?? '')
+  ) {
+    return null;
+  }
+
+  return model.accountOwnerId;
+};
+
+const buildSaveCompanyCommand = (
+  props: CompanyFormProps,
+  model: CompanyFormModel,
+  validName: string,
+  validDomain: string,
+) => {
+  const industry = model.industry === '' ? null : model.industry;
+  const ownerId = resolveSaveOwnerId(props, model);
+
+  if (
+    props.mode === 'edit' &&
+    props.companyId !== undefined &&
+    props.expectedRevision !== undefined
+  ) {
+    return UpdateAccountCommand.make({
+      workspaceId: props.workspaceId,
+      companyId: props.companyId,
+      expectedRevision: props.expectedRevision,
+      name: validName,
+      industry,
+      domainName: validDomain,
+      accountOwnerId: ownerId,
+    }).pipe(
+      Command.map((outcome) =>
+        CompanyFormMessage.ReceivedUpdateOutcome({ outcome }),
+      ),
+    );
+  }
+
+  return CreateAccountCommand.make({
+    workspaceId: props.workspaceId,
+    name: validName,
+    industry,
+    domainName: validDomain,
+    accountOwnerId: ownerId,
+  }).pipe(
+    Command.map((outcome) =>
+      CompanyFormMessage.ReceivedCreateOutcome({ outcome }),
+    ),
+  );
+};
+
 export const CompanyForm = Html.component({
   name: 'CompanyForm',
-  props: Schema.Struct({
-    locale: SupportedLocaleSchema,
-    workspaceId: Schema.String,
-    canReassignOwner: Schema.Boolean,
-    connected: Schema.Boolean,
-    owners: Schema.Array(EligibleOwnerSchema),
-    ownersLoading: Schema.Boolean,
-    ownersCanLoadMore: Schema.Boolean,
-    ownersLoadingMore: Schema.Boolean,
-  }),
+  props: CompanyFormPropsSchema,
   model: CompanyFormModelSchema,
   message: CompanyFormMessage,
   events: CompanyFormEvents,
 }).make({
-  init: () => ({
-    name: '',
-    industry: '' as const,
-    domainName: '',
-    accountOwnerId: '',
+  init: ($) => ({
+    name: $.props.initialName ?? '',
+    industry: $.props.initialIndustry ?? ('' as const),
+    domainName: $.props.initialDomainName ?? '',
+    accountOwnerId: $.props.initialAccountOwnerId ?? '',
     industryOpen: false,
     ownerOpen: false,
     saving: false,
@@ -236,29 +353,17 @@ export const CompanyForm = Html.component({
         });
       }
 
-      const industry = $.model.industry === '' ? null : $.model.industry;
-
-      const ownerId =
-        $.props.canReassignOwner && $.model.accountOwnerId !== ''
-          ? $.model.accountOwnerId
-          : null;
-
       return $.evolve({
         saving: true,
         nameInvalid: false,
         domainInvalid: false,
         errorCode: null,
       }).run(
-        CreateAccountCommand.make({
-          workspaceId: $.props.workspaceId,
-          name: validName.value,
-          industry,
-          domainName: validDomain.value,
-          accountOwnerId: ownerId,
-        }).pipe(
-          Command.map((outcome) =>
-            CompanyFormMessage.ReceivedCreateOutcome({ outcome }),
-          ),
+        buildSaveCompanyCommand(
+          $.props,
+          $.model,
+          validName.value,
+          validDomain.value,
         ),
       );
     },
@@ -271,10 +376,22 @@ export const CompanyForm = Html.component({
         CreateAccountFailed: ({ code }) =>
           $.evolve({ saving: false, errorCode: code }),
       }),
+    ReceivedUpdateOutcome: ($, { outcome }) =>
+      UpdateAccountOutcome.match(outcome, {
+        UpdatedAccount: () =>
+          $.evolve({ saving: false, errorCode: null }).emit(
+            CompanyFormEvents.UpdatedCompany(),
+          ),
+        UpdateAccountFailed: ({ code }) =>
+          $.evolve({ saving: false, errorCode: code }),
+      }),
   },
   view: (h, model) => {
     const t = makeTranslator(h.props.locale);
     const formError = resolveFormError(model.errorCode, t);
+    const isEdit = h.props.mode === 'edit';
+    const idleLabel = isEdit ? t('Save changes') : t('Create company');
+    const submitLabel = model.saving ? t('Saving…') : idleLabel;
 
     return h.form
       .class(sx(controlStyles.form))
@@ -331,22 +448,8 @@ export const CompanyForm = Html.component({
                 CompanyFormMessage.UpdatedDomain({ value }),
             }),
         }),
-        renderOwnerControl(
-          h,
-          model,
-          h.props.canReassignOwner,
-          h.props.owners,
-          h.props.ownersLoading,
-          t,
-        ),
-        renderLoadMoreOwnersButton(
-          h,
-          model,
-          h.props.canReassignOwner,
-          h.props.ownersCanLoadMore,
-          h.props.ownersLoadingMore,
-          t,
-        ),
+        renderOwnerControl(h, model, h.props, t),
+        renderLoadMoreOwnersButton(h, model, h.props, t),
         renderConnectionStatus(h, model.saving, h.props.connected, t),
         formError === undefined
           ? undefined
@@ -365,7 +468,7 @@ export const CompanyForm = Html.component({
             type: 'submit',
             disabled: model.saving,
             focusableWhenDisabled: true,
-          }).children(model.saving ? t('Saving…') : t('Create company')),
+          }).children(submitLabel),
         ),
       );
   },

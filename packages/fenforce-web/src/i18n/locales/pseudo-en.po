@@ -549,3 +549,280 @@ msgstr ""
 #. js-lingui-explicit-id
 msgid "Unable to save this company. Check the details and try again."
 msgstr ""
+
+
+#. js-lingui-explicit-id
+msgid "Save changes"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unassigned"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading company…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Company not found"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This company changed before your move to trash was saved. Your request was not applied."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Edit company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Company details"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Details"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Move to trash"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Confirm move to trash"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Move this company to trash? You can restore it later."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Moving…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This company changed. Cancel and try again with the latest version."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to move this company to trash. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Company restored. It is available in Companies."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Restore"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Restoring…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Assign owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Assigning…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "New owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Choose an active owner"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading trash…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Trash is empty"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load trash. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "The owner is unavailable. A manager must assign an active owner before restoring this company."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "changed before your restore was saved. Your request was not applied."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to update this company. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This company changed. Review the latest details and try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Show history"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Hide history"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Company history"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading history…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load history. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Revision"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Changed by"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Before"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "After"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Not created yet"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Additional domain"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "State"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Active"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Trashed"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No history yet"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more history"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading people…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load people. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No people linked to this company yet."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Load more people"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Activities"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Loading activities…"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load activities. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No tasks or notes yet."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Task title"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Due date"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Add task"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a task title between 1 and 200 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a due date as YYYY-MM-DD."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Note"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Add note"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a note between 1 and 10,000 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to save this activity. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to update this task. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Task"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Done"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Open"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Due"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to load this page. Try reloading."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to assign that owner. Choose an active workspace member."
+msgstr ""

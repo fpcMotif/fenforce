@@ -549,3 +549,280 @@ msgstr "此公司在您编辑期间发生了变更。请取消并重新打开以
 #. js-lingui-explicit-id
 msgid "Unable to save this company. Check the details and try again."
 msgstr "无法保存此公司。请检查详情后重试。"
+
+
+#. js-lingui-explicit-id
+msgid "Save changes"
+msgstr "保存更改"
+
+#. js-lingui-explicit-id
+msgid "Unassigned"
+msgstr "未分配"
+
+#. js-lingui-explicit-id
+msgid "Loading company…"
+msgstr "正在加载公司…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load company"
+msgstr "无法加载公司"
+
+#. js-lingui-explicit-id
+msgid "Company not found"
+msgstr "未找到公司"
+
+#. js-lingui-explicit-id
+msgid "This company changed before your move to trash was saved. Your request was not applied."
+msgstr "此公司在您的移至回收站操作保存前发生了变更。您的请求未应用。"
+
+#. js-lingui-explicit-id
+msgid "Edit company"
+msgstr "编辑公司"
+
+#. js-lingui-explicit-id
+msgid "Company details"
+msgstr "公司详情"
+
+#. js-lingui-explicit-id
+msgid "Details"
+msgstr "详情"
+
+#. js-lingui-explicit-id
+msgid "Move to trash"
+msgstr "移至回收站"
+
+#. js-lingui-explicit-id
+msgid "Confirm move to trash"
+msgstr "确认移至回收站"
+
+#. js-lingui-explicit-id
+msgid "Move this company to trash? You can restore it later."
+msgstr "将此公司移至回收站？您可以稍后恢复。"
+
+#. js-lingui-explicit-id
+msgid "Moving…"
+msgstr "正在移动…"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Cancel and try again with the latest version."
+msgstr "此公司已变更。请取消并使用最新版本重试。"
+
+#. js-lingui-explicit-id
+msgid "Unable to move this company to trash. Try again."
+msgstr "无法将此公司移至回收站。请重试。"
+
+#. js-lingui-explicit-id
+msgid "Company restored. It is available in Companies."
+msgstr "公司已恢复。现在可在“公司”中查看。"
+
+#. js-lingui-explicit-id
+msgid "Restore"
+msgstr "恢复"
+
+#. js-lingui-explicit-id
+msgid "Restoring…"
+msgstr "正在恢复…"
+
+#. js-lingui-explicit-id
+msgid "Assign owner"
+msgstr "分配负责人"
+
+#. js-lingui-explicit-id
+msgid "Assigning…"
+msgstr "正在分配…"
+
+#. js-lingui-explicit-id
+msgid "New owner"
+msgstr "新负责人"
+
+#. js-lingui-explicit-id
+msgid "Choose an active owner"
+msgstr "选择一位在职负责人"
+
+#. js-lingui-explicit-id
+msgid "Loading trash…"
+msgstr "正在加载回收站…"
+
+#. js-lingui-explicit-id
+msgid "Trash is empty"
+msgstr "回收站为空"
+
+#. js-lingui-explicit-id
+msgid "Unable to load trash. Try again."
+msgstr "无法加载回收站。请重试。"
+
+#. js-lingui-explicit-id
+msgid "The owner is unavailable. A manager must assign an active owner before restoring this company."
+msgstr "负责人不可用。主管必须先分配一位在职负责人，才能恢复此公司。"
+
+#. js-lingui-explicit-id
+msgid "changed before your restore was saved. Your request was not applied."
+msgstr "在您的恢复保存前发生了变更。您的请求未应用。"
+
+#. js-lingui-explicit-id
+msgid "Unable to update this company. Try again."
+msgstr "无法更新此公司。请重试。"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Review the latest details and try again."
+msgstr "此公司已变更。请查看最新详情后重试。"
+
+#. js-lingui-explicit-id
+msgid "Show history"
+msgstr "显示历史"
+
+#. js-lingui-explicit-id
+msgid "Hide history"
+msgstr "隐藏历史"
+
+#. js-lingui-explicit-id
+msgid "Company history"
+msgstr "公司历史"
+
+#. js-lingui-explicit-id
+msgid "Loading history…"
+msgstr "正在加载历史…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load history. Try again."
+msgstr "无法加载历史记录。请重试。"
+
+#. js-lingui-explicit-id
+msgid "Revision"
+msgstr "修订版本"
+
+#. js-lingui-explicit-id
+msgid "Changed by"
+msgstr "修改人"
+
+#. js-lingui-explicit-id
+msgid "Before"
+msgstr "修改前"
+
+#. js-lingui-explicit-id
+msgid "After"
+msgstr "修改后"
+
+#. js-lingui-explicit-id
+msgid "Not created yet"
+msgstr "尚未创建"
+
+#. js-lingui-explicit-id
+msgid "Additional domain"
+msgstr "附加域名"
+
+#. js-lingui-explicit-id
+msgid "State"
+msgstr "状态"
+
+#. js-lingui-explicit-id
+msgid "Active"
+msgstr "正常"
+
+#. js-lingui-explicit-id
+msgid "Trashed"
+msgstr "已删除"
+
+#. js-lingui-explicit-id
+msgid "No history yet"
+msgstr "暂无历史"
+
+#. js-lingui-explicit-id
+msgid "Load more history"
+msgstr "加载更多历史"
+
+#. js-lingui-explicit-id
+msgid "Loading people…"
+msgstr "正在加载联系人…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load people. Try again."
+msgstr "无法加载联系人。请重试。"
+
+#. js-lingui-explicit-id
+msgid "No people linked to this company yet."
+msgstr "尚无联系人关联到此公司。"
+
+#. js-lingui-explicit-id
+msgid "Load more people"
+msgstr "加载更多联系人"
+
+#. js-lingui-explicit-id
+msgid "Activities"
+msgstr "活动动态"
+
+#. js-lingui-explicit-id
+msgid "Loading activities…"
+msgstr "正在加载活动…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load activities. Try again."
+msgstr "无法加载活动动态。请重试。"
+
+#. js-lingui-explicit-id
+msgid "No tasks or notes yet."
+msgstr "暂无任务或备注。"
+
+#. js-lingui-explicit-id
+msgid "Task title"
+msgstr "任务标题"
+
+#. js-lingui-explicit-id
+msgid "Due date"
+msgstr "截止日期"
+
+#. js-lingui-explicit-id
+msgid "Add task"
+msgstr "添加任务"
+
+#. js-lingui-explicit-id
+msgid "Enter a task title between 1 and 200 characters."
+msgstr "请输入 1 到 200 个字符的任务标题。"
+
+#. js-lingui-explicit-id
+msgid "Enter a due date as YYYY-MM-DD."
+msgstr "请按 YYYY-MM-DD 格式输入截止日期。"
+
+#. js-lingui-explicit-id
+msgid "Note"
+msgstr "备注"
+
+#. js-lingui-explicit-id
+msgid "Add note"
+msgstr "添加备注"
+
+#. js-lingui-explicit-id
+msgid "Enter a note between 1 and 10,000 characters."
+msgstr "请输入 1 到 10,000 个字符的备注。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this activity. Try again."
+msgstr "无法保存此活动。请重试。"
+
+#. js-lingui-explicit-id
+msgid "Unable to update this task. Try again."
+msgstr "无法更新此任务。请重试。"
+
+#. js-lingui-explicit-id
+msgid "Task"
+msgstr "任务"
+
+#. js-lingui-explicit-id
+msgid "Done"
+msgstr "已完成"
+
+#. js-lingui-explicit-id
+msgid "Open"
+msgstr "待办"
+
+#. js-lingui-explicit-id
+msgid "Due"
+msgstr "截止"
+
+#. js-lingui-explicit-id
+msgid "Unable to load this page. Try reloading."
+msgstr "无法加载此页面。请重新加载。"
+
+#. js-lingui-explicit-id
+msgid "Unable to assign that owner. Choose an active workspace member."
+msgstr "无法分配该负责人。请选择在职的工作区成员。"

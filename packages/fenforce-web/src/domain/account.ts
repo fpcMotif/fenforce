@@ -5,6 +5,8 @@ import { decodeConvexPage } from './convex-page.ts';
 
 export const ACCOUNT_PAGE_SIZE = 25;
 
+export const ACCOUNT_HISTORY_PAGE_SIZE = 10;
+
 export const ACCOUNT_OWNERS_PAGE_SIZE = 50;
 
 export const ACCOUNT_NAME_MAX_LENGTH = 200;
@@ -64,6 +66,45 @@ export const AccountListPageSchema = Schema.Struct({
 
 export type AccountListPage = typeof AccountListPageSchema.Type;
 
+const AccountSnapshotSchema = Schema.Struct({
+  name: Schema.String,
+  industry: Schema.NullOr(AccountIndustrySchema),
+  accountOwnerId: Schema.NullOr(Schema.String),
+  domainName: AccountDomainNameSchema,
+  revision: Schema.Finite,
+  deletedAt: Schema.NullOr(Schema.Finite),
+});
+
+export type AccountSnapshot = typeof AccountSnapshotSchema.Type;
+
+export const AccountHistoryEntrySchema = Schema.Struct({
+  _id: Schema.String,
+  actorId: Schema.String,
+  actorName: Schema.String,
+  beforeOwnerName: Schema.NullOr(Schema.String),
+  afterOwnerName: Schema.NullOr(Schema.String),
+  timestamp: Schema.Finite,
+  before: Schema.NullOr(AccountSnapshotSchema),
+  after: AccountSnapshotSchema,
+});
+
+export type AccountHistoryEntry = typeof AccountHistoryEntrySchema.Type;
+
+export const AccountHistoryPageSchema = Schema.Struct({
+  items: Schema.Array(AccountHistoryEntrySchema),
+  isDone: Schema.Boolean,
+  continueCursor: Schema.String,
+});
+
+export type AccountHistoryPage = typeof AccountHistoryPageSchema.Type;
+
+export const AccountLifecycleResultSchema = Schema.Struct({
+  revision: Schema.Finite,
+  changed: Schema.Boolean,
+});
+
+export type AccountLifecycleResult = typeof AccountLifecycleResultSchema.Type;
+
 export const EligibleOwnerSchema = Schema.Struct({
   memberId: Schema.String,
   displayName: Schema.String,
@@ -90,7 +131,9 @@ export const AccountFailureCodeSchema = Schema.Literals([
   'OWNER_FILTER_UNAVAILABLE',
   'INVALID_COMPANY_NAME',
   'INVALID_DOMAIN_NAME',
+  'INVALID_ACCOUNT_OWNER',
   'COMPANY_CHANGED',
+  'COMPANY_NOT_FOUND',
   'FORBIDDEN',
   'INVALID_ACCOUNT_PAGE',
   'INVALID_ACCOUNT_ID',
@@ -98,6 +141,28 @@ export const AccountFailureCodeSchema = Schema.Literals([
 ]);
 
 export type AccountFailureCode = typeof AccountFailureCodeSchema.Type;
+
+export const WatchAccountUpdateSchema = Schema.Union([
+  Schema.TaggedStruct('Loaded', {
+    account: Schema.NullOr(AccountRecordSchema),
+  }),
+  Schema.TaggedStruct('Failed', {
+    code: AccountFailureCodeSchema,
+  }),
+]);
+
+export type WatchAccountUpdate = typeof WatchAccountUpdateSchema.Type;
+
+export const WatchTrashUpdateSchema = Schema.Union([
+  Schema.TaggedStruct('Loaded', {
+    page: AccountListPageSchema,
+  }),
+  Schema.TaggedStruct('Failed', {
+    code: AccountFailureCodeSchema,
+  }),
+]);
+
+export type WatchTrashUpdate = typeof WatchTrashUpdateSchema.Type;
 
 export class AccountActionError extends Data.TaggedError('AccountActionError')<{
   readonly code: AccountFailureCode;
@@ -257,11 +322,31 @@ export const isUnavailableOwnerFilterError = (error: {
   (error.message.includes('ArgumentValidationError') &&
     error.message.includes('ownerId'));
 
+export const decodeAccountRecord = (
+  raw: Value | null | undefined,
+): Option.Option<AccountRecord | null> => {
+  if (isNull(raw)) {
+    return Option.some(null);
+  }
+
+  return Schema.decodeUnknownOption(AccountRecordSchema)(raw);
+};
+
 export const decodeAccountListPage = (
   raw: Value | null | undefined,
 ): Option.Option<AccountListPage> => decodeConvexPage(AccountRecordSchema, raw);
+
+export const decodeAccountHistoryPage = (
+  raw: Value | null | undefined,
+): Option.Option<AccountHistoryPage> =>
+  decodeConvexPage(AccountHistoryEntrySchema, raw);
 
 export const decodeEligibleOwnerListPage = (
   raw: Value | null | undefined,
 ): Option.Option<EligibleOwnerListPage> =>
   decodeConvexPage(EligibleOwnerSchema, raw);
+
+export const decodeAccountLifecycleResult = (
+  raw: Value | null | undefined,
+): Option.Option<AccountLifecycleResult> =>
+  Schema.decodeUnknownOption(AccountLifecycleResultSchema)(raw);

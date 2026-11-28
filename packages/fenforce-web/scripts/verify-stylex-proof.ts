@@ -1,3 +1,4 @@
+import type { ChildProcess } from 'node:child_process';
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -235,6 +236,20 @@ const assertDevHealthy = (
   }
 };
 
+const terminateProcessGroup = (server: ChildProcess): void => {
+  if (server.pid === undefined) {
+    server.kill('SIGTERM');
+
+    return;
+  }
+
+  try {
+    process.kill(-server.pid, 'SIGTERM');
+  } catch {
+    server.kill('SIGTERM');
+  }
+};
+
 const fetchDevServerProof = async (baseUrl: string) => {
   const htmlRes = await waitForOk(`${baseUrl}/`);
 
@@ -245,11 +260,20 @@ const fetchDevServerProof = async (baseUrl: string) => {
     '/src/pages/objects/companies-page.ts',
   ];
 
-  const moduleResponses = await Promise.all(
-    moduleUrls.map(async (url) => await fetch(`${baseUrl}${url}`)),
-  );
+  const moduleResponses: Response[] = [];
 
-  const stylexCssRes = await fetch(`${baseUrl}/virtual:stylex.css`);
+  for (const url of moduleUrls) {
+    moduleResponses.push(
+      await fetch(`${baseUrl}${url}`, {
+        signal: AbortSignal.timeout(10_000),
+      }),
+    );
+  }
+
+  const stylexCssRes = await fetch(`${baseUrl}/virtual:stylex.css`, {
+    signal: AbortSignal.timeout(10_000),
+  });
+
   const cssText = await stylexCssRes.text();
 
   assertDevHealthy([htmlRes, ...moduleResponses, stylexCssRes], cssText);
@@ -280,13 +304,13 @@ const verifyDevServer = async () => {
       String(port),
       '--strictPort',
     ],
-    { cwd: ROOT_DIR, stdio: 'pipe' },
+    { cwd: ROOT_DIR, stdio: 'pipe', detached: true },
   );
 
   try {
     return await fetchDevServerProof(baseUrl);
   } finally {
-    server.kill('SIGTERM');
+    terminateProcessGroup(server);
   }
 };
 

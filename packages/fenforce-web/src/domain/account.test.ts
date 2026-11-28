@@ -2,7 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { Option } from 'effect';
 import {
   ACCOUNT_NAME_MAX_LENGTH,
+  decodeAccountHistoryPage,
+  decodeAccountLifecycleResult,
   decodeAccountListPage,
+  decodeAccountRecord,
   decodeEligibleOwnerListPage,
   isAccountIndustry,
   isUnavailableOwnerFilterError,
@@ -144,5 +147,43 @@ describe('Account domain', () => {
         continueCursor: 'done',
       }),
     );
+
+    expect(decodeAccountRecord(null)).toEqual(Option.some(null));
+    expect(decodeAccountRecord(undefined)).toEqual(Option.none());
+    expect(Option.isSome(decodeAccountRecord(rawPage.page[0]))).toBe(true);
+
+    expect(
+      decodeAccountLifecycleResult({ revision: 3, changed: true }),
+    ).toEqual(Option.some({ revision: 3, changed: true }));
+
+    const historyPage = decodeAccountHistoryPage({
+      page: [
+        {
+          _id: 'audit-1',
+          actorId: 'member-1',
+          actorName: 'Jane Seller',
+          beforeOwnerName: null,
+          afterOwnerName: 'Jane Seller',
+          timestamp: 10,
+          before: null,
+          after: {
+            name: 'Acme',
+            industry: 'services',
+            accountOwnerId: 'member-1',
+            domainName: {
+              primaryLinkLabel: 'acme.com',
+              primaryLinkUrl: 'https://acme.com',
+              secondaryLinks: [],
+            },
+            revision: 1,
+            deletedAt: null,
+          },
+        },
+      ],
+      isDone: true,
+      continueCursor: 'done',
+    });
+
+    expect(Option.isSome(historyPage)).toBe(true);
   });
 });
