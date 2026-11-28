@@ -10,6 +10,8 @@ import { AccountService } from './services/account-service.ts';
 import { AccountViewService } from './services/account-view-service.ts';
 import { AttemptStorage } from './services/attempt-storage.ts';
 import { AuthSessionService } from './services/auth-session-service.ts';
+import { ContactActivityService } from './services/contact-activity-service.ts';
+import { ContactService } from './services/contact-service.ts';
 import { ConvexClientService } from './services/convex-client-service.ts';
 import { ThemeModeService } from './services/theme-mode-service.ts';
 import { WorkspaceService } from './services/workspace-service.ts';
@@ -34,6 +36,8 @@ const serviceLayer = Layer.mergeAll(
   AccountService.layerLive,
   AccountViewService.layerLive,
   AccountActivityService.layerLive,
+  ContactService.layerLive,
+  ContactActivityService.layerLive,
 ).pipe(Layer.provideMerge(coreLayer));
 
 const runtimeLayer = AppCommandsLayer.pipe(Layer.provideMerge(serviceLayer));

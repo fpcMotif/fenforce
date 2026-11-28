@@ -36,10 +36,9 @@ import type { MembershipRole } from '../../domain/workspace.ts';
 import { WorkspaceSummarySchema } from '../../domain/workspace.ts';
 import type { Translator } from '../../i18n/lingui-service.ts';
 import { makeTranslator } from '../../i18n/lingui-service.ts';
-import { KitButton } from '../../kit/button.ts';
 import { KitDialog } from '../../kit/dialog.ts';
 import { sx } from '../../kit/sx.ts';
-import { AppRoute, pushAppRoute } from '../../routes.ts';
+import { AppRoute } from '../../routes.ts';
 import { convexConnectionStream } from '../../services/convex-client-service.ts';
 import {
   ListAccountsCommand,
@@ -54,6 +53,15 @@ import {
   handleOwnersRequest,
   INITIAL_ELIGIBLE_OWNERS_STATE,
 } from './eligible-owners-state.ts';
+import {
+  pushCompanyDetailRoute,
+  renderObjectEmptyCard,
+  renderObjectHeader,
+  renderObjectLoadingCard,
+  renderObjectLoadMore,
+  renderObjectTable,
+  renderObjectToolbar,
+} from './object-page-shared.ts';
 
 const CompaniesMessage = UiSchema.TaggedEnum({
   ConnectionChanged: { connected: Schema.Boolean },
@@ -195,24 +203,6 @@ const renderAccountRow = (
     );
 };
 
-const renderLoadMoreRow = (
-  h: Html.H<CompaniesMessageValue>,
-  model: CompaniesModel,
-  t: Translator,
-) => {
-  if (model.accountsIsDone || model.accountsCursor === null) {
-    return null;
-  }
-
-  return h.div.class(sx(companiesStyles.loadMoreRow)).children(
-    KitButton(h, {
-      variant: 'secondary',
-      disabled: model.accountsLoadingMore,
-      onPress: CompaniesMessage.RequestedLoadMoreAccounts(),
-    }).children(model.accountsLoadingMore ? t('Loading…') : t('Load more')),
-  );
-};
-
 const renderAccountsContent = (
   h: Html.H<CompaniesMessageValue>,
   model: CompaniesModel,
@@ -221,76 +211,42 @@ const renderAccountsContent = (
   t: Translator,
 ) => {
   if (model.accountsLoading && model.accounts.length === 0) {
-    return h.div
-      .class(sx(companiesStyles.tableWrap))
-      .children(
-        h.div
-          .class(sx(companiesStyles.emptyState))
-          .children(
-            h.p
-              .class(sx(companiesStyles.mutedText))
-              .children(t('Loading companies…')),
-          ),
-      );
+    return renderObjectLoadingCard(h, t('Loading companies…'));
   }
 
   if (model.accounts.length === 0) {
     const filtered = isFilteredAccountListQuery(query);
 
-    return h.div
-      .class(sx(companiesStyles.tableWrap))
-      .children(
-        h.div
-          .class(sx(companiesStyles.emptyState))
-          .children(
-            h.p
-              .class(sx(companiesStyles.emptyTitle))
-              .children(
-                filtered ? t('No companies match') : t('No companies yet'),
-              ),
-            h.p
-              .class(sx(companiesStyles.mutedText))
-              .children(
-                filtered
-                  ? t('Change the search or filters to see more companies.')
-                  : t('Create a company to start building your records.'),
-              ),
-          ),
-      );
+    return renderObjectEmptyCard(
+      h,
+      filtered ? t('No companies match') : t('No companies yet'),
+      filtered
+        ? t('Change the search or filters to see more companies.')
+        : t('Create a company to start building your records.'),
+    );
   }
 
-  return h.div
-    .class(sx(companiesStyles.tableWrap))
-    .children(
-      h.table
-        .class(sx(companiesStyles.table))
-        .children(
-          h.thead.children(
-            h.tr.children(
-              h.th.class(sx(companiesStyles.headCell)).children(t('Name')),
-              h.th.class(sx(companiesStyles.headCell)).children(t('Industry')),
-              h.th
-                .class(sx(companiesStyles.headCell))
-                .children(t('Domain Name')),
-              h.th
-                .class(sx(companiesStyles.headCell))
-                .children(t('Account Owner')),
-              h.th
-                .class(sx(companiesStyles.headCell))
-                .children(t('Created by')),
-              h.th
-                .class(sx(companiesStyles.headCell))
-                .children(t('Creation date')),
-            ),
-          ),
-          h.tbody.children(
-            ...model.accounts.map((account) =>
-              renderAccountRow(h, account, workspaceId, t),
-            ),
-          ),
-        ),
-      renderLoadMoreRow(h, model, t),
-    );
+  return renderObjectTable(h, {
+    headers: [
+      t('Name'),
+      t('Industry'),
+      t('Domain Name'),
+      t('Account Owner'),
+      t('Created by'),
+      t('Creation date'),
+    ],
+    rows: model.accounts.map((account) =>
+      renderAccountRow(h, account, workspaceId, t),
+    ),
+    loadMore:
+      model.accountsIsDone || model.accountsCursor === null
+        ? undefined
+        : renderObjectLoadMore(h, {
+            loadingMore: model.accountsLoadingMore,
+            onPress: CompaniesMessage.RequestedLoadMoreAccounts(),
+            t,
+          }),
+  });
 };
 
 const replaceCurrentViewSearch = (
@@ -592,22 +548,10 @@ export const CompaniesPage = Html.component({
       }),
     CreatedCompany: ($, { companyId }) =>
       $.evolve({ createDialogOpen: false }).run(
-        pushAppRoute(
-          AppRoute.CompanyDetail({
-            params: { companyId },
-            search: { workspace: $.props.workspace.workspaceId },
-          }),
-        ),
+        pushCompanyDetailRoute($.props.workspace.workspaceId, companyId),
       ),
     NavigateToCompany: ($, { companyId }) =>
-      $.run(
-        pushAppRoute(
-          AppRoute.CompanyDetail({
-            params: { companyId },
-            search: { workspace: $.props.workspace.workspaceId },
-          }),
-        ),
-      ),
+      $.run(pushCompanyDetailRoute($.props.workspace.workspaceId, companyId)),
   },
   view: (h, model) => {
     const t = makeTranslator(h.props.locale);
@@ -628,19 +572,11 @@ export const CompaniesPage = Html.component({
     }
 
     return h.section.class(sx(companiesStyles.page)).children(
-      h.div.class(sx(companiesStyles.header)).children(
-        h.div
-          .class(sx(companiesStyles.headingGroup))
-          .children(
-            h.p
-              .class(sx(companiesStyles.breadcrumb))
-              .children(`${t('Objects')} / ${t('Companies')}`),
-            h.h1.class(sx(companiesStyles.title)).children(t('Companies')),
-            h.p
-              .class(sx(companiesStyles.subtitle))
-              .children(t('Manage the companies in your workspace.')),
-          ),
-        KitDialog(h, {
+      renderObjectHeader(h, {
+        breadcrumb: `${t('Objects')} / ${t('Companies')}`,
+        title: t('Companies'),
+        subtitle: t('Manage the companies in your workspace.'),
+        actions: KitDialog(h, {
           key: 'new-company-dialog',
           open: model.createDialogOpen,
           triggerVariant: 'primary',
@@ -674,7 +610,7 @@ export const CompaniesPage = Html.component({
               },
             }),
         }),
-      ),
+      }),
       model.unavailableOwnerId === null
         ? undefined
         : h.p
@@ -720,24 +656,15 @@ export const CompaniesPage = Html.component({
             CompaniesMessage.RequestedLoadMoreOwners(),
         },
       }),
-      h.div
-        .class(sx(companiesStyles.toolbar))
-        .children(
-          h.h2
-            .class(sx(companiesStyles.toolbarHeading))
-            .children(
-              isFilteredAccountListQuery(query)
-                ? t('Filtered companies')
-                : t('All companies'),
-            ),
-          h.span
-            .class(sx(companiesStyles.mutedText))
-            .children(
-              model.accountsLoading || model.accountsLoadingMore
-                ? t('Loading…')
-                : `${String(model.accounts.length)} ${t('loaded')}`,
-            ),
-        ),
+      renderObjectToolbar(
+        h,
+        isFilteredAccountListQuery(query)
+          ? t('Filtered companies')
+          : t('All companies'),
+        model.accountsLoading || model.accountsLoadingMore
+          ? t('Loading…')
+          : `${String(model.accounts.length)} ${t('loaded')}`,
+      ),
       renderAccountsContent(h, model, workspaceId, query, t),
     );
   },

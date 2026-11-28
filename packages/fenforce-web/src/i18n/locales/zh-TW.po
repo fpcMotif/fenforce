@@ -826,3 +826,143 @@ msgstr "無法載入此頁面。請重新載入。"
 #. js-lingui-explicit-id
 msgid "Unable to assign that owner. Choose an active workspace member."
 msgstr "無法指派該負責人。請選擇在職的工作區成員。"
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "管理您工作區中的聯絡人。"
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "新增聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "建立聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "編輯聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "聯絡人詳情"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "姓氏"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "所屬公司"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "依公司篩選"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "清除公司篩選"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "該公司篩選條件無法使用或無效，因此未顯示聯絡人。"
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "請輸入最多 100 個字元的搜尋字詞。"
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "依姓氏搜尋"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "搜尋聯絡人"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "沒有符合的聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "請變更搜尋或公司篩選條件以查看更多聯絡人。"
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "尚無聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "新增聯絡人並將其關聯至公司。"
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "請輸入 1 到 100 個字元的姓氏。"
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "請輸入有效的電子郵件或留空。"
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "該公司無法使用，請選擇可存取的公司。"
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "編輯期間此聯絡人已被修改。請取消並重新開啟以載入最新版本。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "無法儲存此聯絡人。請檢查資料後重試。"
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "找不到聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "聯絡人無法使用"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "此聯絡人連結無效或無法使用。"
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "返回聯絡人列表"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "在您移至回收筒前此聯絡人已變更，本次請求未套用。"
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "要將此聯絡人移至回收筒嗎？您稍後可以還原。"
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "此聯絡人已變更。請取消後使用最新版本重試。"
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "無法將此聯絡人移至回收筒。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "聯絡人變更記錄"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "受限公司"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "已還原聯絡人，現在可在聯絡人列表中查看。"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "在您的還原儲存前此聯絡人已變更，本次請求未套用。"
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "無法還原此聯絡人。請重試。"

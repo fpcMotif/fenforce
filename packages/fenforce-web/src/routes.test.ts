@@ -50,4 +50,12 @@ describe('AppRoute', () => {
       AppRoute.Companies({ search: { workspace: 'ws-1', q: 'acme' } }),
     );
   });
+
+  it('round-trips People search and account filter parameters', () => {
+    const peopleUrl = '/objects/people?workspace=ws-1&q=lin&account=acc-1';
+    const resolved = Option.getOrThrow(AppRoute.resolve(peopleUrl));
+
+    expect(resolved.route._tag).toBe('People');
+    expect(AppRoute.print(resolved.route)).toBe(peopleUrl);
+  });
 });

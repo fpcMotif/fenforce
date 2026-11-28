@@ -826,3 +826,143 @@ msgstr "Unable to load this page. Try reloading."
 #. js-lingui-explicit-id
 msgid "Unable to assign that owner. Choose an active workspace member."
 msgstr "Unable to assign that owner. Choose an active workspace member."
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "Manage the people in your workspace."
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "New person"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "Create person"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "Edit person"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "Person details"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "Last name"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "Company"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "Filter by company"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "Clear company filter"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "That company filter is unavailable or invalid, so no people are shown."
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "Enter a search of up to 100 characters."
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "Search by last name"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "Search people"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "No people match"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "Change the search or company filter to see more people."
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "No people yet"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "Add a person and link them to a company."
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "Enter a last name between 1 and 100 characters."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "Enter a valid email address or leave blank."
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "That company is unavailable. Choose an accessible company."
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "This person changed while you were editing. Cancel and reopen it to load the latest version."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "Unable to save this person. Check the details and try again."
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "Person not found"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "Person unavailable"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "This person link is invalid or unavailable."
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "Back to people"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "This person changed before your move to trash was saved. Your request was not applied."
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "Move this person to trash? You can restore it later."
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "This person changed. Cancel and try again with the latest version."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "Unable to move this person to trash. Try again."
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "Person history"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "Restricted company"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "Person restored. It is available in People."
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "This person changed before your restore was saved. Your request was not applied."
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "Unable to restore this person. Try again."

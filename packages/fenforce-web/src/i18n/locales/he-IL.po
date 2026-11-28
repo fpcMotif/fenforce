@@ -826,3 +826,143 @@ msgstr "לא ניתן לטעון דף זה. נסה לטעון מחדש."
 #. js-lingui-explicit-id
 msgid "Unable to assign that owner. Choose an active workspace member."
 msgstr "לא ניתן להקצות בעלים זה. בחר חבר פעיל בסביבת העבודה."
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "נהל את אנשי הקשר בסביבת העבודה שלך."
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "איש קשר חדש"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "צור איש קשר"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "ערוך איש קשר"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "פרטי איש קשר"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "שם משפחה"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "חברה"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "סנן לפי חברה"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "נקה מסנן חברה"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "מסנן החברה אינו זמין או אינו תקין, ולכן לא מוצגים אנשים."
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "הזן חיפוש באורך של עד 100 תווים."
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "חפש לפי שם משפחה"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "חפש אנשים"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "אין אנשים תואמים"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "שנה את החיפוש או מסנן החברה כדי לראות אנשים נוספים."
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "אין עדיין אנשים"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "הוסף איש קשר וקשר אותו לחברה."
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "הזן שם משפחה באורך 1 עד 100 תווים."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "הזן כתובת דוא״ל תקינה או השאר ריק."
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "החברה אינה זמינה. בחר חברה נגישה."
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "איש קשר זה השתנה בזמן העריכה. בטל ופתח מחדש כדי לטעון את הגרסה העדכנית."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "לא ניתן לשמור איש קשר זה. בדוק את הפרטים ונסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "איש הקשר לא נמצא"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "איש הקשר אינו זמין"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "קישור איש קשר זה אינו תקין או אינו זמין."
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "חזרה לאנשים"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "איש קשר זה השתנה לפני שהמעבר לאשפה נשמר. בקשתך לא הוחלה."
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "להעביר איש קשר זה לאשפה? תוכל לשחזר אותו מאוחר יותר."
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "איש קשר זה השתנה. בטל ונסה שוב עם הגרסה העדכנית."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "לא ניתן להעביר איש קשר זה לאשפה. נסה שוב."
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "היסטוריית איש קשר"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "חברה מוגבלת"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "איש הקשר שוחזר וזמין כעת ברשימת האנשים."
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "איש קשר זה השתנה לפני שהשחזור נשמר. בקשתך לא הוחלה."
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "לא ניתן לשחזר איש קשר זה. נסה שוב."

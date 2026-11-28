@@ -13,8 +13,13 @@ import { AccountService } from '#services/account-service';
 import { AccountViewService } from '#services/account-view-service';
 import { AttemptStorage } from '#services/attempt-storage';
 import { AuthSessionService } from '#services/auth-session-service';
+import { ContactActivityService } from '#services/contact-activity-service';
+import { ContactService } from '#services/contact-service';
 import type { ConvexArgs } from '#services/convex-client-service';
-import { ConvexClientService } from '#services/convex-client-service';
+import {
+  ConvexClientService,
+  ConvexRpcError,
+} from '#services/convex-client-service';
 import { LinguiService, makeTranslator } from '#i18n/lingui-service';
 import type { SupportedLocale } from '#domain/locale';
 import { SUPPORTED_LOCALES } from '#domain/locale';
@@ -89,46 +94,91 @@ const EMPTY_LIST_PAGE: Value = {
   continueCursor: 'done',
 };
 
-const handleCompanyAppQuery = (name: string, args: ConvexArgs): Value => {
+const SEEDED_CONTACT = {
+  _id: 'contact-lin',
+  workspaceId: 'ws-sales',
+  accountId: 'acc-northwind',
+  accountName: 'Northwind Industrial',
+  lastName: 'Lin',
+  email: 'lin@northwind.example.com',
+  revision: 1,
+  createdBy: 'owner-1',
+  createdByName: 'Olivia Owner',
+  createdAt: SEEDED_CREATED_AT,
+  updatedAt: SEEDED_CREATED_AT,
+  deletedAt: null,
+  permissions: { canUpdate: true, canTrash: true, canRestore: false },
+};
+
+const handleCompanyAppQuery = (
+  name: string,
+  args: ConvexArgs,
+): Effect.Effect<Value, ConvexRpcError> => {
   if (name === 'workspaceCompanies:list') {
-    return listSeededCompanies(args);
+    return Effect.succeed(listSeededCompanies(args));
   }
 
   if (name === 'workspaceCompanies:get') {
-    return SEEDED_ACCOUNTS[0] ?? null;
+    return Effect.succeed(SEEDED_ACCOUNTS[0] ?? null);
   }
 
   if (name === 'workspaceCompanies:listEligibleOwners') {
-    return {
+    return Effect.succeed({
       page: [{ memberId: 'owner-1', displayName: 'Olivia Owner' }],
       isDone: true,
       continueCursor: 'done',
-    };
+    });
   }
 
-  return EMPTY_LIST_PAGE;
+  if (name === 'workspaceContacts:list') {
+    return Effect.succeed({
+      page: [SEEDED_CONTACT],
+      isDone: true,
+      continueCursor: 'done',
+    });
+  }
+
+  if (name === 'workspaceContacts:get') {
+    if (args.contactId === 'bad-id') {
+      return Effect.fail(
+        new ConvexRpcError({
+          message:
+            'ArgumentValidationError: Invalid argument contactId for v.id',
+        }),
+      );
+    }
+
+    return Effect.succeed(SEEDED_CONTACT);
+  }
+
+  return Effect.succeed(EMPTY_LIST_PAGE);
 };
 
-const handleAppQuery = (name: string, args: ConvexArgs): Value => {
+const handleAppQuery = (
+  name: string,
+  args: ConvexArgs,
+): Effect.Effect<Value, ConvexRpcError> => {
   if (name === 'employeeIdentity:session') {
-    return { userId: 'emp-1', expiresAt: 9_999_999_999 };
+    return Effect.succeed({ userId: 'emp-1', expiresAt: 9_999_999_999 });
   }
 
   if (name === 'workspaces:listMine') {
-    return {
+    return Effect.succeed({
       page: [
         { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' },
         { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' },
       ],
       isDone: true,
       continueCursor: 'done',
-    };
+    });
   }
 
   if (name === 'workspaces:getMine') {
-    return args.workspaceId === 'ws-admin'
-      ? { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' }
-      : { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' };
+    return Effect.succeed(
+      args.workspaceId === 'ws-admin'
+        ? { workspaceId: 'ws-admin', name: 'HQ Admin', role: 'admin' }
+        : { workspaceId: 'ws-sales', name: 'North Sales', role: 'manager' },
+    );
   }
 
   return handleCompanyAppQuery(name, args);
@@ -137,6 +187,10 @@ const handleAppQuery = (name: string, args: ConvexArgs): Value => {
 const handleAppMutation = (name: string): Value => {
   if (name === 'workspaceCompanies:create') {
     return 'comp-app-1';
+  }
+
+  if (name === 'workspaceContacts:create') {
+    return 'contact-app-1';
   }
 
   if (name === 'accountViews:save') {
@@ -156,8 +210,7 @@ const makeFullAppEnv = (url = '/objects/companies') => {
       Effect.succeed(
         name === 'auth:signIn' ? { tokens: { token: 'session-tok-1' } } : null,
       ),
-    query: (name, args: ConvexArgs): Effect.Effect<Value> =>
-      Effect.succeed(handleAppQuery(name, args)),
+    query: handleAppQuery,
     mutation: (name): Effect.Effect<Value> =>
       Effect.succeed(handleAppMutation(name)),
   });
@@ -177,6 +230,8 @@ const makeFullAppEnv = (url = '/objects/companies') => {
     AccountService.layerLive,
     AccountViewService.layerLive,
     AccountActivityService.layerLive,
+    ContactService.layerLive,
+    ContactActivityService.layerLive,
   ).pipe(Layer.provideMerge(coreServices));
 
   const layer = AppCommandsLayer.pipe(
@@ -238,7 +293,9 @@ describe('App root integration', () => {
           .expect(HtmlLocator.role('switch', { name: 'Dark mode' }))
           .toHaveAttribute('aria-checked', 'true');
 
-        yield* play.click(HtmlLocator.role('button', { name: 'People' }));
+        yield* play.click(
+          HtmlLocator.role('button', { name: 'Sales projects' }),
+        );
         yield* play.expect(Locator.text('Deferred route')).toExist();
 
         yield* play.click(HtmlLocator.role('button', { name: 'Sign out' }));
@@ -369,6 +426,102 @@ describe('App root integration', () => {
         yield* play.click(HtmlLocator.role('button', { name: '回收站' }));
         yield* play.expect(Locator.text('回收站为空')).toExist();
       }).pipe(Effect.scoped, Effect.provide(detailEnv.layer));
+    },
+  );
+
+  itEffect(
+    'loads lazy People, PersonDetail, and PeopleTrash routes including safe malformed ID handling and RTL locale',
+    () => {
+      const peopleEnv = makeFullAppEnv('/objects/people?workspace=ws-sales');
+
+      const badPersonEnv = makeFullAppEnv(
+        '/object/person/bad-id?workspace=ws-sales',
+      );
+
+      const peopleTrashEnv = makeFullAppEnv(
+        '/objects/people/trash?workspace=ws-sales',
+      );
+
+      return Effect.gen(function* runContactLazyRoutes() {
+        yield* Effect.gen(function* runPeopleFlow() {
+          const play = yield* HtmlPlay.make(App, Router.props(AppRoute));
+
+          yield* play.click(
+            HtmlLocator.role('button', {
+              name: 'Continue with employee identity',
+            }),
+          );
+
+          yield* play.expect(Locator.text('Lin')).toExist();
+
+          yield* play.click(
+            Locator.inside(
+              Locator.tag('main'),
+              HtmlLocator.role('button', { name: 'Trash' }),
+            ),
+          );
+          yield* play
+            .expect(Locator.text('Objects / People / Trash'))
+            .toExist();
+          yield* play.click(
+            HtmlLocator.role('button', { name: 'Back to people' }),
+          );
+          yield* play.expect(Locator.text('Lin')).toExist();
+
+          yield* play.click(Locator.text('Lin'));
+
+          yield* play
+            .expect(HtmlLocator.role('heading', { name: 'Lin' }))
+            .toExist();
+          yield* play.expect(Locator.text('Person details')).toExist();
+
+          yield* play.click(
+            HtmlLocator.role('link', { name: 'Northwind Industrial' }),
+          );
+          yield* play
+            .expect(
+              HtmlLocator.role('heading', { name: 'Northwind Industrial' }),
+            )
+            .toExist();
+        }).pipe(Effect.scoped, Effect.provide(peopleEnv.layer));
+
+        yield* Effect.gen(function* runPeopleTrashRtl() {
+          const play = yield* HtmlPlay.make(App, Router.props(AppRoute));
+
+          yield* play.click(
+            HtmlLocator.role('button', {
+              name: 'Continue with employee identity',
+            }),
+          );
+
+          yield* play
+            .expect(Locator.text('Objects / People / Trash'))
+            .toExist();
+          yield* play.expect(Locator.text('Trash is empty')).toExist();
+
+          yield* play.click(HtmlLocator.role('combobox', { name: 'Language' }));
+          yield* play.click(Locator.text('العربية'));
+
+          yield* play
+            .expect(Locator.text('العناصر / الأشخاص / سلة المهملات'))
+            .toExist();
+          yield* play
+            .expect(HtmlLocator.role('heading', { name: 'سلة المهملات' }))
+            .toExist();
+        }).pipe(Effect.scoped, Effect.provide(peopleTrashEnv.layer));
+
+        yield* Effect.gen(function* runMalformedPerson() {
+          const play = yield* HtmlPlay.make(App, Router.props(AppRoute));
+
+          yield* play.click(
+            HtmlLocator.role('button', {
+              name: 'Continue with employee identity',
+            }),
+          );
+
+          yield* play.expect(Locator.text('Person unavailable')).toExist();
+        }).pipe(Effect.scoped, Effect.provide(badPersonEnv.layer));
+      });
     },
   );
 });

@@ -32,6 +32,7 @@ import type * as auth from "../auth.js";
 import type * as authorization from "../authorization.js";
 import type * as companies from "../companies.js";
 import type * as companyDomain from "../companyDomain.js";
+import type * as contactActivities from "../contactActivities.js";
 import type * as contactAudit from "../contactAudit.js";
 import type * as contactContract from "../contactContract.js";
 import type * as contactFields from "../contactFields.js";
@@ -98,6 +99,7 @@ declare const fullApi: ApiFromModules<{
   authorization: typeof authorization;
   companies: typeof companies;
   companyDomain: typeof companyDomain;
+  contactActivities: typeof contactActivities;
   contactAudit: typeof contactAudit;
   contactContract: typeof contactContract;
   contactFields: typeof contactFields;

@@ -241,4 +241,16 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index('by_companyId_and_createdAt', ['companyId', 'createdAt']),
+  contactActivities: defineTable({
+    workspaceId: v.id('workspaces'),
+    contactId: v.id('workspaceContacts'),
+    kind: v.union(v.literal('task'), v.literal('note')),
+    title: v.optional(v.string()),
+    dueDate: v.union(v.string(), v.null()),
+    status: v.optional(v.union(v.literal('open'), v.literal('done'))),
+    body: v.optional(v.string()),
+    createdBy: v.id('workspaceMembers'),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index('by_contactId_and_createdAt', ['contactId', 'createdAt']),
 });

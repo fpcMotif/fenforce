@@ -1,5 +1,3 @@
-import { isNonEmptyString, isString } from '@sniptt/guards';
-import type { Value } from 'convex/values';
 import { Context, Effect, Layer, Option, Stream } from 'effect';
 import type {
   AccountActivityFailureCode,
@@ -11,10 +9,12 @@ import {
   ACCOUNT_ACTIVITIES_PAGE_SIZE,
   AccountActivityError,
   decodeAccountActivityPage,
-  validateDueDate,
-  validateNoteBody,
-  validateTaskTitle,
 } from '../domain/account-activity.ts';
+import {
+  extractActivityId,
+  validateCreateNoteField,
+  validateCreateTaskFields,
+} from './activity-shared.ts';
 import type { ConvexRpcError } from './convex-client-service.ts';
 import { ConvexClientService } from './convex-client-service.ts';
 
@@ -99,27 +99,6 @@ const failValidation = (
   code: AccountActivityFailureCode,
 ): AccountActivityError => new AccountActivityError({ code, reason: code });
 
-const validateCreateTaskPayload = (input: CreateTaskInput) =>
-  Effect.gen(function* validateTaskFields() {
-    const validTitle = yield* Effect.fromOption(
-      validateTaskTitle(input.title),
-    ).pipe(Effect.mapError(() => failValidation('INVALID_TASK_TITLE')));
-
-    const validDueDate = yield* Effect.fromOption(
-      validateDueDate(input.dueDate),
-    ).pipe(Effect.mapError(() => failValidation('INVALID_DUE_DATE')));
-
-    return {
-      workspaceId: input.workspaceId,
-      companyId: input.companyId,
-      title: validTitle,
-      dueDate: validDueDate,
-    };
-  });
-
-const extractActivityId = (value: Value): string =>
-  isString(value) && isNonEmptyString(value) ? value : '';
-
 const toFailedActivityWatch = (failure: AccountActivityError) =>
   Stream.succeed<WatchAccountActivitiesUpdate>({
     _tag: 'Failed',
@@ -183,11 +162,16 @@ export class AccountActivityService extends Context.Service<
               ),
               Stream.catch(toFailedActivityWatch),
             ),
-        createTask: (input) =>
-          validateCreateTaskPayload(input).pipe(
-            Effect.flatMap((payload) =>
+        createTask: ({ workspaceId, companyId, title, dueDate }) =>
+          validateCreateTaskFields(title, dueDate, failValidation).pipe(
+            Effect.flatMap((fields) =>
               client
-                .mutation('accountActivities:createTask', payload)
+                .mutation('accountActivities:createTask', {
+                  workspaceId,
+                  companyId,
+                  title: fields.title,
+                  dueDate: fields.dueDate,
+                })
                 .pipe(Effect.mapError(mapActivityError)),
             ),
             Effect.map(extractActivityId),
@@ -201,23 +185,18 @@ export class AccountActivityService extends Context.Service<
             })
             .pipe(Effect.mapError(mapActivityError), Effect.as(status)),
         createNote: ({ workspaceId, companyId, body }) =>
-          Effect.gen(function* runCreateNote() {
-            const validBody = validateNoteBody(body);
-
-            if (Option.isNone(validBody)) {
-              return yield* failValidation('INVALID_NOTE_BODY');
-            }
-
-            const activityId = yield* client
-              .mutation('accountActivities:createNote', {
-                workspaceId,
-                companyId,
-                body: validBody.value,
-              })
-              .pipe(Effect.mapError(mapActivityError));
-
-            return extractActivityId(activityId);
-          }),
+          validateCreateNoteField(body, failValidation).pipe(
+            Effect.flatMap((validBody) =>
+              client
+                .mutation('accountActivities:createNote', {
+                  workspaceId,
+                  companyId,
+                  body: validBody,
+                })
+                .pipe(Effect.mapError(mapActivityError)),
+            ),
+            Effect.map(extractActivityId),
+          ),
       };
     }),
   );

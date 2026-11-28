@@ -1,6 +1,7 @@
 import { Command, Route, Router } from '@effect/ui';
 import { Option, Schema } from 'effect';
 import { COMPANIES_SEARCH_FIELDS } from './domain/account-query.ts';
+import { PEOPLE_SEARCH_FIELDS } from './domain/contact-query.ts';
 
 const WORKSPACE_SEARCH = {
   workspace: Schema.optional(Schema.String),
@@ -19,7 +20,7 @@ export const AppRoute = Route.union({
   CompaniesTrash: Route.make('/objects/companies/trash', {
     search: WORKSPACE_SEARCH,
   }),
-  People: Route.make('/objects/people', { search: WORKSPACE_SEARCH }),
+  People: Route.make('/objects/people', { search: PEOPLE_SEARCH_FIELDS }),
   PersonDetail: Route.make('/object/person/:personId', {
     params: { personId: Schema.String },
     search: WORKSPACE_SEARCH,
@@ -46,6 +47,43 @@ export const getWorkspaceFromRoute = (
   route: AppRouteValue,
 ): Option.Option<string> => Option.fromNullishOr(route.search.workspace);
 
+type MutablePeopleRouteSearch = {
+  workspace: string;
+  q?: string;
+  account?: string;
+};
+
+const toWorkspaceCompaniesRoute = (
+  workspaceId: string,
+  query?: string,
+): AppRouteValue =>
+  AppRoute.Companies({
+    search:
+      query === undefined
+        ? { workspace: workspaceId }
+        : { workspace: workspaceId, q: query },
+  });
+
+const toWorkspacePeopleRoute = (
+  workspaceId: string,
+  search: {
+    readonly q?: string | undefined;
+    readonly account?: string | undefined;
+  },
+): AppRouteValue => {
+  const nextSearch: MutablePeopleRouteSearch = { workspace: workspaceId };
+
+  if (search.q !== undefined) {
+    nextSearch.q = search.q;
+  }
+
+  if (search.account !== undefined) {
+    nextSearch.account = search.account;
+  }
+
+  return AppRoute.People({ search: nextSearch });
+};
+
 export const routeWithWorkspace = (
   route: AppRouteValue,
   workspaceId: string,
@@ -55,12 +93,22 @@ export const routeWithWorkspace = (
   }
 
   if (route._tag === 'Companies') {
-    const search =
-      route.search.q === undefined
-        ? { workspace: workspaceId }
-        : { workspace: workspaceId, q: route.search.q };
+    return toWorkspaceCompaniesRoute(workspaceId, route.search.q);
+  }
 
-    return AppRoute.Companies({ search });
+  if (route._tag === 'People') {
+    return toWorkspacePeopleRoute(workspaceId, route.search);
+  }
+
+  if (route._tag === 'PersonDetail') {
+    return AppRoute.PersonDetail({
+      params: route.params,
+      search: { workspace: workspaceId },
+    });
+  }
+
+  if (route._tag === 'PeopleTrash') {
+    return AppRoute.PeopleTrash({ search: { workspace: workspaceId } });
   }
 
   return AppRoute.Companies({ search: { workspace: workspaceId } });

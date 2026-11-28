@@ -34,6 +34,7 @@ export const ListSearchForm = Html.component({
     label: Schema.String,
     placeholder: Schema.String,
     maxLength: Schema.Finite,
+    errorMessage: Schema.optional(Schema.String),
   }),
   model: ListSearchModelSchema,
   message: ListSearchMessage,
@@ -108,7 +109,10 @@ export const ListSearchForm = Html.component({
         ? h.p
             .attr('role', 'alert')
             .class(sx(controlStyles.alert))
-            .children(t('Enter a search of up to 200 characters.'))
+            .children(
+              h.props.errorMessage ??
+                t('Enter a search of up to 200 characters.'),
+            )
         : undefined,
     );
   },

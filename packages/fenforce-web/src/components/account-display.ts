@@ -63,6 +63,19 @@ export const renderDetailRow = <TMessage>(
   return key === undefined ? row : row.key(key);
 };
 
+export const subscribeRecordScope = <TMessage>(
+  subscriptionName: string,
+  workspaceId: string,
+  recordId: string,
+  mapScope: (scope: {
+    readonly workspaceId: string;
+    readonly recordId: string;
+  }) => TMessage,
+) =>
+  Subscription.make(subscriptionName, `${workspaceId}|${recordId}`, () =>
+    Stream.succeed(mapScope({ workspaceId, recordId })),
+  );
+
 export const subscribeCompanyScope = <TMessage>(
   subscriptionName: string,
   workspaceId: string,
@@ -72,6 +85,9 @@ export const subscribeCompanyScope = <TMessage>(
     readonly companyId: string;
   }) => TMessage,
 ) =>
-  Subscription.make(subscriptionName, `${workspaceId}|${companyId}`, () =>
-    Stream.succeed(mapScope({ workspaceId, companyId })),
+  subscribeRecordScope(
+    subscriptionName,
+    workspaceId,
+    companyId,
+    ({ recordId }) => mapScope({ workspaceId, companyId: recordId }),
   );

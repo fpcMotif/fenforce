@@ -55,6 +55,20 @@ import {
 } from './pages/objects/account-trash-commands.ts';
 import { AccountViewCommandsLayer } from './pages/objects/account-view-mutation-commands.ts';
 import { CompaniesPage } from './pages/objects/companies-page.ts';
+import {
+  CreateContactNoteCommand,
+  CreateContactTaskCommand,
+} from './pages/objects/contact-activity-commands.ts';
+import { ToggleContactTaskCommand } from './pages/objects/contact-activity-toggle-command.ts';
+import {
+  LoadContactHistoryCommand,
+  LoadMoreTrashedContactsCommand,
+} from './pages/objects/contact-detail-commands.ts';
+import {
+  RestoreContactCommand,
+  TrashContactCommand,
+} from './pages/objects/contact-lifecycle-commands.ts';
+import { ContactCommandsLayer } from './pages/objects/contact-mutation-commands.ts';
 import { AppRoute } from './routes.ts';
 import { AuthSessionService } from './services/auth-session-service.ts';
 import { ThemeModeService } from './services/theme-mode-service.ts';
@@ -80,6 +94,24 @@ const LazyCompanyTrashPage = Component.lazy('CompanyTrashPage', async () => {
   const pageModule = await import('./pages/objects/company-trash-page.ts');
 
   return pageModule.CompanyTrashPage;
+});
+
+const LazyPeoplePage = Component.lazy('PeoplePage', async () => {
+  const pageModule = await import('./pages/objects/people-page.ts');
+
+  return pageModule.PeoplePage;
+});
+
+const LazyPersonDetailPage = Component.lazy('PersonDetailPage', async () => {
+  const pageModule = await import('./pages/objects/person-detail-page.ts');
+
+  return pageModule.PersonDetailPage;
+});
+
+const LazyPeopleTrashPage = Component.lazy('PeopleTrashPage', async () => {
+  const pageModule = await import('./pages/objects/people-trash-page.ts');
+
+  return pageModule.PeopleTrashPage;
 });
 
 const LazyDeferredRoutePage = Component.lazy('DeferredRoutePage', async () => {
@@ -168,16 +200,15 @@ const renderLazyFallback = (
 
 const renderAccountObjectRoute = (
   h: Html.H<typeof AppMessage.Type>,
-  model: AppModel,
-  workspaceId: string | null,
+  model: AppModel & {
+    readonly activeWorkspace: NonNullable<AppModel['activeWorkspace']>;
+  },
 ) => {
-  if (!isWorkspaceReady(model, workspaceId)) {
-    return renderWorkspaceLoading(h, model.locale);
-  }
+  const { workspaceId } = model.activeWorkspace;
 
   if (model.route._tag === 'CompanyDetail') {
     return LazyCompanyDetailPage(h, {
-      key: `${model.activeWorkspace.workspaceId}:${model.route.params.companyId}`,
+      key: `${workspaceId}:${model.route.params.companyId}`,
       props: {
         locale: model.locale,
         workspace: model.activeWorkspace,
@@ -189,27 +220,75 @@ const renderAccountObjectRoute = (
 
   if (model.route._tag === 'CompaniesTrash') {
     return LazyCompanyTrashPage(h, {
-      key: model.activeWorkspace.workspaceId,
-      props: {
-        locale: model.locale,
-        workspace: model.activeWorkspace,
-      },
+      key: workspaceId,
+      props: { locale: model.locale, workspace: model.activeWorkspace },
       fallback: (result) => renderLazyFallback(h, model.locale, result),
     });
   }
 
   return CompaniesPage(h, {
-    key: model.activeWorkspace.workspaceId,
+    key: workspaceId,
     props: {
       locale: model.locale,
       workspace: model.activeWorkspace,
       search:
         model.route._tag === 'Companies'
           ? model.route.search
-          : { workspace: model.activeWorkspace.workspaceId },
+          : { workspace: workspaceId },
     },
   });
 };
+
+const renderContactObjectRoute = (
+  h: Html.H<typeof AppMessage.Type>,
+  model: AppModel & {
+    readonly activeWorkspace: NonNullable<AppModel['activeWorkspace']>;
+  },
+) => {
+  const { workspaceId } = model.activeWorkspace;
+
+  if (model.route._tag === 'PersonDetail') {
+    return LazyPersonDetailPage(h, {
+      key: `${workspaceId}:${model.route.params.personId}`,
+      props: {
+        locale: model.locale,
+        workspace: model.activeWorkspace,
+        personId: model.route.params.personId,
+      },
+      fallback: (result) => renderLazyFallback(h, model.locale, result),
+    });
+  }
+
+  if (model.route._tag === 'PeopleTrash') {
+    return LazyPeopleTrashPage(h, {
+      key: workspaceId,
+      props: { locale: model.locale, workspace: model.activeWorkspace },
+      fallback: (result) => renderLazyFallback(h, model.locale, result),
+    });
+  }
+
+  return LazyPeoplePage(h, {
+    key: workspaceId,
+    props: {
+      locale: model.locale,
+      workspace: model.activeWorkspace,
+      search:
+        model.route._tag === 'People'
+          ? model.route.search
+          : { workspace: workspaceId },
+    },
+    fallback: (result) => renderLazyFallback(h, model.locale, result),
+  });
+};
+
+const ACCOUNT_ROUTE_TAGS = new Set([
+  'Companies',
+  'Index',
+  'CompanyDetail',
+  'CompaniesTrash',
+]);
+
+const CONTACT_ROUTE_TAGS = new Set(['People', 'PersonDetail', 'PeopleTrash']);
 
 const renderRoutedPage = (
   h: Html.H<typeof AppMessage.Type>,
@@ -217,13 +296,16 @@ const renderRoutedPage = (
 ) => {
   const workspaceId = model.route.search.workspace ?? null;
 
-  if (
-    model.route._tag === 'Companies' ||
-    model.route._tag === 'Index' ||
-    model.route._tag === 'CompanyDetail' ||
-    model.route._tag === 'CompaniesTrash'
-  ) {
-    return renderAccountObjectRoute(h, model, workspaceId);
+  if (ACCOUNT_ROUTE_TAGS.has(model.route._tag)) {
+    return isWorkspaceReady(model, workspaceId)
+      ? renderAccountObjectRoute(h, model)
+      : renderWorkspaceLoading(h, model.locale);
+  }
+
+  if (CONTACT_ROUTE_TAGS.has(model.route._tag)) {
+    return isWorkspaceReady(model, workspaceId)
+      ? renderContactObjectRoute(h, model)
+      : renderWorkspaceLoading(h, model.locale);
   }
 
   if (model.route._tag === 'Members') {
@@ -433,4 +515,12 @@ export const AppCommandsLayer = Layer.mergeAll(
   CreateAccountTaskCommand.layer,
   CreateAccountNoteCommand.layer,
   ToggleAccountTaskCommand.layer,
+  ContactCommandsLayer,
+  LoadContactHistoryCommand.layer,
+  LoadMoreTrashedContactsCommand.layer,
+  TrashContactCommand.layer,
+  RestoreContactCommand.layer,
+  CreateContactTaskCommand.layer,
+  CreateContactNoteCommand.layer,
+  ToggleContactTaskCommand.layer,
 );

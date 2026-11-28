@@ -826,3 +826,143 @@ msgstr ""
 #. js-lingui-explicit-id
 msgid "Unable to assign that owner. Choose an active workspace member."
 msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr ""
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr ""

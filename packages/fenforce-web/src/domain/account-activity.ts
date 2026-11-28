@@ -15,10 +15,9 @@ export const AccountTaskStatusSchema = Schema.Literals(['open', 'done']);
 
 export type AccountTaskStatus = typeof AccountTaskStatusSchema.Type;
 
-export const AccountActivitySchema = Schema.Struct({
+export const ACTIVITY_COMMON_FIELDS = {
   _id: Schema.String,
   workspaceId: Schema.String,
-  companyId: Schema.String,
   kind: AccountActivityKindSchema,
   title: Schema.NullOr(Schema.String),
   dueDate: Schema.NullOr(Schema.String),
@@ -28,9 +27,12 @@ export const AccountActivitySchema = Schema.Struct({
   createdByName: Schema.String,
   createdAt: Schema.Finite,
   updatedAt: Schema.Finite,
-});
+};
 
-export type AccountActivity = typeof AccountActivitySchema.Type;
+export const AccountActivitySchema = Schema.Struct({
+  ...ACTIVITY_COMMON_FIELDS,
+  companyId: Schema.String,
+});
 
 const AccountActivityPageSchema = Schema.Struct({
   items: Schema.Array(AccountActivitySchema),

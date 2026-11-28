@@ -290,22 +290,25 @@ const verifyDevServer = async () => {
   const port = await allocateFreePort();
   const baseUrl = `http://127.0.0.1:${String(port)}`;
 
-  const server = spawn(
-    'bun',
-    [
-      'run',
-      'varlock',
-      'run',
-      '--',
-      'vite',
-      '--host',
-      '127.0.0.1',
-      '--port',
-      String(port),
-      '--strictPort',
-    ],
-    { cwd: ROOT_DIR, stdio: 'pipe', detached: true },
-  );
+  const viteArgs = [
+    'vite',
+    '--host',
+    '127.0.0.1',
+    '--port',
+    String(port),
+    '--strictPort',
+  ];
+
+  const args =
+    process.env.__VARLOCK_RUN === '1'
+      ? ['run', ...viteArgs]
+      : ['run', 'varlock', 'run', '--', ...viteArgs];
+
+  const server = spawn('bun', args, {
+    cwd: ROOT_DIR,
+    stdio: 'pipe',
+    detached: true,
+  });
 
   try {
     return await fetchDevServerProof(baseUrl);

@@ -826,3 +826,143 @@ msgstr "تعذر تحميل هذه الصفحة. حاول إعادة التحم�
 #. js-lingui-explicit-id
 msgid "Unable to assign that owner. Choose an active workspace member."
 msgstr "تعذر تعيين هذا المالك. اختر عضواً نشطاً في مساحة العمل."
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "إدارة الأشخاص في مساحة العمل الخاصة بك."
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "شخص جديد"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "إنشاء شخص"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "تعديل الشخص"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "تفاصيل الشخص"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "اسم العائلة"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "الشركة"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "التصفية حسب الشركة"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "مسح تصفية الشركة"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "عامل تصفية الشركة غير متاح أو غير صالح، لذا لا يتم عرض أشخاص."
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "أدخل عبارة بحث تصل إلى 100 حرف."
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "البحث باسم العائلة"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "البحث عن الأشخاص"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "لا يوجد أشخاص مطابقون"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "غيّر البحث أو تصفية الشركة لرؤية مزيد من الأشخاص."
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "لا يوجد أشخاص بعد"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "أضف شخصاً واربطه بشركة."
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "أدخل اسم عائلة بين 1 و100 حرف."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "أدخل بريداً إلكترونياً صالحاً أو اتركه فارغاً."
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "تلك الشركة غير متاحة. اختر شركة يمكنك الوصول إليها."
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "تغيّر هذا الشخص أثناء تعديلك. ألغِ التعديل وأعد فتحه لتحميل أحدث نسخة."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "تعذر حفظ هذا الشخص. تحقق من التفاصيل وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "لم يتم العثور على الشخص"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "الشخص غير متاح"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "رابط هذا الشخص غير صالح أو غير متاح."
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "العودة إلى الأشخاص"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "تغيّر هذا الشخص قبل حفظ نقله إلى المهملات. لم يتم تطبيق طلبك."
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "هل تريد نقل هذا الشخص إلى المهملات؟ يمكنك استعادته لاحقاً."
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "تغيّر هذا الشخص. ألغِ وحاول مرة أخرى بأحدث نسخة."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "تعذر نقل هذا الشخص إلى المهملات. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "سجل الشخص"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "شركة مقيدة"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "تمت استعادة الشخص. أصبح متاحاً في قائمة الأشخاص."
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "تغيّر هذا الشخص قبل حفظ استعادته. لم يتم تطبيق طلبك."
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "تعذر استعادة هذا الشخص. حاول مرة أخرى."

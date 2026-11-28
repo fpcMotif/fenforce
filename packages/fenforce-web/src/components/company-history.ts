@@ -6,12 +6,8 @@ import type {
   AccountSnapshot,
 } from '../domain/account.ts';
 import { AccountHistoryEntrySchema } from '../domain/account.ts';
-import { mergeById, nextLoadMoreRequest } from '../domain/convex-page.ts';
-import {
-  DEFAULT_FORMAT_PREFERENCES,
-  formatIsoDate,
-  SupportedLocaleSchema,
-} from '../domain/locale.ts';
+import { nextLoadMoreRequest } from '../domain/convex-page.ts';
+import { SupportedLocaleSchema } from '../domain/locale.ts';
 import type { Translator } from '../i18n/lingui-service.ts';
 import { makeTranslator } from '../i18n/lingui-service.ts';
 import { KitButton } from '../kit/button.ts';
@@ -27,7 +23,14 @@ import {
   renderDetailRow,
   subscribeCompanyScope,
 } from './account-display.ts';
-import { controlStyles } from './control-styles.ts';
+import {
+  buildHistoryLoadedPatch,
+  formatHistoryMeta,
+  renderHistoryLoadMoreButton,
+  renderHistoryStatusBanner,
+  renderNotCreatedYet,
+  toggleSnapshotKey,
+} from './object-history-shared.ts';
 
 const HistoryMessage = UiSchema.TaggedEnum({
   ScopeChanged: { workspaceId: Schema.String, companyId: Schema.String },
@@ -72,9 +75,6 @@ const issueLoadHistory = (
     ),
   );
 
-const toggleSnapshotKey = (keys: readonly string[], key: string): string[] =>
-  keys.includes(key) ? keys.filter((item) => item !== key) : [...keys, key];
-
 const renderSnapshotValues = (
   h: Html.H<HistoryMessageValue>,
   values: AccountSnapshot | null,
@@ -82,9 +82,7 @@ const renderSnapshotValues = (
   t: Translator,
 ) => {
   if (values === null) {
-    return h.p
-      .class(sx(companiesStyles.mutedText))
-      .children(t('Not created yet'));
+    return renderNotCreatedYet(h, t);
   }
 
   return h.dl
@@ -149,11 +147,6 @@ const renderHistoryEntry = (
   const beforeKey = `${entry._id}:before`;
   const afterKey = `${entry._id}:after`;
 
-  const dateLabel = formatIsoDate(
-    new Date(entry.timestamp),
-    DEFAULT_FORMAT_PREFERENCES,
-  );
-
   return h.article
     .key(entry._id)
     .class(sx(companiesStyles.inlineCard))
@@ -163,7 +156,7 @@ const renderHistoryEntry = (
         .children(`${t('Revision')} ${String(entry.after.revision)}`),
       h.p
         .class(sx(companiesStyles.mutedText))
-        .children(`${dateLabel} · ${t('Changed by')}: ${entry.actorName}`),
+        .children(formatHistoryMeta(entry.timestamp, entry.actorName, t)),
       renderSnapshotDetails(
         h,
         beforeKey,
@@ -185,46 +178,6 @@ const renderHistoryEntry = (
     );
 };
 
-const renderHistoryStatus = (
-  h: Html.H<HistoryMessageValue>,
-  model: HistoryModel,
-  t: Translator,
-) => {
-  if (model.loading) {
-    return h.p
-      .attr('role', 'status')
-      .class(sx(controlStyles.status))
-      .children(t('Loading history…'));
-  }
-
-  if (model.loadFailed) {
-    return h.p
-      .attr('role', 'alert')
-      .class(sx(controlStyles.alert))
-      .children(t('Unable to load history. Try again.'));
-  }
-
-  return model.entries.length === 0
-    ? h.p.class(sx(companiesStyles.mutedText)).children(t('No history yet'))
-    : undefined;
-};
-
-const renderHistoryLoadMore = (
-  h: Html.H<HistoryMessageValue>,
-  model: HistoryModel,
-  t: Translator,
-) =>
-  model.isDone || model.continueCursor === null
-    ? undefined
-    : h.div.class(sx(companiesStyles.formActions)).children(
-        KitButton(h, {
-          variant: 'secondary',
-          size: 'sm',
-          disabled: model.loadingMore,
-          onPress: HistoryMessage.ClickedLoadMore(),
-        }).children(model.loadingMore ? t('Loading…') : t('Load more history')),
-      );
-
 const renderHistoryContent = (
   h: Html.H<HistoryMessageValue>,
   model: HistoryModel,
@@ -238,11 +191,22 @@ const renderHistoryContent = (
     .attr('aria-label', t('Company history'))
     .class(sx(companiesStyles.savedViewsBox))
     .children(
-      renderHistoryStatus(h, model, t),
+      renderHistoryStatusBanner(h, {
+        loading: model.loading,
+        loadFailed: model.loadFailed,
+        isEmpty: model.entries.length === 0,
+        t,
+      }),
       ...model.entries.map((entry) =>
         renderHistoryEntry(h, entry, model.openSnapshotKeys, t),
       ),
-      renderHistoryLoadMore(h, model, t),
+      renderHistoryLoadMoreButton(h, {
+        isDone: model.isDone,
+        continueCursor: model.continueCursor,
+        loadingMore: model.loadingMore,
+        onLoadMore: HistoryMessage.ClickedLoadMore(),
+        t,
+      }),
     );
 };
 
@@ -350,16 +314,7 @@ export const CompanyHistory = Html.component({
       outcome.requestId === $.model.requestId
         ? LoadAccountHistoryOutcome.match(outcome, {
             LoadedHistory: ({ page, append }) =>
-              $.evolve({
-                loading: false,
-                loadingMore: false,
-                loadFailed: false,
-                entries: append
-                  ? mergeById($.model.entries, page.items, (entry) => entry._id)
-                  : [...page.items],
-                isDone: page.isDone,
-                continueCursor: page.isDone ? null : page.continueCursor,
-              }),
+              $.evolve(buildHistoryLoadedPatch($.model.entries, page, append)),
             LoadHistoryFailed: () =>
               $.evolve({
                 loading: false,
