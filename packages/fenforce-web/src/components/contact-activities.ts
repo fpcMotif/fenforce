@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable activity error and dueDate fields mirror Convex schema wire payloads.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { Effect, Schema, Stream } from 'effect';
@@ -26,11 +27,14 @@ import {
   CLEAR_NOTE_FORM_PATCH,
   CLEAR_TASK_FORM_PATCH,
   makeDraftFieldHandlers,
+  NoteSubmissionPlan,
   planNoteSubmission,
   planTaskSubmission,
   planTaskToggle,
   renderActivitiesPanel,
   settleTogglePatch,
+  TaskSubmissionPlan,
+  TaskTogglePlan,
 } from './object-activities-shared.ts';
 
 const ActivitiesMessage = UiSchema.TaggedEnum({
@@ -168,21 +172,21 @@ export const ContactActivities = Html.component({
       $.evolve(activityDraftFieldPatch(field, value)),
     ReceivedToggleOutcome: ($, { outcome }) =>
       $.evolve(
-        settleTogglePatch(
-          $.model.togglingIds,
-          outcome.activityId,
-          outcome._tag === 'Failed',
-        ),
+        settleTogglePatch({
+          togglingIds: $.model.togglingIds,
+          activityId: outcome.activityId,
+          toggleFailed: ToggleContactTaskOutcome.guards.Failed(outcome),
+        }),
       ),
     ToggledTask: ($, { activityId, checked }) => {
-      const plan = planTaskToggle(
-        $.props.canWrite,
-        $.model.togglingIds,
+      const plan = planTaskToggle({
+        canWrite: $.props.canWrite,
+        togglingIds: $.model.togglingIds,
         activityId,
         checked,
-      );
+      });
 
-      if (plan._tag === 'Skip') {
+      if (TaskTogglePlan.guards.Skip(plan)) {
         return $.model;
       }
 
@@ -199,7 +203,7 @@ export const ContactActivities = Html.component({
           $.model.taskDueDate,
         );
 
-        if (plan._tag === 'Run') {
+        if (TaskSubmissionPlan.guards.Run(plan)) {
           return $.evolve(plan.patch).run(
             runCreateContactTask(
               $.props.workspaceId,
@@ -210,7 +214,9 @@ export const ContactActivities = Html.component({
           );
         }
 
-        return plan._tag === 'Invalid' ? $.evolve(plan.patch) : $.model;
+        return TaskSubmissionPlan.guards.Invalid(plan)
+          ? $.evolve(plan.patch)
+          : $.model;
       }
 
       const plan = planNoteSubmission(
@@ -219,7 +225,7 @@ export const ContactActivities = Html.component({
         $.model.noteBody,
       );
 
-      if (plan._tag === 'Run') {
+      if (NoteSubmissionPlan.guards.Run(plan)) {
         return $.evolve(plan.patch).run(
           runCreateContactNote(
             $.props.workspaceId,
@@ -229,10 +235,12 @@ export const ContactActivities = Html.component({
         );
       }
 
-      return plan._tag === 'Invalid' ? $.evolve(plan.patch) : $.model;
+      return NoteSubmissionPlan.guards.Invalid(plan)
+        ? $.evolve(plan.patch)
+        : $.model;
     },
     ReceivedTaskOutcome: ($, { outcome }) =>
-      outcome._tag === 'Created'
+      CreateContactActivityOutcome.guards.Created(outcome)
         ? $.evolve(CLEAR_TASK_FORM_PATCH)
         : $.evolve({
             taskSaving: false,
@@ -241,7 +249,7 @@ export const ContactActivities = Html.component({
             taskErrorCode: outcome.code,
           }),
     ReceivedNoteOutcome: ($, { outcome }) =>
-      outcome._tag === 'Created'
+      CreateContactActivityOutcome.guards.Created(outcome)
         ? $.evolve(CLEAR_NOTE_FORM_PATCH)
         : $.evolve({
             noteSaving: false,

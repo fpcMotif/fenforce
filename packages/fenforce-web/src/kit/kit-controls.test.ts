@@ -1,3 +1,4 @@
+// traits-ignore-file name-ui-messages-as-facts: Generic UI kit control test fixtures use sample button and dialog labels.
 import { describe, itEffect } from '#testing/effect-test';
 import { UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';

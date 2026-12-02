@@ -1,4 +1,4 @@
-import { Context, Effect, Layer } from 'effect';
+import { Clock, Context, Effect, Layer } from 'effect';
 import {
   EMPLOYEE_SIGN_IN_ATTEMPT_KEY,
   isRecentSignInAttempt,
@@ -25,13 +25,15 @@ export class AttemptStorage extends Context.Service<
   static readonly layerBrowser: Layer.Layer<AttemptStorage> = Layer.succeed(
     AttemptStorage,
     {
-      recordAttempt: Effect.sync(() => {
+      recordAttempt: Effect.gen(function* recordAttempt() {
+        const now = yield* Clock.currentTimeMillis;
+
         safeSessionStorage()?.setItem(
           EMPLOYEE_SIGN_IN_ATTEMPT_KEY,
-          String(Date.now()),
+          String(now),
         );
       }),
-      consumeRecentAttempt: Effect.sync(() => {
+      consumeRecentAttempt: Effect.gen(function* consumeRecentAttempt() {
         const storage = safeSessionStorage();
 
         if (storage === null) {
@@ -39,10 +41,11 @@ export class AttemptStorage extends Context.Service<
         }
 
         const raw = storage.getItem(EMPLOYEE_SIGN_IN_ATTEMPT_KEY);
+        const now = yield* Clock.currentTimeMillis;
 
         storage.removeItem(EMPLOYEE_SIGN_IN_ATTEMPT_KEY);
 
-        return isRecentSignInAttempt(raw, Date.now());
+        return isRecentSignInAttempt(raw, now);
       }),
       clearAttempt: Effect.sync(() => {
         safeSessionStorage()?.removeItem(EMPLOYEE_SIGN_IN_ATTEMPT_KEY);

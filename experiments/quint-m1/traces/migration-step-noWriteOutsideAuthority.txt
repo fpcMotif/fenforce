@@ -1,0 +1,83 @@
+An example execution:
+
+[Frame 0]
+q::initAndInvariant => true
+└─ init => true
+
+[State 0]
+{
+  approvalPending: false,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "init",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: false,
+  phase: SourceLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 1]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 1]
+{
+  approvalPending: false,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "freezeSource",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: false,
+  phase: SourceFrozen,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 2]
+q::stepAndInvariant => true
+└─ step => true
+   ├─ sourceWrite(1) => false
+   ├─ sourceWrite(2) => false
+   └─ sourceWrite(3) => false
+
+[State 2]
+{
+  approvalPending: true,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "approvalDecided",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: false,
+  phase: SourceFrozen,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 3]
+q::stepAndInvariant => false
+└─ step => true
+   └─ replayAndSwitchBack => false
+
+[State 3]
+{
+  approvalPending: false,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "approvalApplied",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: SourceFrozen,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 9
+}
+
+[violation] Found an issue (5ms at 200 traces/second).
+  ❌ noWriteOutsideAuthority
+Use --verbosity=3 to show executions.
+Use --seed=0x2a --backend=typescript to reproduce.
+error: Invariant violated

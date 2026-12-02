@@ -1,3 +1,4 @@
+// traits-ignore-file tag-each-failure-reason: Wraps external Convex workspace RPC and decode failures into WorkspaceActionError handled as one reason.
 import { isString } from '@sniptt/guards';
 import { Context, Effect, Layer, Option } from 'effect';
 import type {

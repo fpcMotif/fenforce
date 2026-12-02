@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable pendingContactId, cursor, and notice fields mirror Convex trash list wire types.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html, HtmlCommand } from '@effect/ui/html';
-import { Effect, Schema, Stream } from 'effect';
+import { Array, Effect, pipe, Schema, Stream } from 'effect';
 import { PreviewErrorView } from '../../auth/preview-error-view.ts';
 import { ContactHistory } from '../../components/contact-history.ts';
 import { controlStyles } from '../../components/control-styles.ts';
@@ -102,11 +103,14 @@ const renderRestoreNotice = (
 const renderTrashedContactCard = (
   h: Html.H<PeopleTrashMessageValue>,
   contact: ContactRecord,
-  locale: typeof SupportedLocaleSchema.Type,
-  workspaceId: string,
-  pendingContactId: string | null,
-  t: Translator,
+  options: {
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly workspaceId: string;
+    readonly pendingContactId: string | null;
+    readonly t: Translator;
+  },
 ) => {
+  const { locale, workspaceId, pendingContactId, t } = options;
   const isThisPending = pendingContactId === contact._id;
   const anyPending = pendingContactId !== null;
 
@@ -153,36 +157,39 @@ const renderTrashedContactCard = (
 const renderTrashBody = (
   h: Html.H<PeopleTrashMessageValue>,
   model: typeof PeopleTrashModelSchema.Type,
-  items: readonly ContactRecord[],
-  locale: typeof SupportedLocaleSchema.Type,
-  workspaceId: string,
-  t: Translator,
+  options: {
+    readonly items: readonly ContactRecord[];
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly workspaceId: string;
+    readonly t: Translator;
+  },
 ) => {
+  const { items, locale, workspaceId, t } = options;
+
   if (!model.loaded) {
     return h.p
       .class(sx(companiesStyles.mutedText))
       .children(t('Loading trash…'));
   }
 
-  if (items.length === 0) {
+  if (Array.isReadonlyArrayEmpty(items)) {
     return renderObjectEmptyCard(h, t('Trash is empty'));
   }
 
   return h.div.class(sx(controlStyles.form)).children(
-    h.ul
-      .class(sx(companiesStyles.recordList))
-      .children(
-        ...items.map((contact) =>
-          renderTrashedContactCard(
-            h,
-            contact,
+    h.ul.class(sx(companiesStyles.recordList)).children(
+      ...pipe(
+        items,
+        Array.map((contact) =>
+          renderTrashedContactCard(h, contact, {
             locale,
             workspaceId,
-            model.pendingContactId,
+            pendingContactId: model.pendingContactId,
             t,
-          ),
+          }),
         ),
       ),
+    ),
     model.loadMoreFailed
       ? h.p
           .attr('role', 'alert')
@@ -248,7 +255,7 @@ export const PeopleTrashPage = Html.component({
     ConnectionChanged: ($, { connected }) => $.evolve({ connected }),
     CompletedFocus: ($) => $.model,
     WatchUpdated: ($, { update }) => {
-      if (update._tag === 'Failed') {
+      if (WatchContactTrashUpdateSchema.guards.Failed(update)) {
         return $.evolve({ loaded: true, loadFailed: true });
       }
 
@@ -300,8 +307,9 @@ export const PeopleTrashPage = Html.component({
           $.evolve({
             pendingContactId: null,
             restoreNotice: 'restored',
-            extraContacts: $.model.extraContacts.filter(
-              (item) => item._id !== contactId,
+            extraContacts: pipe(
+              $.model.extraContacts,
+              Array.filter((item) => item._id !== contactId),
             ),
           }).run(
             HtmlCommand.focus(PEOPLE_TRASH_HEADING_REF, () =>
@@ -423,14 +431,12 @@ export const PeopleTrashPage = Html.component({
       model.restoreNotice === null
         ? undefined
         : renderRestoreNotice(h, model.restoreNotice, t),
-      renderTrashBody(
-        h,
-        model,
+      renderTrashBody(h, model, {
         items,
-        h.props.locale,
-        h.props.workspace.workspaceId,
+        locale: h.props.locale,
+        workspaceId: h.props.workspace.workspaceId,
         t,
-      ),
+      }),
     );
   },
 });

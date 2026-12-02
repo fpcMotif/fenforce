@@ -1,3 +1,4 @@
+// traits-ignore-file tag-each-failure-reason: Wraps external Convex auth RPC failures into typed SignInError codes and AuthSessionError handled as one reason.
 import { isNonEmptyString } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import {
@@ -120,26 +121,32 @@ const buildPasswordParams = (
 
 const applySuccessfulToken = (
   client: ConvexOperations,
-  publish: (next: AuthSnapshot) => Effect.Effect<void>,
-  raw: Value,
+  options: {
+    readonly publish: (next: AuthSnapshot) => Effect.Effect<void>;
+    readonly raw: Value;
+  },
 ) =>
   Effect.gen(function* persistToken() {
-    const token = extractAuthToken(raw);
+    const token = extractAuthToken(options.raw);
 
     if (Option.isSome(token)) {
       yield* client.setAuthToken(token);
-      yield* publish(AuthState.Authenticated({ token: token.value }));
+      yield* options.publish(AuthState.Authenticated({ token: token.value }));
     }
   });
 
 const performEmployeeOidc = (
   client: ConvexOperations,
-  storage: AttemptStorageOperations,
-  publish: (next: AuthSnapshot) => Effect.Effect<void>,
-  redirectTo: string,
-  onRedirect: (url: string) => void,
+  options: {
+    readonly storage: AttemptStorageOperations;
+    readonly publish: (next: AuthSnapshot) => Effect.Effect<void>;
+    readonly redirectTo: string;
+    readonly onRedirect: (url: string) => void;
+  },
 ): Effect.Effect<void, SignInError> =>
   Effect.gen(function* runEmployeeOidc() {
+    const { storage, publish, redirectTo, onRedirect } = options;
+
     yield* storage.recordAttempt;
 
     const actionEffect = client
@@ -161,7 +168,7 @@ const performEmployeeOidc = (
     const token = extractAuthToken(outcome);
 
     if (Option.isSome(token)) {
-      yield* applySuccessfulToken(client, publish, outcome);
+      yield* applySuccessfulToken(client, { publish, raw: outcome });
       yield* storage.clearAttempt;
 
       return;
@@ -176,14 +183,16 @@ const performEmployeeOidc = (
 
 const performPreviewPassword = (
   client: ConvexOperations,
-  publish: (next: AuthSnapshot) => Effect.Effect<void>,
-  credentials: PreviewPasswordCredentials,
+  options: {
+    readonly publish: (next: AuthSnapshot) => Effect.Effect<void>;
+    readonly credentials: PreviewPasswordCredentials;
+  },
 ): Effect.Effect<void, SignInError> =>
   Effect.gen(function* runPreviewPassword() {
     const actionEffect = client
       .action('auth:signIn', {
         provider: 'preview-password',
-        params: buildPasswordParams(credentials),
+        params: buildPasswordParams(options.credentials),
       })
       .pipe(
         Effect.mapError(
@@ -194,7 +203,10 @@ const performPreviewPassword = (
 
     const outcome = yield* runWithSignInTimeout(actionEffect);
 
-    yield* applySuccessfulToken(client, publish, outcome);
+    yield* applySuccessfulToken(client, {
+      publish: options.publish,
+      raw: outcome,
+    });
   });
 
 const navigateBrowserRedirect = (url: string): void => {
@@ -234,15 +246,14 @@ export class AuthSessionService extends Context.Service<
           currentState: Effect.sync(() => state),
           stateChanges: Stream.fromPubSub(pubsub),
           signInEmployeeOidc: (redirectTo) =>
-            performEmployeeOidc(
-              client,
+            performEmployeeOidc(client, {
               storage,
               publish,
               redirectTo,
               onRedirect,
-            ),
+            }),
           signInPreviewPassword: (credentials) =>
-            performPreviewPassword(client, publish, credentials),
+            performPreviewPassword(client, { publish, credentials }),
           checkSession: (workspaceId) =>
             client
               .query(

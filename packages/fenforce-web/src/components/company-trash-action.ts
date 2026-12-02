@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable errorCode prop mirrors Convex/DOM action failure wire boundary.
 import { UiSchema } from '@effect/ui';
 import { Html, HtmlCommand } from '@effect/ui/html';
 import { Schema } from 'effect';
@@ -43,6 +44,61 @@ const resolveTrashError = (
     ? t('This company changed. Cancel and try again with the latest version.')
     : t('Unable to move this company to trash. Try again.');
 };
+
+const renderConfirmSection = (
+  h: Html.H<typeof TrashMessage.Type>,
+  {
+    pending,
+    connected,
+    errorMessage,
+    t,
+  }: {
+    readonly pending: boolean;
+    readonly connected: boolean;
+    readonly errorMessage: string | undefined;
+    readonly t: Translator;
+  },
+) =>
+  h.section
+    .attr('aria-label', t('Confirm move to trash'))
+    .class(sx(companiesStyles.confirmRegion))
+    .children(
+      h.span.children(
+        t('Move this company to trash? You can restore it later.'),
+      ),
+      pending && !connected
+        ? h.p
+            .attr('role', 'status')
+            .class(sx(controlStyles.status))
+            .children(
+              t(
+                'Reconnecting… Your change will be confirmed when the connection returns.',
+              ),
+            )
+        : undefined,
+      errorMessage === undefined
+        ? undefined
+        : h.p
+            .attr('role', 'alert')
+            .class(sx(controlStyles.alert))
+            .children(errorMessage),
+      h.div.class(sx(companiesStyles.formActions)).children(
+        KitButton(h, {
+          element: h.button.ref(TRASH_CANCEL_REF),
+          variant: 'secondary',
+          size: 'sm',
+          disabled: pending,
+          onPress: TrashMessage.ClickedCancel(),
+        }).children(t('Cancel')),
+        KitButton(h, {
+          variant: 'danger',
+          size: 'sm',
+          disabled: pending,
+          focusableWhenDisabled: true,
+          onPress: TrashMessage.ClickedConfirm(),
+        }).children(pending ? t('Moving…') : t('Confirm move to trash')),
+      ),
+    );
 
 export const CompanyTrashAction = Html.component({
   name: 'CompanyTrashAction',
@@ -108,48 +164,12 @@ export const CompanyTrashAction = Html.component({
       ),
       model.confirmRevision === null
         ? undefined
-        : h.section
-            .attr('aria-label', t('Confirm move to trash'))
-            .class(sx(companiesStyles.confirmRegion))
-            .children(
-              h.span.children(
-                t('Move this company to trash? You can restore it later.'),
-              ),
-              h.props.pending && !h.props.connected
-                ? h.p
-                    .attr('role', 'status')
-                    .class(sx(controlStyles.status))
-                    .children(
-                      t(
-                        'Reconnecting… Your change will be confirmed when the connection returns.',
-                      ),
-                    )
-                : undefined,
-              errorMessage === undefined
-                ? undefined
-                : h.p
-                    .attr('role', 'alert')
-                    .class(sx(controlStyles.alert))
-                    .children(errorMessage),
-              h.div.class(sx(companiesStyles.formActions)).children(
-                KitButton(h, {
-                  element: h.button.ref(TRASH_CANCEL_REF),
-                  variant: 'secondary',
-                  size: 'sm',
-                  disabled: h.props.pending,
-                  onPress: TrashMessage.ClickedCancel(),
-                }).children(t('Cancel')),
-                KitButton(h, {
-                  variant: 'danger',
-                  size: 'sm',
-                  disabled: h.props.pending,
-                  focusableWhenDisabled: true,
-                  onPress: TrashMessage.ClickedConfirm(),
-                }).children(
-                  h.props.pending ? t('Moving…') : t('Confirm move to trash'),
-                ),
-              ),
-            ),
+        : renderConfirmSection(h, {
+            pending: h.props.pending,
+            connected: h.props.connected,
+            errorMessage,
+            t,
+          }),
     );
   },
 });

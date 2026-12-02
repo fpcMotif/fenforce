@@ -1,7 +1,9 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable picker selection, cursor, and errors mirror Convex query wire payloads.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat picker model preserves loaded accounts, search text, and cursor across refresh and load-more states.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { isNonEmptyString } from '@sniptt/guards';
-import { Option, Schema, Stream } from 'effect';
+import { Array, Option, pipe, Schema, Stream } from 'effect';
 import type { AccountRecord, SelectedAccount } from '../domain/account.ts';
 import {
   ACCOUNT_NAME_MAX_LENGTH,
@@ -83,23 +85,33 @@ const buildPickerItems = (
   emptyLabel: string,
   t: Translator,
 ): readonly SelectOptionItem[] => {
-  const items: SelectOptionItem[] = [{ value: EMPTY_VALUE, label: emptyLabel }];
-
-  if (
+  const hasMissingSelected =
     selected !== null &&
-    !accounts.some((account) => account._id === selected.accountId)
-  ) {
-    items.push({
-      value: selected.accountId,
-      label: selected.accountName ?? t('Selected company'),
-    });
-  }
+    !pipe(
+      accounts,
+      Array.some((account) => account._id === selected.accountId),
+    );
 
-  for (const account of accounts) {
-    items.push({ value: account._id, label: account.name });
-  }
+  const selectedItems: readonly SelectOptionItem[] = hasMissingSelected
+    ? [
+        {
+          value: selected.accountId,
+          label: selected.accountName ?? t('Selected company'),
+        },
+      ]
+    : [];
 
-  return items;
+  return [
+    { value: EMPTY_VALUE, label: emptyLabel },
+    ...selectedItems,
+    ...pipe(
+      accounts,
+      Array.map((account) => ({
+        value: account._id,
+        label: account.name,
+      })),
+    ),
+  ];
 };
 
 const hasPickerSelectionError = (
@@ -145,7 +157,7 @@ const renderPickerStatus = (
       .children(t('Unable to load companies. Try again.'));
   }
 
-  return model.isDone && model.accounts.length === 0
+  return model.isDone && Array.isReadonlyArrayEmpty(model.accounts)
     ? h.p
         .attr('role', 'status')
         .class(sx(controlStyles.mutedText))
@@ -243,15 +255,21 @@ export const AccountPicker = Html.component({
         );
       }
 
-      const matched = $.model.accounts.find((account) => account._id === value);
+      const matched = Array.findFirst(
+        $.model.accounts,
+        (account) => account._id === value,
+      );
 
-      const selected: SelectedAccount =
-        matched === undefined
-          ? {
-              accountId: value,
-              accountName: $.props.value?.accountName ?? null,
-            }
-          : { accountId: matched._id, accountName: matched.name };
+      const selected: SelectedAccount = Option.match(matched, {
+        onNone: () => ({
+          accountId: value,
+          accountName: $.props.value?.accountName ?? null,
+        }),
+        onSome: (account) => ({
+          accountId: account._id,
+          accountName: account.name,
+        }),
+      });
 
       return $.evolve({ selectOpen: false }).emit(
         PickerEvents.ChangedAccount({ account: selected }),

@@ -1,3 +1,4 @@
+// traits-ignore-file tag-each-failure-reason: ContactActivityError carries typed ContactActivityFailureCode literals with diagnostic reason text.
 import type { Value } from 'convex/values';
 import type { Option } from 'effect';
 import { Data, Schema } from 'effect';

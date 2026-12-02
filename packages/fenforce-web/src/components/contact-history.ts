@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable snapshot and cursor fields mirror Convex contact history wire payloads.
 import { Command, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Schema } from 'effect';
+import { Array, pipe, Schema } from 'effect';
 import type { ContactHistoryEntry } from '../domain/contact.ts';
 import { ContactHistoryEntrySchema } from '../domain/contact.ts';
 import { nextLoadMoreRequest } from '../domain/convex-page.ts';
@@ -49,20 +50,14 @@ const HistoryModelSchema = Schema.Struct({
 
 type HistoryModel = typeof HistoryModelSchema.Type;
 
-const issueContactHistory = (
-  workspaceId: string,
-  contactId: string,
-  cursor: string | null,
-  append: boolean,
-  requestId: number,
-) =>
-  LoadContactHistoryCommand.make({
-    workspaceId,
-    contactId,
-    cursor,
-    append,
-    requestId,
-  }).pipe(
+const issueContactHistory = (options: {
+  readonly workspaceId: string;
+  readonly contactId: string;
+  readonly cursor: string | null;
+  readonly append: boolean;
+  readonly requestId: number;
+}) =>
+  LoadContactHistoryCommand.make(options).pipe(
     Command.map((outcome) =>
       HistoryMessage.ReceivedHistoryOutcome({ outcome }),
     ),
@@ -70,10 +65,14 @@ const issueContactHistory = (
 
 const renderContactSnapshot = (
   h: Html.H<HistoryMessageValue>,
-  values: ContactHistoryEntry['before'],
-  snapshotKey: string,
-  t: Translator,
+  options: {
+    readonly values: ContactHistoryEntry['before'];
+    readonly snapshotKey: string;
+    readonly t: Translator;
+  },
 ) => {
+  const { values, snapshotKey, t } = options;
+
   if (values === null) {
     return renderNotCreatedYet(h, t);
   }
@@ -116,11 +115,14 @@ const renderContactSnapshot = (
 
 const renderSnapshotToggle = (
   h: Html.H<HistoryMessageValue>,
-  entry: ContactHistoryEntry,
-  kind: 'before' | 'after',
-  openKeys: readonly string[],
-  t: Translator,
+  options: {
+    readonly entry: ContactHistoryEntry;
+    readonly kind: 'before' | 'after';
+    readonly openKeys: readonly string[];
+    readonly t: Translator;
+  },
 ) => {
+  const { entry, kind, openKeys, t } = options;
   const key = `${entry._id}:${kind}`;
   const expanded = openKeys.includes(key);
   const label = kind === 'before' ? t('Before') : t('After');
@@ -136,17 +138,23 @@ const renderSnapshotToggle = (
         element: h.button.attr('aria-expanded', String(expanded)),
         onPress: HistoryMessage.ToggledSnapshot({ key }),
       }).children(label),
-      expanded ? renderContactSnapshot(h, values, key, t) : undefined,
+      expanded
+        ? renderContactSnapshot(h, { values, snapshotKey: key, t })
+        : undefined,
     );
 };
 
 const renderHistoryItem = (
   h: Html.H<HistoryMessageValue>,
-  entry: ContactHistoryEntry,
-  openKeys: readonly string[],
-  t: Translator,
-) =>
-  h.li
+  options: {
+    readonly entry: ContactHistoryEntry;
+    readonly openKeys: readonly string[];
+    readonly t: Translator;
+  },
+) => {
+  const { entry, openKeys, t } = options;
+
+  return h.li
     .key(entry._id)
     .class(sx(companiesStyles.inlineCard))
     .children(
@@ -161,10 +169,11 @@ const renderHistoryItem = (
       h.div
         .class(sx(companiesStyles.formActions))
         .children(
-          renderSnapshotToggle(h, entry, 'before', openKeys, t),
-          renderSnapshotToggle(h, entry, 'after', openKeys, t),
+          renderSnapshotToggle(h, { entry, kind: 'before', openKeys, t }),
+          renderSnapshotToggle(h, { entry, kind: 'after', openKeys, t }),
         ),
     );
+};
 
 const renderHistoryContent = (
   h: Html.H<HistoryMessageValue>,
@@ -175,18 +184,23 @@ const renderHistoryContent = (
     renderHistoryStatusBanner(h, {
       loading: model.loading,
       loadFailed: model.loadFailed,
-      isEmpty: model.entries.length === 0,
+      isEmpty: Array.isReadonlyArrayEmpty(model.entries),
       t,
     }),
-    model.entries.length === 0
+    Array.isReadonlyArrayEmpty(model.entries)
       ? undefined
-      : h.ul
-          .class(sx(companiesStyles.recordList))
-          .children(
-            ...model.entries.map((entry) =>
-              renderHistoryItem(h, entry, model.openSnapshotKeys, t),
+      : h.ul.class(sx(companiesStyles.recordList)).children(
+          ...pipe(
+            model.entries,
+            Array.map((entry) =>
+              renderHistoryItem(h, {
+                entry,
+                openKeys: model.openSnapshotKeys,
+                t,
+              }),
             ),
           ),
+        ),
     renderHistoryLoadMoreButton(h, {
       isDone: model.isDone,
       continueCursor: model.continueCursor,
@@ -253,13 +267,13 @@ export const ContactHistory = Html.component({
         loadFailed: false,
         requestId: nextRequestId,
       }).run(
-        issueContactHistory(
-          $.props.workspaceId,
-          $.props.contactId,
-          null,
-          false,
-          nextRequestId,
-        ),
+        issueContactHistory({
+          workspaceId: $.props.workspaceId,
+          contactId: $.props.contactId,
+          cursor: null,
+          append: false,
+          requestId: nextRequestId,
+        }),
       );
     },
     ToggledSnapshot: ($, { key }) =>
@@ -278,13 +292,13 @@ export const ContactHistory = Html.component({
         loadFailed: false,
         requestId: request.requestId,
       }).run(
-        issueContactHistory(
-          $.props.workspaceId,
-          $.props.contactId,
-          request.cursor,
-          true,
-          request.requestId,
-        ),
+        issueContactHistory({
+          workspaceId: $.props.workspaceId,
+          contactId: $.props.contactId,
+          cursor: request.cursor,
+          append: true,
+          requestId: request.requestId,
+        }),
       );
     },
     ReceivedHistoryOutcome: ($, { outcome }) =>

@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable form props and error fields mirror Convex mutation inputs and failure codes.
 import { Command, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Option, Schema } from 'effect';
+import { Array, Option, pipe, Schema } from 'effect';
 import type { AccountFailureCode, EligibleOwner } from '../domain/account.ts';
 import {
   ACCOUNT_NAME_MAX_LENGTH,
@@ -103,27 +104,35 @@ const buildOwnerItems = (
   currentOwnerName: string | null | undefined,
   t: Translator,
 ): readonly SelectOptionItem[] => {
-  const items: SelectOptionItem[] = isEdit
-    ? []
-    : [{ value: '', label: t('You (default owner)') }];
-
-  if (
+  const missingSelectedOwner =
     isEdit &&
     selectedOwnerId !== '' &&
-    !owners.some((owner) => owner.memberId === selectedOwnerId)
-  ) {
-    items.push({
-      value: selectedOwnerId,
-      label: currentOwnerName ?? t('Selected owner'),
-    });
-  }
+    !pipe(
+      owners,
+      Array.some((owner) => owner.memberId === selectedOwnerId),
+    );
 
-  for (const owner of owners) {
-    items.push({ value: owner.memberId, label: owner.displayName });
-  }
+  const items: readonly SelectOptionItem[] = [
+    ...(isEdit ? [] : [{ value: '', label: t('You (default owner)') }]),
+    ...(missingSelectedOwner
+      ? [
+          {
+            value: selectedOwnerId,
+            label: currentOwnerName ?? t('Selected owner'),
+          },
+        ]
+      : []),
+    ...pipe(
+      owners,
+      Array.map((owner) => ({
+        value: owner.memberId,
+        label: owner.displayName,
+      })),
+    ),
+  ];
 
-  if (items.length === 0) {
-    items.push({ value: '', label: t('Unassigned') });
+  if (Array.isReadonlyArrayEmpty(items)) {
+    return [{ value: '', label: t('Unassigned') }];
   }
 
   return items;

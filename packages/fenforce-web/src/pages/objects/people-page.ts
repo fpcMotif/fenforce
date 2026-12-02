@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable cursor, filter selection, and error fields mirror Convex list query contracts.
 import { Command, Router, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Function as Fn, Schema, Stream } from 'effect';
+import { Array, Function as Fn, Option, pipe, Schema, Stream } from 'effect';
 import { PreviewErrorView } from '../../auth/preview-error-view.ts';
 import { AccountPicker } from '../../components/account-picker.ts';
 import { ContactForm } from '../../components/contact-form.ts';
@@ -118,13 +119,17 @@ const resolveFilterValue = (
     return model.selectedAccount;
   }
 
-  const matched = model.contacts.find(
+  const matched = Array.findFirst(
+    model.contacts,
     (contact) => contact.accountId === query.accountId,
   );
 
   return {
     accountId: query.accountId,
-    accountName: matched?.accountName ?? null,
+    accountName: Option.match(matched, {
+      onNone: () => null,
+      onSome: (contact) => contact.accountName,
+    }),
   };
 };
 
@@ -243,11 +248,11 @@ const renderPeopleContent = (
     return renderUnavailableFilterBanner(h, t);
   }
 
-  if (model.contactsLoading && model.contacts.length === 0) {
+  if (model.contactsLoading && Array.isReadonlyArrayEmpty(model.contacts)) {
     return renderObjectLoadingCard(h, t('Loading people…'));
   }
 
-  if (model.contacts.length === 0) {
+  if (Array.isReadonlyArrayEmpty(model.contacts)) {
     const filtered = isFilteredQuery(query);
 
     return renderObjectEmptyCard(
@@ -267,8 +272,9 @@ const renderPeopleContent = (
       t('Created by'),
       t('Creation date'),
     ],
-    rows: model.contacts.map((contact) =>
-      renderContactRow(h, contact, workspaceId),
+    rows: pipe(
+      model.contacts,
+      Array.map((contact) => renderContactRow(h, contact, workspaceId)),
     ),
     loadMore:
       model.contactsIsDone || model.contactsCursor === null

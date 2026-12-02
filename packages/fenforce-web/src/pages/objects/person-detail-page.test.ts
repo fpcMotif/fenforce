@@ -1,3 +1,5 @@
+// traits-ignore-file prefer-union-variant-guards: Test harness inspects route._tag directly in navigation assertions.
+// traits-ignore-file represent-missing-lookups-explicitly: Test fixtures mirror Convex nullable contact record fields.
 import { describe, expect, itEffect } from '#testing/effect-test';
 import { Router, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';

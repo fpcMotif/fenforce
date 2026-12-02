@@ -1,5 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Shared activity UI view model mirrors nullable Convex task and note fields.
+import { UiSchema } from '@effect/ui';
 import type { Html } from '@effect/ui/html';
-import { Option, Schema } from 'effect';
+import { Array, Option, pipe, Schema } from 'effect';
 import type { AccountTaskStatus } from '../domain/account-activity.ts';
 import {
   NOTE_BODY_MAX_LENGTH,
@@ -84,6 +86,56 @@ type SharedActivityRenderModel = {
   readonly toggleFailed: boolean;
 };
 
+export const TaskSubmissionPlan = UiSchema.TaggedEnum({
+  Skip: {},
+  Invalid: {
+    patch: Schema.Struct({
+      taskTitleInvalid: Schema.Boolean,
+      taskDueDateInvalid: Schema.Boolean,
+      taskErrorCode: Schema.Null,
+    }),
+  },
+  Run: {
+    patch: Schema.Struct({
+      taskSaving: Schema.Boolean,
+      taskTitleInvalid: Schema.Boolean,
+      taskDueDateInvalid: Schema.Boolean,
+      taskErrorCode: Schema.Null,
+    }),
+    title: Schema.String,
+    dueDate: Schema.NullOr(Schema.String),
+  },
+});
+
+export const NoteSubmissionPlan = UiSchema.TaggedEnum({
+  Skip: {},
+  Invalid: {
+    patch: Schema.Struct({
+      noteInvalid: Schema.Boolean,
+      noteErrorCode: Schema.Null,
+    }),
+  },
+  Run: {
+    patch: Schema.Struct({
+      noteSaving: Schema.Boolean,
+      noteInvalid: Schema.Boolean,
+      noteErrorCode: Schema.Null,
+    }),
+    body: Schema.String,
+  },
+});
+
+export const TaskTogglePlan = UiSchema.TaggedEnum({
+  Skip: {},
+  Run: {
+    patch: Schema.Struct({
+      togglingIds: Schema.Array(Schema.String),
+      toggleFailed: Schema.Boolean,
+    }),
+    status: Schema.Literals(['open', 'done']),
+  },
+});
+
 export const planTaskSubmission = (
   canWrite: boolean,
   taskSaving: boolean,
@@ -91,25 +143,23 @@ export const planTaskSubmission = (
   dueDate: string,
 ) => {
   if (!canWrite || taskSaving) {
-    return { _tag: 'Skip' as const };
+    return TaskSubmissionPlan.Skip();
   }
 
   const validTitle = validateTaskTitle(title);
   const validDueDate = validateDueDate(dueDate);
 
   if (Option.isNone(validTitle) || Option.isNone(validDueDate)) {
-    return {
-      _tag: 'Invalid' as const,
+    return TaskSubmissionPlan.Invalid({
       patch: {
         taskTitleInvalid: Option.isNone(validTitle),
         taskDueDateInvalid: Option.isNone(validDueDate),
         taskErrorCode: null,
       },
-    };
+    });
   }
 
-  return {
-    _tag: 'Run' as const,
+  return TaskSubmissionPlan.Run({
     patch: {
       taskSaving: true,
       taskTitleInvalid: false,
@@ -118,7 +168,7 @@ export const planTaskSubmission = (
     },
     title: validTitle.value,
     dueDate: validDueDate.value,
-  };
+  });
 };
 
 export const planNoteSubmission = (
@@ -127,53 +177,64 @@ export const planNoteSubmission = (
   noteBody: string,
 ) => {
   if (!canWrite || noteSaving) {
-    return { _tag: 'Skip' as const };
+    return NoteSubmissionPlan.Skip();
   }
 
   const validBody = validateNoteBody(noteBody);
 
   if (Option.isNone(validBody)) {
-    return {
-      _tag: 'Invalid' as const,
+    return NoteSubmissionPlan.Invalid({
       patch: { noteInvalid: true, noteErrorCode: null },
-    };
+    });
   }
 
-  return {
-    _tag: 'Run' as const,
+  return NoteSubmissionPlan.Run({
     patch: {
       noteSaving: true,
       noteInvalid: false,
       noteErrorCode: null,
     },
     body: validBody.value,
-  };
+  });
 };
 
-export const planTaskToggle = (
-  canWrite: boolean,
-  togglingIds: readonly string[],
-  activityId: string,
-  checked: boolean,
-) => {
-  if (!canWrite || togglingIds.includes(activityId)) {
-    return { _tag: 'Skip' as const };
+export const planTaskToggle = (options: {
+  readonly canWrite: boolean;
+  readonly togglingIds: readonly string[];
+  readonly activityId: string;
+  readonly checked: boolean;
+}) => {
+  const { canWrite, togglingIds, activityId, checked } = options;
+
+  if (
+    !canWrite ||
+    pipe(
+      togglingIds,
+      Array.some((id) => id === activityId),
+    )
+  ) {
+    return TaskTogglePlan.Skip();
   }
 
-  return {
-    _tag: 'Run' as const,
-    patch: { togglingIds: [...togglingIds, activityId], toggleFailed: false },
+  return TaskTogglePlan.Run({
+    patch: {
+      togglingIds: Array.append(togglingIds, activityId),
+      toggleFailed: false,
+    },
     status: checked ? ('done' as const) : ('open' as const),
-  };
+  });
 };
 
-export const settleTogglePatch = (
-  togglingIds: readonly string[],
-  activityId: string,
-  toggleFailed: boolean,
-) => ({
-  togglingIds: togglingIds.filter((id) => id !== activityId),
-  toggleFailed,
+export const settleTogglePatch = (options: {
+  readonly togglingIds: readonly string[];
+  readonly activityId: string;
+  readonly toggleFailed: boolean;
+}) => ({
+  togglingIds: pipe(
+    options.togglingIds,
+    Array.filter((id) => id !== options.activityId),
+  ),
+  toggleFailed: options.toggleFailed,
 });
 
 export const applyFeedWatchUpdate = <TItem>(
@@ -288,10 +349,13 @@ export const makeDraftFieldHandlers = <TMsg>(options: {
 
 const renderTaskForm = <TMsg>(
   h: Html.H<TMsg>,
-  model: SharedActivityRenderModel,
-  handlers: ActivitiesHandlers<TMsg>,
-  t: Translator,
+  options: {
+    readonly model: SharedActivityRenderModel;
+    readonly handlers: ActivitiesHandlers<TMsg>;
+    readonly t: Translator;
+  },
 ) => {
+  const { model, handlers, t } = options;
   const taskError = resolveSharedTaskError(model.taskErrorCode, t);
 
   return h.form
@@ -484,16 +548,16 @@ const renderActivitiesBody = <TMsg>(
       .children(t('Unable to load activities. Try again.'));
   }
 
-  if (items.length === 0) {
+  if (Array.isReadonlyArrayEmpty(items)) {
     return h.p
       .class(sx(companiesStyles.mutedText))
       .children(t('No tasks or notes yet.'));
   }
 
-  return h.ul
-    .class(sx(companiesStyles.recordList))
-    .children(
-      ...items.map((entry) =>
+  return h.ul.class(sx(companiesStyles.recordList)).children(
+    ...pipe(
+      items,
+      Array.map((entry) =>
         renderActivityRow(
           h,
           entry,
@@ -503,7 +567,8 @@ const renderActivitiesBody = <TMsg>(
           t,
         ),
       ),
-    );
+    ),
+  );
 };
 
 export const renderActivitiesPanel = <TMsg>(
@@ -520,7 +585,9 @@ export const renderActivitiesPanel = <TMsg>(
   const { state, t } = options;
 
   const anyPending =
-    state.taskSaving || state.noteSaving || state.togglingIds.length > 0;
+    state.taskSaving ||
+    state.noteSaving ||
+    Array.isReadonlyArrayNonEmpty(state.togglingIds);
 
   return h.section
     .attr('aria-label', t('Activities'))
@@ -544,7 +611,7 @@ export const renderActivitiesPanel = <TMsg>(
             .children(t('Unable to update this task. Try again.'))
         : undefined,
       options.canWrite
-        ? renderTaskForm(h, state, options.handlers, t)
+        ? renderTaskForm(h, { model: state, handlers: options.handlers, t })
         : undefined,
       options.canWrite
         ? renderNoteForm(h, state, options.handlers, t)

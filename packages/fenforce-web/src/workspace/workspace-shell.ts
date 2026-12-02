@@ -183,12 +183,16 @@ const toLocaleValue = (rawLocale: string): SupportedLocale =>
 
 const renderPreferences = (
   h: Html.H<ShellMessageValue>,
-  model: typeof ShellModelSchema.Type,
-  locale: SupportedLocale,
-  resolvedTheme: 'light' | 'dark',
-  density: 'comfortable' | 'compact',
-  t: Translator,
+  options: {
+    readonly model: typeof ShellModelSchema.Type;
+    readonly locale: SupportedLocale;
+    readonly resolvedTheme: 'light' | 'dark';
+    readonly density: 'comfortable' | 'compact';
+    readonly t: Translator;
+  },
 ) => {
+  const { model, locale, resolvedTheme, density, t } = options;
+
   const localeItems: readonly SelectOptionItem[] = SUPPORTED_LOCALES.map(
     (entry) => ({
       value: entry.code,
@@ -324,14 +328,13 @@ export const WorkspaceShell = Html.component({
               ),
             ),
         ),
-        renderPreferences(
-          h,
+        renderPreferences(h, {
           model,
-          h.props.locale,
-          h.props.resolvedTheme,
-          h.props.density,
+          locale: h.props.locale,
+          resolvedTheme: h.props.resolvedTheme,
+          density: h.props.density,
           t,
-        ),
+        }),
       ),
       h.main.class(sx(styles.main)).children(h.slots.main),
     );

@@ -88,26 +88,26 @@ export const routeWithWorkspace = (
   route: AppRouteValue,
   workspaceId: string,
 ): AppRouteValue => {
-  if (route._tag === 'Members') {
+  if (AppRoute.guards.Members(route)) {
     return AppRoute.Members({ search: { workspace: workspaceId } });
   }
 
-  if (route._tag === 'Companies') {
+  if (AppRoute.guards.Companies(route)) {
     return toWorkspaceCompaniesRoute(workspaceId, route.search.q);
   }
 
-  if (route._tag === 'People') {
+  if (AppRoute.guards.People(route)) {
     return toWorkspacePeopleRoute(workspaceId, route.search);
   }
 
-  if (route._tag === 'PersonDetail') {
+  if (AppRoute.guards.PersonDetail(route)) {
     return AppRoute.PersonDetail({
       params: route.params,
       search: { workspace: workspaceId },
     });
   }
 
-  if (route._tag === 'PeopleTrash') {
+  if (AppRoute.guards.PeopleTrash(route)) {
     return AppRoute.PeopleTrash({ search: { workspace: workspaceId } });
   }
 

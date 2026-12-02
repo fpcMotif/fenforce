@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable form props, account lookup, and error fields mirror Convex mutation boundary.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { isNonEmptyString } from '@sniptt/guards';

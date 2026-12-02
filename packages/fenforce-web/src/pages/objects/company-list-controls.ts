@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable ownerId and industry filters mirror Convex query and URL parameters.
 import { UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Option, Schema } from 'effect';
+import { Array, Option, pipe, Schema } from 'effect';
 import { ListSearchForm } from '../../components/list-search-form.ts';
 import type { EligibleOwner } from '../../domain/account.ts';
 import {
@@ -62,36 +63,59 @@ const buildIndustryItems = (t: Translator): readonly SelectOptionItem[] => [
 
 const buildOwnerItems = (
   owners: readonly EligibleOwner[],
-  selectedOwnerId: string | null,
-  t: Translator,
+  options: {
+    readonly selectedOwnerId: string | null;
+    readonly t: Translator;
+  },
 ): readonly SelectOptionItem[] => {
-  const items: SelectOptionItem[] = [{ value: '', label: t('All owners') }];
+  const { selectedOwnerId, t } = options;
 
-  if (
+  const hasMissingSelected =
     selectedOwnerId !== null &&
-    !owners.some((owner) => owner.memberId === selectedOwnerId)
-  ) {
-    items.push({ value: selectedOwnerId, label: t('Selected owner') });
-  }
+    !pipe(
+      owners,
+      Array.some((owner) => owner.memberId === selectedOwnerId),
+    );
 
-  for (const owner of owners) {
-    items.push({ value: owner.memberId, label: owner.displayName });
-  }
-
-  return items;
+  return [
+    { value: '', label: t('All owners') },
+    ...(hasMissingSelected
+      ? [{ value: selectedOwnerId, label: t('Selected owner') }]
+      : []),
+    ...pipe(
+      owners,
+      Array.map((owner) => ({
+        value: owner.memberId,
+        label: owner.displayName,
+      })),
+    ),
+  ];
 };
 
 const renderOwnerFilter = (
   h: Html.H<ControlsMessageValue>,
-  model: ControlsModel,
-  canFilterOwner: boolean,
-  ownerId: string | null,
-  owners: readonly EligibleOwner[],
-  ownersLoading: boolean,
-  ownersCanLoadMore: boolean,
-  ownersLoadingMore: boolean,
-  t: Translator,
+  options: {
+    readonly model: ControlsModel;
+    readonly canFilterOwner: boolean;
+    readonly ownerId: string | null;
+    readonly owners: readonly EligibleOwner[];
+    readonly ownersLoading: boolean;
+    readonly ownersCanLoadMore: boolean;
+    readonly ownersLoadingMore: boolean;
+    readonly t: Translator;
+  },
 ) => {
+  const {
+    model,
+    canFilterOwner,
+    ownerId,
+    owners,
+    ownersLoading,
+    ownersCanLoadMore,
+    ownersLoadingMore,
+    t,
+  } = options;
+
   if (!canFilterOwner) {
     return null;
   }
@@ -103,7 +127,7 @@ const renderOwnerFilter = (
       open: model.ownerOpen,
       value: ownerId ?? '',
       disabled: ownersLoading,
-      items: buildOwnerItems(owners, ownerId, t),
+      items: buildOwnerItems(owners, { selectedOwnerId: ownerId, t }),
       onOpenChange: (open) => ControlsMessage.ToggledOwnerMenu({ open }),
       onValueChange: (value) => ControlsMessage.ChangedOwner({ value }),
     }),
@@ -214,17 +238,16 @@ export const CompanyListControls = Html.component({
           onValueChange: (value) => ControlsMessage.ChangedIndustry({ value }),
         }),
       ),
-      renderOwnerFilter(
-        h,
+      renderOwnerFilter(h, {
         model,
-        h.props.canFilterOwner,
-        h.props.query.ownerId,
-        h.props.owners,
-        h.props.ownersLoading,
-        h.props.ownersCanLoadMore,
-        h.props.ownersLoadingMore,
+        canFilterOwner: h.props.canFilterOwner,
+        ownerId: h.props.query.ownerId,
+        owners: h.props.owners,
+        ownersLoading: h.props.ownersLoading,
+        ownersCanLoadMore: h.props.ownersCanLoadMore,
+        ownersLoadingMore: h.props.ownersLoadingMore,
         t,
-      ),
+      }),
       KitButton(h, {
         variant: 'secondary',
         onPress: ControlsMessage.ToggledSort(),

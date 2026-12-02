@@ -1,3 +1,4 @@
+// traits-ignore-file prefer-union-variant-guards: Test assertions inspect _tag on watch update events directly.
 import { describe, expect, itEffect } from '#testing/effect-test';
 import { isNonEmptyString } from '@sniptt/guards';
 import { ConvexError } from 'convex/values';

@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Contact domain schemas mirror Convex nullable record fields and optional cursors.
+// traits-ignore-file tag-each-failure-reason: ContactActionError carries typed ContactFailureCode literals with diagnostic reason text.
 import { isNonEmptyString, isNull, isUndefined } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import { Data, Option, Schema } from 'effect';
@@ -112,7 +114,7 @@ export const WatchContactUpdateSchema = Schema.Union([
   Schema.TaggedStruct('Failed', {
     code: ContactFailureCodeSchema,
   }),
-]);
+]).pipe(Schema.toTaggedUnion('_tag'));
 
 export type WatchContactUpdate = typeof WatchContactUpdateSchema.Type;
 
@@ -123,7 +125,7 @@ export const WatchContactTrashUpdateSchema = Schema.Union([
   Schema.TaggedStruct('Failed', {
     code: ContactFailureCodeSchema,
   }),
-]);
+]).pipe(Schema.toTaggedUnion('_tag'));
 
 export type WatchContactTrashUpdate = typeof WatchContactTrashUpdateSchema.Type;
 

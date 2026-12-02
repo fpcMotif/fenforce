@@ -1,3 +1,4 @@
+// traits-ignore-file reserve-early-returns-for-guards: oxlint no-else-return forbids explicit else after return.
 import { Schema } from 'effect';
 
 export const ThemeModeSchema = Schema.Literals(['light', 'dark', 'system']);

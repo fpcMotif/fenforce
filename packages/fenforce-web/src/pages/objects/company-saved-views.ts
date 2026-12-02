@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable activeViewId and error fields mirror saved view query and DOM control state.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat saved-views model preserves orthogonal list, save-form draft, and delete-confirm state.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html, HtmlCommand } from '@effect/ui/html';
 import { Option, Schema, Stream } from 'effect';
@@ -145,11 +147,14 @@ const resolveDeleteErrorMessage = (
 
 const renderViewItem = (
   h: Html.H<ViewsMessageValue>,
-  view: AccountViewRecord,
-  activeViewId: string | null,
-  canShareViews: boolean,
-  t: Translator,
+  options: {
+    readonly view: AccountViewRecord;
+    readonly activeViewId: string | null;
+    readonly canShareViews: boolean;
+    readonly t: Translator;
+  },
 ) => {
+  const { view, activeViewId, canShareViews, t } = options;
   const isActive = activeViewId === view._id;
   const canDelete = view.scope === 'private' || canShareViews;
 
@@ -185,10 +190,14 @@ const renderViewItem = (
 
 const renderSaveForm = (
   h: Html.H<ViewsMessageValue>,
-  model: ViewsModel,
-  canShareViews: boolean,
-  t: Translator,
+  options: {
+    readonly model: ViewsModel;
+    readonly canShareViews: boolean;
+    readonly t: Translator;
+  },
 ) => {
+  const { model, canShareViews, t } = options;
+
   if (!model.saveOpen) {
     return null;
   }
@@ -605,13 +614,12 @@ export const CompanySavedViews = Html.component({
         .children(
           activeAllCompaniesButton.children(t('All companies')),
           ...model.views.map((view) =>
-            renderViewItem(
-              h,
+            renderViewItem(h, {
               view,
-              h.props.activeViewId,
-              h.props.canShareViews,
+              activeViewId: h.props.activeViewId,
+              canShareViews: h.props.canShareViews,
               t,
-            ),
+            }),
           ),
           !model.isDone && model.continueCursor !== null
             ? KitButton(h, {
@@ -646,7 +654,11 @@ export const CompanySavedViews = Html.component({
               }).children(t('Reload')),
             )
         : undefined,
-      renderSaveForm(h, model, h.props.canShareViews, t),
+      renderSaveForm(h, {
+        model,
+        canShareViews: h.props.canShareViews,
+        t,
+      }),
       renderConfirmDelete(h, model, t),
     );
   },

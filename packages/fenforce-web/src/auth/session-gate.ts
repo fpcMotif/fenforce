@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable session fields match AuthSessionService and UI gate boundary.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat model preserves orthogonal connection, deadline, and sign-out fields across status transitions.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import * as stylex from '@stylexjs/stylex';

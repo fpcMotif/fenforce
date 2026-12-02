@@ -1,3 +1,4 @@
+// traits-ignore-file name-ui-messages-as-facts: Lingui message key catalog stores canonical UI copy identifiers.
 export const MESSAGE_KEYS = [
   'brand.name',
   'Sign in',

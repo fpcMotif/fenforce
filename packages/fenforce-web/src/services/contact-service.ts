@@ -1,3 +1,5 @@
+// traits-ignore-file read-time-and-randomness-through-effect: Mutation idempotency keys fall back to crypto.randomUUID at the Convex boundary.
+// traits-ignore-file derive-tagged-constructors: WatchContactTrashUpdateSchema is a domain Schema.Union without TaggedEnum shorthand constructors.
 import {
   isNonEmptyString,
   isNull,

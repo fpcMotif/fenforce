@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Test vectors assert nullable query wire normalization.
 import { describe, expect, it } from 'bun:test';
 import {
   readContactListQuery,

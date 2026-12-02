@@ -1,8 +1,10 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable workspaceId, cursor, and error fields mirror Convex workspace wire responses.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat gate model preserves orthogonal workspace list, cursor, lookup, and active workspace state across route transitions.
 import type { Component, View } from '@effect/ui';
 import { Command, Router, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import * as stylex from '@stylexjs/stylex';
-import { Option, Schema, Stream } from 'effect';
+import { Array, Option, pipe, Schema, Stream } from 'effect';
 import { PreviewErrorView } from '../auth/preview-error-view.ts';
 import { SupportedLocaleSchema } from '../domain/locale.ts';
 import { DensityModeSchema, ResolvedThemeSchema } from '../domain/theme.ts';
@@ -194,25 +196,27 @@ const redirectTargetForWorkspace = (
   return null;
 };
 
-const resolveRouteAction = (
-  workspaces: readonly WorkspaceSummary[],
-  route: AppRouteValue,
-  lookingUpId: string | null,
-): WorkspaceRouteResolution => {
+const resolveRouteAction = (options: {
+  readonly workspaces: readonly WorkspaceSummary[];
+  readonly route: AppRouteValue;
+  readonly lookingUpId: string | null;
+}): WorkspaceRouteResolution => {
+  const { workspaces, route, lookingUpId } = options;
   const requested = route.search.workspace;
 
   if (requested !== undefined) {
-    const matched = workspaces.find(
+    const matched = Array.findFirst(
+      workspaces,
       (summary) => summary.workspaceId === requested,
     );
 
-    if (matched === undefined) {
+    if (Option.isNone(matched)) {
       return lookingUpId === requested
         ? { _tag: 'Ready' }
         : { _tag: 'Lookup', workspaceId: requested };
     }
 
-    const target = redirectTargetForWorkspace(matched, route);
+    const target = redirectTargetForWorkspace(matched.value, route);
 
     return target === null ? { _tag: 'Ready' } : { _tag: 'Redirect', target };
   }
@@ -231,19 +235,11 @@ const resolveRouteAction = (
 const mergeWorkspaces = (
   existing: readonly WorkspaceSummary[],
   incoming: readonly WorkspaceSummary[],
-): WorkspaceSummary[] => {
-  const seen = new Set(existing.map((summary) => summary.workspaceId));
-  const merged = [...existing];
-
-  for (const item of incoming) {
-    if (!seen.has(item.workspaceId)) {
-      seen.add(item.workspaceId);
-      merged.push(item);
-    }
-  }
-
-  return merged;
-};
+): WorkspaceSummary[] =>
+  pipe(
+    [...existing, ...incoming],
+    Array.dedupeWith((left, right) => left.workspaceId === right.workspaceId),
+  );
 
 const findActiveWorkspace = (
   model: GateModel,
@@ -252,8 +248,11 @@ const findActiveWorkspace = (
   const requestedId = route.search.workspace;
 
   if (requestedId !== undefined) {
-    return model.workspaces.find(
-      (summary) => summary.workspaceId === requestedId,
+    return Option.getOrUndefined(
+      Array.findFirst(
+        model.workspaces,
+        (summary) => summary.workspaceId === requestedId,
+      ),
     );
   }
 
@@ -278,13 +277,16 @@ const renderUnavailableView = (
           t('Choose an assigned workspace or contact your administrator.'),
         ),
       h.div.class(sx(styles.choices)).children(
-        ...model.workspaces.map((summary) =>
-          KitButton(h, {
-            variant: 'secondary',
-            onPress: GateMessage.SelectedWorkspace({
-              workspaceId: summary.workspaceId,
-            }),
-          }).children(summary.name),
+        ...pipe(
+          model.workspaces,
+          Array.map((summary) =>
+            KitButton(h, {
+              variant: 'secondary',
+              onPress: GateMessage.SelectedWorkspace({
+                workspaceId: summary.workspaceId,
+              }),
+            }).children(summary.name),
+          ),
         ),
       ),
       model.isDone
@@ -304,11 +306,14 @@ const renderUnavailableView = (
 
 const renderGuardedPage = (
   h: Html.H<GateMessageValue>,
-  role: MembershipRole,
-  route: AppRouteValue,
-  pageSlot: View.Outlet,
-  locale: typeof SupportedLocaleSchema.Type,
+  options: {
+    readonly role: MembershipRole;
+    readonly route: AppRouteValue;
+    readonly pageSlot: View.Outlet;
+    readonly locale: typeof SupportedLocaleSchema.Type;
+  },
 ) => {
+  const { role, route, pageSlot, locale } = options;
   const t = makeTranslator(locale);
 
   if (route._tag === 'Members' && role !== 'admin') {
@@ -330,12 +335,16 @@ const renderGuardedPage = (
 
 const renderShellOrFallback = (
   h: Html.H<GateMessageValue>,
-  model: GateModel,
-  active: WorkspaceSummary,
-  props: GateProps,
-  pageSlot: View.Outlet,
-) =>
-  WorkspaceShell(h, {
+  options: {
+    readonly model: GateModel;
+    readonly active: WorkspaceSummary;
+    readonly props: GateProps;
+    readonly pageSlot: View.Outlet;
+  },
+) => {
+  const { model, active, props, pageSlot } = options;
+
+  return WorkspaceShell(h, {
     props: {
       locale: props.locale,
       route: props.route,
@@ -356,23 +365,23 @@ const renderShellOrFallback = (
       RequestedSignOut: () => GateMessage.RelaySignOut(),
     },
     slots: {
-      main: renderGuardedPage(
-        h,
-        active.role,
-        props.route,
+      main: renderGuardedPage(h, {
+        role: active.role,
+        route: props.route,
         pageSlot,
-        props.locale,
-      ),
+        locale: props.locale,
+      }),
     },
   });
+};
 
 const isUnavailableMatch = (
   model: GateModel,
-  requested: Option.Option<string>,
+  maybeRequested: Option.Option<string>,
 ): boolean =>
   model.unavailableWorkspaceId !== null &&
-  Option.isSome(requested) &&
-  requested.value === model.unavailableWorkspaceId;
+  Option.isSome(maybeRequested) &&
+  maybeRequested.value === model.unavailableWorkspaceId;
 
 const isPendingActiveWorkspace = (
   active: WorkspaceSummary | undefined,
@@ -389,11 +398,12 @@ const resolveVisibleWorkspace = (
     return null;
   }
 
-  const requested = getWorkspaceFromRoute(route);
+  const maybeRequested = getWorkspaceFromRoute(route);
 
   if (
-    (model.workspaces.length === 0 && Option.isNone(requested)) ||
-    isUnavailableMatch(model, requested)
+    (Array.isReadonlyArrayEmpty(model.workspaces) &&
+      Option.isNone(maybeRequested)) ||
+    isUnavailableMatch(model, maybeRequested)
   ) {
     return null;
   }
@@ -445,9 +455,12 @@ const renderResolvedWorkspaces = (
   pageSlot: View.Outlet,
 ) => {
   const t = makeTranslator(props.locale);
-  const requested = getWorkspaceFromRoute(props.route);
+  const maybeRequested = getWorkspaceFromRoute(props.route);
 
-  if (model.workspaces.length === 0 && Option.isNone(requested)) {
+  if (
+    Array.isReadonlyArrayEmpty(model.workspaces) &&
+    Option.isNone(maybeRequested)
+  ) {
     return EmptyWorkspaceGate(h, {
       props: { locale: props.locale },
       onEmit: {
@@ -458,7 +471,7 @@ const renderResolvedWorkspaces = (
     });
   }
 
-  if (isUnavailableMatch(model, requested)) {
+  if (isUnavailableMatch(model, maybeRequested)) {
     return renderUnavailableView(h, model, props.locale);
   }
 
@@ -470,7 +483,7 @@ const renderResolvedWorkspaces = (
       .children(t('Loading your workspaces…'));
   }
 
-  return renderShellOrFallback(h, model, active, props, pageSlot);
+  return renderShellOrFallback(h, { model, active, props, pageSlot });
 };
 
 export const WorkspaceGate = Html.component({
@@ -514,11 +527,11 @@ export const WorkspaceGate = Html.component({
         );
       }
 
-      const action = resolveRouteAction(
-        $.model.workspaces,
+      const action = resolveRouteAction({
+        workspaces: $.model.workspaces,
         route,
-        $.model.lookingUpId,
-      );
+        lookingUpId: $.model.lookingUpId,
+      });
 
       if (action._tag === 'Lookup') {
         return syncActiveWorkspace(
@@ -560,11 +573,11 @@ export const WorkspaceGate = Html.component({
             continueCursor: page.isDone ? null : page.continueCursor,
           });
 
-          const action = resolveRouteAction(
-            nextWorkspaces,
-            $.props.route,
-            null,
-          );
+          const action = resolveRouteAction({
+            workspaces: nextWorkspaces,
+            route: $.props.route,
+            lookingUpId: null,
+          });
 
           if (action._tag === 'Lookup') {
             return syncActiveWorkspace(

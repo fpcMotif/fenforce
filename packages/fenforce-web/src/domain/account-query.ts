@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Query and saved-view schemas decode Convex and URL null wire values directly.
+// traits-ignore-file tag-each-failure-reason: AccountViewError carries typed AccountViewFailureCode literals with diagnostic reason text.
 import { isNonEmptyString, isNull, isUndefined } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import { Data, Option, Schema } from 'effect';

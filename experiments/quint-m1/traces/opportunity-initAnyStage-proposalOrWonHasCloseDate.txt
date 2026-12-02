@@ -1,0 +1,38 @@
+An example execution:
+
+[Frame 0]
+q::initAndInvariant => true
+└─ initAnyStage => true
+   └─ create(Proposal, true, 0) => true
+
+[State 0]
+{
+  amount: 0,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "initAnyStage",
+  mbt::nondetPicks: { a: Some(0), d: Some(true), s: Some(Proposal) },
+  revision: 1,
+  stage: Proposal
+}
+
+[Frame 1]
+q::stepAndInvariant => false
+└─ step => true
+
+[State 1]
+{
+  amount: 0,
+  discount: 0,
+  hasCloseDate: false,
+  mbt::actionTaken: "setCloseDate",
+  mbt::nondetPicks: { a: None, d: Some(false), s: None },
+  revision: 2,
+  stage: Proposal
+}
+
+[violation] Found an issue (5ms at 200 traces/second).
+  ❌ proposalOrWonHasCloseDate
+Use --verbosity=3 to show executions.
+Use --seed=0x2a --backend=typescript to reproduce.
+error: Invariant violated

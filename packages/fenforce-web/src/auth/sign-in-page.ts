@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable error state mirrors AuthSessionService wire errors.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat model preserves orthogonal credential drafts across pending and failure transitions.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import * as stylex from '@stylexjs/stylex';

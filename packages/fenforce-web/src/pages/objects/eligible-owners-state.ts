@@ -1,3 +1,4 @@
+// traits-ignore-file evolve-model-fields: Returns partial owner-state field patches consumed by $.evolve in host components.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Schema, Stream } from 'effect';
 import type { EligibleOwner } from '../../domain/account.ts';

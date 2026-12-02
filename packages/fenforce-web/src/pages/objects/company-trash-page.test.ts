@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Test fixtures mirror nullable Convex trashed account fields and cursors.
 import { describe, expect, itEffect } from '#testing/effect-test';
 import { Html } from '@effect/ui/html';
 import { HtmlLocator, HtmlPlay } from '@effect/ui/html/testing';

@@ -1,3 +1,4 @@
+// traits-ignore-file prefer-union-variant-guards: Test assertions inspect _tag on AuthState snapshots directly.
 import { describe, expect, itEffect } from '#testing/effect-test';
 import type { Value } from 'convex/values';
 import { Effect, Exit, Fiber, Layer, Option, Redacted } from 'effect';

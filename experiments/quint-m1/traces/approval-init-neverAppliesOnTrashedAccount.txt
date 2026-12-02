@@ -1,0 +1,547 @@
+An example execution:
+
+[Frame 0]
+q::initAndInvariant => true
+└─ init => true
+
+[State 0]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 0,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "init",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: None,
+  owner: "sellerA",
+  requestedDiscount: 0,
+  requester: "",
+  revision: 1,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 0,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 1]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 1]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 0,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "editTarget",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: None,
+  owner: "sellerA",
+  requestedDiscount: 0,
+  requester: "",
+  revision: 2,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 0,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 2]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 2]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 1,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "tick",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: None,
+  owner: "sellerA",
+  requestedDiscount: 0,
+  requester: "",
+  revision: 2,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 0,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 3]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 3]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 2,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "tick",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: None,
+  owner: "sellerA",
+  requestedDiscount: 0,
+  requester: "",
+  revision: 2,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 0,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 4]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 4]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 2,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "reassign",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: Some("sellerB"),
+      newRole: None,
+      requested: None
+    },
+  outcome: None,
+  owner: "sellerB",
+  requestedDiscount: 0,
+  requester: "",
+  revision: 2,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 0,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 5]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 5]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 2,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "editTarget",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: None,
+  owner: "sellerB",
+  requestedDiscount: 0,
+  requester: "",
+  revision: 3,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 0,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 6]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 6]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 2,
+  discount: 0,
+  feishuApprover: "",
+  feishuDecidedDay: -1,
+  feishuDecision: None,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "submit",
+  mbt::nondetPicks:
+    {
+      actor: Some("sellerB"),
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: Some(2000)
+    },
+  outcome: Pending,
+  owner: "sellerB",
+  requestedDiscount: 2000,
+  requester: "sellerB",
+  revision: 3,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 3,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 7]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 7]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 2,
+  discount: 0,
+  feishuApprover: "managerA",
+  feishuDecidedDay: 2,
+  feishuDecision: Approved,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "feishuDecides",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: Some("managerA"),
+      closedStage: None,
+      decision: Some(Approved),
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: Pending,
+  owner: "sellerB",
+  requestedDiscount: 2000,
+  requester: "sellerB",
+  revision: 3,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 3,
+  stage: Proposal,
+  trashed: false
+}
+
+[Frame 8]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 8]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 2,
+  discount: 0,
+  feishuApprover: "managerA",
+  feishuDecidedDay: 2,
+  feishuDecision: Approved,
+  localCancelled: false,
+  localExpired: false,
+  mbt::actionTaken: "trashAccount",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: Pending,
+  owner: "sellerB",
+  requestedDiscount: 2000,
+  requester: "sellerB",
+  revision: 3,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 3,
+  stage: Proposal,
+  trashed: true
+}
+
+[Frame 9]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 9]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 3,
+  discount: 0,
+  feishuApprover: "managerA",
+  feishuDecidedDay: 2,
+  feishuDecision: Approved,
+  localCancelled: false,
+  localExpired: true,
+  mbt::actionTaken: "tick",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: Expired,
+  owner: "sellerB",
+  requestedDiscount: 2000,
+  requester: "sellerB",
+  revision: 3,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 3,
+  stage: Proposal,
+  trashed: true
+}
+
+[Frame 10]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 10]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: NotApplied,
+  applications: 0,
+  appliedAfterDecisionDeadline: false,
+  appliedAfterLocalExpiry: false,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: false,
+  day: 3,
+  discount: 0,
+  feishuApprover: "managerA",
+  feishuDecidedDay: 2,
+  feishuDecision: Approved,
+  localCancelled: false,
+  localExpired: true,
+  mbt::actionTaken: "deliverDecision",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: Approved,
+  owner: "sellerB",
+  requestedDiscount: 2000,
+  requester: "sellerB",
+  revision: 3,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 3,
+  stage: Proposal,
+  trashed: true
+}
+
+[Frame 11]
+q::stepAndInvariant => false
+└─ step => true
+
+[State 11]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  application: Applied,
+  applications: 1,
+  appliedAfterDecisionDeadline: true,
+  appliedAfterLocalExpiry: true,
+  appliedAfterRevocation: false,
+  appliedWhileTrashed: true,
+  day: 3,
+  discount: 2000,
+  feishuApprover: "managerA",
+  feishuDecidedDay: 2,
+  feishuDecision: Approved,
+  localCancelled: false,
+  localExpired: true,
+  mbt::actionTaken: "applySpecGuard",
+  mbt::nondetPicks:
+    {
+      actor: None,
+      approver: None,
+      closedStage: None,
+      decision: None,
+      isActive: None,
+      newOwner: None,
+      newRole: None,
+      requested: None
+    },
+  outcome: Approved,
+  owner: "sellerB",
+  requestedDiscount: 2000,
+  requester: "sellerB",
+  revision: 4,
+  revokedAfterDecision: false,
+  role:
+    Map("managerA" -> "manager", "sellerA" -> "seller", "sellerB" -> "seller"),
+  snapshotRevision: 3,
+  stage: Proposal,
+  trashed: true
+}
+
+[violation] Found an issue (2876ms at 1184 traces/second).
+  ❌ neverAppliesOnTrashedAccount
+Use --verbosity=3 to show executions.
+Use --seed=0x9535c --backend=typescript to reproduce.
+error: Invariant violated

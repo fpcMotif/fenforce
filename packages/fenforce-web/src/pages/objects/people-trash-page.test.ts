@@ -1,3 +1,4 @@
+// traits-ignore-file prefer-effect-array-helpers: Test virtual DOM helpers and assertions intentionally use plain JS arrays.
 import { describe, expect, itEffect } from '#testing/effect-test';
 import { Router, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';

@@ -1,0 +1,185 @@
+An example execution:
+
+[Frame 0]
+q::initAndInvariant => true
+└─ init => true
+
+[State 0]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "init",
+  mbt::nondetPicks:
+    { actor: None, contact: None, newOwner: None, seller: None, target: None },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "sellerA", "accountB" -> "sellerB"),
+  ownerInactiveWhileTrashed: false,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: false,
+  trashed: Map("accountA" -> false, "accountB" -> false)
+}
+
+[Frame 1]
+q::stepAndInvariant => true
+└─ step => true
+   └─ stepWith(true) => true
+
+[State 1]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "trash",
+  mbt::nondetPicks:
+    {
+      actor: Some("managerA"),
+      contact: Some("contactB"),
+      newOwner: Some("sellerB"),
+      seller: Some("sellerB"),
+      target: Some("accountB")
+    },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "sellerA", "accountB" -> "sellerB"),
+  ownerInactiveWhileTrashed: false,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: false,
+  trashed: Map("accountA" -> false, "accountB" -> true)
+}
+
+[Frame 2]
+q::stepAndInvariant => true
+└─ step => true
+   └─ stepWith(true) => true
+
+[State 2]
+{
+  active: Map("managerA" -> true, "sellerA" -> true, "sellerB" -> true),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "reassign",
+  mbt::nondetPicks:
+    {
+      actor: Some("sellerB"),
+      contact: Some("contactB"),
+      newOwner: Some("managerA"),
+      seller: Some("sellerB"),
+      target: Some("accountA")
+    },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "managerA", "accountB" -> "sellerB"),
+  ownerInactiveWhileTrashed: false,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: false,
+  trashed: Map("accountA" -> false, "accountB" -> true)
+}
+
+[Frame 3]
+q::stepAndInvariant => true
+└─ step => true
+   └─ stepWith(true) => true
+      └─ reassign("accountB", "sellerB", true) => false
+
+[State 3]
+{
+  active: Map("managerA" -> true, "sellerA" -> false, "sellerB" -> true),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "offboard",
+  mbt::nondetPicks:
+    {
+      actor: Some("sellerA"),
+      contact: Some("contactA"),
+      newOwner: Some("sellerB"),
+      seller: Some("sellerA"),
+      target: Some("accountB")
+    },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "managerA", "accountB" -> "sellerB"),
+  ownerInactiveWhileTrashed: false,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: false,
+  trashed: Map("accountA" -> false, "accountB" -> true)
+}
+
+[Frame 4]
+q::stepAndInvariant => true
+└─ step => true
+   └─ stepWith(true) => true
+      └─ setPrimaryContact("sellerB", "contactA") => false
+         └─ canUpdate("sellerB", "managerA") => false
+
+[State 4]
+{
+  active: Map("managerA" -> true, "sellerA" -> false, "sellerB" -> false),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "offboard",
+  mbt::nondetPicks:
+    {
+      actor: Some("sellerB"),
+      contact: Some("contactA"),
+      newOwner: Some("sellerA"),
+      seller: Some("sellerB"),
+      target: Some("accountA")
+    },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "managerA", "accountB" -> "sellerB"),
+  ownerInactiveWhileTrashed: true,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: false,
+  trashed: Map("accountA" -> false, "accountB" -> true)
+}
+
+[Frame 5]
+q::stepAndInvariant => true
+└─ step => true
+   └─ stepWith(true) => true
+
+[State 5]
+{
+  active: Map("managerA" -> true, "sellerA" -> false, "sellerB" -> false),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "reassign",
+  mbt::nondetPicks:
+    {
+      actor: Some("sellerA"),
+      contact: Some("contactB"),
+      newOwner: Some("managerA"),
+      seller: Some("sellerA"),
+      target: Some("accountB")
+    },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "managerA", "accountB" -> "managerA"),
+  ownerInactiveWhileTrashed: true,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: false,
+  trashed: Map("accountA" -> false, "accountB" -> true)
+}
+
+[Frame 6]
+q::stepAndInvariant => false
+└─ step => true
+   └─ stepWith(true) => true
+
+[State 6]
+{
+  active: Map("managerA" -> true, "sellerA" -> false, "sellerB" -> false),
+  contactAccount: Map("contactA" -> "accountA", "contactB" -> "accountB"),
+  mbt::actionTaken: "restore",
+  mbt::nondetPicks:
+    {
+      actor: Some("managerA"),
+      contact: Some("contactB"),
+      newOwner: Some("sellerA"),
+      seller: Some("sellerA"),
+      target: Some("accountB")
+    },
+  opportunityAccount: "accountA",
+  owner: Map("accountA" -> "managerA", "accountB" -> "managerA"),
+  ownerInactiveWhileTrashed: true,
+  primaryContact: "contactA",
+  recoveredWithoutReactivation: true,
+  trashed: Map("accountA" -> false, "accountB" -> false)
+}
+
+[violation] Found an issue (33ms at 121 traces/second).
+  ❌ offboardedTrashedAccountNeverRecovered
+Use --verbosity=3 to show executions.
+Use --seed=0xae1 --backend=typescript to reproduce.
+error: Invariant violated

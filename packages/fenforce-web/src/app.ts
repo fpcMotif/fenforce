@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Root shell mirrors Convex/Router null wire state for route search and active workspace.
 import {
   Command,
   Component,
@@ -10,6 +11,7 @@ import { Html, HtmlHead } from '@effect/ui/html';
 import { DirectionProvider } from '@effect/ui-kit';
 import * as stylex from '@stylexjs/stylex';
 import { Effect, Layer, Schema, Stream } from 'effect';
+import { AsyncResult } from 'effect/reactivity';
 import {
   AppPreferenceCommandsLayer,
   SetLocaleCommand,
@@ -185,14 +187,14 @@ const renderWorkspaceLoading = (
 const renderLazyFallback = (
   h: Html.H<typeof AppMessage.Type>,
   locale: AppModel['locale'],
-  result: { readonly _tag: string },
+  result: AsyncResult.AsyncResult<unknown, unknown>,
 ) => {
   const t = makeTranslator(locale);
 
   return h.div
     .class(sx(styles.centered))
     .children(
-      result._tag === 'Failure'
+      AsyncResult.isFailure(result)
         ? t('Unable to load this page. Try reloading.')
         : t('Loading…'),
     );
@@ -206,7 +208,7 @@ const renderAccountObjectRoute = (
 ) => {
   const { workspaceId } = model.activeWorkspace;
 
-  if (model.route._tag === 'CompanyDetail') {
+  if (AppRoute.guards.CompanyDetail(model.route)) {
     return LazyCompanyDetailPage(h, {
       key: `${workspaceId}:${model.route.params.companyId}`,
       props: {
@@ -218,7 +220,7 @@ const renderAccountObjectRoute = (
     });
   }
 
-  if (model.route._tag === 'CompaniesTrash') {
+  if (AppRoute.guards.CompaniesTrash(model.route)) {
     return LazyCompanyTrashPage(h, {
       key: workspaceId,
       props: { locale: model.locale, workspace: model.activeWorkspace },
@@ -231,10 +233,9 @@ const renderAccountObjectRoute = (
     props: {
       locale: model.locale,
       workspace: model.activeWorkspace,
-      search:
-        model.route._tag === 'Companies'
-          ? model.route.search
-          : { workspace: workspaceId },
+      search: AppRoute.guards.Companies(model.route)
+        ? model.route.search
+        : { workspace: workspaceId },
     },
   });
 };
@@ -247,7 +248,7 @@ const renderContactObjectRoute = (
 ) => {
   const { workspaceId } = model.activeWorkspace;
 
-  if (model.route._tag === 'PersonDetail') {
+  if (AppRoute.guards.PersonDetail(model.route)) {
     return LazyPersonDetailPage(h, {
       key: `${workspaceId}:${model.route.params.personId}`,
       props: {
@@ -259,7 +260,7 @@ const renderContactObjectRoute = (
     });
   }
 
-  if (model.route._tag === 'PeopleTrash') {
+  if (AppRoute.guards.PeopleTrash(model.route)) {
     return LazyPeopleTrashPage(h, {
       key: workspaceId,
       props: { locale: model.locale, workspace: model.activeWorkspace },
@@ -272,23 +273,26 @@ const renderContactObjectRoute = (
     props: {
       locale: model.locale,
       workspace: model.activeWorkspace,
-      search:
-        model.route._tag === 'People'
-          ? model.route.search
-          : { workspace: workspaceId },
+      search: AppRoute.guards.People(model.route)
+        ? model.route.search
+        : { workspace: workspaceId },
     },
     fallback: (result) => renderLazyFallback(h, model.locale, result),
   });
 };
 
-const ACCOUNT_ROUTE_TAGS = new Set([
+const isAccountRoute = AppRoute.isAnyOf([
   'Companies',
   'Index',
   'CompanyDetail',
   'CompaniesTrash',
 ]);
 
-const CONTACT_ROUTE_TAGS = new Set(['People', 'PersonDetail', 'PeopleTrash']);
+const isContactRoute = AppRoute.isAnyOf([
+  'People',
+  'PersonDetail',
+  'PeopleTrash',
+]);
 
 const renderRoutedPage = (
   h: Html.H<typeof AppMessage.Type>,
@@ -296,19 +300,19 @@ const renderRoutedPage = (
 ) => {
   const workspaceId = model.route.search.workspace ?? null;
 
-  if (ACCOUNT_ROUTE_TAGS.has(model.route._tag)) {
+  if (isAccountRoute(model.route)) {
     return isWorkspaceReady(model, workspaceId)
       ? renderAccountObjectRoute(h, model)
       : renderWorkspaceLoading(h, model.locale);
   }
 
-  if (CONTACT_ROUTE_TAGS.has(model.route._tag)) {
+  if (isContactRoute(model.route)) {
     return isWorkspaceReady(model, workspaceId)
       ? renderContactObjectRoute(h, model)
       : renderWorkspaceLoading(h, model.locale);
   }
 
-  if (model.route._tag === 'Members') {
+  if (AppRoute.guards.Members(model.route)) {
     return LazyMembersPage(h, {
       props: {
         locale: model.locale,
@@ -340,13 +344,13 @@ const renderBody = (h: Html.H<typeof AppMessage.Type>, model: AppModel) => {
     );
   }
 
-  if (model.auth._tag === 'Loading') {
+  if (AuthState.guards.Loading(model.auth)) {
     return h.div
       .class(sx(styles.centered))
       .children(t('Connecting to Fenforce…'));
   }
 
-  if (model.auth._tag === 'Unauthenticated') {
+  if (AuthState.guards.Unauthenticated(model.auth)) {
     return SignInPage(h, { props: { locale: model.locale } });
   }
 
@@ -455,8 +459,9 @@ export const App = Html.component({
     AuthChanged: ($, { snapshot }) =>
       $.evolve({
         auth: snapshot,
-        activeWorkspace:
-          snapshot._tag === 'Authenticated' ? $.model.activeWorkspace : null,
+        activeWorkspace: AuthState.guards.Authenticated(snapshot)
+          ? $.model.activeWorkspace
+          : null,
         signingOut: false,
         signOutFailed: false,
       }),

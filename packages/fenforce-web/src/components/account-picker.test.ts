@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Test fixtures mirror nullable Convex picker values and cursors.
 import { describe, itEffect } from '#testing/effect-test';
 import { UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';

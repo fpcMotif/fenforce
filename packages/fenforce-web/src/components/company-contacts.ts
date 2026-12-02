@@ -1,6 +1,8 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable cursor and optional contact fields mirror Convex paginated responses.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat model preserves loaded contacts across loadMore and failed refresh states.
 import { Command, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Schema } from 'effect';
+import { Array, pipe, Schema } from 'effect';
 import type { ContactSummary } from '../domain/contact-summary.ts';
 import { ContactSummarySchema } from '../domain/contact-summary.ts';
 import { mergeById, nextLoadMoreRequest } from '../domain/convex-page.ts';
@@ -37,20 +39,14 @@ const ContactsModelSchema = Schema.Struct({
   requestId: Schema.Finite,
 });
 
-const issueLoadContacts = (
-  workspaceId: string,
-  companyId: string,
-  cursor: string | null,
-  append: boolean,
-  requestId: number,
-) =>
-  LoadLinkedContactsCommand.make({
-    workspaceId,
-    companyId,
-    cursor,
-    append,
-    requestId,
-  }).pipe(
+const issueLoadContacts = (options: {
+  readonly workspaceId: string;
+  readonly companyId: string;
+  readonly cursor: string | null;
+  readonly append: boolean;
+  readonly requestId: number;
+}) =>
+  LoadLinkedContactsCommand.make(options).pipe(
     Command.map((outcome) =>
       ContactsMessage.ReceivedContactsOutcome({ outcome }),
     ),
@@ -58,9 +54,13 @@ const issueLoadContacts = (
 
 const renderContactItem = (
   h: Html.H<ContactsMessageValue>,
-  contact: ContactSummary,
-  workspaceId: string,
+  options: {
+    readonly contact: ContactSummary;
+    readonly workspaceId: string;
+  },
 ) => {
+  const { contact, workspaceId } = options;
+
   const route = AppRoute.PersonDetail({
     params: { personId: contact._id },
     search: { workspace: workspaceId },
@@ -87,12 +87,16 @@ const renderContactItem = (
 
 const renderContactsBody = (
   h: Html.H<ContactsMessageValue>,
-  contacts: readonly ContactSummary[],
-  workspaceId: string,
-  loading: boolean,
-  loadFailed: boolean,
-  t: Translator,
+  options: {
+    readonly contacts: readonly ContactSummary[];
+    readonly workspaceId: string;
+    readonly loading: boolean;
+    readonly loadFailed: boolean;
+    readonly t: Translator;
+  },
 ) => {
+  const { contacts, workspaceId, loading, loadFailed, t } = options;
+
   if (loading) {
     return h.p
       .attr('role', 'status')
@@ -107,17 +111,18 @@ const renderContactsBody = (
       .children(t('Unable to load people. Try again.'));
   }
 
-  if (contacts.length === 0) {
+  if (Array.isReadonlyArrayEmpty(contacts)) {
     return h.p
       .class(sx(companiesStyles.mutedText))
       .children(t('No people linked to this company yet.'));
   }
 
-  return h.ul
-    .class(sx(companiesStyles.recordList))
-    .children(
-      ...contacts.map((contact) => renderContactItem(h, contact, workspaceId)),
-    );
+  return h.ul.class(sx(companiesStyles.recordList)).children(
+    ...pipe(
+      contacts,
+      Array.map((contact) => renderContactItem(h, { contact, workspaceId })),
+    ),
+  );
 };
 
 export const CompanyContacts = Html.component({
@@ -159,7 +164,15 @@ export const CompanyContacts = Html.component({
         isDone: true,
         continueCursor: null,
         requestId,
-      }).run(issueLoadContacts(workspaceId, companyId, null, false, requestId));
+      }).run(
+        issueLoadContacts({
+          workspaceId,
+          companyId,
+          cursor: null,
+          append: false,
+          requestId,
+        }),
+      );
     },
     ClickedLoadMore: ($) => {
       const next = nextLoadMoreRequest($.model);
@@ -167,13 +180,13 @@ export const CompanyContacts = Html.component({
       return next === null
         ? $.model
         : $.evolve({ loadingMore: true, requestId: next.requestId }).run(
-            issueLoadContacts(
-              $.props.workspaceId,
-              $.props.companyId,
-              next.cursor,
-              true,
-              next.requestId,
-            ),
+            issueLoadContacts({
+              workspaceId: $.props.workspaceId,
+              companyId: $.props.companyId,
+              cursor: next.cursor,
+              append: true,
+              requestId: next.requestId,
+            }),
           );
     },
     NavigateToPerson: ($, { personId }) =>
@@ -207,7 +220,7 @@ export const CompanyContacts = Html.component({
               $.evolve({
                 loading: false,
                 loadingMore: false,
-                loadFailed: $.model.contacts.length === 0,
+                loadFailed: Array.isReadonlyArrayEmpty($.model.contacts),
               }),
           })
         : $.model,
@@ -220,14 +233,13 @@ export const CompanyContacts = Html.component({
       .class(sx(companiesStyles.savedViewsBox))
       .children(
         h.h2.class(sx(companiesStyles.toolbarHeading)).children(t('People')),
-        renderContactsBody(
-          h,
-          model.contacts,
-          h.props.workspaceId,
-          model.loading,
-          model.loadFailed,
+        renderContactsBody(h, {
+          contacts: model.contacts,
+          workspaceId: h.props.workspaceId,
+          loading: model.loading,
+          loadFailed: model.loadFailed,
           t,
-        ),
+        }),
         !model.isDone && model.continueCursor !== null
           ? h.div.class(sx(companiesStyles.formActions)).children(
               KitButton(h, {

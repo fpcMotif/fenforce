@@ -1,0 +1,185 @@
+An example execution:
+
+[Frame 0]
+q::initAndInvariant => true
+└─ init => true
+   └─ create(Prospecting, false, 10000) => true
+
+[State 0]
+{
+  amount: 10000,
+  discount: 0,
+  hasCloseDate: false,
+  mbt::actionTaken: "init",
+  mbt::nondetPicks: { a: Some(10000), d: Some(false), s: None },
+  revision: 1,
+  stage: Prospecting
+}
+
+[Frame 1]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 1]
+{
+  amount: 10000,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "setCloseDate",
+  mbt::nondetPicks: { a: None, d: Some(true), s: None },
+  revision: 2,
+  stage: Prospecting
+}
+
+[Frame 2]
+q::stepAndInvariant => true
+└─ step => true
+   ├─ applyDiscount(2000) => false
+   ├─ applyDiscount(0) => false
+   ├─ applyDiscount(1) => false
+   └─ applyDiscount(1500) => false
+
+[State 2]
+{
+  amount: 10000,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "transition",
+  mbt::nondetPicks: { a: None, d: None, s: Some(Qualification) },
+  revision: 3,
+  stage: Qualification
+}
+
+[Frame 3]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 3]
+{
+  amount: 10000,
+  discount: 0,
+  hasCloseDate: false,
+  mbt::actionTaken: "setCloseDate",
+  mbt::nondetPicks: { a: None, d: Some(false), s: None },
+  revision: 4,
+  stage: Qualification
+}
+
+[Frame 4]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 4]
+{
+  amount: 10000,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "setCloseDate",
+  mbt::nondetPicks: { a: None, d: Some(true), s: None },
+  revision: 5,
+  stage: Qualification
+}
+
+[Frame 5]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 5]
+{
+  amount: 1,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "updateAmount",
+  mbt::nondetPicks: { a: Some(1), d: None, s: None },
+  revision: 6,
+  stage: Qualification
+}
+
+[Frame 6]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 6]
+{
+  amount: 1,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "transition",
+  mbt::nondetPicks: { a: None, d: None, s: Some(Proposal) },
+  revision: 7,
+  stage: Proposal
+}
+
+[Frame 7]
+q::stepAndInvariant => true
+├─ step => true
+└─ netAmount(1, 0) => 1
+
+[State 7]
+{
+  amount: 1,
+  discount: 0,
+  hasCloseDate: true,
+  mbt::actionTaken: "transition",
+  mbt::nondetPicks: { a: None, d: None, s: Some(ClosedWon) },
+  revision: 8,
+  stage: ClosedWon
+}
+
+[Frame 8]
+q::stepAndInvariant => true
+├─ step => true
+│  ├─ applyDiscount(1500) => false
+│  ├─ applyDiscount(2000) => false
+│  ├─ applyDiscount(0) => false
+│  └─ applyDiscount(1) => false
+└─ netAmount(1, 0) => 1
+
+[State 8]
+{
+  amount: 1,
+  discount: 0,
+  hasCloseDate: false,
+  mbt::actionTaken: "setCloseDate",
+  mbt::nondetPicks: { a: None, d: Some(false), s: None },
+  revision: 9,
+  stage: ClosedWon
+}
+
+[Frame 9]
+q::stepAndInvariant => true
+├─ step => true
+└─ netAmount(5000, 0) => 5000
+
+[State 9]
+{
+  amount: 5000,
+  discount: 0,
+  hasCloseDate: false,
+  mbt::actionTaken: "updateAmount",
+  mbt::nondetPicks: { a: Some(5000), d: None, s: None },
+  revision: 10,
+  stage: ClosedWon
+}
+
+[Frame 10]
+q::stepAndInvariant => false
+├─ step => true
+└─ netAmount(0, 0) => 0
+
+[State 10]
+{
+  amount: 0,
+  discount: 0,
+  hasCloseDate: false,
+  mbt::actionTaken: "updateAmount",
+  mbt::nondetPicks: { a: Some(0), d: None, s: None },
+  revision: 11,
+  stage: ClosedWon
+}
+
+[violation] Found an issue (11ms at 818 traces/second).
+  ❌ closedWonHasPositiveNet
+Use --verbosity=3 to show executions.
+Use --seed=0x1e3 --backend=typescript to reproduce.
+error: Invariant violated

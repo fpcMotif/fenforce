@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable account, revision, cursor, and error fields mirror Convex query/mutation wire types.
+// traits-ignore-file evolve-model-fields: applyAccountWatchUpdate returns partial field patches passed directly to $.evolve.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { Effect, Schema, Stream } from 'effect';
@@ -84,7 +86,7 @@ const applyAccountWatchUpdate = (
   model: DetailModel,
   update: typeof WatchAccountUpdateSchema.Type,
 ) => {
-  if (update._tag === 'Failed') {
+  if (WatchAccountUpdateSchema.guards.Failed(update)) {
     return {
       loading: false,
       loadFailed: true,
@@ -185,12 +187,16 @@ const renderDetailsSection = (
         ),
     );
 
+type DetailSectionOptions = {
+  readonly record: AccountRecord;
+  readonly model: DetailModel;
+  readonly locale: typeof SupportedLocaleSchema.Type;
+  readonly t: Translator;
+};
+
 const renderEditOrDetails = (
   h: Html.H<DetailMessageValue>,
-  record: AccountRecord,
-  model: DetailModel,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
+  { record, model, locale, t }: DetailSectionOptions,
 ) => {
   if (model.editingRevision !== null && record.permissions.canUpdate) {
     return h.section
@@ -243,10 +249,7 @@ const renderEditOrDetails = (
 
 const renderDetailHeaderActions = (
   h: Html.H<DetailMessageValue>,
-  record: AccountRecord,
-  model: DetailModel,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
+  { record, model, locale, t }: DetailSectionOptions,
 ) => {
   if (model.editingRevision !== null) {
     return null;
@@ -281,12 +284,16 @@ const renderDetailHeaderActions = (
 
 const renderLoadedCompanyDetail = (
   h: Html.H<DetailMessageValue>,
-  record: AccountRecord,
-  model: DetailModel,
-  workspace: typeof WorkspaceSummarySchema.Type,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
+  options: {
+    readonly record: AccountRecord;
+    readonly model: DetailModel;
+    readonly workspace: typeof WorkspaceSummarySchema.Type;
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly t: Translator;
+  },
 ) => {
+  const { record, model, workspace, locale, t } = options;
+
   const companiesRoute = AppRoute.Companies({
     search: { workspace: workspace.workspaceId },
   });
@@ -307,7 +314,7 @@ const renderLoadedCompanyDetail = (
       .class(sx(companiesStyles.header))
       .children(
         h.h1.class(sx(companiesStyles.title)).children(record.name),
-        renderDetailHeaderActions(h, record, model, locale, t),
+        renderDetailHeaderActions(h, { record, model, locale, t }),
       ),
     CompanyHistory(h, {
       props: {
@@ -316,7 +323,7 @@ const renderLoadedCompanyDetail = (
         companyId: record._id,
       },
     }),
-    renderEditOrDetails(h, record, model, locale, t),
+    renderEditOrDetails(h, { record, model, locale, t }),
     CompanyContacts(h, {
       props: {
         locale,
@@ -485,13 +492,12 @@ export const CompanyDetailPage = Html.component({
       );
     }
 
-    return renderLoadedCompanyDetail(
-      h,
-      model.account,
+    return renderLoadedCompanyDetail(h, {
+      record: model.account,
       model,
-      h.props.workspace,
-      h.props.locale,
+      workspace: h.props.workspace,
+      locale: h.props.locale,
       t,
-    );
+    });
   },
 });

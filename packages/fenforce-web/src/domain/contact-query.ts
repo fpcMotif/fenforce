@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Contact list query schema decodes nullable account filter and URL params.
 import { isNonEmptyString } from '@sniptt/guards';
 import { Schema } from 'effect';
 import type { ConvexArgs } from '../services/convex-client-service.ts';

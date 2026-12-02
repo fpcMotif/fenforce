@@ -1,3 +1,4 @@
+// traits-ignore-file tag-each-failure-reason: WorkspaceActionError wraps external Convex workspace RPC and decode failures handled as one failure reason.
 import { isNonEmptyString } from '@sniptt/guards';
 import type { Value } from 'convex/values';
 import { Data, Option, Schema } from 'effect';

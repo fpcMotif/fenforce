@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable filter, cursor, and active view fields mirror router/Convex wire contracts.
 import { Command, Router, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Function as Fn, Schema, Stream } from 'effect';
+import { Array, Function as Fn, pipe, Schema, Stream } from 'effect';
 import { PreviewErrorView } from '../../auth/preview-error-view.ts';
 import {
   formatAccountIndustry,
@@ -119,11 +120,12 @@ const CompaniesModelSchema = Schema.Struct({
 
 type CompaniesModel = typeof CompaniesModelSchema.Type;
 
-const buildQuerySubscriptionKey = (
-  workspaceId: string,
-  role: MembershipRole,
-  search: CompaniesRouteSearch,
-): string => {
+const buildQuerySubscriptionKey = (options: {
+  readonly workspaceId: string;
+  readonly role: MembershipRole;
+  readonly search: CompaniesRouteSearch;
+}): string => {
+  const { workspaceId, role, search } = options;
   const query = readAccountListQuery(search, role === 'manager');
 
   return [
@@ -136,20 +138,20 @@ const buildQuerySubscriptionKey = (
   ].join('|');
 };
 
-const issueListAccounts = (
-  workspaceId: string,
-  query: AccountListQuery,
-  cursor: string | null,
-  append: boolean,
-  requestId: number,
-) =>
+const issueListAccounts = (options: {
+  readonly workspaceId: string;
+  readonly query: AccountListQuery;
+  readonly cursor: string | null;
+  readonly append: boolean;
+  readonly requestId: number;
+}) =>
   ListAccountsCommand.make({
-    workspaceId,
-    query,
-    cursor,
-    append,
+    workspaceId: options.workspaceId,
+    query: options.query,
+    cursor: options.cursor,
+    append: options.append,
     numItems: ACCOUNT_PAGE_SIZE,
-    requestId,
+    requestId: options.requestId,
   }).pipe(
     Command.map((outcome) =>
       CompaniesMessage.ReceivedAccountsOutcome({ outcome }),
@@ -158,10 +160,14 @@ const issueListAccounts = (
 
 const renderAccountRow = (
   h: Html.H<CompaniesMessageValue>,
-  account: AccountRecord,
-  workspaceId: string,
-  t: Translator,
+  options: {
+    readonly account: AccountRecord;
+    readonly workspaceId: string;
+    readonly t: Translator;
+  },
 ) => {
+  const { account, workspaceId, t } = options;
+
   const detailRoute = AppRoute.CompanyDetail({
     params: { companyId: account._id },
     search: { workspace: workspaceId },
@@ -205,16 +211,20 @@ const renderAccountRow = (
 
 const renderAccountsContent = (
   h: Html.H<CompaniesMessageValue>,
-  model: CompaniesModel,
-  workspaceId: string,
-  query: AccountListQuery,
-  t: Translator,
+  options: {
+    readonly model: CompaniesModel;
+    readonly workspaceId: string;
+    readonly query: AccountListQuery;
+    readonly t: Translator;
+  },
 ) => {
-  if (model.accountsLoading && model.accounts.length === 0) {
+  const { model, workspaceId, query, t } = options;
+
+  if (model.accountsLoading && Array.isReadonlyArrayEmpty(model.accounts)) {
     return renderObjectLoadingCard(h, t('Loading companies…'));
   }
 
-  if (model.accounts.length === 0) {
+  if (Array.isReadonlyArrayEmpty(model.accounts)) {
     const filtered = isFilteredAccountListQuery(query);
 
     return renderObjectEmptyCard(
@@ -235,8 +245,9 @@ const renderAccountsContent = (
       t('Created by'),
       t('Creation date'),
     ],
-    rows: model.accounts.map((account) =>
-      renderAccountRow(h, account, workspaceId, t),
+    rows: pipe(
+      model.accounts,
+      Array.map((account) => renderAccountRow(h, { account, workspaceId, t })),
     ),
     loadMore:
       model.accountsIsDone || model.accountsCursor === null
@@ -249,18 +260,25 @@ const renderAccountsContent = (
   });
 };
 
-const replaceCurrentViewSearch = (
-  workspaceId: string,
-  role: MembershipRole,
-  search: CompaniesRouteSearch,
-  viewId: string | null,
-) => {
-  const query = readAccountListQuery(search, role === 'manager');
+const replaceCurrentViewSearch = (options: {
+  readonly workspaceId: string;
+  readonly role: MembershipRole;
+  readonly search: CompaniesRouteSearch;
+  readonly viewId: string | null;
+}) => {
+  const query = readAccountListQuery(
+    options.search,
+    options.role === 'manager',
+  );
 
   return Router.replace(
     AppRoute,
     AppRoute.Companies({
-      search: toAccountListSearchParams(workspaceId, query, viewId),
+      search: toAccountListSearchParams(
+        options.workspaceId,
+        query,
+        options.viewId,
+      ),
     }),
   ).pipe(Command.asNoop);
 };
@@ -311,11 +329,11 @@ export const CompaniesPage = Html.component({
     ),
     Subscription.make(
       'companies-query',
-      buildQuerySubscriptionKey(
-        props.workspace.workspaceId,
-        props.workspace.role,
-        props.search,
-      ),
+      buildQuerySubscriptionKey({
+        workspaceId: props.workspace.workspaceId,
+        role: props.workspace.role,
+        search: props.search,
+      }),
       () =>
         Stream.succeed(
           CompaniesMessage.QueryChanged({
@@ -360,7 +378,15 @@ export const CompaniesPage = Html.component({
         accountsRequestId: requestId,
         unavailableOwnerId,
         pendingUnavailableOwnerId: null,
-      }).run(issueListAccounts(workspaceId, query, null, false, requestId));
+      }).run(
+        issueListAccounts({
+          workspaceId,
+          query,
+          cursor: null,
+          append: false,
+          requestId,
+        }),
+      );
     },
     ReceivedAccountsOutcome: ($, { outcome }) => {
       if (outcome.requestId !== $.model.accountsRequestId) {
@@ -444,13 +470,13 @@ export const CompaniesPage = Html.component({
         accountsLoadingMore: true,
         accountsRequestId: requestId,
       }).run(
-        issueListAccounts(
-          $.props.workspace.workspaceId,
+        issueListAccounts({
+          workspaceId: $.props.workspace.workspaceId,
           query,
-          $.model.accountsCursor,
-          true,
+          cursor: $.model.accountsCursor,
+          append: true,
           requestId,
-        ),
+        }),
       );
     },
     RequestedLoadMoreOwners: ($) => {
@@ -480,13 +506,13 @@ export const CompaniesPage = Html.component({
         accountsError: false,
         accountsRequestId: requestId,
       }).run(
-        issueListAccounts(
-          $.props.workspace.workspaceId,
+        issueListAccounts({
+          workspaceId: $.props.workspace.workspaceId,
           query,
-          null,
-          false,
+          cursor: null,
+          append: false,
           requestId,
-        ),
+        }),
       );
     },
     AppliedSavedView: ($, { viewId, query }) =>
@@ -523,21 +549,21 @@ export const CompaniesPage = Html.component({
       ),
     SavedActiveView: ($, { viewId }) =>
       $.run(
-        replaceCurrentViewSearch(
-          $.props.workspace.workspaceId,
-          $.props.workspace.role,
-          $.props.search,
+        replaceCurrentViewSearch({
+          workspaceId: $.props.workspace.workspaceId,
+          role: $.props.workspace.role,
+          search: $.props.search,
           viewId,
-        ),
+        }),
       ),
     DetachedSavedView: ($) =>
       $.run(
-        replaceCurrentViewSearch(
-          $.props.workspace.workspaceId,
-          $.props.workspace.role,
-          $.props.search,
-          null,
-        ),
+        replaceCurrentViewSearch({
+          workspaceId: $.props.workspace.workspaceId,
+          role: $.props.workspace.role,
+          search: $.props.search,
+          viewId: null,
+        }),
       ),
     ToggledCreateDialog: ($, { open }) =>
       $.evolve({
@@ -665,7 +691,7 @@ export const CompaniesPage = Html.component({
           ? t('Loading…')
           : `${String(model.accounts.length)} ${t('loaded')}`,
       ),
-      renderAccountsContent(h, model, workspaceId, query, t),
+      renderAccountsContent(h, { model, workspaceId, query, t }),
     );
   },
 });

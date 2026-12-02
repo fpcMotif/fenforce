@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable activity error and dueDate fields mirror Convex schema wire payloads.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { Effect, Schema, Stream } from 'effect';
@@ -24,11 +25,14 @@ import {
   applyFeedWatchUpdate,
   CLEAR_NOTE_FORM_PATCH,
   CLEAR_TASK_FORM_PATCH,
+  NoteSubmissionPlan,
   planNoteSubmission,
   planTaskSubmission,
   planTaskToggle,
   renderActivitiesPanel,
   settleTogglePatch,
+  TaskSubmissionPlan,
+  TaskTogglePlan,
 } from './object-activities-shared.ts';
 
 const ActivitiesMessage = UiSchema.TaggedEnum({
@@ -139,11 +143,11 @@ export const CompanyActivities = Html.component({
         $.model.taskDueDate,
       );
 
-      if (plan._tag === 'Skip') {
+      if (TaskSubmissionPlan.guards.Skip(plan)) {
         return $.model;
       }
 
-      if (plan._tag === 'Invalid') {
+      if (TaskSubmissionPlan.guards.Invalid(plan)) {
         return $.evolve(plan.patch);
       }
 
@@ -157,7 +161,7 @@ export const CompanyActivities = Html.component({
       );
     },
     ReceivedTaskOutcome: ($, { outcome }) =>
-      outcome._tag === 'Created'
+      CreateActivityOutcome.guards.Created(outcome)
         ? $.evolve(CLEAR_TASK_FORM_PATCH)
         : $.evolve({ taskSaving: false, taskErrorCode: outcome.code }),
     UpdatedNoteBody: ($, { value }) =>
@@ -169,31 +173,35 @@ export const CompanyActivities = Html.component({
         $.model.noteBody,
       );
 
-      if (plan._tag === 'Run') {
-        return $.evolve(plan.patch).run(
-          issueAccountNoteCommand(
-            $.props.workspaceId,
-            $.props.companyId,
-            plan.body,
-          ),
-        );
+      if (NoteSubmissionPlan.guards.Skip(plan)) {
+        return $.model;
       }
 
-      return plan._tag === 'Invalid' ? $.evolve(plan.patch) : $.model;
+      if (NoteSubmissionPlan.guards.Invalid(plan)) {
+        return $.evolve(plan.patch);
+      }
+
+      return $.evolve(plan.patch).run(
+        issueAccountNoteCommand(
+          $.props.workspaceId,
+          $.props.companyId,
+          plan.body,
+        ),
+      );
     },
     ReceivedNoteOutcome: ($, { outcome }) =>
-      outcome._tag === 'Created'
+      CreateActivityOutcome.guards.Created(outcome)
         ? $.evolve(CLEAR_NOTE_FORM_PATCH)
         : $.evolve({ noteSaving: false, noteErrorCode: outcome.code }),
     ToggledTask: ($, { activityId, checked }) => {
-      const plan = planTaskToggle(
-        $.props.canWrite,
-        $.model.togglingIds,
+      const plan = planTaskToggle({
+        canWrite: $.props.canWrite,
+        togglingIds: $.model.togglingIds,
         activityId,
         checked,
-      );
+      });
 
-      return plan._tag === 'Skip'
+      return TaskTogglePlan.guards.Skip(plan)
         ? $.model
         : $.evolve(plan.patch).run(
             ToggleAccountTaskCommand.make({
@@ -209,11 +217,11 @@ export const CompanyActivities = Html.component({
     },
     ReceivedToggleOutcome: ($, { outcome }) =>
       $.evolve(
-        settleTogglePatch(
-          $.model.togglingIds,
-          outcome.activityId,
-          outcome._tag === 'Failed',
-        ),
+        settleTogglePatch({
+          togglingIds: $.model.togglingIds,
+          activityId: outcome.activityId,
+          toggleFailed: ToggleActivityTaskOutcome.guards.Failed(outcome),
+        }),
       ),
   },
   view: (h, model) =>

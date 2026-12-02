@@ -1,6 +1,6 @@
 import { isNull, isUndefined } from '@sniptt/guards';
 import type { Value } from 'convex/values';
-import { Option, Schema } from 'effect';
+import { Array, Option, pipe, Schema } from 'effect';
 
 export const nextLoadMoreRequest = (state: {
   readonly isDone: boolean;
@@ -55,18 +55,8 @@ export const mergeById = <TItem>(
   existing: readonly TItem[],
   incoming: readonly TItem[],
   getId: (item: TItem) => string,
-): TItem[] => {
-  const seen = new Set(existing.map(getId));
-  const merged = [...existing];
-
-  for (const item of incoming) {
-    const id = getId(item);
-
-    if (!seen.has(id)) {
-      seen.add(id);
-      merged.push(item);
-    }
-  }
-
-  return merged;
-};
+): TItem[] =>
+  pipe(
+    [...existing, ...incoming],
+    Array.dedupeWith((left, right) => getId(left) === getId(right)),
+  );

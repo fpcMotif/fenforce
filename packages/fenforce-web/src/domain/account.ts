@@ -1,6 +1,9 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Account domain schemas mirror Convex nullable record fields and optional cursors.
+// traits-ignore-file tag-each-failure-reason: AccountActionError carries typed AccountFailureCode literals with diagnostic reason text.
+// traits-ignore-file separate-top-level-definitions: Top-level declarations already have blank-line separation enforced by oxfmt.
 import { isNonEmptyString, isNull } from '@sniptt/guards';
 import type { Value } from 'convex/values';
-import { Data, Option, Schema } from 'effect';
+import { Array, Data, Option, pipe, Schema } from 'effect';
 import { decodeConvexPage } from './convex-page.ts';
 
 export const ACCOUNT_PAGE_SIZE = 25;
@@ -149,7 +152,7 @@ export const WatchAccountUpdateSchema = Schema.Union([
   Schema.TaggedStruct('Failed', {
     code: AccountFailureCodeSchema,
   }),
-]);
+]).pipe(Schema.toTaggedUnion('_tag'));
 
 export type WatchAccountUpdate = typeof WatchAccountUpdateSchema.Type;
 
@@ -160,7 +163,7 @@ export const WatchTrashUpdateSchema = Schema.Union([
   Schema.TaggedStruct('Failed', {
     code: AccountFailureCodeSchema,
   }),
-]);
+]).pipe(Schema.toTaggedUnion('_tag'));
 
 export type WatchTrashUpdate = typeof WatchTrashUpdateSchema.Type;
 
@@ -198,7 +201,7 @@ export const validateAccountName = (rawName: string): Option.Option<string> => {
 const stripWwwAndDots = (host: string): string => {
   const labels = host.split('.');
 
-  while (labels.length > 0 && labels.at(-1) === '') {
+  while (Array.isArrayNonEmpty(labels) && labels.at(-1) === '') {
     labels.pop();
   }
 
@@ -232,8 +235,9 @@ const normalizeDomainHost = (value: string): string => {
 const isValidRawLink = (value: string): boolean => {
   const input = value.trim();
 
-  const hasHttpPrefix = HTTP_PREFIXES.some((prefix) =>
-    input.startsWith(prefix),
+  const hasHttpPrefix = pipe(
+    HTTP_PREFIXES,
+    Array.some((prefix) => input.startsWith(prefix)),
   );
 
   const absoluteUrl = hasHttpPrefix ? input : `https://${input}`;

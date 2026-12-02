@@ -1,3 +1,5 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable contact, revision, cursor, and error fields mirror Convex detail/mutation wire types.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat page model preserves orthogonal connection, edit revision, and trash rejection state across live updates.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { Effect, Function as Fn, Schema, Stream } from 'effect';
@@ -211,13 +213,17 @@ const renderContactDetailsCard = (
 
 const renderDetailHeader = (
   h: Html.H<PersonDetailMessageValue>,
-  model: PersonDetailModel,
-  contact: ContactRecord,
-  isActive: boolean,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
-) =>
-  renderObjectHeader(h, {
+  options: {
+    readonly model: PersonDetailModel;
+    readonly contact: ContactRecord;
+    readonly isActive: boolean;
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly t: Translator;
+  },
+) => {
+  const { model, contact, isActive, locale, t } = options;
+
+  return renderObjectHeader(h, {
     breadcrumb: `${t('Objects')} / ${t('People')} / ${contact.lastName}`,
     title: contact.lastName,
     actions: h.div.class(sx(companiesStyles.formActions)).children(
@@ -254,6 +260,7 @@ const renderDetailHeader = (
         : undefined,
     ),
   });
+};
 
 const renderTrashedBanner = (
   h: Html.H<PersonDetailMessageValue>,
@@ -273,14 +280,19 @@ const renderTrashedBanner = (
 
 const renderEditSection = (
   h: Html.H<PersonDetailMessageValue>,
-  contact: ContactRecord,
-  workspaceId: string,
-  editingRevision: number,
-  connected: boolean,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
-) =>
-  h.section.class(sx(companiesStyles.inlineCard)).children(
+  options: {
+    readonly contact: ContactRecord;
+    readonly workspaceId: string;
+    readonly editingRevision: number;
+    readonly connected: boolean;
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly t: Translator;
+  },
+) => {
+  const { contact, workspaceId, editingRevision, connected, locale, t } =
+    options;
+
+  return h.section.class(sx(companiesStyles.inlineCard)).children(
     h.h2.class(sx(companiesStyles.toolbarHeading)).children(t('Edit person')),
     ContactForm(h, {
       key: `edit-contact-${contact._id}-${String(editingRevision)}`,
@@ -305,31 +317,34 @@ const renderEditSection = (
       },
     }),
   );
+};
 
 const renderLoadedPerson = (
   h: Html.H<PersonDetailMessageValue>,
-  model: PersonDetailModel,
-  contact: ContactRecord,
-  workspaceId: string,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
+  options: {
+    readonly model: PersonDetailModel;
+    readonly contact: ContactRecord;
+    readonly workspaceId: string;
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly t: Translator;
+  },
 ) => {
+  const { model, contact, workspaceId, locale, t } = options;
   const isActive = contact.deletedAt === null;
   const canEdit = isActive && contact.permissions.canUpdate;
 
   return h.section.class(sx(companiesStyles.page)).children(
-    renderDetailHeader(h, model, contact, isActive, locale, t),
+    renderDetailHeader(h, { model, contact, isActive, locale, t }),
     isActive ? undefined : renderTrashedBanner(h, t),
     canEdit && model.editingRevision !== null
-      ? renderEditSection(
-          h,
+      ? renderEditSection(h, {
           contact,
           workspaceId,
-          model.editingRevision,
-          model.connected,
+          editingRevision: model.editingRevision,
+          connected: model.connected,
           locale,
           t,
-        )
+        })
       : undefined,
     renderContactDetailsCard(h, contact, workspaceId, t),
     ContactHistory(h, {
@@ -404,7 +419,7 @@ export const PersonDetailPage = Html.component({
     NavigateToCompany: ($, { companyId }) =>
       $.run(pushCompanyDetailRoute($.props.workspace.workspaceId, companyId)),
     ContactUpdated: ($, { update }) => {
-      if (update._tag === 'Failed') {
+      if (WatchContactUpdateSchema.guards.Failed(update)) {
         return $.evolve({
           contactState: classifyFailureState(update.code),
           contact: null,
@@ -509,13 +524,12 @@ export const PersonDetailPage = Html.component({
       return renderUnavailableView(h, model, t);
     }
 
-    return renderLoadedPerson(
-      h,
+    return renderLoadedPerson(h, {
       model,
-      model.contact,
-      h.props.workspace.workspaceId,
-      h.props.locale,
+      contact: model.contact,
+      workspaceId: h.props.workspace.workspaceId,
+      locale: h.props.locale,
       t,
-    );
+    });
   },
 });

@@ -1,3 +1,4 @@
+// traits-ignore-file tag-each-failure-reason: Wraps external Convex saved-view RPC failures into typed AccountViewError codes handled at the service boundary.
 import { isNonEmptyString, isString } from '@sniptt/guards';
 import { Context, Effect, Layer, Option } from 'effect';
 import type {

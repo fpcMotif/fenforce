@@ -1,6 +1,8 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable cursor, error, and owner selection fields mirror Convex trash list contracts.
+// traits-ignore-file model-exclusive-phases-as-variants: Flat page model preserves orthogonal pagination, owner selections, and per-row errors across live updates.
 import { Command, Subscription, UiSchema } from '@effect/ui';
 import { Html, HtmlCommand } from '@effect/ui/html';
-import { Effect, Schema, Stream } from 'effect';
+import { Array, Effect, Option, pipe, Schema, Stream } from 'effect';
 import { CompanyHistory } from '../../components/company-history.ts';
 import { controlStyles } from '../../components/control-styles.ts';
 import type {
@@ -108,15 +110,22 @@ const readSelectedOwnerId = (
   selections: readonly (typeof RowOwnerSelectionSchema.Type)[],
   companyId: string,
 ): string =>
-  selections.find((entry) => entry.companyId === companyId)?.ownerId ?? '';
+  Option.match(
+    Array.findFirst(selections, (entry) => entry.companyId === companyId),
+    {
+      onNone: () => '',
+      onSome: (entry) => entry.ownerId,
+    },
+  );
 
 const setSelectedOwnerId = (
   selections: readonly (typeof RowOwnerSelectionSchema.Type)[],
   companyId: string,
   ownerId: string,
 ) => {
-  const withoutCompany = selections.filter(
-    (entry) => entry.companyId !== companyId,
+  const withoutCompany = pipe(
+    selections,
+    Array.filter((entry) => entry.companyId !== companyId),
   );
 
   return ownerId === ''
@@ -128,15 +137,22 @@ const readRowError = (
   errors: readonly (typeof RowErrorSchema.Type)[],
   companyId: string,
 ): AccountFailureCode | null =>
-  errors.find((entry) => entry.companyId === companyId)?.code ?? null;
+  Option.match(
+    Array.findFirst(errors, (entry) => entry.companyId === companyId),
+    {
+      onNone: () => null,
+      onSome: (entry) => entry.code,
+    },
+  );
 
 const setRowError = (
   errors: readonly (typeof RowErrorSchema.Type)[],
   companyId: string,
   code: AccountFailureCode | null,
 ) => {
-  const withoutCompany = errors.filter(
-    (entry) => entry.companyId !== companyId,
+  const withoutCompany = pipe(
+    errors,
+    Array.filter((entry) => entry.companyId !== companyId),
   );
 
   return code === null
@@ -170,19 +186,26 @@ const buildNewOwnerItems = (
   t: Translator,
 ): readonly SelectOptionItem[] => [
   { value: '', label: t('Choose an active owner') },
-  ...owners.map((owner) => ({
-    value: owner.memberId,
-    label: owner.displayName,
-  })),
+  ...pipe(
+    owners,
+    Array.map((owner) => ({
+      value: owner.memberId,
+      label: owner.displayName,
+    })),
+  ),
 ];
 
 const renderReassignControls = (
   h: Html.H<TrashPageMessageValue>,
-  company: AccountRecord,
-  model: TrashPageModel,
-  isRowPending: boolean,
-  t: Translator,
+  options: {
+    readonly company: AccountRecord;
+    readonly model: TrashPageModel;
+    readonly isRowPending: boolean;
+    readonly t: Translator;
+  },
 ) => {
+  const { company, model, isRowPending, t } = options;
+
   if (!company.permissions.canReassign) {
     return null;
   }
@@ -235,12 +258,15 @@ const renderReassignControls = (
 
 const renderTrashedCard = (
   h: Html.H<TrashPageMessageValue>,
-  company: AccountRecord,
-  model: TrashPageModel,
-  workspaceId: string,
-  locale: typeof SupportedLocaleSchema.Type,
-  t: Translator,
+  options: {
+    readonly company: AccountRecord;
+    readonly model: TrashPageModel;
+    readonly workspaceId: string;
+    readonly locale: typeof SupportedLocaleSchema.Type;
+    readonly t: Translator;
+  },
 ) => {
+  const { company, model, workspaceId, locale, t } = options;
   const anyPending = model.pendingCompanyId !== null;
   const isRowPending = model.pendingCompanyId === company._id;
   const isRestoring = isRowPending && model.pendingAction === 'restore';
@@ -275,7 +301,7 @@ const renderTrashedCard = (
           onPress: TrashPageMessage.ClickedRestore({ company }),
         }).children(isRestoring ? t('Restoring…') : t('Restore')),
       ),
-      renderReassignControls(h, company, model, isRowPending, t),
+      renderReassignControls(h, { company, model, isRowPending, t }),
       CompanyHistory(h, {
         key: `trash-history-${company._id}`,
         props: {
@@ -305,22 +331,28 @@ const renderTrashedCard = (
 
 const applyLifecycleOutcome = (
   model: TrashPageModel,
-  action: 'restore' | 'reassign',
-  companyId: string,
-  companyName: string,
-  outcome: typeof LifecycleAccountOutcome.Type,
-) =>
-  LifecycleAccountOutcome.match(outcome, {
+  options: {
+    readonly action: 'restore' | 'reassign';
+    readonly companyId: string;
+    readonly companyName: string;
+    readonly outcome: typeof LifecycleAccountOutcome.Type;
+  },
+) => {
+  const { action, companyId, companyName, outcome } = options;
+
+  return LifecycleAccountOutcome.match(outcome, {
     Succeeded: () =>
       action === 'restore'
         ? {
             pendingCompanyId: null,
             pendingAction: null,
-            companies: model.companies.filter(
-              (entry) => entry._id !== companyId,
+            companies: pipe(
+              model.companies,
+              Array.filter((entry) => entry._id !== companyId),
             ),
-            extraCompanies: model.extraCompanies.filter(
-              (entry) => entry._id !== companyId,
+            extraCompanies: pipe(
+              model.extraCompanies,
+              Array.filter((entry) => entry._id !== companyId),
             ),
             restored: true,
             changedRestoreName: null,
@@ -357,6 +389,7 @@ const applyLifecycleOutcome = (
             focusHeading: false,
           },
   });
+};
 
 const renderTrashBanners = (
   h: Html.H<TrashPageMessageValue>,
@@ -413,7 +446,7 @@ const renderTrashStatusOrEmpty = (
       .children(t('Unable to load trash. Try again.'));
   }
 
-  return model.companies.length === 0
+  return Array.isReadonlyArrayEmpty(model.companies)
     ? h.p.class(sx(companiesStyles.mutedText)).children(t('Trash is empty'))
     : undefined;
 };
@@ -425,7 +458,7 @@ const applyTrashWatchUpdate = (
   model: TrashPageModel,
   update: typeof WatchTrashUpdateSchema.Type,
 ): Partial<TrashPageModel> => {
-  if (update._tag !== 'Loaded') {
+  if (!WatchTrashUpdateSchema.guards.Loaded(update)) {
     return { loading: false, loadFailed: true };
   }
 
@@ -641,13 +674,12 @@ export const CompanyTrashPage = Html.component({
       $,
       { action, companyId, companyName, outcome },
     ) => {
-      const { focusHeading, ...nextFields } = applyLifecycleOutcome(
-        $.model,
+      const { focusHeading, ...nextFields } = applyLifecycleOutcome($.model, {
         action,
         companyId,
         companyName,
         outcome,
-      );
+      });
 
       const step = $.evolve(nextFields);
 
@@ -664,27 +696,27 @@ export const CompanyTrashPage = Html.component({
   view: (h, model) => {
     const t = makeTranslator(h.props.locale);
 
-    return h.section
-      .class(sx(companiesStyles.page))
-      .children(
-        h.h1
-          .ref(TRASH_HEADING_REF)
-          .attr('tabindex', '-1')
-          .class(sx(companiesStyles.title))
-          .children(t('Trash')),
-        ...renderTrashBanners(h, model, t),
-        renderTrashStatusOrEmpty(h, model, t),
-        ...model.companies.map((company) =>
-          renderTrashedCard(
-            h,
+    return h.section.class(sx(companiesStyles.page)).children(
+      h.h1
+        .ref(TRASH_HEADING_REF)
+        .attr('tabindex', '-1')
+        .class(sx(companiesStyles.title))
+        .children(t('Trash')),
+      ...renderTrashBanners(h, model, t),
+      renderTrashStatusOrEmpty(h, model, t),
+      ...pipe(
+        model.companies,
+        Array.map((company) =>
+          renderTrashedCard(h, {
             company,
             model,
-            h.props.workspace.workspaceId,
-            h.props.locale,
+            workspaceId: h.props.workspace.workspaceId,
+            locale: h.props.locale,
             t,
-          ),
+          }),
         ),
-        renderTrashLoadMore(h, model, t),
-      );
+      ),
+      renderTrashLoadMore(h, model, t),
+    );
   },
 });

@@ -1,3 +1,4 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Test harness mirrors nullable errorCode props at the component boundary.
 import { describe, expect, itEffect } from '#testing/effect-test';
 import { Command, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';

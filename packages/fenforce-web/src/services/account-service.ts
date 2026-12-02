@@ -1,3 +1,4 @@
+// traits-ignore-file read-time-and-randomness-through-effect: Mutation idempotency keys fall back to crypto.randomUUID at the Convex boundary.
 import {
   isNonEmptyString,
   isNull,

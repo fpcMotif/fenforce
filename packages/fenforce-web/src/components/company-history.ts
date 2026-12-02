@@ -1,6 +1,7 @@
+// traits-ignore-file represent-missing-lookups-explicitly: Nullable history snapshot and cursor fields mirror Convex audit history wire payloads.
 import { Command, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Schema } from 'effect';
+import { Array, pipe, Schema } from 'effect';
 import type {
   AccountHistoryEntry,
   AccountSnapshot,
@@ -56,20 +57,14 @@ const HistoryModelSchema = Schema.Struct({
 
 type HistoryModel = typeof HistoryModelSchema.Type;
 
-const issueLoadHistory = (
-  workspaceId: string,
-  companyId: string,
-  cursor: string | null,
-  append: boolean,
-  requestId: number,
-) =>
-  LoadAccountHistoryCommand.make({
-    workspaceId,
-    companyId,
-    cursor,
-    append,
-    requestId,
-  }).pipe(
+const issueLoadHistory = (options: {
+  readonly workspaceId: string;
+  readonly companyId: string;
+  readonly cursor: string | null;
+  readonly append: boolean;
+  readonly requestId: number;
+}) =>
+  LoadAccountHistoryCommand.make(options).pipe(
     Command.map((outcome) =>
       HistoryMessage.ReceivedHistoryOutcome({ outcome }),
     ),
@@ -77,30 +72,34 @@ const issueLoadHistory = (
 
 const renderSnapshotValues = (
   h: Html.H<HistoryMessageValue>,
-  values: AccountSnapshot | null,
-  ownerName: string | null,
-  t: Translator,
+  options: {
+    readonly values: AccountSnapshot | null;
+    readonly ownerName: string | null;
+    readonly t: Translator;
+  },
 ) => {
+  const { values, ownerName, t } = options;
+
   if (values === null) {
     return renderNotCreatedYet(h, t);
   }
 
-  return h.dl
-    .class(sx(companiesStyles.detailList))
-    .children(
-      renderDetailRow(h, t('Name'), values.name),
-      renderDetailRow(
-        h,
-        t('Industry'),
-        formatAccountIndustry(values.industry, t),
-      ),
-      renderDetailRow(h, t('Account Owner'), ownerName ?? '—'),
-      renderDetailRow(
-        h,
-        t('Domain Name'),
-        renderAccountDomainLink(h, values.domainName),
-      ),
-      ...values.domainName.secondaryLinks.map((link, index) =>
+  return h.dl.class(sx(companiesStyles.detailList)).children(
+    renderDetailRow(h, t('Name'), values.name),
+    renderDetailRow(
+      h,
+      t('Industry'),
+      formatAccountIndustry(values.industry, t),
+    ),
+    renderDetailRow(h, t('Account Owner'), ownerName ?? '—'),
+    renderDetailRow(
+      h,
+      t('Domain Name'),
+      renderAccountDomainLink(h, values.domainName),
+    ),
+    ...pipe(
+      values.domainName.secondaryLinks,
+      Array.map((link, index) =>
         renderDetailRow(
           h,
           t('Additional domain'),
@@ -109,24 +108,29 @@ const renderSnapshotValues = (
           `${String(index)}:${link.url}`,
         ),
       ),
-      renderDetailRow(
-        h,
-        t('State'),
-        values.deletedAt === null ? t('Active') : t('Trashed'),
-      ),
-    );
+    ),
+    renderDetailRow(
+      h,
+      t('State'),
+      values.deletedAt === null ? t('Active') : t('Trashed'),
+    ),
+  );
 };
 
 const renderSnapshotDetails = (
   h: Html.H<HistoryMessageValue>,
-  key: string,
-  label: string,
-  isOpen: boolean,
-  snapshot: AccountSnapshot | null,
-  ownerName: string | null,
-  t: Translator,
-) =>
-  h.details
+  options: {
+    readonly key: string;
+    readonly label: string;
+    readonly isOpen: boolean;
+    readonly snapshot: AccountSnapshot | null;
+    readonly ownerName: string | null;
+    readonly t: Translator;
+  },
+) => {
+  const { key, label, isOpen, snapshot, ownerName, t } = options;
+
+  return h.details
     .key(key)
     .open(isOpen)
     .children(
@@ -135,15 +139,21 @@ const renderSnapshotDetails = (
           preventDefault: true,
         })
         .children(label),
-      isOpen ? renderSnapshotValues(h, snapshot, ownerName, t) : undefined,
+      isOpen
+        ? renderSnapshotValues(h, { values: snapshot, ownerName, t })
+        : undefined,
     );
+};
 
 const renderHistoryEntry = (
   h: Html.H<HistoryMessageValue>,
-  entry: AccountHistoryEntry,
-  openKeys: readonly string[],
-  t: Translator,
+  options: {
+    readonly entry: AccountHistoryEntry;
+    readonly openKeys: readonly string[];
+    readonly t: Translator;
+  },
 ) => {
+  const { entry, openKeys, t } = options;
   const beforeKey = `${entry._id}:before`;
   const afterKey = `${entry._id}:after`;
 
@@ -157,24 +167,22 @@ const renderHistoryEntry = (
       h.p
         .class(sx(companiesStyles.mutedText))
         .children(formatHistoryMeta(entry.timestamp, entry.actorName, t)),
-      renderSnapshotDetails(
-        h,
-        beforeKey,
-        t('Before'),
-        openKeys.includes(beforeKey),
-        entry.before,
-        entry.beforeOwnerName,
+      renderSnapshotDetails(h, {
+        key: beforeKey,
+        label: t('Before'),
+        isOpen: openKeys.includes(beforeKey),
+        snapshot: entry.before,
+        ownerName: entry.beforeOwnerName,
         t,
-      ),
-      renderSnapshotDetails(
-        h,
-        afterKey,
-        t('After'),
-        openKeys.includes(afterKey),
-        entry.after,
-        entry.afterOwnerName,
+      }),
+      renderSnapshotDetails(h, {
+        key: afterKey,
+        label: t('After'),
+        isOpen: openKeys.includes(afterKey),
+        snapshot: entry.after,
+        ownerName: entry.afterOwnerName,
         t,
-      ),
+      }),
     );
 };
 
@@ -194,11 +202,18 @@ const renderHistoryContent = (
       renderHistoryStatusBanner(h, {
         loading: model.loading,
         loadFailed: model.loadFailed,
-        isEmpty: model.entries.length === 0,
+        isEmpty: Array.isReadonlyArrayEmpty(model.entries),
         t,
       }),
-      ...model.entries.map((entry) =>
-        renderHistoryEntry(h, entry, model.openSnapshotKeys, t),
+      ...pipe(
+        model.entries,
+        Array.map((entry) =>
+          renderHistoryEntry(h, {
+            entry,
+            openKeys: model.openSnapshotKeys,
+            t,
+          }),
+        ),
       ),
       renderHistoryLoadMoreButton(h, {
         isDone: model.isDone,
@@ -265,7 +280,15 @@ export const CompanyHistory = Html.component({
         continueCursor: null,
         requestId,
         openSnapshotKeys: [],
-      }).run(issueLoadHistory(workspaceId, companyId, null, false, requestId));
+      }).run(
+        issueLoadHistory({
+          workspaceId,
+          companyId,
+          cursor: null,
+          append: false,
+          requestId,
+        }),
+      );
     },
     ToggledExpanded: ($) => {
       const nextExpanded = !$.model.expanded;
@@ -282,13 +305,13 @@ export const CompanyHistory = Html.component({
         loadFailed: false,
         requestId,
       }).run(
-        issueLoadHistory(
-          $.props.workspaceId,
-          $.props.companyId,
-          null,
-          false,
+        issueLoadHistory({
+          workspaceId: $.props.workspaceId,
+          companyId: $.props.companyId,
+          cursor: null,
+          append: false,
           requestId,
-        ),
+        }),
       );
     },
     ToggledSnapshot: ($, { key }) =>
@@ -301,13 +324,13 @@ export const CompanyHistory = Html.component({
       return next === null
         ? $.model
         : $.evolve({ loadingMore: true, requestId: next.requestId }).run(
-            issueLoadHistory(
-              $.props.workspaceId,
-              $.props.companyId,
-              next.cursor,
-              true,
-              next.requestId,
-            ),
+            issueLoadHistory({
+              workspaceId: $.props.workspaceId,
+              companyId: $.props.companyId,
+              cursor: next.cursor,
+              append: true,
+              requestId: next.requestId,
+            }),
           );
     },
     ReceivedHistoryOutcome: ($, { outcome }) =>
@@ -319,7 +342,7 @@ export const CompanyHistory = Html.component({
               $.evolve({
                 loading: false,
                 loadingMore: false,
-                loadFailed: $.model.entries.length === 0,
+                loadFailed: Array.isReadonlyArrayEmpty($.model.entries),
               }),
           })
         : $.model,

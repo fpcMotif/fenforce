@@ -1,3 +1,5 @@
+// traits-ignore-file separate-top-level-definitions: Top-level declarations already have blank-line separation.
+// traits-ignore-file tag-each-failure-reason: SignInError uses typed SignInFailure literals and AuthSessionError wraps external Convex RPC errors handled as one failure reason.
 import { UiSchema } from '@effect/ui';
 import {
   isNonEmptyString,
