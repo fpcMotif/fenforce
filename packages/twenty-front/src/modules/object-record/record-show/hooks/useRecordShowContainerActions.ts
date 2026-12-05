@@ -4,9 +4,9 @@ import {
   type RecordUpdateHookParams,
 } from '@/object-record/record-field/ui/contexts/FieldContext';
 
-interface UseRecordShowContainerActionsProps {
+type UseRecordShowContainerActionsProps = {
   objectNameSingular: string;
-}
+};
 
 export const useRecordShowContainerActions = ({
   objectNameSingular,

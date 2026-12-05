@@ -8,10 +8,10 @@ import { RecordTableNoRecordGroupScrollToPreviousRecordEffect } from '@/object-r
 import { RecordTableVirtualizedFieldMetadataUpdateEffect } from '@/object-record/record-table/virtualization/components/RecordTableVirtualizedFieldMetadataUpdateEffect';
 import { RecordTableVirtualizedInitialDataLoadEffect } from '@/object-record/record-table/virtualization/components/RecordTableVirtualizedInitialDataLoadEffect';
 
-export interface RecordTableBodyEffectsWrapperProps {
+export type RecordTableBodyEffectsWrapperProps = {
   hasRecordGroups: boolean;
   tableBodyRef: React.RefObject<HTMLDivElement | null>;
-}
+};
 
 export const RecordTableBodyEffectsWrapper = ({
   hasRecordGroups,

@@ -17,7 +17,7 @@ import { type SelectOption } from 'twenty-ui/primitives/input';
 import { ListItem } from 'twenty-ui/primitives/navigation';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 
-interface SelectInputProps {
+type SelectInputProps = {
   onOptionSelected: (selectedOption: SelectOption) => void;
   options: SelectOption[];
   onCancel?: () => void;
@@ -27,7 +27,7 @@ interface SelectInputProps {
   clearLabel?: string;
   focusId: string;
   onAddSelectOption?: (optionName: string) => void;
-}
+};
 
 export const SelectInput = ({
   onOptionSelected,

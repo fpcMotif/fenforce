@@ -9,13 +9,13 @@ export const TIPTAP_MARK_TYPES = {
 export type TipTapMarkType =
   (typeof TIPTAP_MARK_TYPES)[keyof typeof TIPTAP_MARK_TYPES];
 
-export interface LinkMarkAttributes {
+export type LinkMarkAttributes = {
   href?: string;
   target?: string;
   rel?: string;
-}
+};
 
-export interface TipTapMark {
+export type TipTapMark = {
   type: TipTapMarkType;
   attrs?: LinkMarkAttributes | Record<string, unknown>;
-}
+};

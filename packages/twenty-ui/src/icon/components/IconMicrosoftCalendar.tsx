@@ -1,9 +1,9 @@
 import IconMicrosoftCalendarRaw from '@assets/icons/microsoft-calendar.svg?react';
 import { useTheme } from '@ui/theme';
 
-interface IconMicrosoftCalendarProps {
+type IconMicrosoftCalendarProps = {
   size?: number | string;
-}
+};
 
 export const IconMicrosoftCalendar = (props: IconMicrosoftCalendarProps) => {
   const theme = useTheme();

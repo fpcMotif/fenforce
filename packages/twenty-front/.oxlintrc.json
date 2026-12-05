@@ -90,6 +90,9 @@
     ],
     "typescript/no-empty-function": "off",
     "typescript/no-explicit-any": "off",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "import/no-default-export": "error",
+    "react/prefer-function-component": "error",
     "typescript/no-unused-vars": [
       "warn",
       {
@@ -142,6 +145,19 @@
     ]
   },
   "overrides": [
+    {
+      "files": [
+        "**/*.d.ts",
+        "src/modules/advanced-text-editor/extensions/blocks/HtmlNode.ts",
+        "src/modules/advanced-text-editor/extensions/resizable-image/UploadImageExtension.ts",
+        "src/modules/advanced-text-editor/extensions/variable-tag/VariableTag.ts",
+        "src/modules/workflow/workflow-variables/utils/textTag.ts",
+        "src/pages/convex-preview/PreviewRouter.tsx"
+      ],
+      "rules": {
+        "typescript/consistent-type-definitions": "off"
+      }
+    },
     {
       "files": [
         "src/modules/ui/input/components/NavigationButton.tsx",

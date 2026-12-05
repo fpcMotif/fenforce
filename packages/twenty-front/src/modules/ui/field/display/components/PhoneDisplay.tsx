@@ -3,9 +3,9 @@ import { parsePhoneNumber, type PhoneNumber } from 'libphonenumber-js';
 import { type MouseEvent } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 
-interface PhoneDisplayProps {
+type PhoneDisplayProps = {
   value: PhoneDisplayValueProps;
-}
+};
 type PhoneDisplayValueProps = {
   number: string | null | undefined;
   callingCode: string | null | undefined;

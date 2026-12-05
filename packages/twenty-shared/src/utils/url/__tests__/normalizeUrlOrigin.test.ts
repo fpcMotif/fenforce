@@ -1,10 +1,10 @@
 import { normalizeUrlOrigin } from '@/utils/url/normalizeUrlOrigin';
 
-interface TestContext {
+type TestContext = {
   title: string;
   input: string;
   expected: string;
-}
+};
 
 describe('normalizeUrlOrigin', () => {
   test.each<TestContext>([

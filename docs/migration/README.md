@@ -45,8 +45,8 @@ Their replacement status is also **unverified**.
 | Layer | Intended owner | Required proof |
 | --- | --- | --- |
 | Hosting and navigation | Cloudflare and TanStack Router | Deep links, redirects, history, and both UI surfaces |
-| Styling and interaction primitives | Existing Linaria, Twenty UI and Base UI for M1 | [ADR 0002](../adr/0002-stylex-base-ui.md); build integration, visual review, keyboard behavior, themes, and RTL |
-| Interface language | Retain Lingui through React and TanStack migration | [ADR 0001](../adr/0001-retain-lingui.md); catalogs, activation, fallback, translated errors, and AC-10 |
+| Styling and interaction primitives | Existing Linaria, Twenty UI and Base UI for M1 | Build integration, visual review, keyboard behavior, themes, and RTL |
+| Interface language | Retain Lingui through React and TanStack migration | Catalogs, activation, fallback, translated errors, and AC-10 |
 | Client server-state | TanStack Query with the Convex adapter | Reactive updates, optimistic rollback, pagination, revocation, and reconnect |
 | Data and authorization | Convex | Shared code-defined field contracts, transactions, relations, tenant isolation, and the accepted permission matrix; runtime customization only if M1 evidence requires it |
 | Domain operations | Effect v4 | Typed failures, bounded resources, cancellation, and serializable framework boundaries |
@@ -86,18 +86,6 @@ For M1 execution order and dependencies use [roadmap #1](https://github.com/fpcM
 
 The synthetic approval experiment is a technology probe, not a replacement for Twenty's complete workflow catalog.
 It does not select the production human approval engine. The M1 native Feishu operation still needs business fields and approver policy.
-
-## Working with agents
-
-Follow the [development workflow](../agents/development-workflow.md).
-The investigator expands one feature ID into concrete contracts and captures baseline fixtures.
-The frontend and backend roles receive separate owned paths and the same contract IDs.
-The coordinator owns schema, lockfile, dependency decisions, and integrated state.
-The reviewer independently reproduces candidate results and checks baseline differences.
-Do not assign the same shared checkout to concurrent writers without isolation.
-
-Every handoff includes feature IDs, source revision, actor matrix, dependencies, owned paths, and acceptance evidence.
-Runtime availability, source inventory coverage, and production parity remain separate facts.
 
 ## Check and maintain
 

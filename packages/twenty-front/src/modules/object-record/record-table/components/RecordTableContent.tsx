@@ -34,13 +34,13 @@ const StyledTableContainer = styled.div`
   width: fit-content;
 `;
 
-export interface RecordTableContentProps {
+export type RecordTableContentProps = {
   tableBodyRef: React.RefObject<HTMLDivElement | null>;
   handleDragSelectionStart: () => void;
   handleDragSelectionEnd: () => void;
   hasRecordGroups: boolean;
   recordTableId: string;
-}
+};
 
 export const RecordTableContent = ({
   tableBodyRef,

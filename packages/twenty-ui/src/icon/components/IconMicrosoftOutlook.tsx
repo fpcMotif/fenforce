@@ -1,9 +1,9 @@
 import IconMicrosoftOutlookRaw from '@assets/icons/microsoft-outlook.svg?react';
 import { useTheme } from '@ui/theme';
 
-interface IconMicrosoftOutlookProps {
+type IconMicrosoftOutlookProps = {
   size?: number | string;
-}
+};
 
 export const IconMicrosoftOutlook = (props: IconMicrosoftOutlookProps) => {
   const theme = useTheme();

@@ -1,11 +1,11 @@
 import { sortByProperty } from '~/utils/array/sortByProperty';
 
-interface User {
+type User = {
   id: number;
   name: string;
   age: number;
   score: number;
-}
+};
 
 describe('sortByProperty', () => {
   const users: User[] = [

@@ -1,9 +1,9 @@
 import type { FieldMetadataOptions } from '../FieldMetadataOptions';
 import type { FieldMetadataType } from '../FieldMetadataType';
 
-export interface CompositeProperty<
+export type CompositeProperty<
   Type extends FieldMetadataType = FieldMetadataType,
-> {
+> = {
   name: string;
   description?: string;
   type: Type;
@@ -12,9 +12,9 @@ export interface CompositeProperty<
   isIncludedInUniqueConstraint?: boolean;
   isArray?: boolean;
   options?: FieldMetadataOptions<Type>;
-}
+};
 
-export interface CompositeType {
+export type CompositeType = {
   type: FieldMetadataType;
   properties: CompositeProperty[];
-}
+};

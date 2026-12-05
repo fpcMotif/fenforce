@@ -33,7 +33,7 @@ import { getGenericOperationName, isDefined } from 'twenty-shared/utils';
 
 const logger = loggerLink(() => 'Twenty');
 
-export interface Options {
+export type Options = {
   uri: string;
   cache: ApolloClient.Options['cache'];
   defaultOptions?: ApolloClient.Options['defaultOptions'];
@@ -49,7 +49,7 @@ export interface Options {
   extraLinks?: ApolloLink[];
   isDebugMode?: boolean;
   appVersion?: string;
-}
+};
 
 export class ApolloFactory implements ApolloManager {
   private client: ApolloClient;

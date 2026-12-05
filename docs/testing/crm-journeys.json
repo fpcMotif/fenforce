@@ -1273,8 +1273,7 @@
       "sourcePaths": [
         "packages/twenty-server/src/engine/core-modules/admin-panel/admin-panel-health.service.ts",
         "packages/twenty-server/src/engine/core-modules/health/controllers/health.controller.ts",
-        "experiments/cloudflare-workflows/scripts/verify-remote.ts",
-        "docs/agents/development-workflow.md"
+        "experiments/cloudflare-workflows/scripts/verify-remote.ts"
       ],
       "evidenceStatus": "NOT VERIFIED",
       "detail": "Acceptance contract derived from the maintained criteria map and local source. No acceptance gate was executed by this read-only inventory."

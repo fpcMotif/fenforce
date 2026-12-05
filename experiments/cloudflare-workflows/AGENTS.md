@@ -1,6 +1,5 @@
 # Workflow experiment
 
-Read `../../docs/agents/development-workflow.md` for role ownership and migration contracts.
 This package is an isolated Bun experiment. Follow the root manifest for the larger workspace's package manager.
 
 Run `bun install --frozen-lockfile` after checkout.

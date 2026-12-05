@@ -1,9 +1,9 @@
 import IconMicrosoftRaw from '@assets/icons/microsoft.svg?react';
 import { useTheme } from '@ui/theme';
 
-interface IconMicrosoftProps {
+type IconMicrosoftProps = {
   size?: number | string;
-}
+};
 
 export const IconMicrosoft = (props: IconMicrosoftProps) => {
   const theme = useTheme();
