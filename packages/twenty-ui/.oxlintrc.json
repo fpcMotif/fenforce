@@ -50,6 +50,20 @@
     ],
     "typescript/no-empty-function": "off",
     "typescript/no-explicit-any": "off",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "import/no-default-export": "error",
+    "react/prefer-function-component": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@tabler/icons-react"],
+            "message": "Import icons from `@ui/icon`. Only the icon wrappers import Tabler."
+          }
+        ]
+      }
+    ],
     "typescript/no-unused-vars": [
       "warn",
       {
@@ -100,6 +114,27 @@
     "jsx-a11y/no-autofocus": "warn"
   },
   "overrides": [
+    {
+      "files": [
+        ".storybook/**",
+        "**/*.stories.ts",
+        "**/*.stories.tsx",
+        "vite.config*.ts",
+        "vitest.config.ts"
+      ],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": [
+        "src/icon/components/TablerIcons.ts",
+        "src/icon/providers/internal/AllIcons.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    },
     {
       "files": [
         "src/theme/*.ts",

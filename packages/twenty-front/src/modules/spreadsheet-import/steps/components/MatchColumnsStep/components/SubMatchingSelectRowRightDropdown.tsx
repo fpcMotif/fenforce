@@ -18,7 +18,7 @@ const StyledDropdownContainer = styled.div`
   width: 100%;
 `;
 
-interface SubMatchingSelectRowRightDropdownProps {
+type SubMatchingSelectRowRightDropdownProps = {
   option: SpreadsheetMatchedOptions | Partial<SpreadsheetMatchedOptions>;
   column:
     | SpreadsheetMatchedSelectColumn
@@ -28,7 +28,7 @@ interface SubMatchingSelectRowRightDropdownProps {
   selectedOption?:
     | SpreadsheetMatchedOptions
     | Partial<SpreadsheetMatchedOptions>;
-}
+};
 
 export const SubMatchingSelectRowRightDropdown = ({
   option,

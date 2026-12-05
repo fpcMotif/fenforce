@@ -17,7 +17,7 @@ const getOperationColor = (operationType: OperationType) => {
   return operationTypeColors[operationType] ?? operationTypeColors.default;
 };
 
-const formatTitle = (
+export const formatTitle = (
   operationType: OperationType,
   schemaName: string,
   queryName: string,
@@ -46,5 +46,3 @@ const formatTitle = (
 
   return [parts.join(' '), ...headerCss];
 };
-
-export default formatTitle;

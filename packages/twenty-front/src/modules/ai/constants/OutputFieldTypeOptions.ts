@@ -6,12 +6,12 @@ import {
   IllustrationIconToggle,
 } from 'twenty-ui/icon';
 
-export interface OutputSchemaField {
+export type OutputSchemaField = {
   id: string;
   name: string;
   description?: string;
   type: AgentResponseFieldType | undefined;
-}
+};
 
 export const OUTPUT_FIELD_TYPE_OPTIONS = [
   {

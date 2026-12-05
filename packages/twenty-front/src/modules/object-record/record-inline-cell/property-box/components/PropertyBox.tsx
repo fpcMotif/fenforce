@@ -3,11 +3,11 @@ import { styled } from '@linaria/react';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { PageLayoutType } from '~/generated-metadata/graphql';
 
-interface PropertyBoxProps {
+type PropertyBoxProps = {
   children: React.ReactNode;
   className?: string;
   dataTestId?: string;
-}
+};
 
 const StyledPropertyBoxContainer = styled.div<{
   noHorizontalPadding?: boolean;

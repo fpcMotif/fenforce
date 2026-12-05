@@ -19,14 +19,14 @@ import { useMentionMenu } from '@/mention/hooks/useMentionMenu';
 import { IconX } from 'twenty-ui/icon';
 import { useThemeColorScheme, themeCssVariables } from 'twenty-ui/theme';
 
-interface BlockEditorProps {
+type BlockEditorProps = {
   editor: typeof BLOCK_SCHEMA.BlockNoteEditor;
   onFocus?: () => void;
   onBlur?: () => void;
   onPaste?: (event: ClipboardEvent) => void;
   onChange?: () => void;
   readonly?: boolean;
-}
+};
 
 // oxlint-disable-next-line twenty/no-hardcoded-colors
 const StyledEditor = styled.div`

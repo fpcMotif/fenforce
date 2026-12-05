@@ -40,9 +40,9 @@ import {
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
 import { ViewCalendarLayout } from '~/generated-metadata/graphql';
 
-interface ObjectOptionsDropdownCustomViewProps {
+type ObjectOptionsDropdownCustomViewProps = {
   onBackToDefault?: () => void;
-}
+};
 
 export const ObjectOptionsDropdownCustomView = ({
   onBackToDefault,

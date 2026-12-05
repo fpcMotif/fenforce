@@ -15,9 +15,9 @@ import {
 
 import { ComponentStorybookLayout } from 'twenty-ui/testing';
 
-interface StrictArgs {
+type StrictArgs = {
   [name: string]: unknown;
-}
+};
 
 const Providers = () => (
   <ComponentStorybookLayout>

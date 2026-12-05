@@ -129,5 +129,3 @@ export const SettingsSsoIdentitiesProvidersForm = () => {
     </SettingsPageContainer>
   );
 };
-
-export default SettingsSsoIdentitiesProvidersForm;

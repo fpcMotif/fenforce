@@ -1,16 +1,16 @@
 import { removeUndefinedFields } from '../removeUndefinedFields';
 
-interface PrimitiveTestContext {
+type PrimitiveTestContext = {
   description: string;
   input: null | undefined | string | number | boolean;
   expected: null | undefined | string | number | boolean;
-}
+};
 
-interface ObjectTestContext {
+type ObjectTestContext = {
   description: string;
   input: Record<string, unknown>;
   expected: Record<string, unknown>;
-}
+};
 
 describe('removeUndefinedFields', () => {
   describe.each<PrimitiveTestContext>([

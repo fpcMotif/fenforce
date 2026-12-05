@@ -9,11 +9,11 @@ import { type SelectOption } from 'twenty-ui/primitives/input';
 import { ListItem } from 'twenty-ui/primitives/navigation';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 
-interface SubMatchingSelectInputProps {
+type SubMatchingSelectInputProps = {
   onOptionSelected: (selectedOption: SelectOption) => void;
   options: SelectOption[];
   defaultOption?: SelectOption;
-}
+};
 
 export const SubMatchingSelectInput = ({
   onOptionSelected,

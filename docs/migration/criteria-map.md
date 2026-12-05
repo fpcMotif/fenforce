@@ -158,7 +158,7 @@ These are inspected source facts, not test results.
 | [Upgrade contract](../../packages/twenty-server/docs/UPGRADE_COMMANDS.md), [cross-version CI](../../.github/workflows/ci-cross-version-upgrade.yaml) | Twenty upgrades distinguish instance/workspace and fast/slow changes. They do not verify PostgreSQL-to-Convex migration. |
 | [Health controller](../../packages/twenty-server/src/engine/core-modules/health/controllers/health.controller.ts) | `health.check([])` does not demonstrate downstream readiness. |
 | [Installation performance test](../../packages/twenty-server/test/integration/metadata/suites/application/logic-function-install-performance.integration-spec.ts) | A focused performance check exists. This inspection established no general migrated-product latency baseline. |
-| [Workflow experiment](../../experiments/cloudflare-workflows/package.json), [development workflow](../agents/development-workflow.md) | Experiment checks do not establish production frontend or Convex migration parity. |
+| [Workflow experiment](../../experiments/cloudflare-workflows/package.json) | Experiment checks do not establish production frontend or Convex migration parity. |
 
 ## Scoped verification commands
 

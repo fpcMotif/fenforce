@@ -16,7 +16,7 @@ const StyledRowContainer = styled.div`
   padding-bottom: ${themeCssVariables.spacing[1]};
 `;
 
-interface SubMatchingSelectRowProps {
+type SubMatchingSelectRowProps = {
   option: SpreadsheetMatchedOptions | Partial<SpreadsheetMatchedOptions>;
   column:
     | SpreadsheetMatchedSelectColumn
@@ -26,7 +26,7 @@ interface SubMatchingSelectRowProps {
   selectedOption?:
     | SpreadsheetMatchedOptions
     | Partial<SpreadsheetMatchedOptions>;
-}
+};
 export const SubMatchingSelectRow = ({
   option,
   column,
