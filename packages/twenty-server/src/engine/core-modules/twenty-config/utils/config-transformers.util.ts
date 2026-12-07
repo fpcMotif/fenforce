@@ -1,6 +1,7 @@
+import { isDefined } from 'twenty-shared/utils';
 export const configTransformers = {
   boolean: (value: unknown): boolean | undefined => {
-    if (value === null || value === undefined) {
+    if (!isDefined(value)) {
       return undefined;
     }
 
@@ -28,7 +29,7 @@ export const configTransformers = {
   },
 
   number: (value: unknown): number | undefined => {
-    if (value === null || value === undefined) {
+    if (!isDefined(value)) {
       return undefined;
     }
 
@@ -54,7 +55,7 @@ export const configTransformers = {
   },
 
   string: (value: unknown): string | undefined => {
-    if (value === null || value === undefined) {
+    if (!isDefined(value)) {
       return undefined;
     }
 

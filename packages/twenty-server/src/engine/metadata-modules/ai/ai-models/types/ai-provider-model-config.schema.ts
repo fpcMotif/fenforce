@@ -55,8 +55,7 @@ export const aiProviderModelConfigSchema = z
     isDeprecated: z.boolean().optional(),
   })
   .refine(
-    (model) =>
-      model.kind !== 'transcription' || model.costPerMinute !== undefined,
+    (model) => model.kind !== 'transcription' || isDefined(model.costPerMinute),
     {
       // An omitted price bills nothing while the provider still charges, so a
       // free model has to say so with an explicit 0.
@@ -66,7 +65,7 @@ export const aiProviderModelConfigSchema = z
   )
   .refine(
     (model) =>
-      model.kind !== 'evaluation' || model.supportedQuestionTypes !== undefined,
+      model.kind !== 'evaluation' || isDefined(model.supportedQuestionTypes),
     {
       message: 'supportedQuestionTypes is required for evaluation models',
       path: ['supportedQuestionTypes'],
@@ -74,7 +73,7 @@ export const aiProviderModelConfigSchema = z
   )
   .refine(
     (model) =>
-      model.kind === 'evaluation' || model.supportedQuestionTypes === undefined,
+      model.kind === 'evaluation' || !isDefined(model.supportedQuestionTypes),
     {
       // Declared on a language model it would advertise a capability nothing
       // reads, and the model would never reach the evaluation registry.
@@ -85,8 +84,8 @@ export const aiProviderModelConfigSchema = z
   .refine(
     (model) =>
       model.kind !== 'evaluation' ||
-      (model.inputCostPerMillionTokens !== undefined &&
-        model.outputCostPerMillionTokens !== undefined),
+      (isDefined(model.inputCostPerMillionTokens) &&
+        isDefined(model.outputCostPerMillionTokens)),
     {
       // Same rule as transcription: an omitted price bills nothing while the
       // provider still charges. Jev's free output has to say so with a 0.

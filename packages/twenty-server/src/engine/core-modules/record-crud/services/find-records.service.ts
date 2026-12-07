@@ -87,7 +87,7 @@ export class FindRecordsService {
 
       // Add id to orderBy for consistent pagination
       const orderByWithIdCondition: ObjectRecordOrderBy = [
-        ...(orderBy ?? []).filter((item) => item !== undefined),
+        ...(orderBy ?? []).filter((item) => isDefined(item)),
         { id: OrderByDirection.AscNullsFirst },
       ];
 

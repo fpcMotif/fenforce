@@ -22,7 +22,7 @@ export const filterRequestHeaders = ({
     const allHeaders: Record<string, string | undefined> = {};
 
     for (const [headerName, headerValue] of Object.entries(requestHeaders)) {
-      if (headerValue === undefined) {
+      if (!isDefined(headerValue)) {
         continue;
       }
 
@@ -41,7 +41,7 @@ export const filterRequestHeaders = ({
   for (const headerName of lowercaseForwardedHeaders) {
     const headerValue = requestHeaders[headerName];
 
-    if (headerValue !== undefined) {
+    if (isDefined(headerValue)) {
       filteredHeaders[headerName] = normalizeHeaderValue(headerValue);
     }
   }
@@ -93,7 +93,7 @@ export const normalizeQueryStringParameters = (
   const normalized: Record<string, string | undefined> = {};
 
   for (const [key, value] of Object.entries(query)) {
-    if (value === undefined) {
+    if (!isDefined(value)) {
       continue;
     }
 
@@ -119,7 +119,7 @@ export const normalizePathParameters = (
   const normalized: Record<string, string | undefined> = {};
 
   for (const [key, value] of Object.entries(pathParams)) {
-    if (value === undefined) {
+    if (!isDefined(value)) {
       continue;
     }
 

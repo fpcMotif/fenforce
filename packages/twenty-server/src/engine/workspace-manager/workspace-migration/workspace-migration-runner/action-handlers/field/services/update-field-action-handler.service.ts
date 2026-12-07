@@ -118,17 +118,16 @@ export class UpdateFieldActionHandlerService extends WorkspaceMigrationRunnerAct
         allFlatEntityMaps,
       });
 
-    const update =
-      universalSettings === undefined
-        ? updateWithResolvedForeignKeys
-        : {
-            ...updateWithResolvedForeignKeys,
-            settings: fromUniversalSettingsToFlatFieldMetadataSettings({
-              universalSettings,
-              allFieldIdToBeCreatedInActionByUniversalIdentifierMap: new Map(),
-              flatFieldMetadataMaps: allFlatEntityMaps.flatFieldMetadataMaps,
-            }),
-          };
+    const update = !isDefined(universalSettings)
+      ? updateWithResolvedForeignKeys
+      : {
+          ...updateWithResolvedForeignKeys,
+          settings: fromUniversalSettingsToFlatFieldMetadataSettings({
+            universalSettings,
+            allFieldIdToBeCreatedInActionByUniversalIdentifierMap: new Map(),
+            flatFieldMetadataMaps: allFlatEntityMaps.flatFieldMetadataMaps,
+          }),
+        };
 
     return {
       type: 'update',

@@ -347,14 +347,14 @@ export class CommonFindManyQueryRunnerService extends CommonBaseQueryRunnerServi
         { userFriendlyMessage: STANDARD_ERROR_MESSAGE },
       );
     }
-    if (args.first !== undefined && args.first < 0) {
+    if (isDefined(args.first) && args.first < 0) {
       throw new CommonQueryRunnerException(
         'First argument must be non-negative',
         CommonQueryRunnerExceptionCode.INVALID_ARGS_FIRST,
         { userFriendlyMessage: STANDARD_ERROR_MESSAGE },
       );
     }
-    if (args.last !== undefined && args.last < 0) {
+    if (isDefined(args.last) && args.last < 0) {
       throw new CommonQueryRunnerException(
         'Last argument must be non-negative',
         CommonQueryRunnerExceptionCode.INVALID_ARGS_LAST,

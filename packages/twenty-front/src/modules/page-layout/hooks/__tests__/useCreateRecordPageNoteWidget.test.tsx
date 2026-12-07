@@ -132,7 +132,7 @@ describe('useCreateRecordPageNoteWidget', () => {
       ];
       const otherTab = makeTab('other-tab', []);
       store.set(draftAtom, makeDraft([otherTab, makeTab('tab-1', widgets)]));
-      if (insertAboveWidgetId !== undefined) {
+      if (isDefined(insertAboveWidgetId)) {
         store.set(
           widgetInsertionContextComponentState.atomFamily({ instanceId }),
           { targetWidgetId: insertAboveWidgetId, direction: 'above' },

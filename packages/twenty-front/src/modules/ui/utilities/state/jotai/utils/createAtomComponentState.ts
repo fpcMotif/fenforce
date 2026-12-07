@@ -31,7 +31,7 @@ export const createAtomComponentState = <ValueType>({
   > => {
     const existing = atomCache.get(instanceId);
 
-    if (existing !== undefined) {
+    if (isDefined(existing)) {
       return existing;
     }
 

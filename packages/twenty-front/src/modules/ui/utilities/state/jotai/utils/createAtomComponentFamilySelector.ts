@@ -38,7 +38,7 @@ export const createAtomComponentFamilySelector = <ValueType, FamilyKey>({
     const cacheKey = `${componentFamilyStateKey.instanceId}__${familyKeyStr}`;
     const existing = atomCache.get(cacheKey);
 
-    if (existing !== undefined) {
+    if (isDefined(existing)) {
       return existing;
     }
 

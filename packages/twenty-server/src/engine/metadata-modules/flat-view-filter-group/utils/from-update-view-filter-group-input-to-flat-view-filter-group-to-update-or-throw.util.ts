@@ -54,7 +54,7 @@ export const fromUpdateViewFilterGroupInputToFlatViewFilterGroupToUpdateOrThrow 
       update: updatedEditableFieldProperties,
     });
 
-    if (updatedEditableFieldProperties.parentViewFilterGroupId !== undefined) {
+    if (isDefined(updatedEditableFieldProperties.parentViewFilterGroupId)) {
       const { parentViewFilterGroupUniversalIdentifier } =
         resolveEntityRelationUniversalIdentifiers({
           metadataName: 'viewFilterGroup',

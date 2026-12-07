@@ -31,7 +31,7 @@ const parseStringifiedBooleanToBoolean = (value: string) => {
 };
 
 const castBooleanToStringifiedBoolean = (value: boolean | undefined) => {
-  if (value === undefined) {
+  if (!isDefined(value)) {
     return '';
   }
 

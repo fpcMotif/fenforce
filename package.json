@@ -72,6 +72,7 @@
     "check:migration": "bun tools/migration/check-migration.mjs",
     "check:migration:architecture": "bun tools/migration/check-architecture-debt.mjs --self-test",
     "check:migration:catalog": "bun docs/migration/check-map.mjs --self-test",
+    "check:migration:style": "bun tools/migration/check-style-debt.mjs --self-test",
     "build:migration": "bun run --cwd deployments/cloudflare-front build"
   },
   "workspaces": {

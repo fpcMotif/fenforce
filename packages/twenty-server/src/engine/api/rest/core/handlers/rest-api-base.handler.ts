@@ -193,7 +193,7 @@ export abstract class RestApiBaseHandler {
     const currentCacheVersion =
       await this.workspaceCacheStorageService.getMetadataVersion(workspace.id);
 
-    if (currentCacheVersion === undefined) {
+    if (!isDefined(currentCacheVersion)) {
       if (isDefined(workspace.metadataVersion)) {
         await this.workspaceCacheStorageService.setMetadataVersion(
           workspace.id,

@@ -236,7 +236,7 @@ export const NavigationMenuItemFolderDnd = ({
   );
 
   const showInsertBeforeZone =
-    isDragging && orphanIndex !== undefined && !isEditInPlace;
+    isDragging && isDefined(orphanIndex) && !isEditInPlace;
 
   const wrappedHeader = (
     <div

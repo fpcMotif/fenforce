@@ -77,7 +77,7 @@ export const fromUpdateCommandMenuItemInputToFlatCommandMenuItemToUpdateOrThrow 
       updatedAt: new Date().toISOString(),
     };
 
-    if (updatedEditableProperties.availabilityObjectMetadataId !== undefined) {
+    if (isDefined(updatedEditableProperties.availabilityObjectMetadataId)) {
       const { availabilityObjectMetadataUniversalIdentifier } =
         resolveEntityRelationUniversalIdentifiers({
           metadataName: 'commandMenuItem',
@@ -92,7 +92,7 @@ export const fromUpdateCommandMenuItemInputToFlatCommandMenuItemToUpdateOrThrow 
         availabilityObjectMetadataUniversalIdentifier;
     }
 
-    if (updatedEditableProperties.pageLayoutId !== undefined) {
+    if (isDefined(updatedEditableProperties.pageLayoutId)) {
       const { pageLayoutUniversalIdentifier } =
         resolveEntityRelationUniversalIdentifiers({
           metadataName: 'commandMenuItem',

@@ -68,7 +68,7 @@ export class ConnectionProviderOAuthController {
       }
 
       if (
-        visibility !== undefined &&
+        isDefined(visibility) &&
         visibility !== 'user' &&
         visibility !== 'workspace'
       ) {

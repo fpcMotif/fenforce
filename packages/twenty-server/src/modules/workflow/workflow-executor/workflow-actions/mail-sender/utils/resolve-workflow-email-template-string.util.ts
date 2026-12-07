@@ -1,11 +1,11 @@
-import { evalFromContext } from 'twenty-shared/utils';
+import { evalFromContext, isDefined } from 'twenty-shared/utils';
 
 import { escapeHtml } from 'src/engine/core-modules/emailing-domain/utils/escape-html.util';
 
 const WORKFLOW_VARIABLE_PATTERN = /\{\{[^{}]+\}\}/g;
 
 const stringifyResolvedValue = (value: unknown): string => {
-  if (value === null || value === undefined) {
+  if (!isDefined(value)) {
     return '';
   }
 

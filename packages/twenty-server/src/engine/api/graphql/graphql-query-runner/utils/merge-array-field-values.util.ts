@@ -1,4 +1,5 @@
 import { hasRecordFieldValue } from 'src/engine/api/graphql/graphql-query-runner/utils/has-record-field-value.util';
+import { isDefined } from 'twenty-shared/utils';
 
 type RecordWithValue<T> = { value: T; recordId: string };
 
@@ -8,7 +9,7 @@ export const mergeArrayFieldValues = <T>(
   const allValues: T[] = [];
 
   recordsWithValues.forEach((record) => {
-    if (record.value === null || record.value === undefined) {
+    if (!isDefined(record.value)) {
       return;
     }
 

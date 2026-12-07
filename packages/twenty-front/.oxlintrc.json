@@ -123,6 +123,7 @@
     "twenty/sort-css-properties-alphabetically": "error",
     "twenty/styled-components-prefixed-with-styled": "error",
     "twenty/no-state-useref": "error",
+    "twenty/no-reimplemented-guard": "error",
     "twenty/component-props-naming": "error",
     "twenty/no-navigate-prefer-link": "error",
     "twenty/no-jotai-store-in-selector": "error",

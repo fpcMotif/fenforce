@@ -81,7 +81,7 @@ export const RecordCalendarAddNew = ({
       objectPermissions,
       objectMetadataItem,
     }) ||
-    calendarFieldMetadataItem === undefined ||
+    !isDefined(calendarFieldMetadataItem) ||
     isCalendarFieldReadOnly === true
   ) {
     return null;

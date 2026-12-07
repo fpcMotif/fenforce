@@ -138,10 +138,9 @@ export class WorkflowHandleStaledRunsCronJob {
       LAST_PARTITION_CACHE_KEY,
     );
 
-    const partition =
-      lastPartition !== undefined
-        ? (lastPartition + 1) % NUMBER_OF_PARTITIONS
-        : 0;
+    const partition = isDefined(lastPartition)
+      ? (lastPartition + 1) % NUMBER_OF_PARTITIONS
+      : 0;
 
     await this.cacheStorageService.set(LAST_PARTITION_CACHE_KEY, partition);
 

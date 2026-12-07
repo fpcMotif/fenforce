@@ -6,6 +6,7 @@ import {
   TRUNCATION_SENTINEL,
   truncateStringToUtf8ByteBudget,
 } from 'src/utils/truncate-string-to-utf8-byte-budget.util';
+import { isDefined } from 'twenty-shared/utils';
 
 const DEFAULT_MAX_TOOL_INPUT_BYTES = 32_000;
 const DEFAULT_MAX_TOOL_OUTPUT_BYTES = 64_000;
@@ -37,7 +38,7 @@ const stripNoisyKeysDeep = (value: unknown): unknown => {
 };
 
 const truncateUnknownForLog = (value: unknown, maxBytes: number): unknown => {
-  if (value === undefined || value === null) {
+  if (!isDefined(value)) {
     return value;
   }
 

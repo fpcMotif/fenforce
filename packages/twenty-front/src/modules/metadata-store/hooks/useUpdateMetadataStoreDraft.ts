@@ -78,7 +78,7 @@ export const useUpdateMetadataStoreDraft = () => {
         ...prev,
         draft: data,
         status: 'draft-pending' as const,
-        ...(collectionHash !== undefined
+        ...(isDefined(collectionHash)
           ? { draftCollectionHash: collectionHash }
           : {}),
       }));
@@ -164,7 +164,7 @@ export const useUpdateMetadataStoreDraft = () => {
         ...entry,
         draft: newItems,
         status: 'draft-pending' as const,
-        ...(collectionHash !== undefined
+        ...(isDefined(collectionHash)
           ? { draftCollectionHash: collectionHash }
           : {}),
       });
@@ -208,7 +208,7 @@ export const useUpdateMetadataStoreDraft = () => {
         return merged;
       });
 
-      if (!hasChanged && collectionHash === undefined) {
+      if (!hasChanged && !isDefined(collectionHash)) {
         return;
       }
 
@@ -216,7 +216,7 @@ export const useUpdateMetadataStoreDraft = () => {
         ...entry,
         draft: hasChanged ? newItems : baseItems,
         status: 'draft-pending' as const,
-        ...(collectionHash !== undefined
+        ...(isDefined(collectionHash)
           ? { draftCollectionHash: collectionHash }
           : {}),
       });
@@ -248,10 +248,7 @@ export const useUpdateMetadataStoreDraft = () => {
         (existing) => !idsToDelete.has(existing.id),
       );
 
-      if (
-        newItems.length === baseItems.length &&
-        collectionHash === undefined
-      ) {
+      if (newItems.length === baseItems.length && !isDefined(collectionHash)) {
         return;
       }
 
@@ -259,7 +256,7 @@ export const useUpdateMetadataStoreDraft = () => {
         ...entry,
         draft: newItems,
         status: 'draft-pending' as const,
-        ...(collectionHash !== undefined
+        ...(isDefined(collectionHash)
           ? { draftCollectionHash: collectionHash }
           : {}),
       });

@@ -20,7 +20,7 @@ import {
 } from '~/generated-admin/graphql';
 
 const hasMeaningfulValue = (value: ConfigVariableValue): boolean => {
-  if (value === null || value === undefined) {
+  if (!isDefined(value)) {
     return false;
   }
   if (typeof value === 'string') {

@@ -799,7 +799,7 @@ export class PageLayoutUpdateService {
       updatedAt: now.toISOString(),
     };
 
-    if (updatedEditableProperties.pageLayoutTabId !== undefined) {
+    if (isDefined(updatedEditableProperties.pageLayoutTabId)) {
       const { pageLayoutTabUniversalIdentifier } =
         resolveEntityRelationUniversalIdentifiers({
           metadataName: 'pageLayoutWidget',

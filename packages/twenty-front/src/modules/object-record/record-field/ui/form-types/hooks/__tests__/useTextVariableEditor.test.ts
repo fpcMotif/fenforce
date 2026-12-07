@@ -6,6 +6,7 @@ import type { Editor } from '@tiptap/react';
 
 import { parseEditorContent } from '@/workflow/workflow-variables/utils/parseEditorContent';
 import { useTextVariableEditor } from '@/object-record/record-field/ui/form-types/hooks/useTextVariableEditor';
+import { isDefined } from 'twenty-shared/utils';
 
 const mockPasteEvent = (text: string) =>
   ({
@@ -51,8 +52,7 @@ const setup = (
     }),
   );
 
-  if (result.current === null || result.current === undefined)
-    throw new Error('Editor not created');
+  if (!isDefined(result.current)) throw new Error('Editor not created');
   return { editor: result.current, unmount };
 };
 

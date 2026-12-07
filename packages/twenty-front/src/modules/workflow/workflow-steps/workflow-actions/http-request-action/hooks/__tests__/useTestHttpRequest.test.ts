@@ -7,7 +7,7 @@ import { type HttpRequestFormData } from '@/workflow/workflow-steps/workflow-act
 import { useMutation } from '@apollo/client/react';
 import { act, renderHook } from '@testing-library/react';
 import React from 'react';
-import { resolveInput } from 'twenty-shared/utils';
+import { resolveInput, isDefined } from 'twenty-shared/utils';
 import { useTestHttpRequest } from '@/workflow/workflow-steps/workflow-actions/http-request-action/hooks/useTestHttpRequest';
 
 vi.mock('@apollo/client/react', async () => ({
@@ -28,8 +28,7 @@ vi.mock('twenty-shared/utils', async () => ({
         let current = context;
         for (const part of parts) {
           if (
-            current !== null &&
-            current !== undefined &&
+            isDefined(current) &&
             typeof current === 'object' &&
             part in current
           ) {
@@ -49,8 +48,7 @@ vi.mock('twenty-shared/utils', async () => ({
             let current = context;
             for (const part of parts) {
               if (
-                current !== null &&
-                current !== undefined &&
+                isDefined(current) &&
                 typeof current === 'object' &&
                 part in current
               ) {

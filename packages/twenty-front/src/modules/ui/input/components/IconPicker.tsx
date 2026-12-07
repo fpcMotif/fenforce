@@ -406,7 +406,7 @@ export const IconPicker = ({
     ) ?? undefined;
 
   const isLoadingMore =
-    iconPickerVisibleCount !== undefined &&
+    isDefined(iconPickerVisibleCount) &&
     iconPickerVisibleCount < totalMatchingIconsCount;
 
   const iconAriaLabel = selectedIconKey

@@ -1,7 +1,8 @@
+import { isDefined } from 'twenty-shared/utils';
 export const getEmailChannelDomain = (
   handle: string | null | undefined,
 ): string | undefined => {
-  if (handle === null || handle === undefined) {
+  if (!isDefined(handle)) {
     return undefined;
   }
 

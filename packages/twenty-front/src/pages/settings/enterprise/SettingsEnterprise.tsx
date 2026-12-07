@@ -339,7 +339,7 @@ export const SettingsEnterprise = ({
 
       const portalUrl = data?.enterprisePortalSession;
 
-      if (portalUrl !== null && portalUrl !== undefined) {
+      if (isDefined(portalUrl)) {
         window.open(portalUrl, '_blank', 'noopener');
       } else {
         enqueueToast({

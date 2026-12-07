@@ -69,6 +69,10 @@ import {
   RULE_NAME as noRuntimeImportFromUpgradeCommandName,
 } from './rules/no-runtime-import-from-upgrade-command';
 import {
+  rule as noReimplementedGuard,
+  RULE_NAME as noReimplementedGuardName,
+} from './rules/no-reimplemented-guard';
+import {
   rule as noStateUseref,
   RULE_NAME as noStateUserefName,
 } from './rules/no-state-useref';
@@ -76,6 +80,10 @@ import {
   rule as noStorybookA11yDisable,
   RULE_NAME as noStorybookA11yDisableName,
 } from './rules/no-storybook-a11y-disable';
+import {
+  rule as noThrowInFlatEntityValidator,
+  RULE_NAME as noThrowInFlatEntityValidatorName,
+} from './rules/no-throw-in-flat-entity-validator';
 import {
   rule as preferWorkspaceScopedRepository,
   RULE_NAME as preferWorkspaceScopedRepositoryName,
@@ -122,8 +130,10 @@ export default definePlugin({
     [noMiscasedAcronymInMessageName]: noMiscasedAcronymInMessage,
     [noNavigatePreferLinkName]: noNavigatePreferLink,
     [noRuntimeImportFromUpgradeCommandName]: noRuntimeImportFromUpgradeCommand,
+    [noReimplementedGuardName]: noReimplementedGuard,
     [noStateUserefName]: noStateUseref,
     [noStorybookA11yDisableName]: noStorybookA11yDisable,
+    [noThrowInFlatEntityValidatorName]: noThrowInFlatEntityValidator,
     [preferWorkspaceScopedRepositoryName]: preferWorkspaceScopedRepository,
     [restApiMethodsShouldBeGuardedName]: restApiMethodsShouldBeGuarded,
     [sortCssPropertiesAlphabeticallyName]: sortCssPropertiesAlphabetically,

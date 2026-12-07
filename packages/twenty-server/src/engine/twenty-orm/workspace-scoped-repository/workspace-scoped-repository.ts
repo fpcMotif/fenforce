@@ -332,11 +332,7 @@ export class WorkspaceScopedRepository<T extends WorkspaceScopedEntity> {
   // TypeORM drops `undefined` values from WHERE, which would emit an
   // unscoped query.
   private assertWorkspaceId(workspaceId: string): void {
-    if (
-      workspaceId === undefined ||
-      workspaceId === null ||
-      workspaceId === ''
-    ) {
+    if (!isDefined(workspaceId) || workspaceId === '') {
       throw new Error(
         'WorkspaceScopedRepository: workspaceId must be a non-empty string.',
       );
@@ -347,7 +343,7 @@ export class WorkspaceScopedRepository<T extends WorkspaceScopedEntity> {
     workspaceId: string,
     where: FindOneOptions<T>['where'] | undefined,
   ): FindOptionsWhere<T> | FindOptionsWhere<T>[] {
-    if (where === undefined) {
+    if (!isDefined(where)) {
       return { workspaceId } as FindOptionsWhere<T>;
     }
 

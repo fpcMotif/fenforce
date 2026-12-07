@@ -174,7 +174,7 @@ export const FilesFieldInput = () => {
   const formatInput = useCallback(
     (_input: string, index?: number): FieldFilesValue => {
       if (
-        index !== undefined &&
+        isDefined(index) &&
         index >= 0 &&
         index < files.length &&
         isDefined(files)

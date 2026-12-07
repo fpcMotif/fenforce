@@ -4,11 +4,12 @@ import { type WorkflowRunStepLog } from 'twenty-shared/workflow';
 import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.type';
 import { type WorkflowSendEmailActionInput } from 'src/modules/workflow/workflow-executor/workflow-actions/mail-sender/types/workflow-send-email-action-input.type';
 import { truncateStringToUtf8ByteBudget } from 'src/utils/truncate-string-to-utf8-byte-budget.util';
+import { isDefined } from 'twenty-shared/utils';
 
 const MAX_BODY_PREVIEW_BYTES = 8_000;
 
 const splitRecipients = (raw: string | undefined): string[] => {
-  if (raw === undefined || raw === null) {
+  if (!isDefined(raw)) {
     return [];
   }
 
@@ -33,7 +34,7 @@ const pickRecipients = (
 };
 
 const truncateBody = (body: string | undefined) => {
-  if (body === undefined || body === null || body.length === 0) {
+  if (!isDefined(body) || body.length === 0) {
     return {
       bodyPreview: undefined,
       bodyBytes: undefined,

@@ -59,7 +59,7 @@ export const fromUpdateViewFilterInputToFlatViewFilterToUpdateOrThrow = ({
     update: updatedEditableFieldProperties,
   });
 
-  if (updatedEditableFieldProperties.fieldMetadataId !== undefined) {
+  if (isDefined(updatedEditableFieldProperties.fieldMetadataId)) {
     const { fieldMetadataUniversalIdentifier } =
       resolveEntityRelationUniversalIdentifiers({
         metadataName: 'viewFilter',
@@ -73,7 +73,7 @@ export const fromUpdateViewFilterInputToFlatViewFilterToUpdateOrThrow = ({
       fieldMetadataUniversalIdentifier;
   }
 
-  if (updatedEditableFieldProperties.viewFilterGroupId !== undefined) {
+  if (isDefined(updatedEditableFieldProperties.viewFilterGroupId)) {
     const { viewFilterGroupUniversalIdentifier } =
       resolveEntityRelationUniversalIdentifiers({
         metadataName: 'viewFilter',
@@ -87,9 +87,7 @@ export const fromUpdateViewFilterInputToFlatViewFilterToUpdateOrThrow = ({
       viewFilterGroupUniversalIdentifier;
   }
 
-  if (
-    updatedEditableFieldProperties.relationTargetFieldMetadataId !== undefined
-  ) {
+  if (isDefined(updatedEditableFieldProperties.relationTargetFieldMetadataId)) {
     const { relationTargetFieldMetadataUniversalIdentifier } =
       resolveEntityRelationUniversalIdentifiers({
         metadataName: 'viewFilter',

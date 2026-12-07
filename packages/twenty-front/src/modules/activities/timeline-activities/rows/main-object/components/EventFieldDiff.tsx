@@ -10,6 +10,7 @@ import { type EnrichedObjectMetadataItem } from '@/object-metadata/types/Enriche
 import { Trans } from '@lingui/react/macro';
 import { FieldMetadataType } from 'twenty-shared/types';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { isDefined } from 'twenty-shared/utils';
 
 type EventFieldDiffProps = {
   fieldDiff: { before: unknown; after: unknown };
@@ -69,7 +70,7 @@ export const EventFieldDiff = ({
   const diffRecord = fieldDiff.after as Record<string, unknown> | undefined;
 
   const isValueEmpty = (value: unknown): boolean =>
-    value === null || value === undefined || value === '';
+    !isDefined(value) || value === '';
 
   const isObjectEmpty = (objectValue: Record<string, unknown>): boolean =>
     Object.values(objectValue).every(isValueEmpty);
