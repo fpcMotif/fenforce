@@ -63,7 +63,7 @@ export const CommandMenuButton = ({
       disabled={!hasHotKeys && isDefined(resolvedShortLabel)}
     >
       <div>
-        {resolvedShortLabel !== undefined ? (
+        {isDefined(resolvedShortLabel) ? (
           <NavigationButton
             startIcon={isDefined(command.Icon) ? <command.Icon /> : undefined}
             size="sm"

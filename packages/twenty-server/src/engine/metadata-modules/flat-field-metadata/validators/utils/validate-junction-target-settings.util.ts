@@ -26,7 +26,7 @@ const createError = (
   code,
   message,
   userFriendlyMessage,
-  ...(value !== undefined && { value }),
+  ...(isDefined(value) && { value }),
 });
 
 export const validateJunctionTargetSettings = ({

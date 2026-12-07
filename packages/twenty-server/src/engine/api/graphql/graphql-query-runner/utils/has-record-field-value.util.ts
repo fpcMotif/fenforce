@@ -1,5 +1,6 @@
+import { isDefined } from 'twenty-shared/utils';
 export const hasRecordFieldValue = (value: unknown): boolean => {
-  if (value === null || value === undefined) {
+  if (!isDefined(value)) {
     return false;
   }
 

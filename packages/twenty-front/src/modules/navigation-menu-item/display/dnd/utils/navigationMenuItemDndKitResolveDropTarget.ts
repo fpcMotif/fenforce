@@ -27,7 +27,7 @@ export const resolveDropTarget = (
   getNavItemById: GetNavItemById,
   navigationMenuItemSection: NavigationMenuItemSection,
 ): SortableTargetDestination | null => {
-  if (target === null || target === undefined) {
+  if (!isDefined(target)) {
     return null;
   }
   if (isDefined(target.group) && isDefined(target.index)) {

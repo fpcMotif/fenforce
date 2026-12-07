@@ -10,6 +10,7 @@ import {
 } from 'src/engine/core-modules/cache-storage/exceptions/cache-storage.exception';
 import { type CacheScript } from 'src/engine/core-modules/cache-storage/types/cache-script.type';
 import { CacheStorageNamespace } from 'src/engine/core-modules/cache-storage/types/cache-storage-namespace.enum';
+import { isDefined } from 'twenty-shared/utils';
 
 @Injectable()
 export class CacheStorageService {
@@ -81,7 +82,7 @@ export class CacheStorageService {
       const values = await this.cache.store.client.mGet(prefixedKeys);
 
       return values.map((v) => {
-        if (v === null || v === undefined) return undefined;
+        if (!isDefined(v)) return undefined;
         try {
           return JSON.parse(v) as T;
         } catch {

@@ -546,7 +546,7 @@ export class SearchService {
               inner.andWhere(`${tsRankExpr} = :tsRankEq`, {
                 tsRankEq: lastRanks.tsRank,
               });
-              if (lastRecordId !== undefined) {
+              if (isDefined(lastRecordId)) {
                 inner.andWhere('id > :lastRecordId', { lastRecordId });
               }
             }),

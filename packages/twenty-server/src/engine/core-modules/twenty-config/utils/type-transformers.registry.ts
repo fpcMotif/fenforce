@@ -36,7 +36,7 @@ export const typeTransformers: Record<
 > = {
   [ConfigVariableType.BOOLEAN]: {
     toApp: (value: unknown): boolean | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (!isDefined(value)) return undefined;
 
       const result = configTransformers.boolean(value);
 
@@ -74,7 +74,7 @@ export const typeTransformers: Record<
 
   [ConfigVariableType.NUMBER]: {
     toApp: (value: unknown): number | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (!isDefined(value)) return undefined;
 
       const result = configTransformers.number(value);
 
@@ -112,7 +112,7 @@ export const typeTransformers: Record<
 
   [ConfigVariableType.STRING]: {
     toApp: (value: unknown): string | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (!isDefined(value)) return undefined;
 
       const result = configTransformers.string(value);
 
@@ -147,7 +147,7 @@ export const typeTransformers: Record<
       value: unknown,
       options?: ConfigVariableOptions,
     ): unknown[] | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (!isDefined(value)) return undefined;
 
       let arrayValue: unknown[];
 
@@ -218,7 +218,7 @@ export const typeTransformers: Record<
       value: unknown,
       options?: ConfigVariableOptions,
     ): string | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (!isDefined(value)) return undefined;
 
       if (!options || !Array.isArray(options) || options.length === 0) {
         return value as string;
@@ -262,7 +262,7 @@ export const typeTransformers: Record<
 
   [ConfigVariableType.JSON]: {
     toApp: (value: unknown): Record<string, unknown> | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (!isDefined(value)) return undefined;
 
       if (typeof value === 'object' && !Array.isArray(value)) {
         return value as Record<string, unknown>;

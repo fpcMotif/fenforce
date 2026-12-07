@@ -101,7 +101,7 @@ export const SidePanelCommandMenuItemEditPage = () => {
       : undefined;
 
   const matchesSearch = (item: CommandMenuItemFieldsFragment) =>
-    normalizedSearch === undefined ||
+    !isDefined(normalizedSearch) ||
     normalizeSearchText(getDisplayLabel(item)).includes(normalizedSearch);
 
   const displayedPinnedItems = allPinnedItems.filter(matchesSearch);

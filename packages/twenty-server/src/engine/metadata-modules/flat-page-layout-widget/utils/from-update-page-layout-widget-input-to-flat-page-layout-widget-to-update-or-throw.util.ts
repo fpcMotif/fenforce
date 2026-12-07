@@ -112,7 +112,7 @@ export const fromUpdatePageLayoutWidgetInputToFlatPageLayoutWidgetToUpdateOrThro
       overrides,
     } as FlatPageLayoutWidget;
 
-    if (updatedEditableProperties.pageLayoutTabId !== undefined) {
+    if (isDefined(updatedEditableProperties.pageLayoutTabId)) {
       const { pageLayoutTabUniversalIdentifier } =
         resolveEntityRelationUniversalIdentifiers({
           metadataName: 'pageLayoutWidget',

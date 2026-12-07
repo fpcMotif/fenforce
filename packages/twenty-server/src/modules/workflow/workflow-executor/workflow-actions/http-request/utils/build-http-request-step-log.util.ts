@@ -3,6 +3,7 @@ import { type WorkflowRunStepLog } from 'twenty-shared/workflow';
 import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.type';
 import { type WorkflowHttpRequestActionInput } from 'src/modules/workflow/workflow-executor/workflow-actions/http-request/types/workflow-http-request-action-input.type';
 import { truncateStringToUtf8ByteBudget } from 'src/utils/truncate-string-to-utf8-byte-budget.util';
+import { isDefined } from 'twenty-shared/utils';
 
 const MAX_BODY_BYTES = 32_000;
 const REDACTION_SENTINEL = '[redacted]';
@@ -166,7 +167,7 @@ const redactJsonBodyString = (body: string): string => {
 };
 
 const redactErrorValue = (error: unknown): string | undefined => {
-  if (error === undefined || error === null) {
+  if (!isDefined(error)) {
     return undefined;
   }
 
@@ -182,7 +183,7 @@ const redactErrorValue = (error: unknown): string | undefined => {
 };
 
 const stringifyBody = (body: unknown): string | undefined => {
-  if (body === undefined || body === null) {
+  if (!isDefined(body)) {
     return undefined;
   }
 
@@ -212,7 +213,7 @@ type SerializedBody = {
 const serializeBody = (body: unknown): SerializedBody => {
   const serialized = stringifyBody(body);
 
-  if (serialized === undefined) {
+  if (!isDefined(serialized)) {
     return { body: undefined, bodyBytes: undefined, bodyTruncated: false };
   }
 
@@ -241,8 +242,8 @@ export const buildHttpRequestStepLog = ({
 
   const hasResponseMetadata =
     typeof output.status === 'number' ||
-    (output.headers !== undefined && Object.keys(output.headers).length > 0) ||
-    responseBody.body !== undefined;
+    (isDefined(output.headers) && Object.keys(output.headers).length > 0) ||
+    isDefined(responseBody.body);
 
   const response = hasResponseMetadata
     ? {

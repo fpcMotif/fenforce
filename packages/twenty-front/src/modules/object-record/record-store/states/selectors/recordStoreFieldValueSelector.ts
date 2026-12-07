@@ -38,7 +38,7 @@ const getMorphRelationFieldValueAtom = (
   const cacheKey = `morph__${recordId}__${fieldName}`;
   const existing = morphAtomCache.get(cacheKey);
 
-  if (existing !== undefined) {
+  if (isDefined(existing)) {
     return existing;
   }
 

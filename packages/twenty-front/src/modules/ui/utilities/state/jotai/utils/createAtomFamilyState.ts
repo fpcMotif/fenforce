@@ -50,7 +50,7 @@ export const createAtomFamilyState = <ValueType, FamilyKey>({
 
     const existing = atomCache.get(cacheKey);
 
-    if (existing !== undefined) {
+    if (isDefined(existing)) {
       return existing;
     }
 

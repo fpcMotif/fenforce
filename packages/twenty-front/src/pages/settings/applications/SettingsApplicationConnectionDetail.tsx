@@ -5,7 +5,7 @@ import { isNonEmptyString } from '@sniptt/guards';
 import { type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import { SettingsPath } from 'twenty-shared/types';
-import { getSettingsPath } from 'twenty-shared/utils';
+import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { Status, Tag } from 'twenty-ui/primitives/data-display';
 import { IconRefresh, IconTrash, IconUsers } from 'twenty-ui/icon';
@@ -62,7 +62,7 @@ const StyledScopeList = styled.div`
 `;
 
 const formatDateTime = (isoString?: string | null): string => {
-  if (isoString === undefined || isoString === null) {
+  if (!isDefined(isoString)) {
     return '-';
   }
 
@@ -119,7 +119,7 @@ export const SettingsApplicationConnectionDetail = () => {
     (account) =>
       account.id === connectedAccountId &&
       account.connectionProviderId !== null &&
-      account.connectionProviderId !== undefined &&
+      isDefined(account.connectionProviderId) &&
       providerIds.has(account.connectionProviderId),
   );
   const provider = connectionProviders.find(
@@ -129,9 +129,7 @@ export const SettingsApplicationConnectionDetail = () => {
 
   const applicationName = application?.name ?? t`Application`;
   const connectionLabel =
-    connection?.name !== null &&
-    connection?.name !== undefined &&
-    connection.name.trim() !== ''
+    isDefined(connection?.name) && connection.name.trim() !== ''
       ? connection.name
       : (connection?.handle ?? t`Connection`);
   const deleteModalId = `delete-application-connection-modal-${connectedAccountId}`;
@@ -148,7 +146,7 @@ export const SettingsApplicationConnectionDetail = () => {
   });
 
   const handleReconnect = () => {
-    if (connection === undefined || provider === undefined) {
+    if (!isDefined(connection) || !isDefined(provider)) {
       return;
     }
 
@@ -162,7 +160,7 @@ export const SettingsApplicationConnectionDetail = () => {
   };
 
   const handleShareWithWorkspace = () => {
-    if (connection === undefined || provider === undefined) {
+    if (!isDefined(connection) || !isDefined(provider)) {
       return;
     }
 
@@ -176,7 +174,7 @@ export const SettingsApplicationConnectionDetail = () => {
   };
 
   const handleDelete = async () => {
-    if (connection === undefined) {
+    if (!isDefined(connection)) {
       return;
     }
 
@@ -287,7 +285,7 @@ export const SettingsApplicationConnectionDetail = () => {
   };
 
   const detailRows =
-    connection !== undefined && provider !== undefined
+    isDefined(connection) && isDefined(provider)
       ? getDetailRows({ connection, provider })
       : [];
 
@@ -313,7 +311,7 @@ export const SettingsApplicationConnectionDetail = () => {
       <SettingsPageContainer>
         {isLoading ? (
           <SettingsSectionSkeletonLoader />
-        ) : connection === undefined || provider === undefined ? (
+        ) : !isDefined(connection) || !isDefined(provider) ? (
           <Section.Root>
             <Section.Header
               title={t`Connection not found`}

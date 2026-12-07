@@ -6,11 +6,12 @@ import {
 } from 'src/engine/metadata-modules/field-metadata/field-metadata.exception';
 import { isFunctionDefaultValue } from 'src/engine/metadata-modules/field-metadata/utils/is-function-default-value.util';
 import { serializeFunctionDefaultValue } from 'src/engine/metadata-modules/field-metadata/utils/serialize-function-default-value.util';
+import { isDefined } from 'twenty-shared/utils';
 
 export const serializeDefaultValue = (
   defaultValue?: FieldMetadataDefaultValueForAnyType,
 ) => {
-  if (defaultValue === undefined || defaultValue === null) {
+  if (!isDefined(defaultValue)) {
     return null;
   }
 

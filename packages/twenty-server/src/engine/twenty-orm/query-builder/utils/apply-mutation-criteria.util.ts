@@ -13,7 +13,7 @@ export type MutationCriteria =
   | ObjectWhereLike
   | ObjectWhereLike[];
 
-const isPlainObject = (value: unknown): value is ObjectWhereLike =>
+const isObjectWhereLike = (value: unknown): value is ObjectWhereLike =>
   typeof value === 'object' &&
   value !== null &&
   Object.getPrototypeOf(value) === Object.prototype;
@@ -49,7 +49,7 @@ export const applyMutationCriteriaToQueryBuilder = (
       return queryBuilder;
     }
 
-    if (!criteria.every(isPlainObject)) {
+    if (!criteria.every(isObjectWhereLike)) {
       throw new TwentyOrmException(
         'A mutation criteria array must be all ids or all where objects',
         TwentyOrmExceptionCode.INVALID_PARAMETER,

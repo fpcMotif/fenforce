@@ -7,6 +7,7 @@ import { styled } from '@linaria/react';
 import { plural } from '@lingui/core/macro';
 import { Checkbox } from 'twenty-ui/primitives/input';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { isDefined } from 'twenty-shared/utils';
 
 const StyledPermissionContent = styled.div`
   align-items: center;
@@ -38,8 +39,7 @@ export const SettingsRolePermissionsObjectsTableRow = ({
 }: SettingsRolePermissionsObjectsTableRowProps) => {
   const revokedBy = permission.revokedBy;
   const grantedBy = permission.grantedBy;
-  const isRevoked =
-    revokedBy !== undefined && revokedBy !== null && revokedBy > 0;
+  const isRevoked = isDefined(revokedBy) && revokedBy > 0;
   const label = permission.label;
   const isDisabled = !isEditable;
 

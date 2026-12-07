@@ -108,7 +108,7 @@ export const graphQLFormatResultFromSelectedFields = (
     );
   }
 
-  if (result === null || result === undefined) {
+  if (!isDefined(result)) {
     return result;
   }
 

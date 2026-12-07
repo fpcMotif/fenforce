@@ -1,6 +1,7 @@
 import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { IconCheck, IconX } from 'twenty-ui/icon';
+import { isDefined } from 'twenty-shared/utils';
 const iconSizeSm = 14;
 
 const StyledBooleanFieldValue = styled.div`
@@ -18,7 +19,7 @@ const StyledContainer = styled.div`
 `;
 
 export const BooleanDisplay = ({ value }: BooleanDisplayProps) => {
-  if (value === null || value === undefined) {
+  if (!isDefined(value)) {
     return <StyledContainer />;
   }
 

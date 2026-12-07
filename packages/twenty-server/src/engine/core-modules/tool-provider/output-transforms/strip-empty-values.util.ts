@@ -2,10 +2,11 @@
 // and empty arrays from a value. Returns undefined if the entire
 
 import { isDate } from '@sniptt/guards';
+import { isDefined } from 'twenty-shared/utils';
 
 // value is empty so the caller can decide whether to include it.
 export const stripEmptyValues = (value: unknown): unknown => {
-  if (value === null || value === undefined || value === '') {
+  if (!isDefined(value) || value === '') {
     return undefined;
   }
 

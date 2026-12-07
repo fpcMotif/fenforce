@@ -2,9 +2,10 @@ import {
   type InputSchemaPropertyType,
   type BaseOutputSchemaV2,
 } from 'twenty-shared/workflow';
+import { isDefined } from 'twenty-shared/utils';
 
 const getValueType = (value: unknown): InputSchemaPropertyType => {
-  if (value === null || value === undefined) {
+  if (!isDefined(value)) {
     return 'unknown';
   }
   if (typeof value === 'string') {

@@ -186,7 +186,7 @@ export const PhonesFieldInput = () => {
         }
 
         const phone = parsePhoneNumber(input);
-        if (phone !== undefined) {
+        if (isDefined(phone)) {
           return {
             number: phone.nationalNumber,
             callingCode: `+${phone.countryCallingCode}`,

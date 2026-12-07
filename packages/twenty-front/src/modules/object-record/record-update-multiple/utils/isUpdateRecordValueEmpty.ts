@@ -1,3 +1,4 @@
+import { isDefined } from 'twenty-shared/utils';
 export const isUpdateRecordValueEmpty = (value: any): boolean => {
   if (value == null || value === '') {
     return true;
@@ -12,9 +13,7 @@ export const isUpdateRecordValueEmpty = (value: any): boolean => {
   }
 
   if (typeof value === 'object') {
-    return Object.values(value).every(
-      (val) => val === null || val === undefined || val === '',
-    );
+    return Object.values(value).every((val) => !isDefined(val) || val === '');
   }
 
   return false;

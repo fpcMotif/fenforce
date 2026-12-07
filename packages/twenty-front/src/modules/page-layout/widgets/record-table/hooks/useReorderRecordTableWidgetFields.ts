@@ -59,7 +59,7 @@ export const useReorderRecordTableWidgetFields = ({
                 getRecordTableWidgetDraftViewFieldClientId(field),
               );
 
-              return newPosition !== undefined
+              return isDefined(newPosition)
                 ? { ...field, position: newPosition }
                 : field;
             }),

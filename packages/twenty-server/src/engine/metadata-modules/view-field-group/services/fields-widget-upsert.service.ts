@@ -388,7 +388,7 @@ export class FieldsWidgetUpsertService {
         updatedAt: now,
       };
 
-      if (sanitizedFieldProps.viewFieldGroupId !== undefined) {
+      if (isDefined(sanitizedFieldProps.viewFieldGroupId)) {
         const resolved = resolveEntityRelationUniversalIdentifiers({
           metadataName: 'viewField',
           foreignKeyValues: {
@@ -479,7 +479,7 @@ export class FieldsWidgetUpsertService {
             updatedAt: now,
           };
 
-          if (sanitizedFieldProps.viewFieldGroupId !== undefined) {
+          if (isDefined(sanitizedFieldProps.viewFieldGroupId)) {
             updatedField.viewFieldGroupUniversalIdentifier =
               newViewFieldGroupUniversalIdentifier;
           }

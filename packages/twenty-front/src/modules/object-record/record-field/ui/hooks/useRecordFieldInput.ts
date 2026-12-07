@@ -3,6 +3,7 @@ import { type FieldInputDraftValue } from '@/object-record/record-field/ui/types
 import { useAtomComponentStateCallbackState } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateCallbackState';
 import { useStore } from 'jotai';
 import { useCallback } from 'react';
+import { isDefined } from 'twenty-shared/utils';
 
 export const useRecordFieldInput = <FieldValue>() => {
   const recordFieldInputDraftValue = useAtomComponentStateCallbackState(
@@ -21,7 +22,7 @@ export const useRecordFieldInput = <FieldValue>() => {
   const isDraftValueEmpty = (
     value: FieldInputDraftValue<FieldValue> | undefined,
   ) => {
-    if (value === null || value === undefined) {
+    if (!isDefined(value)) {
       return true;
     }
 

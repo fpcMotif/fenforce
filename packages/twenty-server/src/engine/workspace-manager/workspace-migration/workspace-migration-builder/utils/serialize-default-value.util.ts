@@ -12,6 +12,7 @@ import {
   escapeLiteral,
   removeSqlDDLInjection,
 } from 'src/engine/workspace-manager/workspace-migration/utils/remove-sql-injection.util';
+import { isDefined } from 'twenty-shared/utils';
 
 // Default values arrive pre-quoted with single quotes (e.g. "'OPTION_1'").
 // Strip them so escapeLiteral can re-quote properly.
@@ -32,7 +33,7 @@ export const serializeDefaultValue = ({
   tableName,
   columnName,
 }: SerializeDefaultValueArgs) => {
-  if (defaultValue === undefined || defaultValue === null) {
+  if (!isDefined(defaultValue)) {
     return 'NULL';
   }
 

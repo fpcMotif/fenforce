@@ -1,3 +1,4 @@
+import { isDefined } from 'twenty-shared/utils';
 type CompactConfig = {
   stripWhenNullish?: string[];
   stripWhenFalse?: string[];
@@ -11,7 +12,7 @@ export const compactMetadataOutput = (
   const result = { ...metadata };
 
   for (const key of config.stripWhenNullish ?? []) {
-    if (result[key] === null || result[key] === undefined) {
+    if (!isDefined(result[key])) {
       delete result[key];
     }
   }

@@ -7,6 +7,7 @@ import { useLingui } from '@lingui/react/macro';
 import { type ReactNode } from 'react';
 import { Card } from 'twenty-ui/primitives/surfaces';
 import { useThemeColorScheme, themeCssVariables } from 'twenty-ui/theme';
+import { isDefined } from 'twenty-shared/utils';
 
 const DEFAULT_COVER_HEIGHT = 150;
 
@@ -84,9 +85,7 @@ export const SettingsDiscoveryHeroCard = ({
             </StyledOverlay>
           )}
         </StyledCoverContainer>
-        {footer !== undefined && footer !== null && (
-          <StyledFooter>{footer}</StyledFooter>
-        )}
+        {isDefined(footer) && <StyledFooter>{footer}</StyledFooter>}
       </Card.Root>
       {shouldDisplayVideo && (
         <SettingsCustomizeVideoModal

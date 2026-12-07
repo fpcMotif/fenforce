@@ -8,7 +8,7 @@ import { DropdownContent } from '@/ui/layout/dropdown/components/DropdownContent
 import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ConfigVariableValue } from 'twenty-shared/types';
-import { CustomError } from 'twenty-shared/utils';
+import { CustomError, isDefined } from 'twenty-shared/utils';
 import { Dropdown } from 'twenty-ui/components';
 import { CodeEditor } from 'twenty-ui/components/code-editor';
 import { themeCssVariables } from 'twenty-ui/theme';
@@ -97,7 +97,7 @@ export const ConfigVariableDatabaseInput = ({
       return (
         <TextInput
           label={label}
-          value={value !== null && value !== undefined ? String(value) : ''}
+          value={isDefined(value) ? String(value) : ''}
           onChange={(text) => {
             const num = Number(text);
             onChange(isNaN(num) ? text : num);
@@ -196,7 +196,7 @@ export const ConfigVariableDatabaseInput = ({
           value={
             typeof value === 'string'
               ? value
-              : value !== null && value !== undefined
+              : isDefined(value)
                 ? JSON.stringify(value)
                 : ''
           }
@@ -215,7 +215,7 @@ export const ConfigVariableDatabaseInput = ({
             value={
               typeof value === 'string'
                 ? value
-                : value !== null && value !== undefined
+                : isDefined(value)
                   ? JSON.stringify(value, null, 2)
                   : ''
             }

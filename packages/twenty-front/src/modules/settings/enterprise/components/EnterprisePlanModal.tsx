@@ -13,6 +13,7 @@ import { Loader } from 'twenty-ui/primitives/feedback';
 import { RadioGroup } from 'twenty-ui/primitives/input';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { isDefined } from 'twenty-shared/utils';
 
 const StyledCheckoutButton = styled(MainButton)`
   width: 200px;
@@ -127,7 +128,7 @@ export const EnterprisePlanModal = () => {
 
       const checkoutUrl = data?.enterpriseCheckoutSession;
 
-      if (checkoutUrl !== null && checkoutUrl !== undefined) {
+      if (isDefined(checkoutUrl)) {
         window.open(checkoutUrl, '_blank', 'noopener');
         closeDialog(ENTERPRISE_PLAN_MODAL_ID);
       } else {

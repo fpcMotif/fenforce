@@ -6,6 +6,7 @@ import {
   BillingProductKey,
   type BillingPriceLicensed,
 } from '~/generated-metadata/graphql';
+import { isDefined } from 'twenty-shared/utils';
 
 export const useGetNextResourceCreditPrice =
   (): BillingPriceLicensed | null => {
@@ -42,10 +43,7 @@ export const useGetNextResourceCreditPrice =
 
     const resourceCreditPrices = currentPlan.resourceCreditProducts
       .flatMap((product) => product.prices ?? [])
-      .filter(
-        (price): price is BillingPriceLicensed =>
-          price !== null && price !== undefined,
-      );
+      .filter((price): price is BillingPriceLicensed => isDefined(price));
 
     const pricesForInterval = resourceCreditPrices
       .filter((price) => price.recurringInterval === interval)

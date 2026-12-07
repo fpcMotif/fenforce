@@ -8,6 +8,7 @@ import { type ObjectRecord } from '@/object-record/types/ObjectRecord';
 import { recordStoreFamilyState } from '@/object-record/record-store/states/recordStoreFamilyState';
 import { FieldWidgetTextEditor } from '@/page-layout/widgets/field/components/FieldWidgetTextEditor';
 import { getTestEnrichedObjectMetadataItemsMock } from '~/testing/utils/getTestEnrichedObjectMetadataItemsMock';
+import { isDefined } from 'twenty-shared/utils';
 
 const mockUpdateOneRecord = vi.fn();
 
@@ -28,7 +29,7 @@ const objectMetadataItem = getTestEnrichedObjectMetadataItemsMock().find(
   ({ nameSingular }) => nameSingular === 'opportunity',
 );
 
-if (objectMetadataItem === undefined) {
+if (!isDefined(objectMetadataItem)) {
   throw new Error('Opportunity object metadata item not found');
 }
 
@@ -36,7 +37,7 @@ const fieldMetadataItem = objectMetadataItem.fields.find(
   ({ name }) => name === FIELD_NAME,
 );
 
-if (fieldMetadataItem === undefined) {
+if (!isDefined(fieldMetadataItem)) {
   throw new Error('Opportunity name field metadata item not found');
 }
 
@@ -55,7 +56,7 @@ const setStoredFieldValue = (
       recordStoreFamilyState.atomFamily(RECORD_ID),
     );
 
-    if (currentRecord === null || currentRecord === undefined) {
+    if (!isDefined(currentRecord)) {
       throw new Error('Stored record not found');
     }
 

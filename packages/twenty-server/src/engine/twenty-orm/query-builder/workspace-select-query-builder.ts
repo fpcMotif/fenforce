@@ -141,10 +141,9 @@ export class WorkspaceSelectQueryBuilder implements WhereExpressionLike {
     cloned.limitValue = this.limitValue;
     cloned.offsetValue = this.offsetValue;
     cloned.includeDeleted = this.includeDeleted;
-    cloned.explicitSelection =
-      this.explicitSelection === undefined
-        ? undefined
-        : [...this.explicitSelection];
+    cloned.explicitSelection = !isDefined(this.explicitSelection)
+      ? undefined
+      : [...this.explicitSelection];
 
     for (const alias of this.aliasesWithRowLevelPermissionApplied) {
       cloned.aliasesWithRowLevelPermissionApplied.add(alias);
@@ -227,7 +226,7 @@ export class WorkspaceSelectQueryBuilder implements WhereExpressionLike {
     this.extraSelectClauses.length = 0;
     this.pendingColumnSelections.length = 0;
 
-    if (selection === undefined) {
+    if (!isDefined(selection)) {
       this.explicitSelection = undefined;
 
       return this;
@@ -239,7 +238,7 @@ export class WorkspaceSelectQueryBuilder implements WhereExpressionLike {
       return this;
     }
 
-    if (selection === this.alias && alias === undefined) {
+    if (selection === this.alias && !isDefined(alias)) {
       this.explicitSelection = [...this.tableShape.columnNames];
 
       return this;

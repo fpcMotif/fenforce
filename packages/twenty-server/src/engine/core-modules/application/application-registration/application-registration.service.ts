@@ -725,7 +725,7 @@ export class ApplicationRegistrationService {
           manifest,
           ...manifestUpdateFields,
           ...(hasLogoPathChanged && { logoFileId: null }),
-          ...(sourceType !== undefined && { sourceType }),
+          ...(isDefined(sourceType) && { sourceType }),
           ...(latestAvailableVersion !== undefined && {
             latestAvailableVersion,
           }),

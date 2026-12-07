@@ -10,6 +10,7 @@ import {
 } from 'src/engine/core-modules/twenty-config/twenty-config.exception';
 import { typeTransformers } from 'src/engine/core-modules/twenty-config/utils/type-transformers.registry';
 import { TypedReflect } from 'src/utils/typed-reflect';
+import { isDefined } from 'twenty-shared/utils';
 
 @Injectable()
 export class ConfigValueConverterService {
@@ -22,7 +23,7 @@ export class ConfigValueConverterService {
     dbValue: unknown,
     key: T,
   ): ConfigVariables[T] | undefined {
-    if (dbValue === null || dbValue === undefined) {
+    if (!isDefined(dbValue)) {
       return undefined;
     }
 
@@ -50,7 +51,7 @@ export class ConfigValueConverterService {
     appValue: ConfigVariables[T] | null | undefined,
     key: T,
   ): unknown {
-    if (appValue === null || appValue === undefined) {
+    if (!isDefined(appValue)) {
       return null;
     }
 

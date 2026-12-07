@@ -113,8 +113,7 @@ export const fromUpdateViewInputToFlatViewToUpdateOrThrow = ({
   } as UniversalFlatView;
 
   if (
-    updatedEditableProperties.kanbanAggregateOperationFieldMetadataId !==
-    undefined
+    isDefined(updatedEditableProperties.kanbanAggregateOperationFieldMetadataId)
   ) {
     const { kanbanAggregateOperationFieldMetadataUniversalIdentifier } =
       resolveEntityRelationUniversalIdentifiers({

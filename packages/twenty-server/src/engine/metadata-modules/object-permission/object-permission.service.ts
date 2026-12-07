@@ -132,22 +132,20 @@ export class ObjectPermissionService {
           }),
         );
       } else {
-        const effectiveCanRead =
-          desired.canReadObjectRecords !== undefined
-            ? desired.canReadObjectRecords
-            : current.canReadObjectRecords;
-        const effectiveCanUpdate =
-          desired.canUpdateObjectRecords !== undefined
-            ? desired.canUpdateObjectRecords
-            : current.canUpdateObjectRecords;
-        const effectiveCanSoftDelete =
-          desired.canSoftDeleteObjectRecords !== undefined
-            ? desired.canSoftDeleteObjectRecords
-            : current.canSoftDeleteObjectRecords;
-        const effectiveCanDestroy =
-          desired.canDestroyObjectRecords !== undefined
-            ? desired.canDestroyObjectRecords
-            : current.canDestroyObjectRecords;
+        const effectiveCanRead = isDefined(desired.canReadObjectRecords)
+          ? desired.canReadObjectRecords
+          : current.canReadObjectRecords;
+        const effectiveCanUpdate = isDefined(desired.canUpdateObjectRecords)
+          ? desired.canUpdateObjectRecords
+          : current.canUpdateObjectRecords;
+        const effectiveCanSoftDelete = isDefined(
+          desired.canSoftDeleteObjectRecords,
+        )
+          ? desired.canSoftDeleteObjectRecords
+          : current.canSoftDeleteObjectRecords;
+        const effectiveCanDestroy = isDefined(desired.canDestroyObjectRecords)
+          ? desired.canDestroyObjectRecords
+          : current.canDestroyObjectRecords;
 
         const canChanged =
           effectiveCanRead !== current.canReadObjectRecords ||
@@ -276,32 +274,36 @@ export class ObjectPermissionService {
             newObjectPermission.objectMetadataId,
         );
 
-      const resolvedCanRead =
-        newObjectPermission.canReadObjectRecords !== undefined
-          ? newObjectPermission.canReadObjectRecords
-          : existingObjectRecordPermission?.canReadObjectRecords;
+      const resolvedCanRead = isDefined(
+        newObjectPermission.canReadObjectRecords,
+      )
+        ? newObjectPermission.canReadObjectRecords
+        : existingObjectRecordPermission?.canReadObjectRecords;
       const hasReadPermissionAfterUpdate =
         resolvedCanRead ?? flatRole.canReadAllObjectRecords;
 
       if (hasReadPermissionAfterUpdate === false) {
-        const resolvedCanUpdate =
-          newObjectPermission.canUpdateObjectRecords !== undefined
-            ? newObjectPermission.canUpdateObjectRecords
-            : existingObjectRecordPermission?.canUpdateObjectRecords;
+        const resolvedCanUpdate = isDefined(
+          newObjectPermission.canUpdateObjectRecords,
+        )
+          ? newObjectPermission.canUpdateObjectRecords
+          : existingObjectRecordPermission?.canUpdateObjectRecords;
         const hasUpdatePermissionAfterUpdate =
           resolvedCanUpdate ?? flatRole.canUpdateAllObjectRecords;
 
-        const resolvedCanSoftDelete =
-          newObjectPermission.canSoftDeleteObjectRecords !== undefined
-            ? newObjectPermission.canSoftDeleteObjectRecords
-            : existingObjectRecordPermission?.canSoftDeleteObjectRecords;
+        const resolvedCanSoftDelete = isDefined(
+          newObjectPermission.canSoftDeleteObjectRecords,
+        )
+          ? newObjectPermission.canSoftDeleteObjectRecords
+          : existingObjectRecordPermission?.canSoftDeleteObjectRecords;
         const hasSoftDeletePermissionAfterUpdate =
           resolvedCanSoftDelete ?? flatRole.canSoftDeleteAllObjectRecords;
 
-        const resolvedCanDestroy =
-          newObjectPermission.canDestroyObjectRecords !== undefined
-            ? newObjectPermission.canDestroyObjectRecords
-            : existingObjectRecordPermission?.canDestroyObjectRecords;
+        const resolvedCanDestroy = isDefined(
+          newObjectPermission.canDestroyObjectRecords,
+        )
+          ? newObjectPermission.canDestroyObjectRecords
+          : existingObjectRecordPermission?.canDestroyObjectRecords;
         const hasDestroyPermissionAfterUpdate =
           resolvedCanDestroy ?? flatRole.canDestroyAllObjectRecords;
 

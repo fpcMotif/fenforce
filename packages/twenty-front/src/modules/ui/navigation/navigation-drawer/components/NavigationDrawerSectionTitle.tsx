@@ -95,7 +95,7 @@ export const NavigationDrawerSectionTitle = ({
         <StyledDisplayLabel className="section-title-label">
           {label}
         </StyledDisplayLabel>
-        {isOpen !== undefined && (
+        {isDefined(isOpen) && (
           <StyledChevron>
             <MotionIconChevronRight
               initial={false}

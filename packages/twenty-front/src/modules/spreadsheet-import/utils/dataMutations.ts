@@ -86,11 +86,7 @@ export const addErrorsAndRunHooks = (
         }
         case 'required': {
           data.forEach((entry, index) => {
-            if (
-              entry[field.key] === null ||
-              entry[field.key] === undefined ||
-              entry[field.key] === ''
-            ) {
+            if (!isDefined(entry[field.key]) || entry[field.key] === '') {
               errors[index] = {
                 ...errors[index],
                 [field.key]: {

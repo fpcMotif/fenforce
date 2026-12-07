@@ -279,12 +279,12 @@ export const isRecordMatchingRLSRowLevelPermissionPredicate = ({
         const fullNameFilter = filterValue as FullNameFilter;
 
         return (
-          (fullNameFilter.firstName === undefined ||
+          (!isDefined(fullNameFilter.firstName) ||
             isMatchingStringFilter({
               stringFilter: fullNameFilter.firstName,
               value: recordFieldValue.firstName,
             })) &&
-          (fullNameFilter.lastName === undefined ||
+          (!isDefined(fullNameFilter.lastName) ||
             isMatchingStringFilter({
               stringFilter: fullNameFilter.lastName,
               value: recordFieldValue.lastName,
@@ -306,7 +306,7 @@ export const isRecordMatchingRLSRowLevelPermissionPredicate = ({
         return keys.some((key) => {
           const value = addressFilter[key];
 
-          if (value === undefined) {
+          if (!isDefined(value)) {
             return false;
           }
 
@@ -324,7 +324,7 @@ export const isRecordMatchingRLSRowLevelPermissionPredicate = ({
         return keys.some((key) => {
           const value = linksFilter[key];
 
-          if (value === undefined) {
+          if (!isDefined(value)) {
             return false;
           }
 
@@ -377,7 +377,7 @@ export const isRecordMatchingRLSRowLevelPermissionPredicate = ({
         }
 
         return (
-          actorFilter.name === undefined ||
+          !isDefined(actorFilter.name) ||
           isMatchingStringFilter({
             stringFilter: actorFilter.name,
             value: recordFieldValue.name,
@@ -387,7 +387,7 @@ export const isRecordMatchingRLSRowLevelPermissionPredicate = ({
       case FieldMetadataType.EMAILS: {
         const emailsFilter = filterValue as EmailsFilter;
 
-        if (emailsFilter.primaryEmail === undefined) {
+        if (!isDefined(emailsFilter.primaryEmail)) {
           return false;
         }
 
@@ -404,7 +404,7 @@ export const isRecordMatchingRLSRowLevelPermissionPredicate = ({
         return keys.some((key) => {
           const value = phonesFilter[key];
 
-          if (value === undefined) {
+          if (!isDefined(value)) {
             return false;
           }
 

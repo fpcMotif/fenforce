@@ -126,7 +126,7 @@ const matchesMetadataComparison = ({
   if (
     normalizedComparison.is !== undefined &&
     (normalizedComparison.is === null
-      ? normalizedValue !== null && normalizedValue !== undefined
+      ? isDefined(normalizedValue)
       : normalizedValue !== normalizedComparison.is)
   ) {
     return false;
@@ -135,7 +135,7 @@ const matchesMetadataComparison = ({
   if (
     normalizedComparison.isNot !== undefined &&
     (normalizedComparison.isNot === null
-      ? normalizedValue === null || normalizedValue === undefined
+      ? !isDefined(normalizedValue)
       : normalizedValue === normalizedComparison.isNot)
   ) {
     return false;

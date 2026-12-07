@@ -130,10 +130,8 @@ export class FieldPermissionService {
       });
 
       const bothNull =
-        (fieldPermission.canReadFieldValue === null ||
-          fieldPermission.canReadFieldValue === undefined) &&
-        (fieldPermission.canUpdateFieldValue === null ||
-          fieldPermission.canUpdateFieldValue === undefined);
+        !isDefined(fieldPermission.canReadFieldValue) &&
+        !isDefined(fieldPermission.canUpdateFieldValue);
 
       if (bothNull) {
         continue;

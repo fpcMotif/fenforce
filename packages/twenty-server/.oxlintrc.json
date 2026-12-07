@@ -94,6 +94,8 @@
     "twenty/graphql-resolvers-should-be-guarded": "error",
     "twenty/upgrade-command-filename": "error",
     "twenty/no-runtime-import-from-upgrade-command": "error",
+    "twenty/no-throw-in-flat-entity-validator": "error",
+    "twenty/no-reimplemented-guard": "error",
     "twenty/no-data-mutation-in-fast-instance-command": "error",
     "twenty/no-icu-escaping-apostrophe": "error",
     "twenty/no-miscased-acronym-in-identifier": "error",
