@@ -3,6 +3,7 @@ import { convexQuery, useConvexPaginatedQuery } from '@convex-dev/react-query';
 import { useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
+import { clsx } from 'clsx';
 import { useConvexConnectionState, useMutation } from 'convex/react';
 import {
   createContext,
@@ -21,6 +22,7 @@ import {
 import { api } from '../../../../../deployments/convex/convex/_generated/api';
 import type { Id } from '../../../../../deployments/convex/convex/_generated/dataModel';
 import { CompanyForm, type CompanyFormValues } from './CompanyForm';
+import styles from './ConvexCompaniesPreview.module.scss';
 
 type WorkspaceContextValue = {
   workspaceId: Id<'workspaces'>;
@@ -66,14 +68,16 @@ const WorkspaceCreation = ({
   };
 
   return (
-    <div className="fenforce-gate">
-      <section className="fenforce-gate-card">
-        <div className="fenforce-gate-mark">
+    <div className={styles.gate}>
+      <section className={styles.gateCard}>
+        <div className={styles.gateMark}>
           <IconBuildingSkyscraper size={22} />
         </div>
         <h1>{t`Create your workspace`}</h1>
-        <p className="fenforce-gate-copy">{t`Your companies belong to a workspace.`}</p>
-        <form className="fenforce-form" onSubmit={submit}>
+        <p
+          className={styles.gateCopy}
+        >{t`Your companies belong to a workspace.`}</p>
+        <form className={styles.form} onSubmit={submit}>
           <label>
             <span>{t`Workspace name`}</span>
             <input
@@ -86,7 +90,7 @@ const WorkspaceCreation = ({
             />
           </label>
           {hasError && (
-            <p className="fenforce-form-error" role="alert">
+            <p className={styles.formError} role="alert">
               {t`Unable to create a workspace. Try again.`}
             </p>
           )}
@@ -115,8 +119,8 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
 
   if (workspaces.status === 'LoadingFirstPage') {
     return (
-      <div className="fenforce-gate" role="status">
-        <div className="fenforce-gate-card">{t`Loading your workspaces…`}</div>
+      <div className={styles.gate} role="status">
+        <div className={styles.gateCard}>{t`Loading your workspaces…`}</div>
       </div>
     );
   }
@@ -147,11 +151,11 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
 
   return (
     <WorkspaceContext.Provider value={{ workspaceId, workspaceName }}>
-      <div className="fenforce-app">
-        <aside className="fenforce-sidebar">
-          <div className="fenforce-brand">Fenforce</div>
-          <label className="fenforce-workspace-picker">
-            <span className="fenforce-sr-only">{t`Workspace`}</span>
+      <div className={styles.app}>
+        <aside className={styles.sidebar}>
+          <div className={styles.brand}>Fenforce</div>
+          <label className={styles.workspacePicker}>
+            <span className={styles.srOnly}>{t`Workspace`}</span>
             <select
               value={workspaceId}
               onChange={(event) => {
@@ -182,20 +186,20 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
           </label>
           {workspaces.status === 'CanLoadMore' && (
             <button
-              className="fenforce-text-button fenforce-sidebar-more"
+              className={clsx(styles.textButton, styles.sidebarMore)}
               type="button"
               onClick={() => workspaces.loadMore(50)}
             >
               {t`Load more workspaces`}
             </button>
           )}
-          <div className="fenforce-sidebar-section">{t`Objects`}</div>
+          <div className={styles.sidebarSection}>{t`Objects`}</div>
           <nav aria-label={t`Workspace navigation`}>
             <Link
               to="/objects/companies"
-              className="fenforce-sidebar-link"
+              className={styles.sidebarLink}
               activeProps={{
-                className: 'fenforce-sidebar-link fenforce-sidebar-link-active',
+                className: clsx(styles.sidebarLink, styles.sidebarLinkActive),
               }}
             >
               <IconBuildingSkyscraper size={16} />
@@ -203,16 +207,16 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
             </Link>
           </nav>
           <button
-            className="fenforce-signout"
+            className={styles.signout}
             type="button"
             onClick={() => void signOut()}
           >
             {t`Sign out`}
           </button>
         </aside>
-        <div className="fenforce-content">
+        <div className={styles.content}>
           {!connection.isWebSocketConnected && connection.hasEverConnected && (
-            <div className="fenforce-connection" role="status">
+            <div className={styles.connection} role="status">
               {t`Connection interrupted. Your changes will resume when you reconnect.`}
             </div>
           )}
@@ -249,11 +253,11 @@ export const CompaniesPage = () => {
   };
 
   return (
-    <div className="fenforce-page">
-      <div className="fenforce-breadcrumb">
+    <div className={styles.page}>
+      <div className={styles.breadcrumb}>
         {workspaceName} / {t`Companies`}
       </div>
-      <header className="fenforce-page-header">
+      <header className={styles.pageHeader}>
         <div>
           <h1>{t`Companies`}</h1>
           <p>{t`Manage the companies in your workspace.`}</p>
@@ -267,7 +271,7 @@ export const CompaniesPage = () => {
         </MainButton>
       </header>
       {isCreating && (
-        <section className="fenforce-editor" aria-label={t`New company`}>
+        <section className={styles.editor} aria-label={t`New company`}>
           <h2>{t`New company`}</h2>
           <CompanyForm
             workspaceId={workspaceId}
@@ -276,16 +280,16 @@ export const CompaniesPage = () => {
           />
         </section>
       )}
-      <section className="fenforce-records" aria-label={t`Companies`}>
-        <div className="fenforce-records-toolbar">
+      <section className={styles.records} aria-label={t`Companies`}>
+        <div className={styles.recordsToolbar}>
           <span>{t`All companies`}</span>
-          <span className="fenforce-muted">
+          <span className={styles.muted}>
             {companies.status === 'LoadingFirstPage'
               ? t`Loading…`
               : t`${companies.results.length} loaded`}
           </span>
         </div>
-        <div className="fenforce-table-scroll">
+        <div className={styles.tableScroll}>
           <table>
             <thead>
               <tr>
@@ -303,9 +307,9 @@ export const CompaniesPage = () => {
                     <Link
                       to="/object/company/$companyId"
                       params={{ companyId: company._id }}
-                      className="fenforce-record-name"
+                      className={styles.recordName}
                     >
-                      <span className="fenforce-company-icon">
+                      <span className={styles.companyIcon}>
                         <IconBuildingSkyscraper size={15} />
                       </span>
                       {company.name}
@@ -314,7 +318,7 @@ export const CompaniesPage = () => {
                   <td>
                     {company.domainName.primaryLinkUrl ? (
                       <a
-                        className="fenforce-domain-link"
+                        className={styles.domainLink}
                         href={company.domainName.primaryLinkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -322,12 +326,12 @@ export const CompaniesPage = () => {
                         {company.domainName.primaryLinkLabel}
                       </a>
                     ) : (
-                      <span className="fenforce-muted">—</span>
+                      <span className={styles.muted}>—</span>
                     )}
                   </td>
                   <td>
                     {company.accountOwnerName ?? (
-                      <span className="fenforce-muted">—</span>
+                      <span className={styles.muted}>—</span>
                     )}
                   </td>
                   <td>{company.createdByName}</td>
@@ -338,13 +342,13 @@ export const CompaniesPage = () => {
           </table>
         </div>
         {companies.status === 'LoadingFirstPage' && (
-          <div className="fenforce-table-message" role="status">
+          <div className={styles.tableMessage} role="status">
             {t`Loading companies…`}
           </div>
         )}
         {companies.status !== 'LoadingFirstPage' &&
           companies.results.length === 0 && (
-            <div className="fenforce-table-message">
+            <div className={styles.tableMessage}>
               <IconBuildingSkyscraper size={24} />
               <strong>{t`No companies yet`}</strong>
               <span>{t`Create a company to start building your records.`}</span>
@@ -352,10 +356,10 @@ export const CompaniesPage = () => {
           )}
         {(companies.status === 'CanLoadMore' ||
           companies.status === 'LoadingMore') && (
-          <div className="fenforce-load-more">
+          <div className={styles.loadMore}>
             <button
               type="button"
-              className="fenforce-secondary-button"
+              className={styles.secondaryButton}
               disabled={companies.status === 'LoadingMore'}
               onClick={() => companies.loadMore(25)}
             >
@@ -383,13 +387,13 @@ export const CompanyDetailPage = () => {
 
   if (company.isPending) {
     return (
-      <div className="fenforce-page" role="status">{t`Loading company…`}</div>
+      <div className={styles.page} role="status">{t`Loading company…`}</div>
     );
   }
 
   if (company.isError) {
     return (
-      <div className="fenforce-page" role="alert">
+      <div className={styles.page} role="alert">
         <h1>{t`Unable to load company`}</h1>
         <p>{t`Check your connection and try again.`}</p>
       </div>
@@ -398,7 +402,7 @@ export const CompanyDetailPage = () => {
 
   if (company.data === null) {
     return (
-      <div className="fenforce-page">
+      <div className={styles.page}>
         <h1>{t`Company not found`}</h1>
         <Link to="/objects/companies">{t`Back to companies`}</Link>
       </div>
@@ -421,14 +425,14 @@ export const CompanyDetailPage = () => {
   };
 
   return (
-    <div className="fenforce-page fenforce-detail-page">
-      <div className="fenforce-breadcrumb">
+    <div className={styles.page}>
+      <div className={styles.breadcrumb}>
         {workspaceName} / <Link to="/objects/companies">{t`Companies`}</Link> /{' '}
         {record.name}
       </div>
-      <header className="fenforce-page-header">
+      <header className={styles.pageHeader}>
         <div>
-          <Link to="/objects/companies" className="fenforce-back-link">
+          <Link to="/objects/companies" className={styles.backLink}>
             <IconChevronLeft size={16} /> {t`Companies`}
           </Link>
           <h1>{record.name}</h1>
@@ -443,7 +447,7 @@ export const CompanyDetailPage = () => {
         )}
       </header>
       {editingRevision !== null ? (
-        <section className="fenforce-editor" aria-label={t`Edit company`}>
+        <section className={styles.editor} aria-label={t`Edit company`}>
           <h2>{t`Edit company`}</h2>
           <CompanyForm
             key={record._id}
@@ -458,7 +462,7 @@ export const CompanyDetailPage = () => {
           />
         </section>
       ) : (
-        <section className="fenforce-details" aria-label={t`Company details`}>
+        <section className={styles.details} aria-label={t`Company details`}>
           <h2>{t`Details`}</h2>
           <dl>
             <div>

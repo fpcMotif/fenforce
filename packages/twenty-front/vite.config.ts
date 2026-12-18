@@ -12,6 +12,7 @@ import {
   type PluginOption,
   searchForWorkspaceRoot,
 } from 'vite-plus';
+import sassDts from 'vite-plugin-sass-dts';
 import svgr from 'vite-plugin-svgr';
 
 import { createWywProfilingPlugin } from 'twenty-shared/vite';
@@ -223,6 +224,7 @@ export default defineConfig(({ mode }) => {
         ],
       }),
       svgr(),
+      sassDts({ esmExport: true, legacyFileFormat: true }),
       lingui({
         configPath: path.resolve(__dirname, './lingui.config.ts'),
       }),
