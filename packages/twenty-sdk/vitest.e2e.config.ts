@@ -1,4 +1,13 @@
+import path from 'node:path';
 import { defineConfig } from 'vitest/config';
+
+const FIXTURE_NODE_PATHS = [
+  path.resolve(__dirname, 'node_modules'),
+  path.resolve(__dirname, '../twenty-front-component-renderer/node_modules'),
+  ...(process.env.TWENTY_SDK_ESBUILD_NODE_PATHS
+    ? [process.env.TWENTY_SDK_ESBUILD_NODE_PATHS]
+    : []),
+].join(path.delimiter);
 
 export default defineConfig({
   resolve: {
@@ -19,6 +28,7 @@ export default defineConfig({
       concurrent: false,
     },
     env: {
+      TWENTY_SDK_ESBUILD_NODE_PATHS: FIXTURE_NODE_PATHS,
       TWENTY_API_URL: process.env.TWENTY_API_URL ?? 'http://localhost:2020',
       TWENTY_API_KEY:
         process.env.TWENTY_API_KEY ??

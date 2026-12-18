@@ -2,6 +2,7 @@ import babel from '@rolldown/plugin-babel';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { defineConfig } from 'vite-plus';
+import sassDts from 'vite-plugin-sass-dts';
 
 export default defineConfig(() => {
   const convexUrl = process.env.REACT_APP_FENFORCE_CONVEX_URL;
@@ -34,7 +35,13 @@ export default defineConfig(() => {
           },
         ],
       }),
+      sassDts({ esmExport: true, legacyFileFormat: true }),
     ],
+    css: {
+      modules: {
+        localsConvention: 'camelCaseOnly',
+      },
+    },
     build: {
       outDir: path.resolve(import.meta.dirname, 'build-convex'),
       emptyOutDir: true,

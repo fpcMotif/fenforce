@@ -4,6 +4,8 @@ import { useState, type FormEvent } from 'react';
 import { MainButton } from 'twenty-ui/components';
 import { IconBuildingSkyscraper } from 'twenty-ui/icon';
 
+import styles from './ConvexCompaniesPreview.module.scss';
+
 export const PreviewSignIn = () => {
   const { t } = useLingui();
   const { signIn } = useAuthActions();
@@ -34,19 +36,19 @@ export const PreviewSignIn = () => {
   };
 
   return (
-    <div className="fenforce-gate">
-      <section className="fenforce-gate-card" aria-label={t`Fenforce sign in`}>
-        <div className="fenforce-gate-mark">
+    <div className={styles.gate}>
+      <section className={styles.gateCard} aria-label={t`Fenforce sign in`}>
+        <div className={styles.gateMark}>
           <IconBuildingSkyscraper size={22} />
         </div>
-        <p className="fenforce-gate-brand">Fenforce</p>
+        <p className={styles.gateBrand}>Fenforce</p>
         <h1>{flow === 'signIn' ? t`Sign in` : t`Create preview account`}</h1>
-        <p className="fenforce-gate-copy">
+        <p className={styles.gateCopy}>
           {flow === 'signIn'
             ? t`Sign in to your workspace.`
             : t`Preview access requires an invitation code.`}
         </p>
-        <form className="fenforce-form" onSubmit={submit}>
+        <form className={styles.form} onSubmit={submit}>
           <label>
             <span>{t`Email`}</span>
             <input
@@ -86,7 +88,7 @@ export const PreviewSignIn = () => {
             </label>
           )}
           {hasError && (
-            <p className="fenforce-form-error" role="alert">
+            <p className={styles.formError} role="alert">
               {flow === 'signIn'
                 ? t`Unable to sign in. Check your email and password, then try again.`
                 : t`Unable to create an account. Check your invitation details and try again.`}
@@ -97,7 +99,7 @@ export const PreviewSignIn = () => {
           </MainButton>
         </form>
         <button
-          className="fenforce-text-button"
+          className={styles.textButton}
           type="button"
           onClick={() => {
             setFlow(flow === 'signIn' ? 'signUp' : 'signIn');

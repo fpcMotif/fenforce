@@ -19,7 +19,7 @@ import { PreviewSignIn } from './PreviewSignIn';
 import { PreviewError } from './PreviewError';
 import { messages } from './locales/en';
 
-import './ConvexCompaniesPreview.css';
+import styles from './ConvexCompaniesPreview.module.scss';
 
 const convexClient = new ConvexReactClient(
   import.meta.env.REACT_APP_FENFORCE_CONVEX_URL,
@@ -42,8 +42,8 @@ const AuthLoadingPage = () => {
   const { t } = useLingui();
 
   return (
-    <div className="fenforce-gate" role="status">
-      <div className="fenforce-gate-card">{t`Connecting to Fenforce…`}</div>
+    <div className={styles.gate} role="status">
+      <div className={styles.gateCard}>{t`Connecting to Fenforce…`}</div>
     </div>
   );
 };

@@ -122,6 +122,7 @@
     "tsx": "^4.7.0",
     "twenty-shared": "workspace:*",
     "twenty-ui": "workspace:*",
+    "type-fest": "4.10.1",
     "vite": "^8.0.0",
     "vitest": "^4.1.0",
     "vite-plugin-dts": "^4.5.4",

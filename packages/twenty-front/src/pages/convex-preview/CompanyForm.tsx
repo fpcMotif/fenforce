@@ -1,10 +1,12 @@
 import { useLingui } from '@lingui/react/macro';
 import { useConvexPaginatedQuery } from '@convex-dev/react-query';
+import { clsx } from 'clsx';
 import { useState, type FormEvent } from 'react';
 import { MainButton } from 'twenty-ui/components';
 
 import { api } from '../../../../../deployments/convex/convex/_generated/api';
 import type { Id } from '../../../../../deployments/convex/convex/_generated/dataModel';
+import styles from './ConvexCompaniesPreview.module.scss';
 
 export type CompanyFormValues = {
   name: string;
@@ -59,7 +61,7 @@ export const CompanyForm = ({
   };
 
   return (
-    <form className="fenforce-form fenforce-company-form" onSubmit={submit}>
+    <form className={styles.form} onSubmit={submit}>
       <label>
         <span>{t`Name`}</span>
         <input
@@ -105,21 +107,21 @@ export const CompanyForm = ({
       {members.status === 'CanLoadMore' && (
         <button
           type="button"
-          className="fenforce-text-button fenforce-left-link"
+          className={clsx(styles.textButton, styles.leftLink)}
           onClick={() => members.loadMore(50)}
         >
           {t`Load more members`}
         </button>
       )}
       {hasError && (
-        <p className="fenforce-form-error" role="alert">
+        <p className={styles.formError} role="alert">
           {t`Unable to save this company. Check the details and try again.`}
         </p>
       )}
-      <div className="fenforce-form-actions">
+      <div className={styles.formActions}>
         <button
           type="button"
-          className="fenforce-secondary-button"
+          className={styles.secondaryButton}
           onClick={onCancel}
         >
           {t`Cancel`}

@@ -4,6 +4,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ConvexError } from 'convex/values';
 import { useEffect } from 'react';
 
+import styles from './ConvexCompaniesPreview.module.scss';
+
 type PreviewErrorProps = { error?: unknown };
 
 export const PreviewError = ({ error }: PreviewErrorProps) => {
@@ -16,8 +18,8 @@ export const PreviewError = ({ error }: PreviewErrorProps) => {
   useEffect(() => queryClient.clear(), [queryClient]);
 
   return (
-    <div className="fenforce-gate">
-      <div className="fenforce-gate-card" role="alert">
+    <div className={styles.gate}>
+      <div className={styles.gateCard} role="alert">
         <h1>
           {sessionEnded
             ? t`Your session has ended`
@@ -28,10 +30,10 @@ export const PreviewError = ({ error }: PreviewErrorProps) => {
             ? t`Sign in again to continue.`
             : t`Check your connection and try again.`}
         </p>
-        <div className="fenforce-form-actions">
+        <div className={styles.formActions}>
           {!sessionEnded && (
             <button
-              className="fenforce-secondary-button"
+              className={styles.secondaryButton}
               type="button"
               onClick={() => window.location.reload()}
             >
@@ -39,7 +41,7 @@ export const PreviewError = ({ error }: PreviewErrorProps) => {
             </button>
           )}
           <button
-            className="fenforce-secondary-button"
+            className={styles.secondaryButton}
             type="button"
             onClick={() => void signOut()}
           >

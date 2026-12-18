@@ -81,6 +81,18 @@ jobs:
       - name: Wait for server to be ready
         run: bunx wait-on http://localhost:3000/healthz --timeout 120000 --interval 1000
 
+      - name: Link workspace dependencies for example app
+        working-directory: packages/twenty-apps/examples/postcard
+        run: |
+          rm -rf node_modules
+          mkdir -p node_modules
+          ln -s "${GITHUB_WORKSPACE}/packages/twenty-sdk/node_modules"/* node_modules/
+          ln -s "${GITHUB_WORKSPACE}/packages/twenty-sdk/node_modules/.bin" node_modules/.bin
+          ln -s "${GITHUB_WORKSPACE}/packages/twenty-sdk" node_modules/twenty-sdk
+          if [ ! -e node_modules/@remote-dom ] && [ -e "${GITHUB_WORKSPACE}/packages/twenty-front-component-renderer/node_modules/@remote-dom" ]; then
+            ln -s "${GITHUB_WORKSPACE}/packages/twenty-front-component-renderer/node_modules/@remote-dom" node_modules/@remote-dom
+          fi
+
       - name: Run integration tests
         working-directory: packages/twenty-apps/examples/postcard
         run: bunx vitest run
