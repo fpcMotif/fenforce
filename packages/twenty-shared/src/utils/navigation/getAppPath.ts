@@ -1,7 +1,7 @@
 import qs from 'qs';
-import { generatePath, type PathParam } from 'react-router-dom';
 import { type AppPath } from '../../types';
 import { isDefined } from '../validation';
+import { generatePath, type PathParam } from './generatePath';
 
 export const getAppPath = <T extends AppPath>(
   to: T,

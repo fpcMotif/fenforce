@@ -1,7 +1,7 @@
+import { useNavigationPort } from '@/ports/navigation/hooks/useNavigationPort';
 import { isNavigationModifierPressed } from '@/ui/navigation/utils/isNavigationModifierPressed';
 import { type TriggerEventType } from '@/ui/navigation/utils/types/TriggerEventType';
 import { type MouseEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { isDefined } from 'twenty-ui/utilities';
 
 type UseMouseDownNavigationProps = {
@@ -20,6 +20,7 @@ export const useMouseDownNavigation = ({
   onBeforeNavigation,
   triggerEvent = 'MOUSE_DOWN',
 }: UseMouseDownNavigationProps) => {
+  const { useNavigate } = useNavigationPort();
   const navigate = useNavigate();
 
   const handleClick = (event: MouseEvent<HTMLElement>) => {

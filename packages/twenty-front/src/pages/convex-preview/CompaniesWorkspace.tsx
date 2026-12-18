@@ -18,8 +18,15 @@ import {
   IconPlus,
 } from 'twenty-ui/icon';
 
+import { useCreateOneRecord } from '@/object-record/hooks/useCreateOneRecord';
+import { useFindManyRecords } from '@/object-record/hooks/useFindManyRecords';
+
 import { api } from '../../../../../deployments/convex/convex/_generated/api';
 import type { Id } from '../../../../../deployments/convex/convex/_generated/dataModel';
+import {
+  type ConvexCompanyRecord,
+  ConvexDataPortProvider,
+} from './adapters/ConvexDataPortProvider';
 import { CompanyForm, type CompanyFormValues } from './CompanyForm';
 
 type WorkspaceContextValue = {
@@ -99,7 +106,13 @@ const WorkspaceCreation = ({
   );
 };
 
-export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
+export const WorkspaceGate = ({
+  children,
+  settingsNavigation,
+}: {
+  children: ReactNode;
+  settingsNavigation?: ReactNode;
+}) => {
   const { t } = useLingui();
   const { signOut } = useAuthActions();
   const connection = useConvexConnectionState();
@@ -146,80 +159,85 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
   }
 
   return (
-    <WorkspaceContext.Provider value={{ workspaceId, workspaceName }}>
-      <div className="fenforce-app">
-        <aside className="fenforce-sidebar">
-          <div className="fenforce-brand">Fenforce</div>
-          <label className="fenforce-workspace-picker">
-            <span className="fenforce-sr-only">{t`Workspace`}</span>
-            <select
-              value={workspaceId}
-              onChange={(event) => {
-                const nextWorkspace = workspaces.results.find(
-                  (workspace) => workspace.workspaceId === event.target.value,
-                );
+    <ConvexDataPortProvider workspaceId={workspaceId}>
+      <WorkspaceContext.Provider value={{ workspaceId, workspaceName }}>
+        <div className="fenforce-app">
+          <aside className="fenforce-sidebar">
+            <div className="fenforce-brand">Fenforce</div>
+            <label className="fenforce-workspace-picker">
+              <span className="fenforce-sr-only">{t`Workspace`}</span>
+              <select
+                value={workspaceId}
+                onChange={(event) => {
+                  const nextWorkspace = workspaces.results.find(
+                    (workspace) => workspace.workspaceId === event.target.value,
+                  );
 
-                if (nextWorkspace) {
-                  setPreferredWorkspace({
-                    workspaceId: nextWorkspace.workspaceId,
-                    name: nextWorkspace.name,
-                  });
-                }
-              }}
-            >
-              {workspaces.results.map((workspace) => (
-                <option
-                  key={workspace.workspaceId}
-                  value={workspace.workspaceId}
-                >
-                  {workspace.name}
-                </option>
-              ))}
-              {selected === undefined && (
-                <option value={workspaceId}>{workspaceName}</option>
-              )}
-            </select>
-          </label>
-          {workspaces.status === 'CanLoadMore' && (
+                  if (nextWorkspace) {
+                    setPreferredWorkspace({
+                      workspaceId: nextWorkspace.workspaceId,
+                      name: nextWorkspace.name,
+                    });
+                  }
+                }}
+              >
+                {workspaces.results.map((workspace) => (
+                  <option
+                    key={workspace.workspaceId}
+                    value={workspace.workspaceId}
+                  >
+                    {workspace.name}
+                  </option>
+                ))}
+                {selected === undefined && (
+                  <option value={workspaceId}>{workspaceName}</option>
+                )}
+              </select>
+            </label>
+            {workspaces.status === 'CanLoadMore' && (
+              <button
+                className="fenforce-text-button fenforce-sidebar-more"
+                type="button"
+                onClick={() => workspaces.loadMore(50)}
+              >
+                {t`Load more workspaces`}
+              </button>
+            )}
+            <div className="fenforce-sidebar-section">{t`Objects`}</div>
+            <nav aria-label={t`Workspace navigation`}>
+              <Link
+                to="/objects/companies"
+                className="fenforce-sidebar-link"
+                activeProps={{
+                  className:
+                    'fenforce-sidebar-link fenforce-sidebar-link-active',
+                }}
+              >
+                <IconBuildingSkyscraper size={16} />
+                <span>{t`Companies`}</span>
+              </Link>
+              {settingsNavigation}
+            </nav>
             <button
-              className="fenforce-text-button fenforce-sidebar-more"
+              className="fenforce-signout"
               type="button"
-              onClick={() => workspaces.loadMore(50)}
+              onClick={() => void signOut()}
             >
-              {t`Load more workspaces`}
+              {t`Sign out`}
             </button>
-          )}
-          <div className="fenforce-sidebar-section">{t`Objects`}</div>
-          <nav aria-label={t`Workspace navigation`}>
-            <Link
-              to="/objects/companies"
-              className="fenforce-sidebar-link"
-              activeProps={{
-                className: 'fenforce-sidebar-link fenforce-sidebar-link-active',
-              }}
-            >
-              <IconBuildingSkyscraper size={16} />
-              <span>{t`Companies`}</span>
-            </Link>
-          </nav>
-          <button
-            className="fenforce-signout"
-            type="button"
-            onClick={() => void signOut()}
-          >
-            {t`Sign out`}
-          </button>
-        </aside>
-        <div className="fenforce-content">
-          {!connection.isWebSocketConnected && connection.hasEverConnected && (
-            <div className="fenforce-connection" role="status">
-              {t`Connection interrupted. Your changes will resume when you reconnect.`}
-            </div>
-          )}
-          <main>{children}</main>
+          </aside>
+          <div className="fenforce-content">
+            {!connection.isWebSocketConnected &&
+              connection.hasEverConnected && (
+                <div className="fenforce-connection" role="status">
+                  {t`Connection interrupted. Your changes will resume when you reconnect.`}
+                </div>
+              )}
+            <main>{children}</main>
+          </div>
         </div>
-      </div>
-    </WorkspaceContext.Provider>
+      </WorkspaceContext.Provider>
+    </ConvexDataPortProvider>
   );
 };
 
@@ -234,18 +252,36 @@ export const CompaniesPage = () => {
   const { t } = useLingui();
   const { workspaceId, workspaceName } = useWorkspace();
   const navigate = useNavigate();
-  const createCompany = useMutation(api.workspaceCompanies.create);
-  const companies = useConvexPaginatedQuery(
-    api.workspaceCompanies.list,
-    { workspaceId },
-    { initialNumItems: 25 },
-  );
+  const { createOneRecord: createCompany } =
+    useCreateOneRecord<ConvexCompanyRecord>({
+      objectNameSingular: 'company',
+    });
+  const {
+    records: companies,
+    loading: isLoadingCompanies,
+    hasNextPage,
+    fetchMoreRecords,
+  } = useFindManyRecords<ConvexCompanyRecord>({
+    objectNameSingular: 'company',
+    limit: 25,
+  });
   const [isCreating, setIsCreating] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   const saveCompany = async (values: CompanyFormValues) => {
-    const companyId = await createCompany({ workspaceId, ...values });
+    const createdCompany = await createCompany({
+      name: values.name,
+      domainName: {
+        primaryLinkLabel: values.domainName,
+        primaryLinkUrl: values.domainName,
+      },
+      accountOwnerId: values.accountOwnerId,
+    });
     setIsCreating(false);
-    await navigate({ to: '/object/company/$companyId', params: { companyId } });
+    await navigate({
+      to: '/object/company/$companyId',
+      params: { companyId: createdCompany._id },
+    });
   };
 
   return (
@@ -280,9 +316,7 @@ export const CompaniesPage = () => {
         <div className="fenforce-records-toolbar">
           <span>{t`All companies`}</span>
           <span className="fenforce-muted">
-            {companies.status === 'LoadingFirstPage'
-              ? t`Loading…`
-              : t`${companies.results.length} loaded`}
+            {isLoadingCompanies ? t`Loading…` : t`${companies.length} loaded`}
           </span>
         </div>
         <div className="fenforce-table-scroll">
@@ -297,7 +331,7 @@ export const CompaniesPage = () => {
               </tr>
             </thead>
             <tbody>
-              {companies.results.map((company) => (
+              {companies.map((company) => (
                 <tr key={company._id}>
                   <td>
                     <Link
@@ -337,29 +371,30 @@ export const CompaniesPage = () => {
             </tbody>
           </table>
         </div>
-        {companies.status === 'LoadingFirstPage' && (
+        {isLoadingCompanies && (
           <div className="fenforce-table-message" role="status">
             {t`Loading companies…`}
           </div>
         )}
-        {companies.status !== 'LoadingFirstPage' &&
-          companies.results.length === 0 && (
-            <div className="fenforce-table-message">
-              <IconBuildingSkyscraper size={24} />
-              <strong>{t`No companies yet`}</strong>
-              <span>{t`Create a company to start building your records.`}</span>
-            </div>
-          )}
-        {(companies.status === 'CanLoadMore' ||
-          companies.status === 'LoadingMore') && (
+        {!isLoadingCompanies && companies.length === 0 && (
+          <div className="fenforce-table-message">
+            <IconBuildingSkyscraper size={24} />
+            <strong>{t`No companies yet`}</strong>
+            <span>{t`Create a company to start building your records.`}</span>
+          </div>
+        )}
+        {hasNextPage && (
           <div className="fenforce-load-more">
             <button
               type="button"
               className="fenforce-secondary-button"
-              disabled={companies.status === 'LoadingMore'}
-              onClick={() => companies.loadMore(25)}
+              disabled={isLoadingMore}
+              onClick={() => {
+                setIsLoadingMore(true);
+                void fetchMoreRecords().finally(() => setIsLoadingMore(false));
+              }}
             >
-              {companies.status === 'LoadingMore' ? t`Loading…` : t`Load more`}
+              {isLoadingMore ? t`Loading…` : t`Load more`}
             </button>
           </div>
         )}

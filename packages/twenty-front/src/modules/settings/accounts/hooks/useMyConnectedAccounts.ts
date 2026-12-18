@@ -1,15 +1,9 @@
 import { type ConnectedAccount } from '@/accounts/types/ConnectedAccount';
-import { GET_MY_CONNECTED_ACCOUNTS } from '@/settings/accounts/graphql/queries/getMyConnectedAccounts';
+import { useDataPort } from '@/ports/data/hooks/useDataPort';
 import { useMyCalendarChannels } from '@/settings/accounts/hooks/useMyCalendarChannels';
 import { useMyMessageChannels } from '@/settings/accounts/hooks/useMyMessageChannels';
-import { useApolloClient, useQuery } from '@apollo/client/react';
 import { useMemo } from 'react';
 import { ConnectedAccountProvider } from 'twenty-shared/types';
-
-type CoreConnectedAccount = Omit<
-  ConnectedAccount,
-  'messageChannels' | 'calendarChannels'
->;
 
 const EMAIL_AND_CALENDAR_PROVIDERS: ReadonlySet<ConnectedAccountProvider> =
   new Set([
@@ -23,13 +17,9 @@ const EMAIL_AND_CALENDAR_PROVIDERS: ReadonlySet<ConnectedAccountProvider> =
 // connectedAccount, but they're surfaced elsewhere — keep them off this
 // page by filtering to the email/calendar provider set.
 export const useMyConnectedAccounts = () => {
-  const apolloClient = useApolloClient();
-
-  const { data, loading: accountsLoading } = useQuery<{
-    myConnectedAccounts: CoreConnectedAccount[];
-  }>(GET_MY_CONNECTED_ACCOUNTS, {
-    client: apolloClient,
-  });
+  const { useMyConnectedAccounts: useMyConnectedAccountsPort } = useDataPort();
+  const { accounts: rawAccounts, loading: accountsLoading } =
+    useMyConnectedAccountsPort();
 
   const { channels: messageChannels, loading: messageChannelsLoading } =
     useMyMessageChannels();
@@ -37,11 +27,11 @@ export const useMyConnectedAccounts = () => {
     useMyCalendarChannels();
 
   const accounts = useMemo<ConnectedAccount[]>(() => {
-    if (!data?.myConnectedAccounts) {
+    if (!rawAccounts.length) {
       return [];
     }
 
-    return data.myConnectedAccounts
+    return rawAccounts
       .filter((account) => EMAIL_AND_CALENDAR_PROVIDERS.has(account.provider))
       .map((account) => ({
         ...account,
@@ -52,7 +42,7 @@ export const useMyConnectedAccounts = () => {
           (channel) => channel.connectedAccountId === account.id,
         ),
       }));
-  }, [data, messageChannels, calendarChannels]);
+  }, [rawAccounts, messageChannels, calendarChannels]);
 
   return {
     accounts,

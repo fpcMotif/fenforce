@@ -1,12 +1,12 @@
-import { useParams } from 'react-router-dom';
-
 import { useObjectMetadataItem } from '@/object-metadata/hooks/useObjectMetadataItem';
+import { useNavigationPort } from '@/ports/navigation/hooks/useNavigationPort';
 import { isDefined } from 'twenty-shared/utils';
 
 export const useRecordShowPage = (
   propsObjectNameSingular: string,
   propsObjectRecordId: string,
 ) => {
+  const { useParams } = useNavigationPort();
   const {
     objectNameSingular: paramObjectNameSingular,
     objectRecordId: paramObjectRecordId,

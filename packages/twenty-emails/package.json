@@ -8,7 +8,7 @@
   "scripts": {
     "lint:ci": "bunx vite-plus run twenty-emails#lint",
     "fmt:ci": "bunx vite-plus run twenty-emails#fmt",
-    "build:command": "bunx vite-plus build && node node_modules/typescript/bin/tsc -p tsconfig.lib.json --declaration --emitDeclarationOnly --outDir dist --rootDir src --composite false && bunx tsc-alias -p tsconfig.lib.json --outDir dist",
+    "build:command": "bunx vp build && node node_modules/typescript/bin/tsc -p tsconfig.lib.json --declaration --emitDeclarationOnly --outDir dist --rootDir src --composite false && bunx tsc-alias -p tsconfig.lib.json --outDir dist",
     "start:command": "email dev -d src/emails -p 4001",
     "typecheck:command": "node node_modules/typescript/bin/tsc -p tsconfig.json",
     "lint:command": "bunx oxlint -c .oxlintrc.json . && (bunx oxfmt --check . || (echo 'ERROR: oxfmt formatting check failed! Fix with: bun run lint:fix:command' && false))",

@@ -1,5 +1,6 @@
 import babel from '@rolldown/plugin-babel';
 import react from '@vitejs/plugin-react';
+import wyw from '@wyw-in-js/vite';
 import path from 'node:path';
 import { defineConfig } from 'vite-plus';
 
@@ -34,6 +35,24 @@ export default defineConfig(() => {
           },
         ],
       }),
+      wyw({
+        include: [path.resolve(import.meta.dirname, 'src') + '/**/*.{ts,tsx}'],
+        exclude: [
+          '**/__tests__/**',
+          '**/__mocks__/**',
+          '**/*.test.{ts,tsx}',
+          '**/types/**',
+          '**/constants/**',
+          '**/states/**',
+          '**/contexts/**',
+          '**/hooks/**',
+          '**/utils/**',
+        ],
+        babelOptions: {
+          presets: ['@babel/preset-typescript', '@babel/preset-react'],
+          plugins: ['@babel/plugin-transform-export-namespace-from'],
+        },
+      }),
     ],
     build: {
       outDir: path.resolve(import.meta.dirname, 'build-convex'),
@@ -44,6 +63,18 @@ export default defineConfig(() => {
       host: '127.0.0.1',
       fs: { allow: [path.resolve(import.meta.dirname, '../..')] },
     },
-    resolve: { dedupe: ['react', 'react-dom'] },
+    resolve: {
+      dedupe: ['react', 'react-dom'],
+      alias: [
+        {
+          find: /^@\//,
+          replacement: path.resolve(import.meta.dirname, 'src/modules') + '/',
+        },
+        {
+          find: /^~\//,
+          replacement: path.resolve(import.meta.dirname, 'src') + '/',
+        },
+      ],
+    },
   };
 });

@@ -1,26 +1,8 @@
-import {
-  useApolloClient,
-  useLazyQuery,
-  useMutation,
-} from '@apollo/client/react';
 import { useCallback } from 'react';
 import { AppPath } from 'twenty-shared/types';
 
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
-import {
-  type AuthToken,
-  CheckUserExistsDocument,
-  GetAuthTokensFromLoginTokenDocument,
-  GetAuthTokensFromOtpDocument,
-  GetLoginTokenFromCredentialsDocument,
-  GetWorkspaceCreationDefaultsDocument,
-  SignInDocument,
-  SignOutDocument,
-  SignUpInWorkspaceDocument,
-  SignUpDocument,
-  VerifyEmailAndGetLoginTokenDocument,
-  VerifyEmailAndGetWorkspaceAgnosticTokenDocument,
-} from '~/generated-metadata/graphql';
+import { type AuthToken } from '~/generated-metadata/graphql';
 
 import { useMarkSessionActive } from '@/auth/hooks/useMarkSessionActive';
 import { currentUserState } from '@/auth/states/currentUserState';
@@ -57,9 +39,10 @@ import { useOrigin } from '@/domain-manager/hooks/useOrigin';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { useRedirectToWorkspaceDomain } from '@/domain-manager/hooks/useRedirectToWorkspaceDomain';
 import { isChooseWorkspaceActionRequested } from '@/auth/utils/isChooseWorkspaceActionRequested';
+import { useDataPort } from '@/ports/data/hooks/useDataPort';
+import { useNavigationPort } from '@/ports/navigation/hooks/useNavigationPort';
 import { useLoadCurrentUser } from '@/users/hooks/useLoadCurrentUser';
 import { i18n } from '@lingui/core';
-import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SOURCE_LOCALE } from 'twenty-shared/translations';
 import { isDefined } from 'twenty-shared/utils';
 import { getWorkspaceUrl } from '~/utils/getWorkspaceUrl';
@@ -82,37 +65,32 @@ export const useAuth = () => {
     isEmailVerificationRequiredState,
   );
   const { loadCurrentUser } = useLoadCurrentUser();
-  const apolloClient = useApolloClient();
+  const { useAuthOperations } = useDataPort();
+  const { useNavigate, useSearchParams } = useNavigationPort();
 
   const setSignInUpStep = useSetAtomState(signInUpStepState);
   const { redirect } = useRedirect();
   const { redirectToWorkspaceDomain } = useRedirectToWorkspaceDomain();
 
-  const [getLoginTokenFromCredentials] = useMutation(
-    GetLoginTokenFromCredentialsDocument,
-  );
-  const [signIn] = useMutation(SignInDocument);
-  const [signUp] = useMutation(SignUpDocument);
-  const [signUpInWorkspace] = useMutation(SignUpInWorkspaceDocument);
-  const [getAuthTokensFromLoginToken] = useMutation(
-    GetAuthTokensFromLoginTokenDocument,
-  );
-  const [verifyEmailAndGetLoginToken] = useMutation(
-    VerifyEmailAndGetLoginTokenDocument,
-  );
-  const [verifyEmailAndGetWorkspaceAgnosticToken] = useMutation(
-    VerifyEmailAndGetWorkspaceAgnosticTokenDocument,
-  );
-  const [getAuthTokensFromOtp] = useMutation(GetAuthTokensFromOtpDocument);
-  const [signOutMutation] = useMutation(SignOutDocument);
+  const {
+    checkUserExistsData,
+    checkUserExistsQuery,
+    getLoginTokenFromCredentials,
+    signIn,
+    signUp,
+    signUpInWorkspace,
+    getAuthTokensFromLoginToken,
+    verifyEmailAndGetLoginToken,
+    verifyEmailAndGetWorkspaceAgnosticToken,
+    getAuthTokensFromOtp,
+    signOut: signOutMutation,
+    loadWorkspaceCreationDefaults,
+  } = useAuthOperations();
 
   const workspacePublicData = useAtomStateValue(workspacePublicDataState);
 
   const { setLastAuthenticateWorkspaceDomain } =
     useLastAuthenticatedWorkspaceDomain();
-  const [checkUserExistsQuery, { data: checkUserExistsData }] = useLazyQuery(
-    CheckUserExistsDocument,
-  );
 
   const [, setSearchParams] = useSearchParams();
 
@@ -150,9 +128,7 @@ export const useAuth = () => {
         'create-new-workspace';
 
       if (availableWorkspacesCount === 0 || wantsToCreateNewWorkspace) {
-        await apolloClient.query({
-          query: GetWorkspaceCreationDefaultsDocument,
-        });
+        await loadWorkspaceCreationDefaults();
         setSignInUpStep(SignInUpStep.WorkspaceCreation);
         return;
       }
@@ -178,7 +154,7 @@ export const useAuth = () => {
 
       setSignInUpStep(SignInUpStep.WorkspaceSelection);
     },
-    [apolloClient, redirectToWorkspaceDomain, setSignInUpStep],
+    [loadWorkspaceCreationDefaults, redirectToWorkspaceDomain, setSignInUpStep],
   );
 
   const handleGetLoginTokenFromCredentials = useCallback(

@@ -11,10 +11,10 @@ import { useMouseDownNavigation } from '@/ui/navigation/utils/hooks/useMouseDown
 import { type TriggerEventType } from '@/ui/navigation/utils/types/TriggerEventType';
 import { useIsMobile } from 'twenty-ui/utilities';
 import { useSetAtomState } from '@/ui/utilities/state/jotai/hooks/useSetAtomState';
+import { useNavigationPort } from '@/ports/navigation/hooks/useNavigationPort';
 import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type JSX, type ReactNode, useContext } from 'react';
-import { Link } from 'react-router-dom';
 import { isDefined } from 'twenty-shared/utils';
 import { type IconComponent, type TablerIconsProps } from 'twenty-ui/icon';
 import { Pill } from 'twenty-ui/primitives/data-display';
@@ -260,6 +260,7 @@ export const NavigationDrawerItem = ({
   variant = 'default',
 }: NavigationDrawerItemProps) => {
   const theme = useTheme();
+  const { Link } = useNavigationPort();
   const editingContent = useContext(NavigationDrawerItemEditingContext);
   const isMobile = useIsMobile();
   const isExpanded = useIsNavigationDrawerContentExpanded();
