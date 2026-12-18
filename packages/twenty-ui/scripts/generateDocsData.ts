@@ -51,10 +51,7 @@ if (errors.length > 0) {
 const sourcePaths = DOCUMENTED_COMPONENTS.map((component) =>
   resolve(sourceRoot, component.source),
 );
-const program = ts.createProgram(sourcePaths, {
-  ...options,
-  preserveSymlinks: true,
-});
+const program = ts.createProgram(sourcePaths, options);
 const checker = program.getTypeChecker();
 
 const isReactNativeAttribute = (prop: PropItem): boolean =>
