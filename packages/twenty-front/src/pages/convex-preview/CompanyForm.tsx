@@ -1,10 +1,12 @@
-import { useLingui } from '@lingui/react/macro';
 import { useConvexPaginatedQuery } from '@convex-dev/react-query';
+import { useLingui } from '@lingui/react/macro';
+import * as stylex from '@stylexjs/stylex';
 import { useState, type FormEvent } from 'react';
 import { MainButton } from 'twenty-ui/components';
 
 import { api } from '../../../../../deployments/convex/convex/_generated/api';
 import type { Id } from '../../../../../deployments/convex/convex/_generated/dataModel';
+import { convexPreviewStyles } from './convexPreviewStyles';
 
 export type CompanyFormValues = {
   name: string;
@@ -59,10 +61,14 @@ export const CompanyForm = ({
   };
 
   return (
-    <form className="fenforce-form fenforce-company-form" onSubmit={submit}>
-      <label>
+    <form
+      className={stylex.props(convexPreviewStyles.form).className}
+      onSubmit={submit}
+    >
+      <label className={stylex.props(convexPreviewStyles.formLabel).className}>
         <span>{t`Name`}</span>
         <input
+          className={stylex.props(convexPreviewStyles.formField).className}
           name="name"
           value={name}
           onChange={(event) => setName(event.target.value)}
@@ -71,18 +77,20 @@ export const CompanyForm = ({
           autoFocus
         />
       </label>
-      <label>
+      <label className={stylex.props(convexPreviewStyles.formLabel).className}>
         <span>{t`Domain Name`}</span>
         <input
+          className={stylex.props(convexPreviewStyles.formField).className}
           name="domainName"
           value={domainName}
           onChange={(event) => setDomainName(event.target.value)}
           placeholder="example.com"
         />
       </label>
-      <label>
+      <label className={stylex.props(convexPreviewStyles.formLabel).className}>
         <span>{t`Account Owner`}</span>
         <select
+          className={stylex.props(convexPreviewStyles.formField).className}
           name="accountOwnerId"
           value={accountOwnerId ?? ''}
           onChange={(event) =>
@@ -105,21 +113,31 @@ export const CompanyForm = ({
       {members.status === 'CanLoadMore' && (
         <button
           type="button"
-          className="fenforce-text-button fenforce-left-link"
+          className={
+            stylex.props(
+              convexPreviewStyles.textButton,
+              convexPreviewStyles.leftLink,
+            ).className
+          }
           onClick={() => members.loadMore(50)}
         >
           {t`Load more members`}
         </button>
       )}
       {hasError && (
-        <p className="fenforce-form-error" role="alert">
+        <p
+          className={stylex.props(convexPreviewStyles.formError).className}
+          role="alert"
+        >
           {t`Unable to save this company. Check the details and try again.`}
         </p>
       )}
-      <div className="fenforce-form-actions">
+      <div className={stylex.props(convexPreviewStyles.formActions).className}>
         <button
           type="button"
-          className="fenforce-secondary-button"
+          className={
+            stylex.props(convexPreviewStyles.secondaryButton).className
+          }
           onClick={onCancel}
         >
           {t`Cancel`}

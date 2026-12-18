@@ -1,6 +1,7 @@
 import { useAuthActions } from '@convex-dev/auth/react';
 import { convexQuery, useConvexPaginatedQuery } from '@convex-dev/react-query';
 import { useLingui } from '@lingui/react/macro';
+import * as stylex from '@stylexjs/stylex';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
 import { useConvexConnectionState, useMutation } from 'convex/react';
@@ -21,6 +22,7 @@ import {
 import { api } from '../../../../../deployments/convex/convex/_generated/api';
 import type { Id } from '../../../../../deployments/convex/convex/_generated/dataModel';
 import { CompanyForm, type CompanyFormValues } from './CompanyForm';
+import { convexPreviewStyles } from './convexPreviewStyles';
 
 type WorkspaceContextValue = {
   workspaceId: Id<'workspaces'>;
@@ -66,17 +68,27 @@ const WorkspaceCreation = ({
   };
 
   return (
-    <div className="fenforce-gate">
-      <section className="fenforce-gate-card">
-        <div className="fenforce-gate-mark">
+    <div className={stylex.props(convexPreviewStyles.gate).className}>
+      <section className={stylex.props(convexPreviewStyles.gateCard).className}>
+        <div className={stylex.props(convexPreviewStyles.gateMark).className}>
           <IconBuildingSkyscraper size={22} />
         </div>
-        <h1>{t`Create your workspace`}</h1>
-        <p className="fenforce-gate-copy">{t`Your companies belong to a workspace.`}</p>
-        <form className="fenforce-form" onSubmit={submit}>
-          <label>
+        <h1 className={stylex.props(convexPreviewStyles.gateTitle).className}>
+          {t`Create your workspace`}
+        </h1>
+        <p className={stylex.props(convexPreviewStyles.gateCopy).className}>
+          {t`Your companies belong to a workspace.`}
+        </p>
+        <form
+          className={stylex.props(convexPreviewStyles.form).className}
+          onSubmit={submit}
+        >
+          <label
+            className={stylex.props(convexPreviewStyles.formLabel).className}
+          >
             <span>{t`Workspace name`}</span>
             <input
+              className={stylex.props(convexPreviewStyles.formField).className}
               name="workspaceName"
               value={name}
               onChange={(event) => setName(event.target.value)}
@@ -86,7 +98,10 @@ const WorkspaceCreation = ({
             />
           </label>
           {hasError && (
-            <p className="fenforce-form-error" role="alert">
+            <p
+              className={stylex.props(convexPreviewStyles.formError).className}
+              role="alert"
+            >
               {t`Unable to create a workspace. Try again.`}
             </p>
           )}
@@ -115,8 +130,13 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
 
   if (workspaces.status === 'LoadingFirstPage') {
     return (
-      <div className="fenforce-gate" role="status">
-        <div className="fenforce-gate-card">{t`Loading your workspaces…`}</div>
+      <div
+        className={stylex.props(convexPreviewStyles.gate).className}
+        role="status"
+      >
+        <div className={stylex.props(convexPreviewStyles.gateCard).className}>
+          {t`Loading your workspaces…`}
+        </div>
       </div>
     );
   }
@@ -147,12 +167,26 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
 
   return (
     <WorkspaceContext.Provider value={{ workspaceId, workspaceName }}>
-      <div className="fenforce-app">
-        <aside className="fenforce-sidebar">
-          <div className="fenforce-brand">Fenforce</div>
-          <label className="fenforce-workspace-picker">
-            <span className="fenforce-sr-only">{t`Workspace`}</span>
+      <div className={stylex.props(convexPreviewStyles.app).className}>
+        <aside className={stylex.props(convexPreviewStyles.sidebar).className}>
+          <div className={stylex.props(convexPreviewStyles.brand).className}>
+            Fenforce
+          </div>
+          <label
+            className={
+              stylex.props(convexPreviewStyles.workspacePicker).className
+            }
+          >
+            <span
+              className={stylex.props(convexPreviewStyles.srOnly).className}
+            >
+              {t`Workspace`}
+            </span>
             <select
+              className={
+                stylex.props(convexPreviewStyles.workspacePickerSelect)
+                  .className
+              }
               value={workspaceId}
               onChange={(event) => {
                 const nextWorkspace = workspaces.results.find(
@@ -182,37 +216,58 @@ export const WorkspaceGate = ({ children }: { children: ReactNode }) => {
           </label>
           {workspaces.status === 'CanLoadMore' && (
             <button
-              className="fenforce-text-button fenforce-sidebar-more"
+              className={
+                stylex.props(
+                  convexPreviewStyles.textButton,
+                  convexPreviewStyles.sidebarMore,
+                ).className
+              }
               type="button"
               onClick={() => workspaces.loadMore(50)}
             >
               {t`Load more workspaces`}
             </button>
           )}
-          <div className="fenforce-sidebar-section">{t`Objects`}</div>
+          <div
+            className={
+              stylex.props(convexPreviewStyles.sidebarSection).className
+            }
+          >{t`Objects`}</div>
           <nav aria-label={t`Workspace navigation`}>
             <Link
               to="/objects/companies"
-              className="fenforce-sidebar-link"
+              className={
+                stylex.props(convexPreviewStyles.sidebarLink).className
+              }
               activeProps={{
-                className: 'fenforce-sidebar-link fenforce-sidebar-link-active',
+                className: stylex.props(
+                  convexPreviewStyles.sidebarLink,
+                  convexPreviewStyles.sidebarLinkActive,
+                ).className,
               }}
             >
               <IconBuildingSkyscraper size={16} />
-              <span>{t`Companies`}</span>
+              <span
+                className={
+                  stylex.props(convexPreviewStyles.sidebarLinkLabel).className
+                }
+              >{t`Companies`}</span>
             </Link>
           </nav>
           <button
-            className="fenforce-signout"
+            className={stylex.props(convexPreviewStyles.signout).className}
             type="button"
             onClick={() => void signOut()}
           >
             {t`Sign out`}
           </button>
         </aside>
-        <div className="fenforce-content">
+        <div className={stylex.props(convexPreviewStyles.content).className}>
           {!connection.isWebSocketConnected && connection.hasEverConnected && (
-            <div className="fenforce-connection" role="status">
+            <div
+              className={stylex.props(convexPreviewStyles.connection).className}
+              role="status"
+            >
               {t`Connection interrupted. Your changes will resume when you reconnect.`}
             </div>
           )}
@@ -249,14 +304,24 @@ export const CompaniesPage = () => {
   };
 
   return (
-    <div className="fenforce-page">
-      <div className="fenforce-breadcrumb">
+    <div className={stylex.props(convexPreviewStyles.page).className}>
+      <div className={stylex.props(convexPreviewStyles.breadcrumb).className}>
         {workspaceName} / {t`Companies`}
       </div>
-      <header className="fenforce-page-header">
+      <header
+        className={stylex.props(convexPreviewStyles.pageHeader).className}
+      >
         <div>
-          <h1>{t`Companies`}</h1>
-          <p>{t`Manage the companies in your workspace.`}</p>
+          <h1
+            className={
+              stylex.props(convexPreviewStyles.pageHeaderTitle).className
+            }
+          >{t`Companies`}</h1>
+          <p
+            className={
+              stylex.props(convexPreviewStyles.pageHeaderDescription).className
+            }
+          >{t`Manage the companies in your workspace.`}</p>
         </div>
         <MainButton
           type="button"
@@ -267,8 +332,18 @@ export const CompaniesPage = () => {
         </MainButton>
       </header>
       {isCreating && (
-        <section className="fenforce-editor" aria-label={t`New company`}>
-          <h2>{t`New company`}</h2>
+        <section
+          className={
+            stylex.props(
+              convexPreviewStyles.surfaceCard,
+              convexPreviewStyles.editor,
+            ).className
+          }
+          aria-label={t`New company`}
+        >
+          <h2
+            className={stylex.props(convexPreviewStyles.sectionTitle).className}
+          >{t`New company`}</h2>
           <CompanyForm
             workspaceId={workspaceId}
             onSave={saveCompany}
@@ -276,86 +351,170 @@ export const CompaniesPage = () => {
           />
         </section>
       )}
-      <section className="fenforce-records" aria-label={t`Companies`}>
-        <div className="fenforce-records-toolbar">
+      <section
+        className={stylex.props(convexPreviewStyles.surfaceCard).className}
+        aria-label={t`Companies`}
+      >
+        <div
+          className={stylex.props(convexPreviewStyles.recordsToolbar).className}
+        >
           <span>{t`All companies`}</span>
-          <span className="fenforce-muted">
+          <span className={stylex.props(convexPreviewStyles.muted).className}>
             {companies.status === 'LoadingFirstPage'
               ? t`Loading…`
               : t`${companies.results.length} loaded`}
           </span>
         </div>
-        <div className="fenforce-table-scroll">
-          <table>
+        <div
+          className={stylex.props(convexPreviewStyles.tableScroll).className}
+        >
+          <table
+            className={stylex.props(convexPreviewStyles.recordsTable).className}
+          >
             <thead>
               <tr>
-                <th scope="col">{t`Name`}</th>
-                <th scope="col">{t`Domain Name`}</th>
-                <th scope="col">{t`Account Owner`}</th>
-                <th scope="col">{t`Created by`}</th>
-                <th scope="col">{t`Creation date`}</th>
+                <th
+                  className={
+                    stylex.props(convexPreviewStyles.tableHeaderCell).className
+                  }
+                  scope="col"
+                >{t`Name`}</th>
+                <th
+                  className={
+                    stylex.props(convexPreviewStyles.tableHeaderCell).className
+                  }
+                  scope="col"
+                >{t`Domain Name`}</th>
+                <th
+                  className={
+                    stylex.props(convexPreviewStyles.tableHeaderCell).className
+                  }
+                  scope="col"
+                >{t`Account Owner`}</th>
+                <th
+                  className={
+                    stylex.props(convexPreviewStyles.tableHeaderCell).className
+                  }
+                  scope="col"
+                >{t`Created by`}</th>
+                <th
+                  className={
+                    stylex.props(convexPreviewStyles.tableHeaderCell).className
+                  }
+                  scope="col"
+                >{t`Creation date`}</th>
               </tr>
             </thead>
             <tbody>
-              {companies.results.map((company) => (
-                <tr key={company._id}>
-                  <td>
-                    <Link
-                      to="/object/company/$companyId"
-                      params={{ companyId: company._id }}
-                      className="fenforce-record-name"
-                    >
-                      <span className="fenforce-company-icon">
-                        <IconBuildingSkyscraper size={15} />
-                      </span>
-                      {company.name}
-                    </Link>
-                  </td>
-                  <td>
-                    {company.domainName.primaryLinkUrl ? (
-                      <a
-                        className="fenforce-domain-link"
-                        href={company.domainName.primaryLinkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+              {companies.results.map((company, index) => {
+                const cellClassName = stylex.props(
+                  convexPreviewStyles.tableCell,
+                  index === companies.results.length - 1 &&
+                    convexPreviewStyles.tableCellLastRow,
+                ).className;
+
+                return (
+                  <tr
+                    key={company._id}
+                    className={
+                      stylex.props(convexPreviewStyles.tableBodyRow).className
+                    }
+                  >
+                    <td className={cellClassName}>
+                      <Link
+                        to="/object/company/$companyId"
+                        params={{ companyId: company._id }}
+                        className={
+                          stylex.props(convexPreviewStyles.recordName).className
+                        }
                       >
-                        {company.domainName.primaryLinkLabel}
-                      </a>
-                    ) : (
-                      <span className="fenforce-muted">—</span>
-                    )}
-                  </td>
-                  <td>
-                    {company.accountOwnerName ?? (
-                      <span className="fenforce-muted">—</span>
-                    )}
-                  </td>
-                  <td>{company.createdByName}</td>
-                  <td>{formatDate(company.createdAt)}</td>
-                </tr>
-              ))}
+                        <span
+                          className={
+                            stylex.props(convexPreviewStyles.companyIcon)
+                              .className
+                          }
+                        >
+                          <IconBuildingSkyscraper size={15} />
+                        </span>
+                        {company.name}
+                      </Link>
+                    </td>
+                    <td className={cellClassName}>
+                      {company.domainName.primaryLinkUrl ? (
+                        <a
+                          className={
+                            stylex.props(convexPreviewStyles.domainLink)
+                              .className
+                          }
+                          href={company.domainName.primaryLinkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {company.domainName.primaryLinkLabel}
+                        </a>
+                      ) : (
+                        <span
+                          className={
+                            stylex.props(convexPreviewStyles.muted).className
+                          }
+                        >
+                          —
+                        </span>
+                      )}
+                    </td>
+                    <td className={cellClassName}>
+                      {company.accountOwnerName ?? (
+                        <span
+                          className={
+                            stylex.props(convexPreviewStyles.muted).className
+                          }
+                        >
+                          —
+                        </span>
+                      )}
+                    </td>
+                    <td className={cellClassName}>{company.createdByName}</td>
+                    <td className={cellClassName}>
+                      {formatDate(company.createdAt)}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
         {companies.status === 'LoadingFirstPage' && (
-          <div className="fenforce-table-message" role="status">
+          <div
+            className={stylex.props(convexPreviewStyles.tableMessage).className}
+            role="status"
+          >
             {t`Loading companies…`}
           </div>
         )}
         {companies.status !== 'LoadingFirstPage' &&
           companies.results.length === 0 && (
-            <div className="fenforce-table-message">
+            <div
+              className={
+                stylex.props(convexPreviewStyles.tableMessage).className
+              }
+            >
               <IconBuildingSkyscraper size={24} />
-              <strong>{t`No companies yet`}</strong>
+              <strong
+                className={
+                  stylex.props(convexPreviewStyles.tableMessageStrong).className
+                }
+              >{t`No companies yet`}</strong>
               <span>{t`Create a company to start building your records.`}</span>
             </div>
           )}
         {(companies.status === 'CanLoadMore' ||
           companies.status === 'LoadingMore') && (
-          <div className="fenforce-load-more">
+          <div className={stylex.props(convexPreviewStyles.loadMore).className}>
             <button
               type="button"
-              className="fenforce-secondary-button"
+              className={
+                stylex.props(convexPreviewStyles.secondaryButton).className
+              }
               disabled={companies.status === 'LoadingMore'}
               onClick={() => companies.loadMore(25)}
             >
@@ -383,13 +542,19 @@ export const CompanyDetailPage = () => {
 
   if (company.isPending) {
     return (
-      <div className="fenforce-page" role="status">{t`Loading company…`}</div>
+      <div
+        className={stylex.props(convexPreviewStyles.page).className}
+        role="status"
+      >{t`Loading company…`}</div>
     );
   }
 
   if (company.isError) {
     return (
-      <div className="fenforce-page" role="alert">
+      <div
+        className={stylex.props(convexPreviewStyles.page).className}
+        role="alert"
+      >
         <h1>{t`Unable to load company`}</h1>
         <p>{t`Check your connection and try again.`}</p>
       </div>
@@ -398,7 +563,7 @@ export const CompanyDetailPage = () => {
 
   if (company.data === null) {
     return (
-      <div className="fenforce-page">
+      <div className={stylex.props(convexPreviewStyles.page).className}>
         <h1>{t`Company not found`}</h1>
         <Link to="/objects/companies">{t`Back to companies`}</Link>
       </div>
@@ -421,17 +586,32 @@ export const CompanyDetailPage = () => {
   };
 
   return (
-    <div className="fenforce-page fenforce-detail-page">
-      <div className="fenforce-breadcrumb">
-        {workspaceName} / <Link to="/objects/companies">{t`Companies`}</Link> /{' '}
-        {record.name}
+    <div className={stylex.props(convexPreviewStyles.page).className}>
+      <div className={stylex.props(convexPreviewStyles.breadcrumb).className}>
+        {workspaceName} /{' '}
+        <Link
+          className={stylex.props(convexPreviewStyles.breadcrumbLink).className}
+          to="/objects/companies"
+        >{t`Companies`}</Link>{' '}
+        / {record.name}
       </div>
-      <header className="fenforce-page-header">
+      <header
+        className={stylex.props(convexPreviewStyles.pageHeader).className}
+      >
         <div>
-          <Link to="/objects/companies" className="fenforce-back-link">
+          <Link
+            to="/objects/companies"
+            className={stylex.props(convexPreviewStyles.backLink).className}
+          >
             <IconChevronLeft size={16} /> {t`Companies`}
           </Link>
-          <h1>{record.name}</h1>
+          <h1
+            className={
+              stylex.props(convexPreviewStyles.pageHeaderTitle).className
+            }
+          >
+            {record.name}
+          </h1>
         </div>
         {editingRevision === null && (
           <MainButton
@@ -443,8 +623,18 @@ export const CompanyDetailPage = () => {
         )}
       </header>
       {editingRevision !== null ? (
-        <section className="fenforce-editor" aria-label={t`Edit company`}>
-          <h2>{t`Edit company`}</h2>
+        <section
+          className={
+            stylex.props(
+              convexPreviewStyles.surfaceCard,
+              convexPreviewStyles.editor,
+            ).className
+          }
+          aria-label={t`Edit company`}
+        >
+          <h2
+            className={stylex.props(convexPreviewStyles.sectionTitle).className}
+          >{t`Edit company`}</h2>
           <CompanyForm
             key={record._id}
             workspaceId={workspaceId}
@@ -458,28 +648,100 @@ export const CompanyDetailPage = () => {
           />
         </section>
       ) : (
-        <section className="fenforce-details" aria-label={t`Company details`}>
-          <h2>{t`Details`}</h2>
-          <dl>
-            <div>
-              <dt>{t`Name`}</dt>
-              <dd>{record.name}</dd>
+        <section
+          className={
+            stylex.props(
+              convexPreviewStyles.surfaceCard,
+              convexPreviewStyles.details,
+            ).className
+          }
+          aria-label={t`Company details`}
+        >
+          <h2
+            className={stylex.props(convexPreviewStyles.sectionTitle).className}
+          >{t`Details`}</h2>
+          <dl
+            className={stylex.props(convexPreviewStyles.detailsList).className}
+          >
+            <div
+              className={stylex.props(convexPreviewStyles.detailsRow).className}
+            >
+              <dt
+                className={
+                  stylex.props(convexPreviewStyles.detailsTerm).className
+                }
+              >{t`Name`}</dt>
+              <dd
+                className={
+                  stylex.props(convexPreviewStyles.detailsValue).className
+                }
+              >
+                {record.name}
+              </dd>
             </div>
-            <div>
-              <dt>{t`Domain Name`}</dt>
-              <dd>{record.domainName.primaryLinkLabel || '—'}</dd>
+            <div
+              className={stylex.props(convexPreviewStyles.detailsRow).className}
+            >
+              <dt
+                className={
+                  stylex.props(convexPreviewStyles.detailsTerm).className
+                }
+              >{t`Domain Name`}</dt>
+              <dd
+                className={
+                  stylex.props(convexPreviewStyles.detailsValue).className
+                }
+              >
+                {record.domainName.primaryLinkLabel || '—'}
+              </dd>
             </div>
-            <div>
-              <dt>{t`Account Owner`}</dt>
-              <dd>{record.accountOwnerName ?? '—'}</dd>
+            <div
+              className={stylex.props(convexPreviewStyles.detailsRow).className}
+            >
+              <dt
+                className={
+                  stylex.props(convexPreviewStyles.detailsTerm).className
+                }
+              >{t`Account Owner`}</dt>
+              <dd
+                className={
+                  stylex.props(convexPreviewStyles.detailsValue).className
+                }
+              >
+                {record.accountOwnerName ?? '—'}
+              </dd>
             </div>
-            <div>
-              <dt>{t`Created by`}</dt>
-              <dd>{record.createdByName}</dd>
+            <div
+              className={stylex.props(convexPreviewStyles.detailsRow).className}
+            >
+              <dt
+                className={
+                  stylex.props(convexPreviewStyles.detailsTerm).className
+                }
+              >{t`Created by`}</dt>
+              <dd
+                className={
+                  stylex.props(convexPreviewStyles.detailsValue).className
+                }
+              >
+                {record.createdByName}
+              </dd>
             </div>
-            <div>
-              <dt>{t`Creation date`}</dt>
-              <dd>{formatDate(record.createdAt)}</dd>
+            <div
+              className={stylex.props(convexPreviewStyles.detailsRow).className}
+            >
+              <dt
+                className={
+                  stylex.props(convexPreviewStyles.detailsTerm).className
+                }
+              >{t`Creation date`}</dt>
+              <dd
+                className={
+                  stylex.props(convexPreviewStyles.detailsValue).className
+                }
+              >
+                {formatDate(record.createdAt)}
+              </dd>
             </div>
           </dl>
         </section>

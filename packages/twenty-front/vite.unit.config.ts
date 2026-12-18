@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { ViteUserConfig } from 'vite-plus';
 
 const require = createRequire(import.meta.url);
+const stylexBabelPlugin = require.resolve('@stylexjs/babel-plugin');
 const coverageIgnoredPaths = [
   'states/.+State.ts$',
   'states/selectors/*',
@@ -31,6 +32,26 @@ const config: ViteUserConfig = {
   plugins: [
     await babel({
       presets: [
+        {
+          preset: {
+            plugins: [
+              [
+                stylexBabelPlugin,
+                {
+                  dev: false,
+                  runtimeInjection: false,
+                  unstable_moduleResolution: {
+                    type: 'commonJS',
+                    rootDir: path.resolve(__dirname, '../..'),
+                  },
+                },
+              ],
+            ],
+          },
+          rolldown: {
+            filter: { code: /@stylexjs\/stylex/ },
+          },
+        },
         {
           preset: { plugins: ['@lingui/babel-plugin-lingui-macro'] },
           rolldown: {

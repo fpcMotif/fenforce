@@ -1,3 +1,4 @@
+import stylex from '@stylexjs/unplugin';
 import react from '@vitejs/plugin-react-swc';
 import * as path from 'path';
 import { defineConfig } from 'vite';
@@ -15,9 +16,15 @@ const isExternal = (id: string): boolean =>
 
 const entries = Object.keys(packageJson.exports)
   .filter((subpath) => !subpath.endsWith('.css'))
-  .map((subpath) =>
-    subpath === '.' ? 'src/individual-entry.ts' : `src/${subpath}/index.ts`,
-  );
+  .map((subpath) => {
+    if (subpath === '.') {
+      return 'src/individual-entry.ts';
+    }
+    if (subpath === './tokens.stylex') {
+      return 'src/theme/tokens.stylex.ts';
+    }
+    return `src/${subpath}/index.ts`;
+  });
 
 export default defineConfig(() => {
   return {
@@ -49,7 +56,17 @@ export default defineConfig(() => {
     root: __dirname,
     cacheDir: '../../node_modules/.vite/packages/twenty-ui-individual',
     assetsInclude: ['src/**/*.svg'],
-    plugins: [react(), svgr()],
+    plugins: [
+      stylex.vite({
+        devMode: 'off',
+        unstable_moduleResolution: {
+          type: 'commonJS',
+          rootDir: __dirname,
+        },
+      }),
+      react(),
+      svgr(),
+    ],
     build: {
       cssCodeSplit: false,
       minify: 'esbuild',

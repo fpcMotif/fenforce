@@ -223,6 +223,11 @@ const generateModulePackageExports = (moduleDirectories: string[]) => {
       './style.css': './dist/style.css',
       './theme-light.css': './dist/theme-light.css',
       './theme-dark.css': './dist/theme-dark.css',
+      './tokens.stylex': {
+        types: './dist/theme/tokens.stylex.d.ts',
+        import: './dist/tokens.stylex.mjs',
+        require: './dist/tokens.stylex.cjs',
+      },
     },
   );
 };
@@ -245,7 +250,9 @@ const computePackageJsonFilesAndExportsConfig = (
       ...acc,
       [`${moduleName}`]: [`dist/${moduleName}/index.d.ts`],
     }),
-    {},
+    {
+      'tokens.stylex': ['dist/theme/tokens.stylex.d.ts'],
+    },
   );
 
   return {
@@ -269,6 +276,7 @@ const EXCLUDED_EXTENSIONS = [
   '**/*.spec.tsx',
   '**/*.stories.ts',
   '**/*.stories.tsx',
+  '**/*.stylex.ts',
 ] as const;
 const EXCLUDED_DIRECTORIES = [
   '**/__tests__/**',
