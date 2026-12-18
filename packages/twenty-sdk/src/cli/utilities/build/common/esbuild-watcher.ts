@@ -1,5 +1,6 @@
 import { cleanupRemovedFiles } from '@/cli/utilities/build/common/cleanup-removed-files';
 import { processEsbuildResult } from '@/cli/utilities/build/common/esbuild-result-processor';
+import { getEsbuildNodePaths } from '@/cli/utilities/build/common/get-esbuild-node-paths';
 import { createStubTwentySdkDefinePlugin } from '@/cli/utilities/build/common/plugins/stub-twenty-sdk-define.plugin';
 import {
   type OnBuildErrorCallback,
@@ -184,6 +185,7 @@ export class EsbuildWatcher implements RestartableWatcher {
       logLevel: 'silent',
       minify: this.config.minify,
       banner: this.config.banner,
+      nodePaths: getEsbuildNodePaths(),
       plugins,
     });
 

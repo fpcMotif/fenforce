@@ -1,6 +1,6 @@
-import { startCase } from 'lodash';
+import lodash from 'lodash';
 
 export const convertToLabel = (str: string) => {
-  const s = startCase(str).toLowerCase();
+  const s = lodash.startCase(str).toLowerCase();
   return s.charAt(0).toUpperCase() + s.slice(1);
 };

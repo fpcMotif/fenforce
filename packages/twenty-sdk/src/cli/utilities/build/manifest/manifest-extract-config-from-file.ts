@@ -1,4 +1,5 @@
 import { conditionalAvailabilityTransformPlugin } from '@/cli/utilities/build/common/conditional-availability/conditional-availability-transform-plugin';
+import { getEsbuildNodePaths } from '@/cli/utilities/build/common/get-esbuild-node-paths';
 import { pathExists } from '@/cli/utilities/file/fs-utils';
 import { type ValidationResult } from '@/sdk/define';
 import { createHash } from 'node:crypto';
@@ -141,6 +142,7 @@ const loadModule = async ({
       ...(reactPath && { react: reactPath }),
       ...(reactDomPath && { 'react-dom': reactDomPath }),
     },
+    nodePaths: getEsbuildNodePaths(),
     plugins: [conditionalAvailabilityTransformPlugin, manifestMockPlugin],
     logLevel: 'silent',
   });
