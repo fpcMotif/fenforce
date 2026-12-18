@@ -1,3 +1,4 @@
+import stylex from '@stylexjs/unplugin';
 import react from '@vitejs/plugin-react-swc';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -18,10 +19,15 @@ const isVitest = isDefined(process.env.VITEST);
 const entries = Object.fromEntries(
   Object.keys(packageJson.exports)
     .filter((subpath) => !subpath.endsWith('.css'))
-    .map((subpath) => [
-      subpath === '.' ? 'index' : subpath.slice(2),
-      `src/${subpath}/index.ts`,
-    ]),
+    .map((subpath) => {
+      if (subpath === './tokens.stylex') {
+        return ['tokens.stylex', 'src/tokens.stylex.ts'];
+      }
+      return [
+        subpath === '.' ? 'index' : subpath.slice(2),
+        `src/${subpath}/index.ts`,
+      ];
+    }),
 );
 
 export default defineConfig(({ command }) => {
@@ -193,6 +199,13 @@ export default defineConfig(({ command }) => {
     cacheDir: 'node_modules/.vite',
     assetsInclude: ['src/**/*.svg'],
     plugins: [
+      stylex.vite({
+        devMode: 'off',
+        unstable_moduleResolution: {
+          type: 'commonJS',
+          rootDir: __dirname,
+        },
+      }),
       react(),
       svgr(),
       // Generates typed *.module.scss.d.ts siblings (dev mode only — backed by

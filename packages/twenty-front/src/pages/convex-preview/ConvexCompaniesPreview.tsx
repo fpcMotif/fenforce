@@ -3,6 +3,7 @@ import { ConvexQueryClient } from '@convex-dev/react-query';
 import { setupI18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { useLingui } from '@lingui/react/macro';
+import * as stylex from '@stylexjs/stylex';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   AuthLoading,
@@ -14,12 +15,11 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { ThemeProvider } from 'twenty-ui/theme';
 
 import { ClearQueryCacheOnUnmountEffect } from './ClearQueryCacheOnUnmountEffect';
+import { convexPreviewStyles } from './convexPreviewStyles';
+import { PreviewError } from './PreviewError';
 import { PreviewRouter } from './PreviewRouter';
 import { PreviewSignIn } from './PreviewSignIn';
-import { PreviewError } from './PreviewError';
 import { messages } from './locales/en';
-
-import './ConvexCompaniesPreview.css';
 
 const convexClient = new ConvexReactClient(
   import.meta.env.REACT_APP_FENFORCE_CONVEX_URL,
@@ -42,8 +42,13 @@ const AuthLoadingPage = () => {
   const { t } = useLingui();
 
   return (
-    <div className="fenforce-gate" role="status">
-      <div className="fenforce-gate-card">{t`Connecting to Fenforce…`}</div>
+    <div
+      className={stylex.props(convexPreviewStyles.gate).className}
+      role="status"
+    >
+      <div className={stylex.props(convexPreviewStyles.gateCard).className}>
+        {t`Connecting to Fenforce…`}
+      </div>
     </div>
   );
 };

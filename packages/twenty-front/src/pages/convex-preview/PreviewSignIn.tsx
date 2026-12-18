@@ -1,8 +1,11 @@
 import { useAuthActions } from '@convex-dev/auth/react';
 import { useLingui } from '@lingui/react/macro';
+import * as stylex from '@stylexjs/stylex';
 import { useState, type FormEvent } from 'react';
 import { MainButton } from 'twenty-ui/components';
 import { IconBuildingSkyscraper } from 'twenty-ui/icon';
+
+import { convexPreviewStyles } from './convexPreviewStyles';
 
 export const PreviewSignIn = () => {
   const { t } = useLingui();
@@ -34,22 +37,35 @@ export const PreviewSignIn = () => {
   };
 
   return (
-    <div className="fenforce-gate">
-      <section className="fenforce-gate-card" aria-label={t`Fenforce sign in`}>
-        <div className="fenforce-gate-mark">
+    <div className={stylex.props(convexPreviewStyles.gate).className}>
+      <section
+        className={stylex.props(convexPreviewStyles.gateCard).className}
+        aria-label={t`Fenforce sign in`}
+      >
+        <div className={stylex.props(convexPreviewStyles.gateMark).className}>
           <IconBuildingSkyscraper size={22} />
         </div>
-        <p className="fenforce-gate-brand">Fenforce</p>
-        <h1>{flow === 'signIn' ? t`Sign in` : t`Create preview account`}</h1>
-        <p className="fenforce-gate-copy">
+        <p className={stylex.props(convexPreviewStyles.gateBrand).className}>
+          Fenforce
+        </p>
+        <h1 className={stylex.props(convexPreviewStyles.gateTitle).className}>
+          {flow === 'signIn' ? t`Sign in` : t`Create preview account`}
+        </h1>
+        <p className={stylex.props(convexPreviewStyles.gateCopy).className}>
           {flow === 'signIn'
             ? t`Sign in to your workspace.`
             : t`Preview access requires an invitation code.`}
         </p>
-        <form className="fenforce-form" onSubmit={submit}>
-          <label>
+        <form
+          className={stylex.props(convexPreviewStyles.form).className}
+          onSubmit={submit}
+        >
+          <label
+            className={stylex.props(convexPreviewStyles.formLabel).className}
+          >
             <span>{t`Email`}</span>
             <input
+              className={stylex.props(convexPreviewStyles.formField).className}
               type="email"
               name="email"
               autoComplete="email"
@@ -58,9 +74,12 @@ export const PreviewSignIn = () => {
               required
             />
           </label>
-          <label>
+          <label
+            className={stylex.props(convexPreviewStyles.formLabel).className}
+          >
             <span>{t`Password`}</span>
             <input
+              className={stylex.props(convexPreviewStyles.formField).className}
               type="password"
               name="password"
               autoComplete={
@@ -73,9 +92,14 @@ export const PreviewSignIn = () => {
             />
           </label>
           {flow === 'signUp' && (
-            <label>
+            <label
+              className={stylex.props(convexPreviewStyles.formLabel).className}
+            >
               <span>{t`Invitation code`}</span>
               <input
+                className={
+                  stylex.props(convexPreviewStyles.formField).className
+                }
                 type="text"
                 name="inviteCode"
                 autoComplete="off"
@@ -86,7 +110,10 @@ export const PreviewSignIn = () => {
             </label>
           )}
           {hasError && (
-            <p className="fenforce-form-error" role="alert">
+            <p
+              className={stylex.props(convexPreviewStyles.formError).className}
+              role="alert"
+            >
               {flow === 'signIn'
                 ? t`Unable to sign in. Check your email and password, then try again.`
                 : t`Unable to create an account. Check your invitation details and try again.`}
@@ -97,7 +124,12 @@ export const PreviewSignIn = () => {
           </MainButton>
         </form>
         <button
-          className="fenforce-text-button"
+          className={
+            stylex.props(
+              convexPreviewStyles.textButton,
+              convexPreviewStyles.gateTextButton,
+            ).className
+          }
           type="button"
           onClick={() => {
             setFlow(flow === 'signIn' ? 'signUp' : 'signIn');

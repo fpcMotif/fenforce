@@ -45,6 +45,7 @@
     "@storybook/addon-links": "^10.4.6",
     "@storybook/addon-vitest": "^10.4.6",
     "@storybook/react-vite": "^10.4.6",
+    "@stylexjs/unplugin": "0.19.2",
     "@swc/core": "^1.15.11",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
@@ -80,6 +81,7 @@
     "@base-ui/react": "^1.8.0",
     "@base-ui/utils": "0.4.0",
     "@sniptt/guards": "^0.2.0",
+    "@stylexjs/stylex": "0.19.2",
     "@tabler/icons-react": "3.41.1",
     "clsx": "^2.1.1",
     "type-fest": "^4.10.1",
@@ -149,6 +151,11 @@
     "./style.css": "./dist/style.css",
     "./theme-light.css": "./dist/theme-light.css",
     "./theme-dark.css": "./dist/theme-dark.css",
+    "./tokens.stylex": {
+      "types": "./dist/tokens.stylex.d.ts",
+      "import": "./dist/tokens.stylex.mjs",
+      "require": "./dist/tokens.stylex.cjs"
+    },
     "./assets": {
       "types": "./dist/assets/index.d.ts",
       "import": "./dist/assets.mjs",
@@ -237,6 +244,9 @@
   },
   "typesVersions": {
     "*": {
+      "tokens.stylex": [
+        "dist/tokens.stylex.d.ts"
+      ],
       "assets": [
         "dist/assets/index.d.ts"
       ],

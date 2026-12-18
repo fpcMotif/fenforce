@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client/react';
-import styled from '@emotion/styled';
+import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';

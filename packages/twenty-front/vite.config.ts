@@ -1,6 +1,7 @@
 import { lingui } from '@lingui/vite-plugin';
 import babel from '@rolldown/plugin-babel';
 import { isNonEmptyString } from '@sniptt/guards';
+import stylex from '@stylexjs/unplugin';
 import react from '@vitejs/plugin-react';
 import wyw from '@wyw-in-js/vite';
 import fs from 'fs';
@@ -211,6 +212,13 @@ export default defineConfig(({ mode }) => {
     },
 
     plugins: [
+      stylex.vite({
+        devMode: 'css-only',
+        unstable_moduleResolution: {
+          type: 'commonJS',
+          rootDir: path.resolve(__dirname, '../..'),
+        },
+      }),
       react(),
       babel({
         presets: [

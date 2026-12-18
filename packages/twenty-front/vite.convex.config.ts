@@ -1,4 +1,5 @@
 import babel from '@rolldown/plugin-babel';
+import stylex from '@stylexjs/unplugin';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { defineConfig } from 'vite-plus';
@@ -23,6 +24,13 @@ export default defineConfig(() => {
         JSON.stringify(convexUrl),
     },
     plugins: [
+      stylex.vite({
+        devMode: 'css-only',
+        unstable_moduleResolution: {
+          type: 'commonJS',
+          rootDir: path.resolve(import.meta.dirname, '../..'),
+        },
+      }),
       react(),
       babel({
         presets: [

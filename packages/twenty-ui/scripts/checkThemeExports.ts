@@ -7,8 +7,8 @@ const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 for (const inputType of ['module', 'commonjs']) {
   const importTheme =
     inputType === 'module'
-      ? "import * as theme from 'twenty-ui/theme';"
-      : "const theme = require('twenty-ui/theme');";
+      ? "import * as theme from 'twenty-ui/theme'; import { themeTokens } from 'twenty-ui/tokens.stylex';"
+      : "const theme = require('twenty-ui/theme'); const { themeTokens } = require('twenty-ui/tokens.stylex');";
   const result = spawnSync(
     process.execPath,
     [
@@ -21,6 +21,9 @@ for (const inputType of ['module', 'commonjs']) {
         }
         if ('ThemeContext' in theme || 'ThemeScopeContext' in theme) {
           throw new Error('Theme contexts must remain private');
+        }
+        if (themeTokens['--t-background-primary'] !== 'var(--t-background-primary)') {
+          throw new Error('StyleX theme tokens export is missing or malformed');
         }
       `,
     ],
