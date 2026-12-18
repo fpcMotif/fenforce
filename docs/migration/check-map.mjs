@@ -80,7 +80,7 @@ function checkInventory(inventory, identifiers) {
   const source = read(resolve(root, inventory.source));
   const digest = createHash('sha256').update(source).digest('hex');
   assert.equal(digest, inventory.sourceSha256, `${inventory.kind}: source changed; review mappings and hash`);
-  const members = [...source.matchAll(/^\s+(\w+)\s*=/gm)].map((match) => match[1]);
+  const members = [...source.matchAll(/^\s+(\w+)\s*[=:]/gm)].map((match) => match[1]);
   assert(members.length > 0, `${inventory.kind}: enum inventory is empty`);
   const assigned = inventory.entries.map((entry) => entry.member);
   unique(assigned, `${inventory.kind} members`);
