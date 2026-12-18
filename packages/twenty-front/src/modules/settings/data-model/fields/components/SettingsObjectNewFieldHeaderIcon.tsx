@@ -2,13 +2,8 @@ import {
   ObjectMetadataIcon,
   type ObjectMetadataIconInput,
 } from '@/object-metadata/components/ObjectMetadataIcon';
-import { styled } from '@linaria/react';
 
-const StyledObjectIconContainer = styled.div`
-  display: flex;
-  flex-shrink: 0;
-  opacity: 0.64;
-`;
+import styles from './SettingsObjectNewFieldHeaderIcon.module.css';
 
 type SettingsObjectNewFieldHeaderIconProps = {
   objectMetadataItem: ObjectMetadataIconInput;
@@ -17,7 +12,7 @@ type SettingsObjectNewFieldHeaderIconProps = {
 export const SettingsObjectNewFieldHeaderIcon = ({
   objectMetadataItem,
 }: SettingsObjectNewFieldHeaderIconProps) => (
-  <StyledObjectIconContainer>
+  <div className={styles.objectIconContainer}>
     <ObjectMetadataIcon objectMetadataItem={objectMetadataItem} />
-  </StyledObjectIconContainer>
+  </div>
 );

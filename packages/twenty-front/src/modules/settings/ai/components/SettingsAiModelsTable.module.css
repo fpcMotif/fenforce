@@ -1,0 +1,33 @@
+.modelNameCell {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  overflow: hidden;
+}
+
+.modelLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deprecatedSuffix {
+  color: var(--t-font-color-light);
+}
+
+/* An evaluation model cannot be chatted with or given to an agent, so a row
+ * that looks like every other row would read as interchangeable with them. */
+.kindBadge {
+  background: var(--t-background-transparent-light);
+  border-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-tertiary);
+  flex-shrink: 0;
+  font-size: var(--t-font-size-xs);
+  padding: 0 var(--t-spacing-1);
+}
+
+.hoverCardTooltip {
+  border-radius: var(--t-border-radius-rounded) !important;
+  corner-shape: round;
+  padding: 0 !important;
+}

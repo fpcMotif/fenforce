@@ -1,0 +1,4 @@
+.textInputContainer {
+  padding: var(--t-spacing-4);
+  padding-top: 0;
+}

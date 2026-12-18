@@ -5,43 +5,23 @@ import {
 } from '@/settings/mcp-and-apis/states/playgroundApiKeyState';
 import { type PlaygroundSchemas } from '@/settings/mcp-and-apis/types/PlaygroundSchemas';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { useState, lazy, Suspense } from 'react';
-import { styled } from '@linaria/react';
+import { useState, lazy, Suspense, type ComponentProps } from 'react';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
-import {
-  useTheme,
-  useThemeColorScheme,
-  themeCssVariables,
-} from 'twenty-ui/theme';
+import { useTheme, useThemeColorScheme } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
 
-const StyledContainer = styled.div`
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  height: 100%;
-  overflow-y: scroll;
-  width: 100%;
-
-  .scalar-api-reference {
-    --scalar-background-1: ${themeCssVariables.background.primary};
-    --scalar-background-2: ${themeCssVariables.background.secondary};
-    --scalar-background-3: ${themeCssVariables.background.tertiary};
-    --scalar-background-accent: ${themeCssVariables.background.transparent
-      .lighter};
-    --scalar-border-color: ${themeCssVariables.border.color.medium};
-    --scalar-color-1: ${themeCssVariables.font.color.primary};
-    --scalar-color-2: ${themeCssVariables.font.color.secondary};
-    --scalar-color-3: ${themeCssVariables.font.color.tertiary};
-  }
-
-  .scalar-app .text-pretty {
-    overflow-wrap: break-word;
-    white-space: normal;
-    word-break: normal;
-  }
-`;
+import styles from './RestPlayground.module.css';
+type StyledContainerProps = ComponentProps<'div'>;
+const StyledContainer = ({ className, ...props }: StyledContainerProps) => (
+  <div
+    className={clsx(styles.container, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 const ApiReferenceReact = lazy(() =>
   import('@scalar/api-reference-react').then((module) => {

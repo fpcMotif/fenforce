@@ -1,0 +1,5 @@
+.assignToMemberContainer {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: var(--t-spacing-2);
+}

@@ -1,0 +1,56 @@
+.galleryContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+  padding-bottom: var(--t-spacing-4);
+  width: 100%;
+}
+
+.heroButton {
+  aspect-ratio: 59 / 30;
+  background-color: var(--t-background-secondary);
+  border: none;
+  border-radius: var(--t-border-radius-md);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+
+.heroImage {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  width: 100%;
+}
+
+.thumbnails {
+  display: flex;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.thumbnail {
+  background-color: var(--t-background-secondary);
+  border: 1px solid var(--thumbnail-1);
+  border-radius: var(--t-border-radius-sm);
+  cursor: pointer;
+  flex: 0 0 88px;
+  height: 56px;
+  overflow: hidden;
+  padding: 0;
+
+  &:hover {
+    border-color: var(--t-color-blue);
+  }
+}
+
+.thumbnailImage {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}

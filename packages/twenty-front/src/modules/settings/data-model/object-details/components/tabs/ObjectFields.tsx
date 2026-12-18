@@ -5,27 +5,15 @@ import { isHiddenSystemField } from '@/object-metadata/utils/isHiddenSystemField
 import { isDDLLockedState } from '@/client-config/states/isDDLLockedState';
 import { isObjectMetadataReadOnly } from '@/object-record/read-only/utils/isObjectMetadataReadOnly';
 import { SettingsObjectRelationsTable } from '@/settings/data-model/object-details/components/SettingsObjectRelationsTable';
-import { styled } from '@linaria/react';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useLingui } from '@lingui/react/macro';
 import { FieldMetadataType, SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconPlus } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { SettingsObjectFieldTable } from '~/pages/settings/data-model/SettingsObjectFieldTable';
 
-const StyledButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledContentContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-`;
+import styles from './ObjectFields.module.css';
 
 type ObjectFieldsProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -50,7 +38,7 @@ export const ObjectFields = ({ objectMetadataItem }: ObjectFieldsProps) => {
   );
 
   return (
-    <StyledContentContainer>
+    <div className={styles.contentContainer}>
       {hasRelations && (
         <Section.Root>
           <Section.Header
@@ -60,7 +48,7 @@ export const ObjectFields = ({ objectMetadataItem }: ObjectFieldsProps) => {
           <SettingsObjectRelationsTable
             objectMetadataItem={objectMetadataItem}
           />
-          <StyledButtonContainer>
+          <div className={styles.buttonContainer}>
             {!readonly && (
               <NavigationButton
                 to={getSettingsPath(
@@ -73,7 +61,7 @@ export const ObjectFields = ({ objectMetadataItem }: ObjectFieldsProps) => {
                 variant="outline"
               >{t`Add relation`}</NavigationButton>
             )}
-          </StyledButtonContainer>
+          </div>
         </Section.Root>
       )}
       <Section.Root>
@@ -86,7 +74,7 @@ export const ObjectFields = ({ objectMetadataItem }: ObjectFieldsProps) => {
           mode="view"
           excludeRelations
         />
-        <StyledButtonContainer>
+        <div className={styles.buttonContainer}>
           {!readonly && (
             <NavigationButton
               to={getSettingsPath(SettingsPath.ObjectNewFieldSelect, {
@@ -97,8 +85,8 @@ export const ObjectFields = ({ objectMetadataItem }: ObjectFieldsProps) => {
               variant="outline"
             >{t`Add Field`}</NavigationButton>
           )}
-        </StyledButtonContainer>
+        </div>
       </Section.Root>
-    </StyledContentContainer>
+    </div>
   );
 };

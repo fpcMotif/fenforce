@@ -1,5 +1,3 @@
-import { styled } from '@linaria/react';
-
 import { SettingsCard } from '@/settings/components/SettingsCard';
 import { UndecoratedLink } from '@/ui/navigation/link/components/UndecoratedLink/UndecoratedLink';
 import { useLingui } from '@lingui/react/macro';
@@ -7,22 +5,9 @@ import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconCalendarEvent, IconMailCog } from 'twenty-ui/icon';
-import { MOBILE_VIEWPORT, useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledCardsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[4]};
-  margin-top: ${themeCssVariables.spacing[6]};
-
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    flex-direction: column;
-  }
-`;
-
-const StyledCardLinkSlot = styled.div`
-  flex: 1 1 0;
-  min-width: 0;
-`;
+import styles from './SettingsAccountsSettingsSection.module.css';
 
 export const SettingsAccountsSettingsSection = () => {
   const theme = useTheme();
@@ -33,8 +18,8 @@ export const SettingsAccountsSettingsSection = () => {
         title={t`Settings`}
         description={t`Configure your emails and calendar settings.`}
       />
-      <StyledCardsContainer>
-        <StyledCardLinkSlot>
+      <div className={styles.cardsContainer}>
+        <div className={styles.cardLinkSlot}>
           <UndecoratedLink to={getSettingsPath(SettingsPath.AccountsEmails)}>
             <SettingsCard
               Icon={
@@ -47,8 +32,8 @@ export const SettingsAccountsSettingsSection = () => {
               description={t`Set email visibility, manage your blocklist and more.`}
             />
           </UndecoratedLink>
-        </StyledCardLinkSlot>
-        <StyledCardLinkSlot>
+        </div>
+        <div className={styles.cardLinkSlot}>
           <UndecoratedLink to={getSettingsPath(SettingsPath.AccountsCalendars)}>
             <SettingsCard
               Icon={
@@ -61,8 +46,8 @@ export const SettingsAccountsSettingsSection = () => {
               description={t`Configure and customize your calendar preferences.`}
             />
           </UndecoratedLink>
-        </StyledCardLinkSlot>
-      </StyledCardsContainer>
+        </div>
+      </div>
     </Section.Root>
   );
 };

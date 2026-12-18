@@ -1,0 +1,13 @@
+.emptyState {
+  background-color: var(--t-background-secondary);
+  border: 1px dashed var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-md);
+  padding: var(--t-spacing-4);
+  text-align: center;
+}
+
+.calloutWrapper {
+  margin-bottom: var(--t-spacing-6);
+}

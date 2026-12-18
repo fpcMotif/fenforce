@@ -15,31 +15,56 @@ import { IconPicker } from '@/ui/input/components/IconPicker';
 import { Select } from '@/ui/input/components/Select';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { useIsMobile } from 'twenty-ui/utilities';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { RelationType } from '~/generated-metadata/graphql';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledSelectsContainer = styled.div<{ isMobile: boolean }>`
-  display: grid;
-  gap: ${themeCssVariables.spacing[4]};
-  grid-template-columns: ${({ isMobile }) => (isMobile ? '1fr' : '1fr 1fr')};
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
-const StyledInputsLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  display: block;
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledInputsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
+import styles from './SettingsDataModelFieldRelationForm.module.css';
+type StyledSelectsContainerProps = ComponentProps<'div'> & {
+  isMobile: boolean;
+};
+const StyledSelectsContainer = ({
+  className,
+  style,
+  isMobile,
+  ...props
+}: StyledSelectsContainerProps) => (
+  <div
+    className={clsx(styles.selectsContainer, className)}
+    style={
+      {
+        ...style,
+        '--selects-container-1': (({ isMobile }) =>
+          isMobile ? '1fr' : '1fr 1fr')({ isMobile, ...props } as {
+          isMobile: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledInputsLabelProps = ComponentProps<'span'>;
+const StyledInputsLabel = ({ className, ...props }: StyledInputsLabelProps) => (
+  <span
+    className={clsx(styles.inputsLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledInputsContainerProps = ComponentProps<'div'>;
+const StyledInputsContainer = ({
+  className,
+  ...props
+}: StyledInputsContainerProps) => (
+  <div
+    className={clsx(styles.inputsContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 const RELATION_TYPE_OPTIONS = Object.entries(RELATION_TYPES).map(
   ([value, { label, Icon }]) => ({

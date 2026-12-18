@@ -10,26 +10,15 @@ import { TextInput } from '@/ui/input/components/TextInput';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { styled } from '@linaria/react';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconReload, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { useCheckCustomDomainValidRecords } from '@/settings/domains/hooks/useCheckCustomDomainValidRecords';
 
-const StyledDomainFormWrapper = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledButtonsContainer = styled.div`
-  align-self: flex-start;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsCustomDomain.module.css';
 
 export const SettingsCustomDomain = () => {
   const navigate = useNavigateSettings();
@@ -79,7 +68,7 @@ export const SettingsCustomDomain = () => {
             description={t`Set the name of your custom domain and configure your DNS records.`}
           />
           <CheckCustomDomainValidRecordsEffect />
-          <StyledDomainFormWrapper>
+          <div className={styles.domainFormWrapper}>
             <TextInput
               value={customDomain}
               type="text"
@@ -89,7 +78,7 @@ export const SettingsCustomDomain = () => {
               fullWidth
             />
             {currentWorkspace?.customDomain && (
-              <StyledButtonsContainer>
+              <div className={styles.buttonsContainer}>
                 <Button
                   loading={isRecordsLoading}
                   startIcon={<IconReload />}
@@ -103,9 +92,9 @@ export const SettingsCustomDomain = () => {
                   onClick={handleDelete}
                   variant="outline"
                 />
-              </StyledButtonsContainer>
+              </div>
             )}
-          </StyledDomainFormWrapper>
+          </div>
         </Section.Root>
         {currentWorkspace?.customDomain && customDomainRecords && (
           <SettingsDomainRecords records={customDomainRecords.records} />

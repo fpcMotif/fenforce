@@ -1,73 +1,11 @@
-import { styled } from '@linaria/react';
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { isDefined } from 'twenty-shared/utils';
 import { IconChevronRight, type IconComponent } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledRowContainer = styled.div`
-  > div {
-    align-items: center;
-    box-sizing: border-box;
-    display: flex;
-    font-size: ${themeCssVariables.font.size.md};
-    font-weight: ${themeCssVariables.font.weight.medium};
-    gap: ${themeCssVariables.spacing[2]};
-    height: ${themeCssVariables.spacing[10]};
-    padding: ${themeCssVariables.spacing[2]};
-    padding-left: ${themeCssVariables.spacing[3]};
-
-    > svg {
-      flex-shrink: 0;
-    }
-  }
-`;
-
-const StyledRightContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledContent = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1 1 0;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-  overflow: hidden;
-`;
-
-const StyledLabel = styled.span`
-  flex: 0 1 auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-// Rows are a fixed height, so the description has to give way rather than wrap
-// out of the row. A zero basis means it only ever takes the space the label
-// leaves, so the label stays readable and the description truncates first.
-const StyledDescription = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  flex: 1 1 0;
-  font-weight: ${themeCssVariables.font.weight.regular};
-  line-height: ${themeCssVariables.text.lineHeight.lg};
-  min-width: 0;
-  overflow: hidden;
-  padding-left: ${themeCssVariables.spacing[1]};
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledLinkContainer = styled.div`
-  > a {
-    color: ${themeCssVariables.font.color.secondary};
-    text-decoration: none;
-  }
-`;
+import styles from './SettingsListItemCardContent.module.css';
 
 type SettingsListItemCardContentProps = {
   label: string;
@@ -94,7 +32,7 @@ export const SettingsListItemCardContent = ({
   const isInteractive = isDefined(onClick) || isDefined(to);
 
   const content = (
-    <StyledRowContainer>
+    <div className={styles.rowContainer}>
       <Card.Content
         onClick={onClick}
         divider={divider}
@@ -107,13 +45,13 @@ export const SettingsListItemCardContent = ({
             color={LeftIconColor ?? 'currentColor'}
           />
         )}
-        <StyledContent>
-          <StyledLabel>{label}</StyledLabel>
+        <div className={styles.content}>
+          <span className={styles.label}>{label}</span>
           {!!description && (
-            <StyledDescription>{description}</StyledDescription>
+            <span className={styles.description}>{description}</span>
           )}
-        </StyledContent>
-        <StyledRightContainer>
+        </div>
+        <div className={styles.rightContainer}>
           {rightComponent}
           {!!to && (
             <IconChevronRight
@@ -121,16 +59,16 @@ export const SettingsListItemCardContent = ({
               color={theme.font.color.tertiary}
             />
           )}
-        </StyledRightContainer>
+        </div>
       </Card.Content>
-    </StyledRowContainer>
+    </div>
   );
 
   if (isDefined(to)) {
     return (
-      <StyledLinkContainer>
+      <div className={styles.linkContainer}>
         <Link to={to}>{content}</Link>
-      </StyledLinkContainer>
+      </div>
     );
   }
 

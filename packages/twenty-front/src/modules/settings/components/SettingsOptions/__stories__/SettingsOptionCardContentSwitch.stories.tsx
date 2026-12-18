@@ -1,13 +1,10 @@
 import { SettingsOptionCardContentSwitch } from '@/settings/components/SettingsOptions/SettingsOptionCardContentSwitch';
-import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { IconBell, IconLock, IconRobot, IconUsers } from 'twenty-ui/icon';
 import { ComponentDecorator } from 'twenty-ui/testing';
 
-const StyledContainer = styled.div`
-  width: 480px;
-`;
+import styles from './SettingsOptionCardContentSwitch.stories.module.css';
 
 const SettingsOptionCardContentSwitchWrapper = (
   args: React.ComponentProps<typeof SettingsOptionCardContentSwitch>,
@@ -15,7 +12,7 @@ const SettingsOptionCardContentSwitchWrapper = (
   const [checked, setChecked] = useState(args.checked);
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <SettingsOptionCardContentSwitch
         checked={checked}
         onChange={setChecked}
@@ -26,7 +23,7 @@ const SettingsOptionCardContentSwitchWrapper = (
         disabled={args.disabled}
         advancedMode={args.advancedMode}
       />
-    </StyledContainer>
+    </div>
   );
 };
 

@@ -1,0 +1,18 @@
+.container {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+}
+
+.icon {
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

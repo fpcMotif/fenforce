@@ -1,0 +1,17 @@
+.container {
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+}
+
+.filtersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  width: 100%;
+}
+
+.actionButtonWrapper {
+  margin-top: var(--t-spacing-2);
+}

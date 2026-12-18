@@ -5,7 +5,6 @@ import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useLazyQuery, useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { i18n } from '@lingui/core';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
@@ -20,7 +19,6 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Callout, Section, useToast } from 'twenty-ui/components';
 import { IconBrandGithub, IconRefresh, IconSearch } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   FindClaimableApplicationRegistrationDocument,
   GithubClaimAuthorizationUrlDocument,
@@ -29,54 +27,12 @@ import {
 } from '~/generated-metadata/graphql';
 import { getClaimErrorContent } from '~/pages/settings/applications/utils/getClaimErrorContent';
 
+import styles from './SettingsClaimApplicationSection.module.css';
+
 export const CLAIM_ERROR_CODE_SEARCH_PARAM = 'claimErrorCode';
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-const StyledRow = styled.div`
-  align-items: flex-end;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledInputContainer = styled.div`
-  flex: 1;
-`;
-
-const StyledResultCard = styled.div`
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  margin-top: ${themeCssVariables.spacing[3]};
-  padding: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledResultTitleLink = styled(Link)`
-  align-self: flex-start;
-  color: ${themeCssVariables.font.color.primary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  text-decoration: none;
-
-  :hover {
-    text-decoration: underline;
-  }
-`;
-
-const StyledHint = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
-
-const StyledCalloutContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[3]};
-
-  & > div {
-    max-width: 100%;
-  }
-`;
 
 export const SettingsClaimApplicationSection = () => {
   const { t } = useLingui();
@@ -206,7 +162,8 @@ export const SettingsClaimApplicationSection = () => {
     name: string;
     logoUrl?: string | null;
   }) => (
-    <StyledResultTitleLink
+    <Link
+      className={styles.resultTitleLink}
       to={getSettingsPath(SettingsPath.AvailableApplicationDetail, {
         availableApplicationId: app.universalIdentifier,
       })}
@@ -214,7 +171,7 @@ export const SettingsClaimApplicationSection = () => {
       <ApplicationDisplay
         application={{ name: app.name, logoUrl: app.logoUrl }}
       />
-    </StyledResultTitleLink>
+    </Link>
   );
 
   return (
@@ -224,7 +181,7 @@ export const SettingsClaimApplicationSection = () => {
         description={t`Take ownership of an app you published to npm. Enter its exact package name (or universal identifier) to find it.`}
       />
       {isDefined(claimError) && (
-        <StyledCalloutContainer>
+        <div className={styles.calloutContainer}>
           <Callout
             variant="error"
             title={t`Could not claim this application`}
@@ -243,10 +200,10 @@ export const SettingsClaimApplicationSection = () => {
             isClosable
             onClose={dismissClaimError}
           />
-        </StyledCalloutContainer>
+        </div>
       )}
-      <StyledRow>
-        <StyledInputContainer>
+      <div className={styles.row}>
+        <div className={styles.inputContainer}>
           <SettingsTextInput
             instanceId="claim-application-lookup"
             value={lookupValue}
@@ -255,7 +212,7 @@ export const SettingsClaimApplicationSection = () => {
             fullWidth
             label={t`Package name or universal identifier`}
           />
-        </StyledInputContainer>
+        </div>
         <Button
           startIcon={<IconSearch />}
           onClick={handleLookup}
@@ -269,33 +226,35 @@ export const SettingsClaimApplicationSection = () => {
             variant="outline"
           >{t`Sync catalog`}</Button>
         )}
-      </StyledRow>
+      </div>
 
       {notFound && (
-        <StyledResultCard>
-          <StyledHint>
+        <div className={styles.resultCard}>
+          <div className={styles.hint}>
             {t`No application found. If you just published it to npm with the "twenty-app" keyword, sync the catalog and try again.`}
-          </StyledHint>
-        </StyledResultCard>
+          </div>
+        </div>
       )}
 
       {isDefined(registration) && registration.isOwned && (
-        <StyledResultCard>
+        <div className={styles.resultCard}>
           {renderCardTitle(registration)}
-          <StyledHint>{t`This application has already been claimed.`}</StyledHint>
-        </StyledResultCard>
+          <div
+            className={styles.hint}
+          >{t`This application has already been claimed.`}</div>
+        </div>
       )}
 
       {isDefined(registration) && !registration.isOwned && (
-        <StyledResultCard>
+        <div className={styles.resultCard}>
           {renderCardTitle(registration)}
           {isDefined(registration.description) && (
-            <StyledHint>{registration.description}</StyledHint>
+            <div className={styles.hint}>{registration.description}</div>
           )}
-          <StyledHint>
+          <div className={styles.hint}>
             {t`Ownership is verified through npm trusted publishing: the package must be published from GitHub Actions with provenance. Sign in with a GitHub account that owns the publishing account or organization — when the package is published by an organization, grant this app access to it on GitHub's authorization screen.`}
-          </StyledHint>
-          <StyledRow>
+          </div>
+          <div className={styles.row}>
             <Button
               startIcon={<IconBrandGithub />}
               onClick={handleClaimWithGithub}
@@ -303,8 +262,8 @@ export const SettingsClaimApplicationSection = () => {
               variant="solid"
               color="accent"
             >{t`Claim with GitHub`}</Button>
-          </StyledRow>
-        </StyledResultCard>
+          </div>
+        </div>
       )}
     </Section.Root>
   );

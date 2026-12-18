@@ -1,0 +1,4 @@
+.errorMessage {
+  color: var(--t-color-red);
+  margin-top: var(--t-spacing-2);
+}

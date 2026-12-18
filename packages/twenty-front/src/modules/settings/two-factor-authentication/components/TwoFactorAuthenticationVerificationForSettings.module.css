@@ -1,0 +1,9 @@
+.oTPContainer {
+  display: flex;
+  gap: var(--t-spacing-1);
+  margin-bottom: var(--t-spacing-8);
+
+  &:has(:disabled) {
+    opacity: 0.3;
+  }
+}

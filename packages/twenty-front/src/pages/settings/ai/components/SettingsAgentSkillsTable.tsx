@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import Skeleton from 'react-loading-skeleton';
 
@@ -9,12 +8,14 @@ import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { IconChevronRight } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
 import { SettingsSkillInactiveMenuDropDown } from '~/pages/settings/ai/components/SettingsSkillInactiveMenuDropDown';
 import { SETTINGS_SKILL_TABLE_METADATA } from '~/pages/settings/ai/constants/SettingsSkillTableMetadata';
 import { type SettingsSkillTableItem } from '~/pages/settings/ai/types/SettingsSkillTableItem';
 import { SettingsSkillTableRow } from './SettingsSkillTableRow';
+
+import styles from './SettingsAgentSkillsTable.module.css';
 
 type SettingsAgentSkillsTableProps = {
   skills: SettingsSkillTableItem[];
@@ -22,10 +23,6 @@ type SettingsAgentSkillsTableProps = {
   onActivate: (skillId: string) => void;
   onDelete: (skillId: string) => void;
 };
-
-const StyledTableHeaderRowContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
 
 export const SettingsAgentSkillsTable = ({
   skills,
@@ -40,7 +37,7 @@ export const SettingsAgentSkillsTable = ({
 
   return (
     <Table>
-      <StyledTableHeaderRowContainer>
+      <div className={styles.tableHeaderRowContainer}>
         <TableRow gridTemplateColumns="1fr 120px 36px">
           {SETTINGS_SKILL_TABLE_METADATA.fields.map(
             (settingsSkillTableMetadataField) => (
@@ -56,7 +53,7 @@ export const SettingsAgentSkillsTable = ({
           )}
           <TableHeader />
         </TableRow>
-      </StyledTableHeaderRowContainer>
+      </div>
       {showSkeleton
         ? Array.from({ length: 3 }).map((_, index) => (
             <Skeleton height={32} borderRadius={4} key={index} />

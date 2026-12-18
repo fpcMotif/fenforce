@@ -1,0 +1,81 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-5);
+  min-width: 0;
+}
+
+.header {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+  width: 100%;
+}
+
+.name {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.description {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-1);
+}
+
+.sectionLabel {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  min-height: var(--t-spacing-6);
+}
+
+.row {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+  gap: var(--t-spacing-1);
+  line-height: 1.4;
+  min-height: var(--t-spacing-6);
+}
+
+.resourceLink {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+  gap: var(--t-spacing-1);
+  line-height: 1.4;
+  min-height: var(--t-spacing-6);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.rowIcon {
+  display: flex;
+  flex-shrink: 0;
+}

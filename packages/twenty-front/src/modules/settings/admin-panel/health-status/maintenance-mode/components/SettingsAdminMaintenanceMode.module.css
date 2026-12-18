@@ -1,0 +1,10 @@
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.statusRow {
+  display: flex;
+  justify-content: flex-end;
+}

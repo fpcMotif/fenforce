@@ -1,0 +1,20 @@
+.actionLink {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-regular);
+  gap: var(--t-spacing-1);
+  text-decoration: none;
+
+  :hover {
+    color: var(--t-font-color-primary);
+    cursor: pointer;
+  }
+}
+
+.span {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-regular);
+}

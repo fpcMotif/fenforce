@@ -1,0 +1,6 @@
+.canvas {
+  background: var(--t-background-primary);
+  box-sizing: border-box;
+  padding: 32px;
+  width: 758px;
+}

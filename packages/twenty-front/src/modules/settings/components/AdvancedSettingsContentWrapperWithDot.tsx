@@ -1,11 +1,17 @@
-import { styled } from '@linaria/react';
 import { IconPoint } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledWrapper = styled.div`
-  position: relative;
-  width: 100%;
-`;
+import styles from './AdvancedSettingsContentWrapperWithDot.module.css';
+type StyledWrapperProps = ComponentProps<'div'>;
+const StyledWrapper = ({ className, ...props }: StyledWrapperProps) => (
+  <div
+    className={clsx(styles.wrapper, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 type DotPosition = 'top' | 'centered';
 
 type AdvancedSettingsContentWrapperWithDotProps = {
@@ -13,23 +19,46 @@ type AdvancedSettingsContentWrapperWithDotProps = {
   hideDot?: boolean;
   dotPosition?: DotPosition;
 };
-
-const StyledDotContainer = styled.div<{ dotPosition: DotPosition }>`
-  align-items: ${({ dotPosition }) =>
-    dotPosition === 'top' ? 'stretch' : 'center'};
-  display: flex;
-  height: 100%;
-  left: calc(-1 * ${themeCssVariables.spacing[5]});
-
-  position: absolute;
-  top: ${({ dotPosition }) => (dotPosition === 'top' ? '0' : 'auto')};
-`;
-
-const StyledIconPointContainer = styled.span`
-  align-items: center;
-  display: flex;
-  margin-right: 0;
-`;
+type StyledDotContainerProps = ComponentProps<'div'> & {
+  dotPosition: DotPosition;
+};
+const StyledDotContainer = ({
+  className,
+  style,
+  dotPosition,
+  ...props
+}: StyledDotContainerProps) => (
+  <div
+    className={clsx(styles.dotContainer, className)}
+    style={
+      {
+        ...style,
+        '--dot-container-1': (({ dotPosition }) =>
+          dotPosition === 'top' ? 'stretch' : 'center')({
+          dotPosition,
+          ...props,
+        } as { dotPosition: DotPosition }),
+        '--dot-container-2': (({ dotPosition }) =>
+          dotPosition === 'top' ? '0' : 'auto')({ dotPosition, ...props } as {
+          dotPosition: DotPosition;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledIconPointContainerProps = ComponentProps<'span'>;
+const StyledIconPointContainer = ({
+  className,
+  ...props
+}: StyledIconPointContainerProps) => (
+  <span
+    className={clsx(styles.iconPointContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const AdvancedSettingsContentWrapperWithDot = ({
   children,

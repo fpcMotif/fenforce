@@ -4,14 +4,12 @@ import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDi
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useState } from 'react';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconKey, IconRefresh, IconShield } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   RotateApplicationRegistrationClientSecretDocument,
   UpdateApplicationRegistrationDocument,
@@ -21,11 +19,9 @@ import { SettingsApplicationRegistrationRedirectURIsTable } from '~/pages/settin
 import { applicationRegistrationClientSecretFamilyState } from '~/pages/settings/applications/states/applicationRegistrationClientSecretFamilyState';
 import { type ApplicationRegistrationData } from '~/pages/settings/applications/tabs/types/ApplicationRegistrationData';
 
-const ROTATE_SECRET_MODAL_ID = 'rotate-application-registration-secret-modal';
+import styles from './SettingsApplicationRegistrationOAuthTab.module.css';
 
-const StyledRotateContainer = styled.div`
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
+const ROTATE_SECRET_MODAL_ID = 'rotate-application-registration-secret-modal';
 
 export const SettingsApplicationRegistrationOAuthTab = ({
   registration,
@@ -138,13 +134,13 @@ export const SettingsApplicationRegistrationOAuthTab = ({
           items={credentialItems}
           gridAutoColumns="3fr 8fr"
         />
-        <StyledRotateContainer>
+        <div className={styles.rotateContainer}>
           <Button
             startIcon={<IconRefresh />}
             onClick={() => openDialog(ROTATE_SECRET_MODAL_ID)}
             variant="outline"
           >{t`Rotate client secret`}</Button>
-        </StyledRotateContainer>
+        </div>
       </Section.Root>
 
       {displayedSecret && (

@@ -3,14 +3,14 @@ import { SETTINGS_PLAYGROUND_FORM_SCHEMA_SELECT_OPTIONS } from '@/settings/mcp-a
 import { PlaygroundSchemas } from '@/settings/mcp-and-apis/types/PlaygroundSchemas';
 import { PlaygroundTypes } from '@/settings/mcp-and-apis/types/PlaygroundTypes';
 import { Select } from '@/ui/input/components/Select';
-import { styled } from '@linaria/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLingui } from '@lingui/react/macro';
 import { Controller, useForm } from 'react-hook-form';
 import { IconApi, IconBrandGraphql } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { z } from 'zod';
+
+import styles from './PlaygroundSetupForm.module.css';
 
 const playgroundSetupFormSchema = z.object({
   schema: z.enum(PlaygroundSchemas),
@@ -18,14 +18,6 @@ const playgroundSetupFormSchema = z.object({
 });
 
 type PlaygroundSetupFormValues = z.infer<typeof playgroundSetupFormSchema>;
-
-const StyledForm = styled.form`
-  align-items: end;
-  display: grid;
-  gap: ${themeCssVariables.spacing[2]};
-  grid-template-columns: 1fr 1fr auto;
-  width: 100%;
-`;
 
 export const PlaygroundSetupForm = () => {
   const { t } = useLingui();
@@ -49,7 +41,7 @@ export const PlaygroundSetupForm = () => {
   };
 
   return (
-    <StyledForm onSubmit={handleSubmit(onSubmit)}>
+    <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
       <Controller
         name="schema"
         control={control}
@@ -94,6 +86,6 @@ export const PlaygroundSetupForm = () => {
         variant="solid"
         color="accent"
       >{t`Launch`}</Button>
-    </StyledForm>
+    </form>
   );
 };

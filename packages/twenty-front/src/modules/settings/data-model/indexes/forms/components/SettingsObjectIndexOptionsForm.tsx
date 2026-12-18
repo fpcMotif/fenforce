@@ -1,23 +1,10 @@
 import { Select } from '@/ui/input/components/Select';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Controller, useFormContext } from 'react-hook-form';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { IndexType } from '~/generated-metadata/graphql';
 import { type SettingsObjectNewIndexFormValues } from '~/pages/settings/data-model/new-index/SettingsObjectNewIndexFormValues';
 
-const StyledContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledFieldLabel = styled.div`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsObjectIndexOptionsForm.module.css';
 
 export const SettingsObjectIndexOptionsForm = () => {
   const { t } = useLingui();
@@ -35,9 +22,9 @@ export const SettingsObjectIndexOptionsForm = () => {
   ];
 
   return (
-    <StyledContent>
+    <div className={styles.content}>
       <div>
-        <StyledFieldLabel>{t`Type`}</StyledFieldLabel>
+        <div className={styles.fieldLabel}>{t`Type`}</div>
         <Controller
           name="indexType"
           control={control}
@@ -52,6 +39,6 @@ export const SettingsObjectIndexOptionsForm = () => {
           )}
         />
       </div>
-    </StyledContent>
+    </div>
   );
 };

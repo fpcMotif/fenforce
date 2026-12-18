@@ -12,7 +12,6 @@ import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDi
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useStore } from 'jotai';
@@ -23,7 +22,6 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconRepeat, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   AssignRoleToApiKeyDocument,
   CreateApiKeyDocument,
@@ -35,19 +33,7 @@ import {
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { SETTINGS_API_WEBHOOKS_TABS } from '~/pages/settings/api-webhooks/constants/SettingsApiWebhooksTabs';
 
-const StyledInfo = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.regular};
-`;
-
-const StyledInputContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  gap: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
+import styles from './SettingsDevelopersApiKeyDetail.module.css';
 
 const DELETE_API_KEY_MODAL_ID = 'delete-api-key-modal';
 const REGENERATE_API_KEY_MODAL_ID = 'regenerate-api-key-modal';
@@ -284,15 +270,15 @@ export const SettingsDevelopersApiKeyDetail = () => {
                     title={t`API Key`}
                     description={t`Regenerate an API key`}
                   />
-                  <StyledInputContainer>
+                  <div className={styles.inputContainer}>
                     <Button
                       startIcon={<IconRepeat />}
                       onClick={() => openDialog(REGENERATE_API_KEY_MODAL_ID)}
                     >{t`Regenerate Key`}</Button>
-                    <StyledInfo>
+                    <span className={styles.info}>
                       {formatExpiration(apiKey?.expiresAt || '', true, false)}
-                    </StyledInfo>
-                  </StyledInputContainer>
+                    </span>
+                  </div>
                 </>
               )}
             </Section.Root>

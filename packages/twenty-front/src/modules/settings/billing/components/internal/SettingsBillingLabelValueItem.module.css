@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.labelWrapper {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+}
+
+.labelSpan {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-xs);
+  font-weight: var(--t-font-weight-semi-bold);
+}
+
+.infoIcon {
+  color: var(--t-font-color-tertiary);
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.valueSpan {
+  color: var(--value-span-1);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+}

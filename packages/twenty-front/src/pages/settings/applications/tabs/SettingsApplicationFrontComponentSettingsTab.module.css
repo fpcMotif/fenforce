@@ -1,0 +1,15 @@
+.description {
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-md);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.monoText {
+  color: var(--t-font-color-primary);
+  font-family: var(--t-code-font-family), monospace;
+  font-size: var(--t-font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

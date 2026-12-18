@@ -5,14 +5,12 @@ import { SettingsAdminIndicatorHealthContext } from '@/settings/admin-panel/heal
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
 import { SettingsSkeletonLoader } from '@/settings/components/SettingsSkeletonLoader';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useParams } from 'react-router-dom';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { Heading } from 'twenty-ui/primitives/typography';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useQuery } from '@apollo/client/react';
 import {
   AdminPanelHealthServiceStatus,
@@ -20,16 +18,7 @@ import {
   GetIndicatorHealthStatusDocument,
 } from '~/generated-admin/graphql';
 
-const StyledTitleContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[4]};
-  margin-top: ${themeCssVariables.spacing[2]};
-
-  h3 {
-    line-height: inherit;
-  }
-`;
+import styles from './SettingsAdminIndicatorHealthStatus.module.css';
 
 export const SettingsAdminIndicatorHealthStatus = () => {
   const { t } = useLingui();
@@ -81,7 +70,7 @@ export const SettingsAdminIndicatorHealthStatus = () => {
           }}
         >
           <Section.Root>
-            <StyledTitleContainer>
+            <div className={styles.titleContainer}>
               <Heading level={3} size="lg">
                 {data?.getIndicatorHealthStatus?.label}
               </Heading>
@@ -90,7 +79,7 @@ export const SettingsAdminIndicatorHealthStatus = () => {
                   status={data?.getIndicatorHealthStatus.status}
                 />
               )}
-            </StyledTitleContainer>
+            </div>
           </Section.Root>
           <Section.Root>
             {data?.getIndicatorHealthStatus?.id !== HealthIndicatorId.worker &&

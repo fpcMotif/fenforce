@@ -1,61 +1,15 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { JsonTree } from 'twenty-ui/components';
 import { AnimatedExpandableContainer } from 'twenty-ui/primitives/layout';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type QueueJob } from '~/generated-admin/graphql';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
+
+import styles from './SettingsAdminJobDetailsExpandable.module.css';
 
 type SettingsAdminJobDetailsExpandableProps = {
   job: QueueJob;
   isExpanded: boolean;
 };
-
-const StyledDetailsContainer = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border-top: 1px solid ${themeCssVariables.border.color.medium};
-  padding: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledSection = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[4]};
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-`;
-
-const StyledSectionTitle = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledPreformattedText = styled.pre`
-  background-color: ${themeCssVariables.background.primary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  color: ${themeCssVariables.font.color.danger};
-  font-family: ${themeCssVariables.font.family};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin: 0;
-  max-height: 300px;
-  overflow: auto;
-  padding: ${themeCssVariables.spacing[2]};
-  white-space: pre-wrap;
-  word-break: break-word;
-`;
-
-const StyledLogEntry = styled.div`
-  background-color: ${themeCssVariables.background.primary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  font-family: ${themeCssVariables.font.family};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-  padding: ${themeCssVariables.spacing[2]};
-`;
 
 export const SettingsAdminJobDetailsExpandable = ({
   job,
@@ -78,26 +32,26 @@ export const SettingsAdminJobDetailsExpandable = ({
       dimension="height"
       mode="scroll-height"
     >
-      <StyledDetailsContainer>
+      <div className={styles.detailsContainer}>
         {hasFailedReason && (
-          <StyledSection>
-            <StyledSectionTitle>{t`Error Message`}</StyledSectionTitle>
-            <StyledPreformattedText>{job.failedReason}</StyledPreformattedText>
-          </StyledSection>
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>{t`Error Message`}</div>
+            <pre className={styles.preformattedText}>{job.failedReason}</pre>
+          </div>
         )}
 
         {hasStacktrace && job.stackTrace && (
-          <StyledSection>
-            <StyledSectionTitle>{t`Stack Trace`}</StyledSectionTitle>
-            <StyledPreformattedText>
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>{t`Stack Trace`}</div>
+            <pre className={styles.preformattedText}>
               {job.stackTrace.join('\n')}
-            </StyledPreformattedText>
-          </StyledSection>
+            </pre>
+          </div>
         )}
 
         {hasReturnValue && (
-          <StyledSection>
-            <StyledSectionTitle>{t`Return Value`}</StyledSectionTitle>
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>{t`Return Value`}</div>
             <JsonTree
               value={job.returnValue}
               shouldExpandNodeInitially={isAnyNode}
@@ -108,12 +62,12 @@ export const SettingsAdminJobDetailsExpandable = ({
               arrowButtonExpandedLabel={t`Collapse`}
               onNodeValueClick={copyToClipboard}
             />
-          </StyledSection>
+          </div>
         )}
 
         {hasData && (
-          <StyledSection>
-            <StyledSectionTitle>{t`Job Data`}</StyledSectionTitle>
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>{t`Job Data`}</div>
             <JsonTree
               value={job.data}
               shouldExpandNodeInitially={isAnyNode}
@@ -124,18 +78,20 @@ export const SettingsAdminJobDetailsExpandable = ({
               arrowButtonExpandedLabel={t`Collapse`}
               onNodeValueClick={copyToClipboard}
             />
-          </StyledSection>
+          </div>
         )}
 
         {hasLogs && (
-          <StyledSection>
-            <StyledSectionTitle>{t`Logs`}</StyledSectionTitle>
+          <div className={styles.section}>
+            <div className={styles.sectionTitle}>{t`Logs`}</div>
             {job.logs?.map((log, index) => (
-              <StyledLogEntry key={index}>{log}</StyledLogEntry>
+              <div className={styles.logEntry} key={index}>
+                {log}
+              </div>
             ))}
-          </StyledSection>
+          </div>
         )}
-      </StyledDetailsContainer>
+      </div>
     </AnimatedExpandableContainer>
   );
 };

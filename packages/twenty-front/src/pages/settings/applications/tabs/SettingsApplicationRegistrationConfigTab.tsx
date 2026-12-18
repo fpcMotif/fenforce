@@ -8,9 +8,7 @@ import {
   FindAdminApplicationRegistrationVariablesDocument,
   UpdateAdminApplicationRegistrationVariableDocument,
 } from '~/generated-admin/graphql';
-import { styled } from '@linaria/react';
 import { Section } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { type ApplicationVariableOption } from 'twenty-shared/application';
@@ -19,6 +17,8 @@ import { SettingsApplicationVariableInput } from '~/pages/settings/applications/
 import { SettingsApplicationVariableLabelRow } from '~/pages/settings/applications/components/SettingsApplicationVariableLabelRow';
 import { shouldDisplayVariable } from '~/pages/settings/applications/utils/shouldDisplayVariable';
 import { useApolloAdminClient } from '@/settings/admin-panel/apollo/hooks/useApolloAdminClient';
+
+import styles from './SettingsApplicationRegistrationConfigTab.module.css';
 
 type ConfigVariable = {
   id: string;
@@ -63,12 +63,6 @@ const ConfigVariableInput = ({
     />
   );
 };
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
 
 export const SettingsApplicationRegistrationConfigTab = ({
   registration,
@@ -144,7 +138,7 @@ export const SettingsApplicationRegistrationConfigTab = ({
           title={t`Server Variables`}
           description={t`Server variables are applied to all workspace installations.`}
         />
-        <StyledContainer>
+        <div className={styles.container}>
           {variables.map((variable) => {
             return (
               <div key={variable.key}>
@@ -161,7 +155,7 @@ export const SettingsApplicationRegistrationConfigTab = ({
               </div>
             );
           })}
-        </StyledContainer>
+        </div>
       </Section.Root>
     )
   );

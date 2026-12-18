@@ -9,9 +9,8 @@ import {
 } from '@/settings/billing/components/internal/SettingsBillingCard';
 import { SettingsTextLink } from '@/settings/components/SettingsTextLink';
 import { WorkspaceMemberAvatarStack } from '@/workspace-member/components/WorkspaceMemberAvatarStack';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { type ComponentProps, type ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, type CSSProperties } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import {
   IconCalendarDue,
@@ -22,6 +21,9 @@ import {
   IconUsers,
 } from 'twenty-ui/icon';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsBillingSubscriptionInfoCard.module.css';
 
 type BillingStatusTone = 'blue' | 'gray' | 'orange' | 'red' | 'sky';
 
@@ -50,131 +52,208 @@ const STATUS_PILL_COLORS: Record<
     color: themeCssVariables.color.sky11,
   },
 };
-
-const StyledSettingsBillingCardGridBody = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[6]};
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  padding: ${themeCssVariables.spacing[4]} ${themeCssVariables.spacing[3]};
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const StyledPlanHeader = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-`;
-
-const StyledPlanLabel = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  white-space: nowrap;
-`;
-
-const StyledStatusPill = styled.span<{ tone: BillingStatusTone }>`
-  align-items: center;
-  background-color: ${({ tone }) => STATUS_PILL_COLORS[tone].background};
-  border-radius: ${themeCssVariables.border.radius.pill};
-  color: ${({ tone }) => STATUS_PILL_COLORS[tone].color};
-  corner-shape: round;
-  display: inline-flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[1]};
-  height: 22px;
-  padding: 0 ${themeCssVariables.spacing[2]};
-  white-space: nowrap;
-`;
-
-const StyledStatusDot = styled.span<{ tone: BillingStatusTone }>`
-  background-color: currentColor;
-  border-radius: 50%;
-  corner-shape: round;
-  height: 4px;
-  width: 4px;
-`;
-
-const StyledHeaderActions = styled.div`
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-end;
-`;
-
-const StyledBillingFieldList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledBillingFieldListWithDivider = styled(StyledBillingFieldList)`
-  border-left: 1px solid ${themeCssVariables.background.transparent.light};
-  padding-left: ${themeCssVariables.spacing[6]};
-
-  @media (max-width: 640px) {
-    border-left: 0;
-    border-top: 1px solid ${themeCssVariables.background.transparent.light};
-    padding-left: 0;
-    padding-top: ${themeCssVariables.spacing[4]};
-  }
-`;
-
-const StyledBillingIntervalValue = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledBillingIntervalSeparator = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
-
-const StyledSecondaryText = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  margin-left: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledScheduledChangeHeader = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border-bottom: 1px solid ${themeCssVariables.background.transparent.light};
-  border-top: 1px solid ${themeCssVariables.background.transparent.light};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[1]};
-  min-height: 32px;
-  padding: 0 ${themeCssVariables.spacing[3]};
-`;
-
-const StyledScheduledChangeTitle = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
-
-const StyledScheduledChangeDate = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
-
-const StyledScheduledChangeGrid = styled.div<{ columns: number }>`
-  display: grid;
-  gap: ${themeCssVariables.spacing[6]};
-  grid-template-columns: ${({ columns }) =>
-    `repeat(${columns}, minmax(0, 1fr))`};
-  padding: ${themeCssVariables.spacing[3]};
-
-  @media (max-width: 640px) {
-    gap: 0;
-    grid-template-columns: 1fr;
-  }
-`;
+type StyledSettingsBillingCardGridBodyProps = ComponentProps<'div'>;
+const StyledSettingsBillingCardGridBody = ({
+  className,
+  ...props
+}: StyledSettingsBillingCardGridBodyProps) => (
+  <div
+    className={clsx(styles.settingsBillingCardGridBody, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPlanHeaderProps = ComponentProps<'div'>;
+const StyledPlanHeader = ({ className, ...props }: StyledPlanHeaderProps) => (
+  <div
+    className={clsx(styles.planHeader, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPlanLabelProps = ComponentProps<'span'>;
+const StyledPlanLabel = ({ className, ...props }: StyledPlanLabelProps) => (
+  <span
+    className={clsx(styles.planLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledStatusPillProps = ComponentProps<'span'> & {
+  tone: BillingStatusTone;
+};
+const StyledStatusPill = ({
+  className,
+  style,
+  tone,
+  ...props
+}: StyledStatusPillProps) => (
+  <span
+    className={clsx(styles.statusPill, className)}
+    style={
+      {
+        ...style,
+        '--status-pill-1': (({ tone }) => STATUS_PILL_COLORS[tone].background)({
+          tone,
+          ...props,
+        } as { tone: BillingStatusTone }),
+        '--status-pill-2': (({ tone }) => STATUS_PILL_COLORS[tone].color)({
+          tone,
+          ...props,
+        } as { tone: BillingStatusTone }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledStatusDotProps = ComponentProps<'span'> & {
+  tone: BillingStatusTone;
+};
+const StyledStatusDot = ({
+  className,
+  style,
+  tone: _tone,
+  ...props
+}: StyledStatusDotProps) => (
+  <span
+    className={clsx(styles.statusDot, className)}
+    style={
+      {
+        ...style,
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledHeaderActionsProps = ComponentProps<'div'>;
+const StyledHeaderActions = ({
+  className,
+  ...props
+}: StyledHeaderActionsProps) => (
+  <div
+    className={clsx(styles.headerActions, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledBillingFieldListProps = ComponentProps<'div'>;
+const StyledBillingFieldList = ({
+  className,
+  ...props
+}: StyledBillingFieldListProps) => (
+  <div
+    className={clsx(styles.billingFieldList, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledBillingFieldListWithDividerProps = ComponentProps<'div'>;
+const StyledBillingFieldListWithDivider = ({
+  className,
+  ...props
+}: StyledBillingFieldListWithDividerProps) => (
+  <div
+    className={clsx(
+      styles.billingFieldList,
+      styles.billingFieldListWithDivider,
+      className,
+    )}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledBillingIntervalValueProps = ComponentProps<'div'>;
+const StyledBillingIntervalValue = ({
+  className,
+  ...props
+}: StyledBillingIntervalValueProps) => (
+  <div
+    className={clsx(styles.billingIntervalValue, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledBillingIntervalSeparatorProps = ComponentProps<'span'>;
+const StyledBillingIntervalSeparator = ({
+  className,
+  ...props
+}: StyledBillingIntervalSeparatorProps) => (
+  <span
+    className={clsx(styles.billingIntervalSeparator, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSecondaryTextProps = ComponentProps<'span'>;
+const StyledSecondaryText = ({
+  className,
+  ...props
+}: StyledSecondaryTextProps) => (
+  <span
+    className={clsx(styles.secondaryText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledScheduledChangeHeaderProps = ComponentProps<'div'>;
+const StyledScheduledChangeHeader = ({
+  className,
+  ...props
+}: StyledScheduledChangeHeaderProps) => (
+  <div
+    className={clsx(styles.scheduledChangeHeader, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledScheduledChangeTitleProps = ComponentProps<'span'>;
+const StyledScheduledChangeTitle = ({
+  className,
+  ...props
+}: StyledScheduledChangeTitleProps) => (
+  <span
+    className={clsx(styles.scheduledChangeTitle, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledScheduledChangeDateProps = ComponentProps<'span'>;
+const StyledScheduledChangeDate = ({
+  className,
+  ...props
+}: StyledScheduledChangeDateProps) => (
+  <span
+    className={clsx(styles.scheduledChangeDate, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledScheduledChangeGridProps = ComponentProps<'div'> & {
+  columns: number;
+};
+const StyledScheduledChangeGrid = ({
+  className,
+  style,
+  columns,
+  ...props
+}: StyledScheduledChangeGridProps) => (
+  <div
+    className={clsx(styles.scheduledChangeGrid, className)}
+    style={
+      {
+        ...style,
+        '--scheduled-change-grid-1': (({ columns }) =>
+          `repeat(${columns}, minmax(0, 1fr))`)({ columns, ...props } as {
+          columns: number;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type SettingsBillingSubscriptionInfoCardProps = {
   canDisplaySwitchToMonthlyAction: boolean;

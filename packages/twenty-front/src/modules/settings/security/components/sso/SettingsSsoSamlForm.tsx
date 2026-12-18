@@ -1,6 +1,5 @@
 import { parseSamlMetadataFromXmlFile } from '@/settings/security/utils/parseSamlMetadataFromXmlFile';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { type ChangeEvent, useRef } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -9,43 +8,11 @@ import { Section, useToast } from 'twenty-ui/components';
 import { IconCheck, IconCopy, IconDownload, IconUpload } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 import { HorizontalSeparator } from 'twenty-ui/primitives/layout';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
-/* @license Enterprise */
 
-const StyledUploadFileContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledFileInput = styled.input`
-  display: none;
-`;
-
-const StyledInputsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]} ${themeCssVariables.spacing[4]};
-  width: 100%;
-`;
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-`;
-
-const StyledLinkContainer = styled.div`
-  flex: 1;
-  margin-right: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledButtonCopy = styled.div`
-  align-items: end;
-  display: flex;
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsSsoSamlForm.module.css';
 
 export const SettingsSsoSamlForm = () => {
   const theme = useTheme();
@@ -121,8 +88,9 @@ export const SettingsSsoSamlForm = () => {
           title={t`Identity Provider Metadata XML`}
           description={t`Upload the XML file with your connection infos`}
         />
-        <StyledUploadFileContainer>
-          <StyledFileInput
+        <div className={styles.uploadFileContainer}>
+          <input
+            className={styles.fileInput}
             ref={inputFileRef}
             onChange={handleFileChange}
             type="file"
@@ -140,24 +108,24 @@ export const SettingsSsoSamlForm = () => {
               color={theme.color.blue}
             />
           )}
-        </StyledUploadFileContainer>
+        </div>
       </Section.Root>
       <Section.Root>
         <Section.Header
           title={t`Service Provider Details`}
           description={t`Enter the infos to set the connection`}
         />
-        <StyledInputsContainer>
-          <StyledContainer>
+        <div className={styles.inputsContainer}>
+          <div className={styles.container}>
             <Button
               startIcon={<IconDownload />}
               onClick={downloadMetadata}
               type="button"
             >{t`Download file`}</Button>
-          </StyledContainer>
+          </div>
           <HorizontalSeparator text={t`Or`} />
-          <StyledContainer>
-            <StyledLinkContainer>
+          <div className={styles.container}>
+            <div className={styles.linkContainer}>
               <SettingsTextInput
                 instanceId="sso-saml-acs-url"
                 disabled={true}
@@ -165,8 +133,8 @@ export const SettingsSsoSamlForm = () => {
                 value={acsUrl}
                 fullWidth
               />
-            </StyledLinkContainer>
-            <StyledButtonCopy>
+            </div>
+            <div className={styles.buttonCopy}>
               <Button
                 startIcon={<IconCopy />}
                 onClick={() => {
@@ -174,10 +142,10 @@ export const SettingsSsoSamlForm = () => {
                 }}
                 type="button"
               >{t`Copy`}</Button>
-            </StyledButtonCopy>
-          </StyledContainer>
-          <StyledContainer>
-            <StyledLinkContainer>
+            </div>
+          </div>
+          <div className={styles.container}>
+            <div className={styles.linkContainer}>
               <SettingsTextInput
                 instanceId="sso-saml-entity-id"
                 disabled={true}
@@ -185,8 +153,8 @@ export const SettingsSsoSamlForm = () => {
                 value={entityID}
                 fullWidth
               />
-            </StyledLinkContainer>
-            <StyledButtonCopy>
+            </div>
+            <div className={styles.buttonCopy}>
               <Button
                 startIcon={<IconCopy />}
                 onClick={() => {
@@ -194,9 +162,9 @@ export const SettingsSsoSamlForm = () => {
                 }}
                 type="button"
               >{t`Copy`}</Button>
-            </StyledButtonCopy>
-          </StyledContainer>
-        </StyledInputsContainer>
+            </div>
+          </div>
+        </div>
       </Section.Root>
     </>
   );

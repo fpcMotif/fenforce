@@ -1,6 +1,8 @@
-import { styled } from '@linaria/react';
 import { type IconComponentProps } from 'twenty-ui/icon';
 import { useTheme } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './ModelsDevProviderLogo.module.css';
 
 type ModelsDevProviderLogoProps = {
   logoUrl: string;
@@ -21,10 +23,6 @@ const resolvePixelSize = (
   return 16;
 };
 
-const StyledLogo = styled.img`
-  object-fit: contain;
-`;
-
 export const ModelsDevProviderLogo = ({
   logoUrl,
   size,
@@ -36,9 +34,9 @@ export const ModelsDevProviderLogo = ({
   const isLightTheme = theme.name === 'light';
 
   return (
-    <StyledLogo
+    <img
       alt=""
-      className={className}
+      className={clsx(styles.logo, className)}
       height={pixelSize}
       src={logoUrl}
       style={{

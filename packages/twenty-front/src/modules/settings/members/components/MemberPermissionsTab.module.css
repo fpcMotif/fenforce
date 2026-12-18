@@ -1,0 +1,18 @@
+.noRoleContainer {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  justify-content: center;
+  padding: var(--t-spacing-8);
+}
+
+.roleContainer {
+  align-items: flex-end;
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-bottom: var(--t-spacing-8);
+}
+
+.roleSelector {
+  flex: 1;
+}

@@ -1,0 +1,14 @@
+.settingsPageContainer {
+  --settings-page-container-padding-top: var(--settings-page-container-1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-8);
+  margin: 0 auto;
+  max-width: 760px;
+  overflow: var(--settings-page-container-2);
+  padding: var(--settings-page-container-padding-top)
+    var(--settings-page-container-3) var(--t-spacing-8);
+  padding-bottom: var(--t-spacing-20);
+  width: var(--settings-page-container-4);
+}

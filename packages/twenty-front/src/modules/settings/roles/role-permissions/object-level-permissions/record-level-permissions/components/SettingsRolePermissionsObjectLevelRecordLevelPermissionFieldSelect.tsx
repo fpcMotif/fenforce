@@ -1,7 +1,3 @@
-/* @license Enterprise */
-
-import { styled } from '@linaria/react';
-
 import { AdvancedFilterFieldSelectDropdownButtonClickableSelect } from '@/object-record/advanced-filter/components/AdvancedFilterFieldSelectDropdownButtonClickableSelect';
 import { DEFAULT_ADVANCED_FILTER_DROPDOWN_OFFSET } from '@/object-record/advanced-filter/constants/DefaultAdvancedFilterDropdownOffset';
 import { useAdvancedFilterFieldSelectDropdown } from '@/object-record/advanced-filter/hooks/useAdvancedFilterFieldSelectDropdown';
@@ -11,10 +7,7 @@ import { SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelectSubFi
 import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
 import { useAtomComponentState } from '@/ui/utilities/state/jotai/hooks/useAtomComponentState';
 
-const StyledContainer = styled.div`
-  flex: 2;
-  min-width: 0;
-`;
+import styles from './SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelect.module.css';
 
 type SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelectProps = {
   recordFilterId: string;
@@ -33,7 +26,7 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelect 
       );
 
     return (
-      <StyledContainer>
+      <div className={styles.container}>
         <Dropdown
           dropdownId={advancedFilterFieldSelectDropdownId}
           clickableComponent={
@@ -55,6 +48,6 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelect 
           dropdownOffset={DEFAULT_ADVANCED_FILTER_DROPDOWN_OFFSET}
           dropdownPlacement="bottom-start"
         />
-      </StyledContainer>
+      </div>
     );
   };

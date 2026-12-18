@@ -14,7 +14,6 @@ import { useResendWorkspaceInvitation } from '@/workspace-invitation/hooks/useRe
 import { WorkspaceInviteLink } from '@/workspace/components/WorkspaceInviteLink';
 import { WorkspaceInviteTeam } from '@/workspace/components/WorkspaceInviteTeam';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyArray } from '@sniptt/guards';
 import { formatDistanceToNow } from 'date-fns';
@@ -28,41 +27,7 @@ import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { GetWorkspaceInvitationsDocument } from '~/generated-metadata/graphql';
 import { dateLocaleState } from '~/localization/states/dateLocaleState';
 
-const StyledButtonContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  flex-shrink: 0;
-  gap: ${themeCssVariables.spacing[1]};
-  margin-left: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledExpiresInHeader = styled.span`
-  white-space: nowrap;
-`;
-
-const StyledTableContainer = styled.div`
-  > div {
-    border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  }
-`;
-
-const StyledIconWrapper = styled.div`
-  align-items: center;
-  display: flex;
-  margin-right: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTextContainerWithEllipsis = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsWorkspaceMembersInviteTab.module.css';
 
 export const SettingsWorkspaceMembersInviteTab = () => {
   const theme = useTheme();
@@ -139,7 +104,7 @@ export const SettingsWorkspaceMembersInviteTab = () => {
         />
         <WorkspaceInviteTeam roles={roles} />
         {isNonEmptyArray(workspaceInvitations) && (
-          <StyledTableContainer>
+          <div className={styles.tableContainer}>
             <Table>
               <TableRow
                 gridAutoColumns="2fr 1fr 1fr 80px"
@@ -152,13 +117,13 @@ export const SettingsWorkspaceMembersInviteTab = () => {
                   <Trans>Role</Trans>
                 </TableHeader>
                 <TableHeader align="center">
-                  <StyledExpiresInHeader>
+                  <span className={styles.expiresInHeader}>
                     <Trans>Expires in</Trans>
-                  </StyledExpiresInHeader>
+                  </span>
                 </TableHeader>
                 <TableHeader></TableHeader>
               </TableRow>
-              <StyledTableRows>
+              <div className={styles.tableRows}>
                 {workspaceInvitations.map((workspaceInvitation) => (
                   <TableRow
                     gridAutoColumns="2fr 1fr 1fr 80px"
@@ -170,30 +135,31 @@ export const SettingsWorkspaceMembersInviteTab = () => {
                       minWidth="0"
                       overflow="hidden"
                     >
-                      <StyledIconWrapper>
+                      <div className={styles.iconWrapper}>
                         <IconMail
                           size={theme.icon.size.md}
                           stroke={theme.icon.stroke.sm}
                         />
-                      </StyledIconWrapper>
+                      </div>
                       <Tooltip
                         content={workspaceInvitation.email}
                         side="top"
                         positionMethod="fixed"
                         delay={TooltipDelay.shortDelay}
                       >
-                        <StyledTextContainerWithEllipsis
+                        <div
+                          className={styles.textContainerWithEllipsis}
                           id={`invitation-email-${workspaceInvitation.id}`}
                         >
                           {workspaceInvitation.email}
-                        </StyledTextContainerWithEllipsis>
+                        </div>
                       </Tooltip>
                     </TableCell>
                     <TableCell minWidth="0" overflow="hidden">
-                      <StyledTextContainerWithEllipsis>
+                      <div className={styles.textContainerWithEllipsis}>
                         {rolesById.get(workspaceInvitation.roleId ?? '')
                           ?.label ?? t`Default role`}
-                      </StyledTextContainerWithEllipsis>
+                      </div>
                     </TableCell>
                     <TableCell align="center">
                       <Status color="gray">
@@ -201,7 +167,7 @@ export const SettingsWorkspaceMembersInviteTab = () => {
                       </Status>
                     </TableCell>
                     <TableCell align="right">
-                      <StyledButtonContainer>
+                      <div className={styles.buttonContainer}>
                         <IconButton
                           aria-label={t`Resend invitation`}
                           onClick={() => {
@@ -226,13 +192,13 @@ export const SettingsWorkspaceMembersInviteTab = () => {
                         >
                           <IconTrash />
                         </IconButton>
-                      </StyledButtonContainer>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
-              </StyledTableRows>
+              </div>
             </Table>
-          </StyledTableContainer>
+          </div>
         )}
       </Section.Root>
       <Section.Root>

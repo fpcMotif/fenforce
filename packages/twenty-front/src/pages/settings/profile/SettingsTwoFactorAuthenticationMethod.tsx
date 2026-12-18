@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { FormProvider } from 'react-hook-form';
 import QRCodeModule from 'react-qr-code';
@@ -18,71 +17,12 @@ import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { Loader } from 'twenty-ui/primitives/feedback';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { resolveCjsModuleDefaultExport } from '~/utils/resolveCjsModuleDefaultExport';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
 
+import styles from './SettingsTwoFactorAuthenticationMethod.module.css';
+
 const QRCode = resolveCjsModuleDefaultExport(QRCodeModule);
-
-const StyledQRCodeContainer = styled.div`
-  align-items: flex-start;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  margin: ${themeCssVariables.spacing[4]} 0;
-`;
-
-const StyledQRCodeWrapper = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  justify-content: center;
-  padding: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledOTPContainer = styled.div`
-  width: fit-content;
-`;
-
-const StyledQRCodeSizer = styled.div`
-  height: 137px;
-  width: 137px;
-
-  & > svg {
-    height: 100%;
-    width: 100%;
-  }
-`;
-
-const StyledCopySetupKeyText = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: 1.5;
-  text-align: left;
-`;
-
-const StyledCopySetupKeyLink = styled.button`
-  background: none;
-  border: none;
-  color: ${themeCssVariables.font.color.tertiary};
-  cursor: pointer;
-  display: inline;
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-left: 0;
-  padding: 0;
-  text-decoration: underline;
-
-  &:hover {
-    color: ${themeCssVariables.font.color.secondary};
-  }
-`;
-
-const StyledDivider = styled.div`
-  margin: ${themeCssVariables.spacing[6]} 0;
-  width: 100%;
-`;
 
 export const SettingsTwoFactorAuthenticationMethod = () => {
   const { t } = useLingui();
@@ -153,35 +93,38 @@ export const SettingsTwoFactorAuthenticationMethod = () => {
                 title={t`Authenticator app`}
                 description={t`Authenticator apps and browser extensions like 1Password, Authy, Microsoft Authenticator, etc. generate one-time passwords that are used as a second factor to verify your identity when prompted during sign-in.`}
               />
-              <StyledQRCodeContainer>
+              <div className={styles.qRCodeContainer}>
                 {!qrCode ? (
                   <Loader />
                 ) : (
                   <>
-                    <StyledQRCodeWrapper>
-                      <StyledQRCodeSizer>
+                    <div className={styles.qRCodeWrapper}>
+                      <div className={styles.qRCodeSizer}>
                         <QRCode value={qrCode} />
-                      </StyledQRCodeSizer>
-                    </StyledQRCodeWrapper>
-                    <StyledCopySetupKeyText>
+                      </div>
+                    </div>
+                    <div className={styles.copySetupKeyText}>
                       <Trans>Can't scan? Copy the</Trans>{' '}
-                      <StyledCopySetupKeyLink onClick={handleCopySetupKey}>
+                      <button
+                        className={styles.copySetupKeyLink}
+                        onClick={handleCopySetupKey}
+                      >
                         <Trans>setup key</Trans>
-                      </StyledCopySetupKeyLink>
-                    </StyledCopySetupKeyText>
+                      </button>
+                    </div>
                   </>
                 )}
-              </StyledQRCodeContainer>
+              </div>
 
-              <StyledDivider />
+              <div className={styles.divider} />
 
               <Section.Header
                 title={t`Verify the code from the app`}
                 description={t`Copy paste the code below`}
               />
-              <StyledOTPContainer>
+              <div className={styles.oTPContainer}>
                 <TwoFactorAuthenticationVerificationForSettings />
-              </StyledOTPContainer>
+              </div>
             </Section.Root>
           )}
         </SettingsPageContainer>

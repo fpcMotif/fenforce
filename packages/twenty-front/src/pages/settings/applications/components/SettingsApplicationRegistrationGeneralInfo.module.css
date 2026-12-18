@@ -1,0 +1,20 @@
+.sourceRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+}
+
+.downloadLink {
+  color: var(--t-font-color-tertiary);
+  cursor: pointer;
+  text-decoration: underline;
+  &:hover {
+    color: var(--t-font-color-primary);
+  }
+}
+
+.generalContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+}

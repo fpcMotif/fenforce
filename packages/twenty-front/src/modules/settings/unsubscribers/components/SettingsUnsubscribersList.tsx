@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { isDefined } from 'twenty-shared/utils';
@@ -16,36 +15,16 @@ import { useMessageSuppressions } from '@/settings/unsubscribers/hooks/useMessag
 import { getMessageSuppressionReasonBadge } from '@/settings/unsubscribers/utils/getMessageSuppressionReasonBadge';
 import { SearchInput } from 'twenty-ui/components';
 import { Status } from 'twenty-ui/primitives/data-display';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   MessageSuppressionReason,
   type MessageSuppressionsQuery,
 } from '~/generated-metadata/graphql';
 import { formatToHumanReadableDate } from '~/utils/date-utils';
 
-const StyledEmailAddress = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-`;
+import styles from './SettingsUnsubscribersList.module.css';
 
 type MessageSuppression =
   MessageSuppressionsQuery['messageSuppressions']['records'][number];
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledToolbar = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledSearch = styled.div`
-  flex: 1;
-`;
 
 export const SettingsUnsubscribersList = () => {
   const { t } = useLingui();
@@ -122,19 +101,19 @@ export const SettingsUnsubscribersList = () => {
   );
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <SettingsTableListSection<MessageSuppression>
         title={t`Unsubscribers`}
         description={t`Email addresses that will no longer receive campaign emails`}
         toolbar={
-          <StyledToolbar>
-            <StyledSearch>
+          <div className={styles.toolbar}>
+            <div className={styles.search}>
               <SearchInput
                 placeholder={t`Search by email address`}
                 value={searchText}
                 onChange={handleSearchChange}
               />
-            </StyledSearch>
+            </div>
             <SettingsUnsubscribersFilterDropdown
               topics={unsubscribeTopics}
               reasonValue={reasonFilter}
@@ -143,14 +122,14 @@ export const SettingsUnsubscribersList = () => {
               onChangeTopic={handleTopicChange}
               onClear={handleClearFilters}
             />
-          </StyledToolbar>
+          </div>
         }
         items={items}
         columns={[
           {
             label: t`Email address`,
             Cell: ({ item }) => (
-              <StyledEmailAddress>{item.emailAddress}</StyledEmailAddress>
+              <span className={styles.emailAddress}>{item.emailAddress}</span>
             ),
           },
           {
@@ -195,6 +174,6 @@ export const SettingsUnsubscribersList = () => {
           isLoading={loading}
         />
       )}
-    </StyledContainer>
+    </div>
   );
 };

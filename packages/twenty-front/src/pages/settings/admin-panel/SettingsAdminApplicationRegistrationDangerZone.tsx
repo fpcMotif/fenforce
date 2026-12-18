@@ -4,7 +4,6 @@ import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useState } from 'react';
@@ -14,7 +13,6 @@ import { Section, useToast } from 'twenty-ui/components';
 import { IconShare, IconTrash, IconUserPlus } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 import { Dialog, Tooltip } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   type ApplicationRegistration,
   ClaimApplicationRegistrationOwnershipDocument,
@@ -25,6 +23,8 @@ import {
 } from '~/generated-metadata/graphql';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
+import styles from './SettingsAdminApplicationRegistrationDangerZone.module.css';
+
 const DELETE_REGISTRATION_MODAL_ID = 'delete-application-registration-modal';
 
 const TRANSFER_OWNERSHIP_MODAL_ID =
@@ -34,19 +34,6 @@ const CLAIM_OWNERSHIP_MODAL_ID =
   'claim-application-registration-ownership-modal';
 
 const DELETE_REGISTRATION_BUTTON_ID = 'delete-registration-button';
-
-const StyledActionButton = styled(Button)`
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledDescriptionSection = styled(Section.Root)`
-  margin-bottom: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledDangerButtonGroup = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
 
 export const SettingsAdminApplicationRegistrationDangerZone = ({
   registration,
@@ -200,7 +187,7 @@ export const SettingsAdminApplicationRegistrationDangerZone = ({
           title={t`Danger zone`}
           description={t`Delete or transfer this app registration`}
         />
-        <StyledDangerButtonGroup>
+        <div className={styles.dangerButtonGroup}>
           <Tooltip
             content={t`Uninstall this app from all workspaces before deleting it`}
             side="bottom"
@@ -237,7 +224,7 @@ export const SettingsAdminApplicationRegistrationDangerZone = ({
                   variant="outline"
                 >{t`Transfer ownership`}</Button>
               )}
-        </StyledDangerButtonGroup>
+        </div>
       </Section.Root>
 
       <ConfirmationDialog
@@ -288,9 +275,13 @@ export const SettingsAdminApplicationRegistrationDangerZone = ({
             }}
           >
             <Dialog.Title>{t`Transfer ownership`}</Dialog.Title>
-            <StyledDescriptionSection align="center" color="primary">
+            <Section.Root
+              className={styles.descriptionSection}
+              align="center"
+              color="primary"
+            >
               {t`Enter the workspace subdomain to transfer this app to. You will lose access to manage it.`}
-            </StyledDescriptionSection>
+            </Section.Root>
             <Section.Root>
               <SettingsTextInput
                 instanceId="transfer-ownership-subdomain"
@@ -303,15 +294,17 @@ export const SettingsAdminApplicationRegistrationDangerZone = ({
                 autoFocusOnMount
               />
             </Section.Root>
-            <StyledActionButton
+            <Button
+              className={styles.actionButton}
               onClick={() => {
                 closeDialog(TRANSFER_OWNERSHIP_MODAL_ID);
                 setTransferSubdomain('');
               }}
               fullWidth
               variant="outline"
-            >{t`Cancel`}</StyledActionButton>
-            <StyledActionButton
+            >{t`Cancel`}</Button>
+            <Button
+              className={styles.actionButton}
               onClick={handleTransferOwnership}
               disabled={
                 !isNonEmptyString(transferSubdomain.trim()) || isTransferring
@@ -319,7 +312,7 @@ export const SettingsAdminApplicationRegistrationDangerZone = ({
               fullWidth
               variant="outline"
               color="danger"
-            >{t`Transfer`}</StyledActionButton>
+            >{t`Transfer`}</Button>
           </Dialog.Popup>
         )}
       </DialogInstance>

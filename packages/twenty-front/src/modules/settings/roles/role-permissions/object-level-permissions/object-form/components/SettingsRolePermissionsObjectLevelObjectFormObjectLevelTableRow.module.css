@@ -1,0 +1,18 @@
+.permissionContent {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  white-space: nowrap;
+}
+
+.permissionLabel {
+  color: var(--t-font-color-primary);
+}
+
+.overrideInfo {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  gap: var(--t-spacing-1);
+  white-space: nowrap;
+}

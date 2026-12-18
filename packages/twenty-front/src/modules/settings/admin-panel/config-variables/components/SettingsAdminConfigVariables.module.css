@@ -1,0 +1,9 @@
+.controlsContainer {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.tableContainer {
+  margin-bottom: 24px;
+}

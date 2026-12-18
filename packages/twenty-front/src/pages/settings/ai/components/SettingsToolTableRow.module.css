@@ -1,0 +1,5 @@
+.iconContainer {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+}

@@ -1,10 +1,16 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+import { type ComponentPropsWithoutRef } from 'react';
 
-export const StyledFormCardTitle = styled.h3`
-  color: ${themeCssVariables.font.color.extraLight};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin: 0;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
+import styles from './StyledFormCardTitle.module.css';
+
+type StyledFormCardTitleProps = ComponentPropsWithoutRef<'h3'>;
+export const StyledFormCardTitle = ({
+  className,
+  ...props
+}: StyledFormCardTitleProps) => (
+  <h3
+    className={clsx(styles.formCardTitle, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);

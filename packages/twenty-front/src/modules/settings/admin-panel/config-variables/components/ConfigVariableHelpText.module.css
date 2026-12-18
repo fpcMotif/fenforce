@@ -1,0 +1,5 @@
+.helpText {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  line-height: 1.5;
+}

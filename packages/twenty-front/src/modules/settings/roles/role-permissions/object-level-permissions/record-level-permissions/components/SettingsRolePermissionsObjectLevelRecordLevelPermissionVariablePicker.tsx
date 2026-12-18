@@ -1,55 +1,152 @@
-/* @license Enterprise */
-
-import { styled } from '@linaria/react';
 import { IconVariablePlus } from 'twenty-ui/icon';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 
 import { type VariablePickerComponent } from '@/object-record/record-field/ui/form-types/types/VariablePickerComponent';
 import { SettingsRolePermissionsObjectLevelRecordLevelPermissionMeValueSelect } from '@/settings/roles/role-permissions/object-level-permissions/record-level-permissions/components/SettingsRolePermissionsObjectLevelRecordLevelPermissionMeValueSelect';
 import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledRecordLevelPermissionPickerContainer = styled.div<{
+import styles from './SettingsRolePermissionsObjectLevelRecordLevelPermissionVariablePicker.module.css';
+const StyledRecordLevelPermissionPickerContainer = ({
+  className,
+  style,
+  multiline,
+  readonly,
+  ...props
+}: ComponentProps<'div'> & {
   multiline?: boolean;
   readonly?: boolean;
-}>`
-  align-items: center;
-  background-color: ${({ multiline }) =>
-    multiline
-      ? 'transparent'
-      : themeCssVariables.background.transparent.lighter};
-  border: ${({ multiline }) =>
-    multiline ? 'none' : `1px solid ${themeCssVariables.border.color.medium}`};
-
-  border-bottom-right-radius: ${({ multiline }) =>
-    multiline ? '0' : themeCssVariables.border.radius.sm};
-  border-radius: ${({ multiline }) =>
-    multiline ? themeCssVariables.border.radius.sm : '0'};
-  border-top-right-radius: ${({ multiline }) =>
-    multiline ? '0' : themeCssVariables.border.radius.sm};
-  color: ${({ multiline }) =>
-    multiline
-      ? themeCssVariables.font.color.primary
-      : themeCssVariables.font.color.tertiary};
-  cursor: ${({ multiline }) => (multiline ? 'default' : 'pointer')};
-  display: flex;
-  justify-content: center;
-  padding: ${({ multiline }) =>
-    multiline
-      ? `${themeCssVariables.spacing['0.5']} ${themeCssVariables.spacing[0]}`
-      : themeCssVariables.spacing[2]};
-  position: ${({ multiline }) => (multiline ? 'absolute' : 'relative')};
-  right: ${({ multiline }) =>
-    multiline ? themeCssVariables.spacing[0] : 'auto'};
-  top: ${({ multiline }) =>
-    multiline ? themeCssVariables.spacing[0] : 'auto'};
-
-  &:hover {
-    background-color: ${({ readonly }) =>
-      readonly
-        ? 'transparent'
-        : themeCssVariables.background.transparent.light};
-  }
-`;
+}) => (
+  <div
+    className={clsx(styles.recordLevelPermissionPickerContainer, className)}
+    style={
+      {
+        ...style,
+        '--record-level-permission-picker-container-1': (({ multiline }) =>
+          multiline
+            ? 'transparent'
+            : themeCssVariables.background.transparent.lighter)({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-2': (({ multiline }) =>
+          multiline
+            ? 'none'
+            : `1px solid ${themeCssVariables.border.color.medium}`)({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-3': (({ multiline }) =>
+          multiline ? '0' : themeCssVariables.border.radius.sm)({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-4': (({ multiline }) =>
+          multiline ? themeCssVariables.border.radius.sm : '0')({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-5': (({ multiline }) =>
+          multiline ? '0' : themeCssVariables.border.radius.sm)({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-6': (({ multiline }) =>
+          multiline
+            ? themeCssVariables.font.color.primary
+            : themeCssVariables.font.color.tertiary)({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-7': (({ multiline }) =>
+          multiline ? 'default' : 'pointer')({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-8': (({ multiline }) =>
+          multiline
+            ? `${themeCssVariables.spacing['0.5']} ${themeCssVariables.spacing[0]}`
+            : themeCssVariables.spacing[2])({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-9': (({ multiline }) =>
+          multiline ? 'absolute' : 'relative')({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-10': (({ multiline }) =>
+          multiline ? themeCssVariables.spacing[0] : 'auto')({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-11': (({ multiline }) =>
+          multiline ? themeCssVariables.spacing[0] : 'auto')({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+        '--record-level-permission-picker-container-12': (({ readonly }) =>
+          readonly
+            ? 'transparent'
+            : themeCssVariables.background.transparent.light)({
+          multiline,
+          readonly,
+          ...props,
+        } as {
+          multiline?: boolean;
+          readonly?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const createRecordLevelPermissionVariablePicker = (
   recordFilterId: string,

@@ -1,0 +1,14 @@
+.inheritedValue {
+  color: var(--t-font-color-light);
+}
+
+.mode {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--t-spacing-2);
+  white-space: nowrap;
+}
+
+.table {
+  border-bottom: 1px solid var(--t-border-color-light);
+}

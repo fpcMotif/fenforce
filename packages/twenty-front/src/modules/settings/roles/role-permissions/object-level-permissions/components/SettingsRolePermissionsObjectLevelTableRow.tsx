@@ -7,17 +7,12 @@ import { SettingsRolePermissionsObjectLevelUpdateFieldsValueForObject } from '@/
 import { OBJECT_LEVEL_PERMISSION_TABLE_GRID_AUTO_COLUMNS } from '@/settings/roles/role-permissions/object-level-permissions/constants/ObjectLevelPermissionTableGridAutoColumns';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 
-const StyledNameLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
+import styles from './SettingsRolePermissionsObjectLevelTableRow.module.css';
 
 type SettingsRolePermissionsObjectLevelTableRowProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -57,9 +52,9 @@ export const SettingsRolePermissionsObjectLevelTableRow = ({
           size={theme.icon.size.md}
           stroke={theme.icon.stroke.sm}
         />
-        <StyledNameLabel title={objectLabelPlural}>
+        <div className={styles.nameLabel} title={objectLabelPlural}>
           <OverflowingTextWithTooltip text={objectLabelPlural} />
-        </StyledNameLabel>
+        </div>
       </TableCell>
       <TableCell>
         <SettingsRolePermissionsObjectLevelOverrideCellContainer

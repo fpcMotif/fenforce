@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { type ReactNode } from 'react';
 
@@ -16,7 +15,9 @@ import {
 } from '@/settings/data-model/object-details/components/SettingsObjectItemTableRowStyledComponents';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsObjectItemTableRow.module.css';
 
 export type SettingsObjectMetadataItemTableRowProps = {
   action: ReactNode;
@@ -24,20 +25,6 @@ export type SettingsObjectMetadataItemTableRowProps = {
   link?: string;
   totalObjectCount: number;
 };
-
-const StyledNameContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledNameLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
 
 export const SettingsObjectMetadataItemTableRow = ({
   action,
@@ -62,16 +49,19 @@ export const SettingsObjectMetadataItemTableRow = ({
             size={theme.icon.size.md}
             stroke={theme.icon.stroke.sm}
           />
-          <StyledNameContainer>
-            <StyledNameLabel title={objectMetadataItem.labelPlural}>
+          <div className={styles.nameContainer}>
+            <div
+              className={styles.nameLabel}
+              title={objectMetadataItem.labelPlural}
+            >
               {objectMetadataItem.labelPlural}
-            </StyledNameLabel>
+            </div>
             {!objectMetadataItem.isActive && (
               <SettingsNameCellSecondaryLabel>
                 {t`Deactivated`}
               </SettingsNameCellSecondaryLabel>
             )}
-          </StyledNameContainer>
+          </div>
         </StyledNameTableCell>
       </StyledStickyFirstCell>
       <TableCell>

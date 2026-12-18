@@ -7,7 +7,6 @@ import { DropdownRoot } from '@/ui/layout/dropdown/components/DropdownRoot';
 import { DropdownContent } from '@/ui/layout/dropdown/components/DropdownContent';
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Dropdown, useToast } from 'twenty-ui/components';
@@ -19,14 +18,9 @@ import {
   type IconComponent,
 } from 'twenty-ui/icon';
 import { type SelectOption } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { UpdateWorkspaceDocument } from '~/generated-metadata/graphql';
 
-const StyledDropdownContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
+import styles from './SettingsSecurityEditableProfileFields.module.css';
 
 type ProfileFieldOption = {
   value: string;
@@ -112,7 +106,7 @@ export const SettingsSecurityEditableProfileFields = () => {
   };
 
   return (
-    <StyledDropdownContainer>
+    <div className={styles.dropdownContainer}>
       <DropdownRoot
         dropdownId={EDITABLE_PROFILE_FIELDS_DROPDOWN_ID}
         type="picker"
@@ -145,6 +139,6 @@ export const SettingsSecurityEditableProfileFields = () => {
           </Dropdown.Section>
         </DropdownContent>
       </DropdownRoot>
-    </StyledDropdownContainer>
+    </div>
   );
 };

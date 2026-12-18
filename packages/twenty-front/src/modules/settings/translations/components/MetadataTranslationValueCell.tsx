@@ -1,22 +1,36 @@
 import { type MetadataTranslationRow } from '@/settings/translations/hooks/useMetadataTranslations';
 import { TextInput } from '@/ui/input/components/TextInput';
-import { styled } from '@linaria/react';
-import { useState } from 'react';
+import { useState, type ComponentProps, type CSSProperties } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { MetadataTranslationProvenance } from '~/generated-metadata/graphql';
+import { clsx } from 'clsx';
 
-const StyledValue = styled.div<{ isInherited: boolean }>`
-  color: ${({ isInherited }) =>
-    isInherited
-      ? themeCssVariables.font.color.light
-      : themeCssVariables.font.color.secondary};
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  width: 100%;
-`;
+import styles from './MetadataTranslationValueCell.module.css';
+const StyledValue = ({
+  className,
+  style,
+  isInherited,
+  ...props
+}: ComponentProps<'div'> & { isInherited: boolean }) => (
+  <div
+    className={clsx(styles.value, className)}
+    style={
+      {
+        ...style,
+        '--value-1': (({ isInherited }) =>
+          isInherited
+            ? themeCssVariables.font.color.light
+            : themeCssVariables.font.color.secondary)({
+          isInherited,
+          ...props,
+        } as { isInherited: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type MetadataTranslationValueCellProps = {
   row: MetadataTranslationRow;

@@ -1,6 +1,5 @@
-import { styled } from '@linaria/react';
 import { Avatar } from 'twenty-ui/primitives/data-display';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { USAGE_LIMIT_SPENDER_TYPE_ICONS } from '@/settings/billing/constants/UsageLimitSpenderTypeIcons';
@@ -10,24 +9,7 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { DEFAULT_WORKSPACE_LOGO } from '@/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 
-const StyledContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-`;
-
-const StyledIcon = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  flex-shrink: 0;
-`;
-
-const StyledName = styled.span`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
+import styles from './SettingsBillingLimitSpenderCell.module.css';
 
 type SettingsBillingLimitSpenderCellProps = {
   row: UsageLimitRow;
@@ -86,21 +68,21 @@ export const SettingsBillingLimitSpenderCell = ({
     }
 
     return (
-      <StyledIcon>
+      <div className={styles.icon}>
         {SpenderIcon && (
           <SpenderIcon
             size={theme.icon.size.sm}
             stroke={theme.icon.stroke.sm}
           />
         )}
-      </StyledIcon>
+      </div>
     );
   };
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       {renderVisual()}
-      <StyledName>{name}</StyledName>
-    </StyledContainer>
+      <span className={styles.name}>{name}</span>
+    </div>
   );
 };

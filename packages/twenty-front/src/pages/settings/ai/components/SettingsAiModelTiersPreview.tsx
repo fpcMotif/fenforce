@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
@@ -17,12 +16,10 @@ import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { formatNumber } from '~/utils/format/formatNumber';
 
+import styles from './SettingsAiModelTiersPreview.module.css';
+
 const GRID_TEMPLATE_COLUMNS = '1fr 1fr 1fr 1fr';
 const EMPTY_VALUE = '–';
-
-const StyledInheritedValue = styled.span`
-  color: ${themeCssVariables.font.color.light};
-`;
 
 const renderBenchmarkValue = ({
   tier,
@@ -36,7 +33,7 @@ const renderBenchmarkValue = ({
       content={t`Not measured at this effort yet. Showing the base model's reading.`}
       delay={TooltipDelay.shortDelay}
     >
-      <StyledInheritedValue>{value}</StyledInheritedValue>
+      <span className={styles.inheritedValue}>{value}</span>
     </Tooltip>
   ) : (
     value
@@ -58,17 +55,6 @@ const formatCost = (tier: ResolvedAiModelTier) =>
     ? t`$${formatNumber(tier.model.outputCostPerMillionTokens, { decimals: 2 })} / 1M`
     : EMPTY_VALUE;
 
-const StyledMode = styled.span`
-  align-items: center;
-  display: inline-flex;
-  gap: ${themeCssVariables.spacing[2]};
-  white-space: nowrap;
-`;
-
-const StyledTable = styled(Table)`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
-
 export const SettingsAiModelTiersPreview = () => {
   const tiers = useAiModelTiers();
 
@@ -78,7 +64,7 @@ export const SettingsAiModelTiersPreview = () => {
         title={t`Preview`}
         description={t`The modes people and agents choose between`}
       />
-      <StyledTable>
+      <Table className={styles.table}>
         <TableRow gridTemplateColumns={GRID_TEMPLATE_COLUMNS}>
           <TableHeader>{t`Mode`}</TableHeader>
           <TableHeader align="right">{t`Speed`}</TableHeader>
@@ -116,10 +102,10 @@ export const SettingsAiModelTiersPreview = () => {
                     </Tooltip.Content>
                   }
                 >
-                  <StyledMode tabIndex={0}>
+                  <span className={styles.mode} tabIndex={0}>
                     <AiModelTierIndicator tier={tier.tier} />
                     {tier.label}
-                  </StyledMode>
+                  </span>
                 </Tooltip>
               </TableCell>
               <TableCell align="right">
@@ -135,7 +121,7 @@ export const SettingsAiModelTiersPreview = () => {
             </TableRow>
           );
         })}
-      </StyledTable>
+      </Table>
     </Section.Root>
   );
 };

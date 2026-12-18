@@ -1,7 +1,6 @@
 import { SettingsEmptyPlaceholder } from '@/settings/components/SettingsEmptyPlaceholder';
 import { DropdownRoot } from '@/ui/layout/dropdown/components/DropdownRoot';
 import { DropdownContent } from '@/ui/layout/dropdown/components/DropdownContent';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import {
@@ -12,43 +11,10 @@ import {
   SettingsRow,
 } from 'twenty-ui/components';
 import { IconSparkles } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useMarketplaceApps } from '~/modules/marketplace/hooks/useMarketplaceApps';
 import { SettingsAvailableApplicationCard } from '~/pages/settings/applications/components/SettingsAvailableApplicationCard';
 
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledContentContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledNotVettedContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledCardsGrid = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[3]};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  @media (max-width: 800px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-`;
-
-const StyledHintLink = styled.button`
-  background: none;
-  border: none;
-  color: ${themeCssVariables.color.blue};
-  cursor: pointer;
-  font-size: inherit;
-  padding: 0;
-  text-decoration: underline;
-`;
+import styles from './SettingsApplicationsAvailableTab.module.css';
 
 export const SettingsApplicationsAvailableTab = () => {
   const { t } = useLingui();
@@ -94,7 +60,7 @@ export const SettingsApplicationsAvailableTab = () => {
 
   return (
     <Section.Root>
-      <StyledSearchInputContainer>
+      <div className={styles.searchInputContainer}>
         <SearchInput
           placeholder={t`Search an application`}
           value={searchTerm}
@@ -119,7 +85,7 @@ export const SettingsApplicationsAvailableTab = () => {
             </DropdownRoot>
           )}
         />
-      </StyledSearchInputContainer>
+      </div>
 
       {hasNoApplications ||
       (showVettedOnly && vettedApplications.length === 0) ? (
@@ -128,41 +94,44 @@ export const SettingsApplicationsAvailableTab = () => {
             ? t`No vetted applications found. ${nonVettedApplications.length} non-vetted result(s) available — `
             : t`No applications available`}
           {showNonVettedHint && (
-            <StyledHintLink onClick={() => setShowVettedOnly(false)}>
+            <button
+              className={styles.hintLink}
+              onClick={() => setShowVettedOnly(false)}
+            >
               {t`show all`}
-            </StyledHintLink>
+            </button>
           )}
         </SettingsEmptyPlaceholder>
       ) : (
-        <StyledContentContainer>
+        <div className={styles.contentContainer}>
           {vettedApplications.length > 0 && (
-            <StyledCardsGrid>
+            <div className={styles.cardsGrid}>
               {vettedApplications.map((application) => (
                 <SettingsAvailableApplicationCard
                   key={application.id}
                   application={application}
                 />
               ))}
-            </StyledCardsGrid>
+            </div>
           )}
 
           {!showVettedOnly && nonVettedApplications.length > 0 && (
-            <StyledNotVettedContainer>
+            <div className={styles.notVettedContainer}>
               <InlineBanner
                 color={'danger'}
                 message={t`Applications below are not vetted. Use at your own risk.`}
               />
-              <StyledCardsGrid>
+              <div className={styles.cardsGrid}>
                 {nonVettedApplications.map((application) => (
                   <SettingsAvailableApplicationCard
                     key={application.id}
                     application={application}
                   />
                 ))}
-              </StyledCardsGrid>
-            </StyledNotVettedContainer>
+              </div>
+            </div>
           )}
-        </StyledContentContainer>
+        </div>
       )}
     </Section.Root>
   );

@@ -1,0 +1,5 @@
+.placeholder {
+  color: var(--t-font-color-tertiary);
+  padding: var(--settings-empty-placeholder-padding);
+  text-align: var(--settings-empty-placeholder-text-align);
+}

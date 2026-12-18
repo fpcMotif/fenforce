@@ -5,24 +5,11 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
 import { useSetAtomFamilyState } from '@/ui/utilities/state/jotai/hooks/useSetAtomFamilyState';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { Checkbox } from 'twenty-ui/primitives/input';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { v4 } from 'uuid';
 
-const StyledName = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-`;
-
-const StyledDescription = styled.span`
-  color: ${themeCssVariables.font.color.secondary};
-`;
-
-const StyledIconContainer = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: center;
-`;
+import styles from './SettingsRolePermissionsSettingsTableRow.module.css';
 
 type SettingsRolePermissionsSettingsTableRowProps = {
   roleId: string;
@@ -101,20 +88,20 @@ export const SettingsRolePermissionsSettingsTableRow = ({
       cursor={isDisabled ? 'default' : 'pointer'}
     >
       <TableCell gap={themeCssVariables.spacing[2]}>
-        <StyledIconContainer>
+        <div className={styles.iconContainer}>
           <permission.Icon
             size={theme.icon.size.md}
             color={theme.font.color.primary}
             stroke={theme.icon.stroke.sm}
           />
-        </StyledIconContainer>
-        <StyledName>{permission.name}</StyledName>
+        </div>
+        <span className={styles.name}>{permission.name}</span>
       </TableCell>
       <TableCell>
         <SettingsItemTypeTag item={permission} />
       </TableCell>
       <TableCell gap={themeCssVariables.spacing[2]}>
-        <StyledDescription>{permission.description}</StyledDescription>
+        <span className={styles.description}>{permission.description}</span>
       </TableCell>
       <TableCell
         align="right"

@@ -1,15 +1,10 @@
 import { SettingsAdminWorkerQueueMetricsSection } from '@/settings/admin-panel/health-status/components/SettingsAdminWorkerQueueMetricsSection';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useContext } from 'react';
 import { AdminPanelHealthServiceStatus } from '~/generated-admin/graphql';
 import { SettingsAdminIndicatorHealthContext } from '@/settings/admin-panel/health-status/contexts/SettingsAdminIndicatorHealthContext';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledErrorMessage = styled.div`
-  color: ${themeCssVariables.color.red};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAdminWorkerHealthStatus.module.css';
 
 export const SettingsAdminWorkerHealthStatus = () => {
   const { indicatorHealth } = useContext(SettingsAdminIndicatorHealthContext);
@@ -21,9 +16,9 @@ export const SettingsAdminWorkerHealthStatus = () => {
   return (
     <>
       {isWorkerDown ? (
-        <StyledErrorMessage>
+        <div className={styles.errorMessage}>
           {t`Queue information is not available because the worker is down`}
-        </StyledErrorMessage>
+        </div>
       ) : (
         (indicatorHealth.queues ?? []).map((queue) => (
           <SettingsAdminWorkerQueueMetricsSection

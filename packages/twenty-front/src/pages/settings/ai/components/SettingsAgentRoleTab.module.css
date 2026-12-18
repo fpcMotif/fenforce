@@ -1,0 +1,5 @@
+.warningText {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  margin-bottom: var(--t-spacing-4);
+}

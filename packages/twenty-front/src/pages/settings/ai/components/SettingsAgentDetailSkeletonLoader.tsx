@@ -1,34 +1,9 @@
-import { styled } from '@linaria/react';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 
 import { SKELETON_LOADER_HEIGHT_SIZES } from '@/activities/components/SkeletonLoader';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledSkeletonContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-`;
-
-const StyledFormSection = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledIconNameRow = styled.div`
-  align-items: flex-start;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledIconContainer = styled.div`
-  flex-shrink: 0;
-`;
-
-const StyledNameContainer = styled.div`
-  flex: 1;
-`;
+import styles from './SettingsAgentDetailSkeletonLoader.module.css';
 
 export const SettingsAgentDetailSkeletonLoader = () => {
   const theme = useTheme();
@@ -38,22 +13,22 @@ export const SettingsAgentDetailSkeletonLoader = () => {
       highlightColor={theme.background.transparent.lighter}
       borderRadius={4}
     >
-      <StyledSkeletonContainer>
-        <StyledFormSection>
-          <StyledIconNameRow>
-            <StyledIconContainer>
+      <div className={styles.skeletonContainer}>
+        <div className={styles.formSection}>
+          <div className={styles.iconNameRow}>
+            <div className={styles.iconContainer}>
               <Skeleton
                 width={SKELETON_LOADER_HEIGHT_SIZES.standard.l}
                 height={SKELETON_LOADER_HEIGHT_SIZES.standard.l}
               />
-            </StyledIconContainer>
-            <StyledNameContainer>
+            </div>
+            <div className={styles.nameContainer}>
               <Skeleton
                 height={SKELETON_LOADER_HEIGHT_SIZES.standard.l}
                 width="100%"
               />
-            </StyledNameContainer>
-          </StyledIconNameRow>
+            </div>
+          </div>
 
           <Skeleton
             height={SKELETON_LOADER_HEIGHT_SIZES.standard.l}
@@ -76,8 +51,8 @@ export const SettingsAgentDetailSkeletonLoader = () => {
           />
 
           <Skeleton height={120} width="100%" />
-        </StyledFormSection>
-      </StyledSkeletonContainer>
+        </div>
+      </div>
     </SkeletonTheme>
   );
 };

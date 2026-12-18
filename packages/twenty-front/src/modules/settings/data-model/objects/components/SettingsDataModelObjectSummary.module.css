@@ -1,0 +1,32 @@
+.objectPreview {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.objectName {
+  display: flex;
+  gap: var(--t-spacing-2);
+  max-width: 60%;
+}
+
+.overflowingTextWithTooltip {
+  color: var(--t-font-color-tertiary);
+}
+
+.number {
+  color: var(--t-font-color-tertiary);
+  padding-right: var(--t-spacing-2);
+}
+
+.iconContainer {
+  flex-shrink: 0;
+}
+
+.separator {
+  align-self: stretch;
+  background: var(--t-background-quaternary);
+  height: 1px;
+  margin-bottom: var(--t-spacing-2);
+  margin-top: var(--t-spacing-2);
+}

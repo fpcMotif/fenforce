@@ -3,11 +3,12 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { TableSection } from '@/ui/layout/table/components/TableSection';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ReactNode } from 'react';
 import { Section } from 'twenty-ui/components';
 import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsApplicationFrontComponentSettingsTab.module.css';
 
 type SettingsApplicationFrontComponentSettingsTabProps = {
   description?: string | null;
@@ -19,22 +20,6 @@ type SettingsApplicationFrontComponentSettingsTabProps = {
   createdAt: string;
   updatedAt: string;
 };
-
-const StyledDescription = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.md};
-  line-height: 1.5;
-  white-space: pre-wrap;
-`;
-
-const StyledMonoText = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-family: ${themeCssVariables.code.font.family}, monospace;
-  font-size: ${themeCssVariables.font.size.sm};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
 
 const formatDateTime = (isoString: string): string => {
   const date = new Date(isoString);
@@ -62,13 +47,15 @@ export const SettingsApplicationFrontComponentSettingsTab = ({
     {
       key: 'componentName',
       label: t`Component name`,
-      value: <StyledMonoText>{componentName}</StyledMonoText>,
+      value: <span className={styles.monoText}>{componentName}</span>,
     },
     {
       key: 'universalIdentifier',
       label: t`Universal identifier`,
       value: (
-        <StyledMonoText>{universalIdentifier ?? t`Not set`}</StyledMonoText>
+        <span className={styles.monoText}>
+          {universalIdentifier ?? t`Not set`}
+        </span>
       ),
     },
     {
@@ -84,7 +71,7 @@ export const SettingsApplicationFrontComponentSettingsTab = ({
     {
       key: 'builtComponentChecksum',
       label: t`Build checksum`,
-      value: <StyledMonoText>{builtComponentChecksum}</StyledMonoText>,
+      value: <span className={styles.monoText}>{builtComponentChecksum}</span>,
     },
     {
       key: 'createdAt',
@@ -106,7 +93,7 @@ export const SettingsApplicationFrontComponentSettingsTab = ({
             title={t`About`}
             description={t`Description provided by the application`}
           />
-          <StyledDescription>{trimmedDescription}</StyledDescription>
+          <div className={styles.description}>{trimmedDescription}</div>
         </Section.Root>
       )}
       <Section.Root>

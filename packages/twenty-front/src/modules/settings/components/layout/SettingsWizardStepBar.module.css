@@ -1,0 +1,30 @@
+.stepBar {
+  align-items: center;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  min-width: 0;
+}
+
+.left {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+}
+
+.label {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-semi-bold);
+  justify-self: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.right {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  justify-content: flex-end;
+  min-width: 0;
+}

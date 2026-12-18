@@ -9,7 +9,6 @@ import { useCheckPublicDomainValidRecords } from '@/settings/domains/hooks/useCh
 import { getDomainValidationSchema } from '@/settings/domains/utils/getDomainValidationSchema';
 import { TextInput } from '@/ui/input/components/TextInput';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useState } from 'react';
@@ -19,7 +18,6 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconReload, IconTrash } from 'twenty-ui/icon';
 import { Button, ButtonGroup } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   CreatePublicDomainDocument,
   DeletePublicDomainDocument,
@@ -28,28 +26,7 @@ import {
 } from '~/generated-metadata/graphql';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
-const StyledButtonGroupContainer = styled.div`
-  > * > :not(:first-of-type) > button {
-    border-left: none;
-  }
-`;
-
-const StyledButtonContainer = styled.div`
-  align-self: flex-start;
-`;
-
-const StyledDomainFormWrapper = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledRecordsWrapper = styled.div`
-  margin-top: ${themeCssVariables.spacing[2]};
-
-  & > :not(:first-of-type) {
-    margin-top: ${themeCssVariables.spacing[4]};
-  }
-`;
+import styles from './SettingPublicDomain.module.css';
 
 export const SettingPublicDomain = () => {
   const { applicationId = '', publicDomainId } = useParams<{
@@ -200,7 +177,7 @@ export const SettingPublicDomain = () => {
             publicDomain={selectedPublicDomain}
           />
         )}
-        <StyledDomainFormWrapper>
+        <div className={styles.domainFormWrapper}>
           <TextInput
             value={selectedPublicDomain?.domain ?? newPublicDomain}
             onChange={setNewPublicDomain}
@@ -211,9 +188,9 @@ export const SettingPublicDomain = () => {
             fullWidth
           />
           {isDefined(selectedPublicDomain) && (
-            <StyledButtonGroupContainer>
+            <div className={styles.buttonGroupContainer}>
               <ButtonGroup>
-                <StyledButtonContainer>
+                <div className={styles.buttonContainer}>
                   <Button
                     loading={isLoading}
                     startIcon={<IconReload />}
@@ -223,25 +200,25 @@ export const SettingPublicDomain = () => {
                     type="button"
                     variant="outline"
                   >{t`Reload`}</Button>
-                </StyledButtonContainer>
-                <StyledButtonContainer>
+                </div>
+                <div className={styles.buttonContainer}>
                   <Button
                     startIcon={<IconTrash />}
                     aria-label={t`Delete`}
                     onClick={onDelete}
                     variant="outline"
                   />
-                </StyledButtonContainer>
+                </div>
               </ButtonGroup>
-            </StyledButtonGroupContainer>
+            </div>
           )}
-        </StyledDomainFormWrapper>
+        </div>
         {isDefined(selectedPublicDomain) && publicDomainRecords?.domain && (
-          <StyledRecordsWrapper>
+          <div className={styles.recordsWrapper}>
             {isDefined(publicDomainRecords.records) && (
               <SettingsDomainRecords records={publicDomainRecords.records} />
             )}
-          </StyledRecordsWrapper>
+          </div>
         )}
       </Section.Root>
     );

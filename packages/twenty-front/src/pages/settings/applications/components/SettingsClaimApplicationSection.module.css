@@ -1,0 +1,43 @@
+.row {
+  align-items: flex-end;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.inputContainer {
+  flex: 1;
+}
+
+.resultCard {
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+  margin-top: var(--t-spacing-3);
+  padding: var(--t-spacing-4);
+}
+
+.resultTitleLink {
+  align-self: flex-start;
+  color: var(--t-font-color-primary);
+  font-weight: var(--t-font-weight-medium);
+  text-decoration: none;
+
+  :hover {
+    text-decoration: underline;
+  }
+}
+
+.hint {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+}
+
+.calloutContainer {
+  margin-bottom: var(--t-spacing-3);
+
+  & > div {
+    max-width: 100%;
+  }
+}

@@ -1,6 +1,4 @@
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { downloadFile } from '@/activities/files/utils/downloadFile';
 import {
@@ -14,9 +12,7 @@ import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useToast } from 'twenty-ui/components';
 
-const StyledTableBodyContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
+import styles from './SettingsDpaAgreementsTable.module.css';
 
 type SettingsDpaAgreementsTableProps = {
   agreements: DpaAgreement[];
@@ -61,7 +57,7 @@ export const SettingsDpaAgreementsTable = ({
         <TableHeader></TableHeader>
       </TableRow>
       {agreements.length > 0 && (
-        <StyledTableBodyContainer>
+        <div className={styles.tableBodyContainer}>
           <TableBody>
             {agreements.map((agreement) => (
               <SettingsDpaAgreementRow
@@ -71,7 +67,7 @@ export const SettingsDpaAgreementsTable = ({
               />
             ))}
           </TableBody>
-        </StyledTableBodyContainer>
+        </div>
       )}
     </Table>
   );

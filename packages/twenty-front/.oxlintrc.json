@@ -53,6 +53,10 @@
           {
             "group": ["lodash"],
             "message": "Please use the standalone lodash package (for instance: `import groupBy from 'lodash.groupby'` instead of `import { groupBy } from 'lodash'`)"
+          },
+          {
+            "group": ["@emotion/styled"],
+            "message": "Do not import `@emotion/styled`. Use `twenty-ui` primitives and CSS Modules instead."
           }
         ]
       }
@@ -155,6 +159,46 @@
       "files": ["**/constants/*.ts", "**/*.constants.ts"],
       "rules": {
         "twenty/max-consts-per-file": ["error", { "max": 1 }]
+      }
+    },
+    {
+      "files": [
+        "src/pages/settings/**/*.{ts,tsx}",
+        "src/modules/settings/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../*"],
+                "message": "Relative parent imports are not allowed. Use @/ alias instead."
+              },
+              {
+                "group": ["@tabler/icons-react"],
+                "message": "Please import icons from `twenty-ui`"
+              },
+              {
+                "group": ["react-hotkeys-web-hook"],
+                "importNames": ["useHotkeys"],
+                "message": "Please use the custom wrapper: `useScopedHotkeys` from `twenty-ui`"
+              },
+              {
+                "group": ["lodash"],
+                "message": "Please use the standalone lodash package (for instance: `import groupBy from 'lodash.groupby'` instead of `import { groupBy } from 'lodash'`)"
+              },
+              {
+                "group": ["@emotion/styled"],
+                "message": "Do not import `@emotion/styled`. Use `twenty-ui` primitives and CSS Modules instead."
+              },
+              {
+                "group": ["@linaria/react", "@linaria/core"],
+                "message": "Do not import `@linaria/react` or `@linaria/core` in migrated settings directories. Use `twenty-ui` primitives and CSS Modules instead."
+              }
+            ]
+          }
+        ]
       }
     }
   ]

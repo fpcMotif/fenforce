@@ -4,7 +4,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { TableSection } from '@/ui/layout/table/components/TableSection';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ReactNode } from 'react';
 import { Section } from 'twenty-ui/components';
@@ -14,6 +13,8 @@ import { Card } from 'twenty-ui/primitives/surfaces';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { type SettingsApplicationTimelineActivityType } from '~/pages/settings/applications/types/SettingsApplicationTimelineActivityType';
 
+import styles from './SettingsApplicationTimelineActivityTypeSettingsTab.module.css';
+
 type SettingsApplicationTimelineActivityTypeSettingsTabProps = {
   timelineActivityType: SettingsApplicationTimelineActivityType;
   canReset: boolean;
@@ -21,15 +22,6 @@ type SettingsApplicationTimelineActivityTypeSettingsTabProps = {
   onIsActiveChange: (isActive: boolean) => void;
   onReset: () => void;
 };
-
-const StyledMonoText = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-family: ${themeCssVariables.code.font.family}, monospace;
-  font-size: ${themeCssVariables.font.size.sm};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
 
 const GRID_TEMPLATE = '220px 1fr';
 
@@ -49,7 +41,9 @@ export const SettingsApplicationTimelineActivityTypeSettingsTab = ({
     {
       key: 'name',
       label: t`Name`,
-      value: <StyledMonoText>{timelineActivityType.name}</StyledMonoText>,
+      value: (
+        <span className={styles.monoText}>{timelineActivityType.name}</span>
+      ),
     },
     {
       key: 'event',
@@ -60,27 +54,27 @@ export const SettingsApplicationTimelineActivityTypeSettingsTab = ({
       key: 'objectUniversalIdentifier',
       label: t`Object`,
       value: (
-        <StyledMonoText>
+        <span className={styles.monoText}>
           {timelineActivityType.objectUniversalIdentifier ?? t`Not set`}
-        </StyledMonoText>
+        </span>
       ),
     },
     {
       key: 'frontComponentUniversalIdentifier',
       label: t`Front component`,
       value: (
-        <StyledMonoText>
+        <span className={styles.monoText}>
           {timelineActivityType.frontComponentUniversalIdentifier ?? t`Not set`}
-        </StyledMonoText>
+        </span>
       ),
     },
     {
       key: 'universalIdentifier',
       label: t`Universal identifier`,
       value: (
-        <StyledMonoText>
+        <span className={styles.monoText}>
           {timelineActivityType.universalIdentifier}
-        </StyledMonoText>
+        </span>
       ),
     },
   ];

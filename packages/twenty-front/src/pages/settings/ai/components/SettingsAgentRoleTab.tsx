@@ -1,5 +1,4 @@
 import { getOperationName } from '~/utils/getOperationName';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { v4 } from 'uuid';
@@ -13,7 +12,6 @@ import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconPlus } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useMutation, useQuery } from '@apollo/client/react';
 import {
   AssignRoleToAgentDocument,
@@ -22,11 +20,7 @@ import {
 } from '~/generated-metadata/graphql';
 import { type SettingsAiAgentFormValues } from '~/pages/settings/ai/validation-schemas/settingsAiAgentFormSchema';
 
-const StyledWarningText = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsAgentRoleTab.module.css';
 
 type SettingsAgentRoleTabProps = {
   formValues: SettingsAiAgentFormValues;
@@ -165,9 +159,9 @@ export const SettingsAgentRoleTab = ({
           {selectedRole?.id && (
             <>
               {isRoleShared && (
-                <StyledWarningText>
+                <div className={styles.warningText}>
                   {t`This role is shared with other users or agents and cannot be edited here.`}
-                </StyledWarningText>
+                </div>
               )}
               <SettingsRolePermissions
                 roleId={selectedRole.id}

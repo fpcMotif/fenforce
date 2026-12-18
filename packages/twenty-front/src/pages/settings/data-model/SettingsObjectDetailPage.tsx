@@ -13,7 +13,6 @@ import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLay
 import { SettingsTabBar } from '@/settings/components/layout/SettingsTabBar';
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import {
   AppPath,
   CoreObjectNameSingular,
@@ -39,11 +38,7 @@ import { useNavigateApp } from '~/hooks/useNavigateApp';
 import { SETTINGS_OBJECT_DETAIL_TABS } from '~/pages/settings/data-model/constants/SettingsObjectDetailTabs';
 import { updatedObjectNamePluralState } from '~/pages/settings/data-model/states/updatedObjectNamePluralState';
 
-const StyledContentContainer = styled.div`
-  flex: 1;
-  padding-left: 0;
-  width: 100%;
-`;
+import styles from './SettingsObjectDetailPage.module.css';
 
 export const SettingsObjectDetailPage = () => {
   const navigateApp = useNavigateApp();
@@ -195,9 +190,9 @@ export const SettingsObjectDetailPage = () => {
       }
     >
       <SettingsPageContainer>
-        <StyledContentContainer>
+        <div className={styles.contentContainer}>
           {renderActiveTabContent()}
-        </StyledContentContainer>
+        </div>
       </SettingsPageContainer>
     </SettingsPageLayout>
   );

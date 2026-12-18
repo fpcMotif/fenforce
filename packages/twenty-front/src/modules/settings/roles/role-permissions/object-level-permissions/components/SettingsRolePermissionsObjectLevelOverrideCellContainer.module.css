@@ -1,0 +1,4 @@
+.settingsRolePermissionsObjectLevelOverrideCell {
+  display: flex;
+  gap: var(--t-spacing-1);
+}

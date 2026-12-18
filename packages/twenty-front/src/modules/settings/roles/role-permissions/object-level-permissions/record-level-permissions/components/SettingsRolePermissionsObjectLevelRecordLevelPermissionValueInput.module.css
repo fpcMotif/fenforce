@@ -1,0 +1,62 @@
+.container {
+  align-items: stretch;
+  display: flex;
+  flex: 3;
+  flex-direction: row;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.iconContainer {
+  align-items: center;
+  background-color: var(--t-background-transparent-lighter);
+  border: 1px solid var(--t-border-color-medium);
+  border-bottom-right-radius: var(--t-border-radius-sm);
+  border-left: none;
+  border-top-right-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-tertiary);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: var(--t-spacing-2);
+
+  &:hover {
+    background-color: var(--t-background-transparent-light);
+  }
+}
+
+.readOnlyInput {
+  align-items: center;
+  background-color: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-medium);
+  border-bottom-left-radius: var(--t-border-radius-sm);
+  border-top-left-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  color: var(--t-font-color-primary);
+  display: flex;
+  flex: 1;
+  font-size: var(--t-font-size-md);
+  gap: var(--t-spacing-1);
+  height: 32px;
+  overflow: hidden;
+  padding: var(--t-spacing-2);
+}
+
+.meText {
+  color: var(--t-color-blue);
+  flex-shrink: 0;
+}
+
+.fieldLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.formFieldInputWrapper {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+}

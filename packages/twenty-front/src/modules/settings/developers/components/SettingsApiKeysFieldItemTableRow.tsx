@@ -4,17 +4,12 @@ import {
 } from '@/settings/developers/utils/formatExpiration';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { IconChevronRight } from 'twenty-ui/icon';
 import { useTheme } from 'twenty-ui/theme';
 import { type ApiKey } from '~/generated-metadata/graphql';
 
-const StyledEllipsisLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
+import styles from './SettingsApiKeysFieldItemTableRow.module.css';
 
 type ApiKeyType = Pick<ApiKey, 'id' | 'name' | 'expiresAt' | 'revokedAt'> & {
   role?: { id: string; label: string; icon?: string | null } | null;
@@ -44,9 +39,9 @@ export const SettingsApiKeysFieldItemTableRow = ({
         textOverflow="ellipsis"
         clickable
       >
-        <StyledEllipsisLabel>
+        <div className={styles.ellipsisLabel}>
           {apiKey.name || t`Unnamed API Key`}
-        </StyledEllipsisLabel>
+        </div>
       </TableCell>
 
       <TableCell
@@ -56,7 +51,7 @@ export const SettingsApiKeysFieldItemTableRow = ({
         textOverflow="ellipsis"
         clickable
       >
-        <StyledEllipsisLabel>{apiKey.role?.label || '-'}</StyledEllipsisLabel>
+        <div className={styles.ellipsisLabel}>{apiKey.role?.label || '-'}</div>
       </TableCell>
 
       <TableCell
@@ -70,7 +65,7 @@ export const SettingsApiKeysFieldItemTableRow = ({
         textOverflow="ellipsis"
         clickable
       >
-        <StyledEllipsisLabel>{formattedExpiration}</StyledEllipsisLabel>
+        <div className={styles.ellipsisLabel}>{formattedExpiration}</div>
       </TableCell>
 
       <TableCell align="right">

@@ -1,0 +1,45 @@
+.detailsContainer {
+  background-color: var(--t-background-secondary);
+  border-top: 1px solid var(--t-border-color-medium);
+  padding: var(--t-spacing-4);
+}
+
+.section {
+  margin-bottom: var(--t-spacing-4);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sectionTitle {
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+  margin-bottom: var(--t-spacing-2);
+}
+
+.preformattedText {
+  background-color: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-danger);
+  font-family: var(--t-font-family);
+  font-size: var(--t-font-size-sm);
+  margin: 0;
+  max-height: 300px;
+  overflow: auto;
+  padding: var(--t-spacing-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.logEntry {
+  background-color: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  font-family: var(--t-font-family);
+  font-size: var(--t-font-size-sm);
+  margin-bottom: var(--t-spacing-1);
+  padding: var(--t-spacing-2);
+}

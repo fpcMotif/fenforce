@@ -1,0 +1,15 @@
+.filtersGrid {
+  display: grid;
+  gap: var(--t-spacing-3) var(--t-spacing-4);
+  grid-template-columns: 1fr 1fr;
+}
+
+.fullWidthField {
+  grid-column: 1 / -1;
+}
+
+.periodRow {
+  display: grid;
+  gap: var(--t-spacing-4);
+  grid-template-columns: 1fr 1fr;
+}

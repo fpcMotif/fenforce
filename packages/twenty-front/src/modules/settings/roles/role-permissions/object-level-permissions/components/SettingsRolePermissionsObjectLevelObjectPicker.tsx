@@ -5,48 +5,16 @@ import { SettingsCard } from '@/settings/components/SettingsCard';
 import { useFilterObjectMetadataItemsWithPermissionOverride } from '@/settings/roles/role-permissions/object-level-permissions/hooks/useFilterObjectWithPermissionOverride';
 import { useObjectMetadataItemsThatCanHavePermission } from '@/settings/roles/role-permissions/object-level-permissions/hooks/useObjectMetadataItemsThatCanHavePermission';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SettingsPath } from 'twenty-shared/types';
 import { Section } from 'twenty-ui/components';
 import { IconSearch } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
-const StyledTypeSelectContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: inherit;
-  width: 100%;
-`;
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-start;
-  width: 100%;
-`;
-
-const StyledCardContainer = styled.div`
-  cursor: pointer;
-  display: flex;
-  position: relative;
-  width: calc(50% - ${themeCssVariables.spacing[1]});
-`;
-
-const StyledSearchContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSearchInputContainer = styled.div`
-  > * input {
-    background: ${themeCssVariables.background.transparent.lighter};
-    border: 1px solid ${themeCssVariables.border.color.medium};
-  }
-`;
+import styles from './SettingsRolePermissionsObjectLevelObjectPicker.module.css';
 
 export const SettingsRolePermissionsObjectLevelObjectPicker = ({
   roleId,
@@ -102,10 +70,10 @@ export const SettingsRolePermissionsObjectLevelObjectPicker = ({
   );
 
   return (
-    <StyledTypeSelectContainer>
+    <div className={styles.typeSelectContainer}>
       <Section.Root>
-        <StyledSearchContainer>
-          <StyledSearchInputContainer>
+        <div className={styles.searchContainer}>
+          <div className={styles.searchInputContainer}>
             <SettingsTextInput
               instanceId="role-permissions-object-search"
               value={searchFilter}
@@ -115,8 +83,8 @@ export const SettingsRolePermissionsObjectLevelObjectPicker = ({
               LeftIcon={IconSearch}
               sizeVariant="lg"
             />
-          </StyledSearchInputContainer>
-        </StyledSearchContainer>
+          </div>
+        </div>
       </Section.Root>
 
       {standardObjects.length > 0 && (
@@ -125,9 +93,10 @@ export const SettingsRolePermissionsObjectLevelObjectPicker = ({
             title={t`Standard`}
             description={t`All the standard objects`}
           />
-          <StyledContainer>
+          <div className={styles.container}>
             {standardObjects.map((objectMetadataItem) => (
-              <StyledCardContainer
+              <div
+                className={styles.cardContainer}
                 key={objectMetadataItem.id}
                 onClick={() =>
                   handleSelectObjectMetadata(objectMetadataItem.id)
@@ -143,9 +112,9 @@ export const SettingsRolePermissionsObjectLevelObjectPicker = ({
                   }
                   title={objectMetadataItem.labelPlural}
                 />
-              </StyledCardContainer>
+              </div>
             ))}
-          </StyledContainer>
+          </div>
         </Section.Root>
       )}
       {customObjects.length > 0 && (
@@ -154,9 +123,10 @@ export const SettingsRolePermissionsObjectLevelObjectPicker = ({
             title={t`Custom`}
             description={t`All your custom objects`}
           />
-          <StyledContainer>
+          <div className={styles.container}>
             {customObjects.map((objectMetadataItem) => (
-              <StyledCardContainer
+              <div
+                className={styles.cardContainer}
                 key={objectMetadataItem.id}
                 onClick={() =>
                   handleSelectObjectMetadata(objectMetadataItem.id)
@@ -172,11 +142,11 @@ export const SettingsRolePermissionsObjectLevelObjectPicker = ({
                   }
                   title={objectMetadataItem.labelPlural}
                 />
-              </StyledCardContainer>
+              </div>
             ))}
-          </StyledContainer>
+          </div>
         </Section.Root>
       )}
-    </StyledTypeSelectContainer>
+    </div>
   );
 };

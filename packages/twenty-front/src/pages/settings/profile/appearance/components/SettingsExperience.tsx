@@ -1,5 +1,3 @@
-import { styled } from '@linaria/react';
-
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { FormatPreferencesSettings } from '@/settings/experience/components/FormatPreferencesSettings';
@@ -10,14 +8,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { ColorSchemePicker, Section } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { LocalePicker } from '~/pages/settings/profile/appearance/components/LocalePicker';
 
-const StyledInterfaceControls = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsExperience.module.css';
 
 export const SettingsExperience = () => {
   const { colorScheme, setColorScheme } = useColorScheme();
@@ -51,10 +44,10 @@ export const SettingsExperience = () => {
             title={t`Interface`}
             description={t`Select your language and adjust the size of the interface`}
           />
-          <StyledInterfaceControls>
+          <div className={styles.interfaceControls}>
             <LocalePicker />
             <UiScalePicker />
-          </StyledInterfaceControls>
+          </div>
         </Section.Root>
 
         <Section.Root>

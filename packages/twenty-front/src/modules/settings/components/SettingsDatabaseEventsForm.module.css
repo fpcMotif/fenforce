@@ -1,0 +1,12 @@
+.filterRow {
+  align-items: center;
+  display: grid;
+  gap: var(--t-spacing-2);
+  grid-template-columns: var(--filter-row-1);
+  margin-bottom: var(--t-spacing-2);
+}
+
+.placeholder {
+  height: var(--t-spacing-8);
+  width: var(--t-spacing-8);
+}

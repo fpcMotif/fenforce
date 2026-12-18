@@ -1,0 +1,152 @@
+.centeredTitle {
+  text-align: center;
+
+  h2 {
+    margin-bottom: var(--t-spacing-6);
+  }
+}
+
+.sectionContainer {
+  font-size: var(--t-font-size-md);
+  line-height: 1.4;
+  margin-bottom: var(--t-spacing-6);
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
+}
+
+.packageCard {
+  background-color: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  padding: 11px;
+}
+
+.packageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}
+
+.packageHeaderRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+  height: var(--t-spacing-4);
+}
+
+.packageHeaderTitle {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}
+
+.packageCreditAmount {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  white-space: nowrap;
+}
+
+.packagePrice {
+  color: var(--t-font-color-tertiary);
+  flex: 1 1 auto;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.packageDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}
+
+.packageDivider {
+  background-color: var(--t-border-color-medium);
+  height: 1px;
+  width: 100%;
+}
+
+.packageSummaryRows {
+  display: flex;
+  flex-direction: column;
+}
+
+.packageSummaryRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+  height: var(--t-spacing-6);
+  margin-bottom: var(--t-spacing-1);
+  min-width: 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.packageSummaryLabel {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  flex: 0 0 116px;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-1);
+  min-height: var(--t-spacing-6);
+  min-width: 0;
+}
+
+.packageSummaryLabelText {
+  flex: 0 0 96px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.packageSummaryValue {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  flex: 1 1 auto;
+  font-size: var(--t-font-size-md);
+  min-height: var(--t-spacing-6);
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 var(--t-spacing-1);
+  white-space: nowrap;
+}
+
+.mutedText {
+  color: var(--t-font-color-tertiary);
+  margin-left: var(--t-spacing-1);
+}
+
+.amountWithUnit {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--t-spacing-1);
+}
+
+.currentValueText {
+  text-decoration-line: none;
+
+  &[data-strikethrough='true'] {
+    text-decoration-line: line-through;
+  }
+}
+
+.modalActions {
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-top: var(--t-spacing-6);
+}
+
+.actionSlot {
+  flex: 1;
+}

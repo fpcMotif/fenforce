@@ -1,0 +1,18 @@
+.loadingContainer {
+  padding: var(--t-spacing-2);
+  text-align: center;
+}
+
+.dropdownItem {
+  cursor: pointer;
+  padding: var(--t-spacing-2);
+
+  &:hover {
+    background-color: var(--t-background-transparent-lighter);
+  }
+}
+
+.itemName {
+  color: var(--t-font-color-secondary);
+  font-weight: var(--t-font-weight-medium);
+}

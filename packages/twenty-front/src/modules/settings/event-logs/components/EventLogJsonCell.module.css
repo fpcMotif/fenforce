@@ -1,0 +1,7 @@
+.jsonContainer {
+  cursor: pointer;
+}
+
+.emptyCell {
+  color: var(--t-font-color-tertiary);
+}

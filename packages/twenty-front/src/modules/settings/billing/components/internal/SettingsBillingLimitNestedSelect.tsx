@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { type ReactNode } from 'react';
 import { type IconComponent } from 'twenty-ui/icon';
 
@@ -6,9 +5,7 @@ import { StyledSettingsBillingFieldLabel } from '@/settings/billing/components/i
 import { SelectControl } from '@/ui/input/components/SelectControl';
 import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
 
-const StyledContainer = styled.div`
-  width: 100%;
-`;
+import styles from './SettingsBillingLimitNestedSelect.module.css';
 
 type SettingsBillingLimitNestedSelectProps = {
   dropdownId: string;
@@ -41,7 +38,7 @@ export const SettingsBillingLimitNestedSelect = ({
   };
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <StyledSettingsBillingFieldLabel>{label}</StyledSettingsBillingFieldLabel>
       {isDisabled ? (
         <SelectControl
@@ -63,6 +60,6 @@ export const SettingsBillingLimitNestedSelect = ({
           dropdownComponents={dropdownComponents}
         />
       )}
-    </StyledContainer>
+    </div>
   );
 };

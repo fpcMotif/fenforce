@@ -1,0 +1,25 @@
+.skeletonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-8);
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+}
+
+.iconNameRow {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.iconContainer {
+  flex-shrink: 0;
+}
+
+.nameContainer {
+  flex: 1;
+}

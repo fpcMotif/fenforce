@@ -1,0 +1,12 @@
+.dashContainer {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  width: var(--t-spacing-2);
+}
+
+.dash {
+  background-color: var(--t-font-color-light);
+  height: 1.6px;
+  width: var(--t-spacing-1_5);
+}

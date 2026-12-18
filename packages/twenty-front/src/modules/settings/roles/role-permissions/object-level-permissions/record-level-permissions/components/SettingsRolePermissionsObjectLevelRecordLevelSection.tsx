@@ -1,6 +1,3 @@
-/* @license Enterprise */
-
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
 import { IconArrowUp, IconLock } from 'twenty-ui/icon';
@@ -13,18 +10,10 @@ import { SettingsRolePermissionsObjectLevelRecordLevelPermissionFilterBuilder } 
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { SettingsPath } from 'twenty-shared/types';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { OrganizationAdornment } from '~/pages/settings/enterprise/components/OrganizationAdornment';
 
-const StyledContent = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledCardContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[4]};
-  overflow: hidden;
-`;
+import styles from './SettingsRolePermissionsObjectLevelRecordLevelSection.module.css';
 
 type SettingsRolePermissionsObjectLevelRecordLevelSectionProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -49,7 +38,7 @@ export const SettingsRolePermissionsObjectLevelRecordLevelSection = ({
           description={t`Ability to filter the records a user can interact with`}
           adornment={<OrganizationAdornment />}
         />
-        <StyledCardContainer>
+        <div className={styles.cardContainer}>
           <Card.Root rounded>
             <SettingsOptionCardContentButton
               Icon={IconLock}
@@ -72,7 +61,7 @@ export const SettingsRolePermissionsObjectLevelRecordLevelSection = ({
               }
             />
           </Card.Root>
-        </StyledCardContainer>
+        </div>
       </Section.Root>
     );
   }
@@ -83,12 +72,12 @@ export const SettingsRolePermissionsObjectLevelRecordLevelSection = ({
         title={t`Record-level`}
         description={t`Ability to filter the records a user can interact with.`}
       />
-      <StyledContent>
+      <div className={styles.content}>
         <SettingsRolePermissionsObjectLevelRecordLevelPermissionFilterBuilder
           roleId={roleId}
           objectMetadataItem={objectMetadataItem}
         />
-      </StyledContent>
+      </div>
     </Section.Root>
   );
 };

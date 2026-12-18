@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { FormProviderDecorator } from '~/testing/decorators/FormProviderDecorator';
@@ -8,18 +7,16 @@ import { SettingsDataModelFieldIconLabelForm } from '@/settings/data-model/field
 import { ComponentDecorator } from 'twenty-ui/testing';
 import { getTestEnrichedObjectMetadataItemsMock } from '~/testing/utils/getTestEnrichedObjectMetadataItemsMock';
 
-const StyledContainer = styled.div`
-  flex: 1;
-`;
+import styles from './SettingsDataModelFieldIconLabelForm.stories.module.css';
 
 const meta: Meta<typeof SettingsDataModelFieldIconLabelForm> = {
   title: 'Modules/Settings/DataModel/SettingsDataModelFieldIconLabelForm',
   component: SettingsDataModelFieldIconLabelForm,
   decorators: [
     (Story) => (
-      <StyledContainer>
+      <div className={styles.container}>
         <Story />
-      </StyledContainer>
+      </div>
     ),
     FormProviderDecorator,
     IconsProviderDecorator,

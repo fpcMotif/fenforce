@@ -2,18 +2,13 @@ import React from 'react';
 import { Tag } from 'twenty-ui/primitives/data-display';
 import { t } from '@lingui/core/macro';
 import { BillingPlanKey } from '~/generated-metadata/graphql';
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './PlansTags.module.css';
 
 export type PlansTagsProps = {
   plan: BillingPlanKey;
   isTrialPeriod?: boolean;
 };
-
-const StyledTagsWrapper = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
 
 export const PlansTags = ({ plan, isTrialPeriod = false }: PlansTagsProps) => {
   const planDescriptor =
@@ -22,9 +17,9 @@ export const PlansTags = ({ plan, isTrialPeriod = false }: PlansTagsProps) => {
       : { color: 'purple' as const, label: t`Organization` };
 
   return (
-    <StyledTagsWrapper>
+    <div className={styles.tagsWrapper}>
       <Tag color={planDescriptor.color}>{planDescriptor.label}</Tag>
       {isTrialPeriod && <Tag color="blue" preventShrink>{t`Trial`}</Tag>}
-    </StyledTagsWrapper>
+    </div>
   );
 };

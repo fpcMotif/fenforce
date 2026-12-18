@@ -1,0 +1,59 @@
+.rowContainer {
+  > div {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    font-size: var(--t-font-size-md);
+    font-weight: var(--t-font-weight-medium);
+    gap: var(--t-spacing-2);
+    height: var(--t-spacing-10);
+    padding: var(--t-spacing-2);
+    padding-left: var(--t-spacing-3);
+
+    > svg {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.rightContainer {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--t-spacing-1);
+}
+
+.content {
+  align-items: center;
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.label {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  color: var(--t-font-color-light);
+  flex: 1 1 0;
+  font-weight: var(--t-font-weight-regular);
+  line-height: var(--t-text-line-height-lg);
+  min-width: 0;
+  overflow: hidden;
+  padding-left: var(--t-spacing-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linkContainer {
+  > a {
+    color: var(--t-font-color-secondary);
+    text-decoration: none;
+  }
+}

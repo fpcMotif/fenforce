@@ -1,6 +1,4 @@
 import { Link, useNavigate } from 'react-router-dom';
-
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
@@ -13,11 +11,7 @@ import { getProviderIcon } from '@/settings/admin-panel/ai/utils/getProviderIcon
 import { SettingsCard } from '@/settings/components/SettingsCard';
 import { SettingsListCard } from '@/settings/components/SettingsListCard';
 
-const StyledLinkContainer = styled.div`
-  > a {
-    text-decoration: none;
-  }
-`;
+import styles from './SettingsAdminAiProviderListCard.module.css';
 
 type SettingsAdminAiProviderListCardProps = {
   providers: AiProviderItem[];
@@ -57,11 +51,11 @@ export const SettingsAdminAiProviderListCard = ({
 
   if (providers.length === 0 && showAddButton) {
     return (
-      <StyledLinkContainer>
+      <div className={styles.linkContainer}>
         <Link to={getSettingsPath(SettingsPath.AdminPanelNewAiProvider)}>
           <SettingsCard title={t`Add Custom Provider`} Icon={<IconPlug />} />
         </Link>
-      </StyledLinkContainer>
+      </div>
     );
   }
 

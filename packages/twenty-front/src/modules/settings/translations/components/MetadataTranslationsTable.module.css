@@ -1,0 +1,12 @@
+.scrollWrapper {
+  @media (max-width: 768px) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.scrollableContent {
+  @media (max-width: 768px) {
+    min-width: var(--scrollable-content-1);
+  }
+}

@@ -1,0 +1,9 @@
+.emptyState {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  padding: var(--t-spacing-8);
+  text-align: center;
+}

@@ -3,12 +3,10 @@ import { SettingsRoleAssignmentTable } from '@/settings/roles/role-assignment/co
 import { SettingsRoleAssignmentWorkspaceMemberPickerDropdown } from '@/settings/roles/role-assignment/components/SettingsRoleAssignmentWorkspaceMemberPickerDropdown';
 import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
 import { useCloseDropdown } from '@/ui/layout/dropdown/hooks/useCloseDropdown';
-import { styled } from '@linaria/react';
 import { Section } from 'twenty-ui/components';
 import { IconPlus } from 'twenty-ui/icon';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type Agent, type ApiKeyForRole } from '~/generated-metadata/graphql';
 import {
   type PartialWorkspaceMember,
@@ -17,11 +15,7 @@ import {
 import { ROLE_TARGET_CONFIG } from '@/settings/roles/role-assignment/constants/RoleTargetConfig';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 
-const StyledAssignToMemberContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  padding-block: ${themeCssVariables.spacing[2]};
-`;
+import styles from './RoleAssignmentSection.module.css';
 
 type RoleAssignmentSectionProps = {
   roleTargetType: keyof typeof ROLE_TARGET_CONFIG;
@@ -62,7 +56,7 @@ export const RoleAssignmentSection = ({
         roleId={roleId}
         roleTargetType={roleTargetType}
       />
-      <StyledAssignToMemberContainer>
+      <div className={styles.assignToMemberContainer}>
         <Dropdown
           dropdownId={config.dropdownId}
           dropdownOffset={{ x: 0, y: 4 }}
@@ -109,7 +103,7 @@ export const RoleAssignmentSection = ({
             )
           }
         />
-      </StyledAssignToMemberContainer>
+      </div>
     </Section.Root>
   );
 };

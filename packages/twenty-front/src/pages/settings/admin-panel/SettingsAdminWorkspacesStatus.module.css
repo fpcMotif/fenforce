@@ -1,0 +1,12 @@
+.refreshButtonContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--t-spacing-4);
+  margin-top: var(--t-spacing-3);
+}
+
+.accordionCardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}

@@ -10,11 +10,11 @@ import { useDateSettingsFormInitialValues } from '@/settings/data-model/fields/f
 import { getDisplayFormatLabel } from '@/settings/data-model/fields/forms/date/utils/getDisplayFormatLabel';
 import { Select } from '@/ui/input/components/Select';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { IconSlash } from 'twenty-ui/icon';
 import { AnimatedExpandableContainer } from 'twenty-ui/primitives/layout';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsDataModelFieldDateForm.module.css';
 
 const fieldDateSettings = z.discriminatedUnion('displayFormat', [
   z.object({
@@ -32,11 +32,6 @@ const fieldDateSettings = z.discriminatedUnion('displayFormat', [
 export const settingsDataModelFieldDateFormSchema = z.object({
   settings: fieldDateSettings.optional(),
 });
-
-const StyledTextInputContainer = styled.div`
-  padding: ${themeCssVariables.spacing[4]};
-  padding-top: 0;
-`;
 
 export type SettingsDataModelFieldDateFormValues = z.infer<
   typeof settingsDataModelFieldDateFormSchema
@@ -117,7 +112,7 @@ export const SettingsDataModelFieldDateForm = ({
           control={control}
           defaultValue={initialCustomUnicodeDateFormat}
           render={({ field: { onChange, value } }) => (
-            <StyledTextInputContainer>
+            <div className={styles.textInputContainer}>
               <SettingsTextInput
                 instanceId="custom-date-format-input"
                 placeholder={t`Format e.g. d-MMM-y (qqq''yy)`}
@@ -126,7 +121,7 @@ export const SettingsDataModelFieldDateForm = ({
                 disabled={false}
                 fullWidth
               />
-            </StyledTextInputContainer>
+            </div>
           )}
         />
       </AnimatedExpandableContainer>

@@ -6,7 +6,6 @@ import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
 import { LegacyDropdownContent } from '@/ui/layout/dropdown/components/LegacyDropdownContent';
 import { DropdownMenuItemsContainer } from '@/ui/layout/dropdown/components/DropdownMenuItemsContainer';
 import { useCloseDropdown } from '@/ui/layout/dropdown/hooks/useCloseDropdown';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { LightIconButton, type ColorLabels } from 'twenty-ui/components';
 import {
@@ -18,9 +17,12 @@ import {
 } from 'twenty-ui/icon';
 import { ColorSample } from 'twenty-ui/primitives/data-display';
 import { ListItem } from 'twenty-ui/primitives/navigation';
-import { MAIN_COLOR_NAMES, useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { MAIN_COLOR_NAMES, useTheme } from 'twenty-ui/theme';
 
 import { computeOptionValueFromLabel } from '~/pages/settings/data-model/utils/computeOptionValueFromLabel';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDataModelFieldSelectFormOptionRow.module.css';
 
 const useColorLabels = (): ColorLabels => ({
   gray: t`Gray`,
@@ -63,44 +65,6 @@ type SettingsDataModelFieldSelectFormOptionRowProps = {
   fieldIsNullable?: boolean;
 };
 
-const StyledRow = styled.div`
-  align-items: center;
-  display: flex;
-  min-height: ${themeCssVariables.spacing[6]};
-  padding: ${themeCssVariables.spacing['1.5']} 0;
-`;
-
-const StyledColorSampleContainer = styled.span`
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  margin-bottom: ${themeCssVariables.spacing[1]};
-  margin-left: 14px;
-  margin-right: 14px;
-  margin-top: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledOptionInputContainer = styled.div`
-  flex-grow: 1;
-  width: 100%;
-
-  & input {
-    height: ${themeCssVariables.spacing[6]};
-  }
-`;
-
-const StyledIconGripVerticalContainer = styled.span`
-  align-items: center;
-  display: flex;
-  margin-right: 3px;
-`;
-
-const StyledLightIconButtonContainer = styled.span`
-  align-items: center;
-  display: flex;
-  margin-left: ${themeCssVariables.spacing[2]};
-`;
-
 export const SettingsDataModelFieldSelectFormOptionRow = ({
   className,
   isDefault,
@@ -128,8 +92,8 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
   };
 
   return (
-    <StyledRow className={className}>
-      <StyledIconGripVerticalContainer>
+    <div className={clsx(styles.row, className)}>
+      <span className={styles.iconGripVerticalContainer}>
         <IconGripVertical
           style={{
             minWidth: theme.icon.size.md,
@@ -138,9 +102,9 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
           stroke={theme.icon.stroke.sm}
           color={theme.font.color.extraLight}
         />
-      </StyledIconGripVerticalContainer>
+      </span>
       <AdvancedSettingsWrapper animationDimension="width" hideDot>
-        <StyledOptionInputContainer>
+        <div className={styles.optionInputContainer}>
           <SettingsTextInput
             instanceId={`select-option-value-${option.id}`}
             value={option.value}
@@ -153,15 +117,15 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
             RightIcon={isDefault ? IconCheck : undefined}
             maxLength={OPTION_VALUE_MAXIMUM_LENGTH}
           />
-        </StyledOptionInputContainer>
+        </div>
       </AdvancedSettingsWrapper>
       <Dropdown
         dropdownId={SELECT_COLOR_DROPDOWN_ID}
         dropdownPlacement="bottom-start"
         clickableComponent={
-          <StyledColorSampleContainer>
+          <span className={styles.colorSampleContainer}>
             <ColorSample colorName={option.color} />
-          </StyledColorSampleContainer>
+          </span>
         }
         dropdownComponents={
           <LegacyDropdownContent>
@@ -186,7 +150,7 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
           </LegacyDropdownContent>
         }
       />
-      <StyledOptionInputContainer>
+      <div className={styles.optionInputContainer}>
         <SettingsTextInput
           instanceId={`select-option-label-${option.id}`}
           value={option.label}
@@ -208,12 +172,12 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
           autoFocusOnMount={isNewRow}
           autoSelectOnMount={isNewRow}
         />
-      </StyledOptionInputContainer>
+      </div>
       <Dropdown
         dropdownId={SELECT_ACTIONS_DROPDOWN_ID}
         dropdownPlacement="right-start"
         clickableComponent={
-          <StyledLightIconButtonContainer>
+          <span className={styles.lightIconButtonContainer}>
             <LightIconButton
               emphasis="subtle"
               disabled={shouldForbidRemoveAsDefault}
@@ -221,7 +185,7 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
             >
               <IconDotsVertical />
             </LightIconButton>
-          </StyledLightIconButtonContainer>
+          </span>
         }
         dropdownComponents={
           shouldForbidRemoveAsDefault ? null : (
@@ -259,6 +223,6 @@ export const SettingsDataModelFieldSelectFormOptionRow = ({
           )
         }
       />
-    </StyledRow>
+    </div>
   );
 };

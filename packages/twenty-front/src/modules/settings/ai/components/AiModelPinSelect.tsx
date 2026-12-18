@@ -1,10 +1,8 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { type ComponentProps } from 'react';
+import { type ComponentProps, type CSSProperties } from 'react';
 import { isAiModelEffort, parseAiModelVariantId } from 'twenty-shared/ai';
 import { isDefined } from 'twenty-shared/utils';
 import { IconWand } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { AUTOMATIC_MODEL_PIN } from '@/settings/ai/constants/AutomaticModelPin';
 import { getAiModelEffortLabel } from '@/ai/utils/getAiModelEffortLabel';
@@ -12,16 +10,33 @@ import { type PinnableAiModel } from '@/settings/ai/types/PinnableAiModel';
 import { getAiModelPinOptions } from '@/settings/ai/utils/getAiModelPinOptions';
 import { Select } from '@/ui/input/components/Select';
 import { GenericDropdownContentWidth } from '@/ui/layout/dropdown/constants/GenericDropdownContentWidth';
+import { clsx } from 'clsx';
+
+import styles from './AiModelPinSelect.module.css';
 
 const DEFAULT_EFFORT = '';
-
-const StyledRow = styled.div<{ hasEffortSelect: boolean }>`
-  align-items: flex-end;
-  display: grid;
-  gap: ${themeCssVariables.spacing[2]};
-  grid-template-columns: ${({ hasEffortSelect }) =>
-    hasEffortSelect ? 'minmax(0, 1fr) 96px' : 'minmax(0, 1fr)'};
-`;
+const StyledRow = ({
+  className,
+  style,
+  hasEffortSelect,
+  ...props
+}: ComponentProps<'div'> & { hasEffortSelect: boolean }) => (
+  <div
+    className={clsx(styles.row, className)}
+    style={
+      {
+        ...style,
+        '--row-1': (({ hasEffortSelect }) =>
+          hasEffortSelect ? 'minmax(0, 1fr) 96px' : 'minmax(0, 1fr)')({
+          hasEffortSelect,
+          ...props,
+        } as { hasEffortSelect: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type AiModelPinSelectProps = {
   dropdownId: string;

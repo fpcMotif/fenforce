@@ -1,0 +1,21 @@
+.searchInput {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--t-border-color-light);
+  border-radius: 0;
+  color: var(--t-font-color-primary);
+  font-family: inherit;
+  font-size: var(--t-font-size-sm);
+  font-weight: inherit;
+  margin: 0;
+  max-width: 100%;
+  min-height: 19px;
+  outline: none;
+  overflow: hidden;
+  padding: var(--t-spacing-2);
+  text-decoration: none;
+
+  &::placeholder {
+    color: var(--t-font-color-light);
+  }
+}

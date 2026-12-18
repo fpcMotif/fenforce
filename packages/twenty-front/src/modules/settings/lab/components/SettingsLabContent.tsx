@@ -2,7 +2,6 @@ import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { SettingsOptionCardContentSwitch } from '@/settings/components/SettingsOptions/SettingsOptionCardContentSwitch';
 import { useLabPublicFeatureFlags } from '@/settings/lab/hooks/useLabPublicFeatureFlags';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useState } from 'react';
 import { useIcons } from 'twenty-ui/icon';
@@ -10,19 +9,7 @@ import { Card } from 'twenty-ui/primitives/surfaces';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { type FeatureFlagKey } from '~/generated-metadata/graphql';
 
-const StyledCardGrid = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[4]};
-  grid-template-columns: 1fr;
-`;
-
-const StyledImage = styled.img`
-  border-bottom: 1px solid ${themeCssVariables.border.color.medium};
-  display: flex;
-  height: 120px;
-  object-fit: cover;
-  width: 100%;
-`;
+import styles from './SettingsLabContent.module.css';
 
 export const SettingsLabContent = () => {
   const currentWorkspace = useAtomStateValue(currentWorkspaceState);
@@ -50,7 +37,7 @@ export const SettingsLabContent = () => {
 
   return (
     currentWorkspace?.id && (
-      <StyledCardGrid>
+      <div className={styles.cardGrid}>
         {labPublicFeatureFlagsWithImage.map((flag) => (
           <Card.Root
             key={flag.key}
@@ -58,7 +45,8 @@ export const SettingsLabContent = () => {
             backgroundColor={themeCssVariables.background.secondary}
           >
             {!hasImageLoadingError[flag.key] && (
-              <StyledImage
+              <img
+                className={styles.image}
                 src={flag.metadata.imagePath ?? undefined}
                 alt={flag.metadata.label}
                 onError={() => handleImageError(flag.key)}
@@ -94,7 +82,7 @@ export const SettingsLabContent = () => {
             ))}
           </Card.Root>
         )}
-      </StyledCardGrid>
+      </div>
     )
   );
 };

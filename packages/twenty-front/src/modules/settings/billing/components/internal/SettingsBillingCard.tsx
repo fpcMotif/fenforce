@@ -1,23 +1,28 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+import { type ComponentPropsWithoutRef } from 'react';
 
-export const StyledSettingsBillingCard = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  width: 100%;
-`;
+import styles from './SettingsBillingCard.module.css';
 
-export const StyledSettingsBillingCardHeader = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border-bottom: 1px solid ${themeCssVariables.background.transparent.light};
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: space-between;
-  padding: ${themeCssVariables.spacing[3]};
-`;
+type StyledSettingsBillingCardProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsBillingCard = ({
+  className,
+  ...props
+}: StyledSettingsBillingCardProps) => (
+  <div
+    className={clsx(styles.card, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+
+type StyledSettingsBillingCardHeaderProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsBillingCardHeader = ({
+  className,
+  ...props
+}: StyledSettingsBillingCardHeaderProps) => (
+  <div
+    className={clsx(styles.cardHeader, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);

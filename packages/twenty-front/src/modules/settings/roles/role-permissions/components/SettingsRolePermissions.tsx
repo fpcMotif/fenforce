@@ -3,14 +3,8 @@ import { SettingsRolePermissionsObjectLevelSection } from '@/settings/roles/role
 import { SettingsRolePermissionsObjectsSection } from '@/settings/roles/role-permissions/objects-permissions/components/SettingsRolePermissionsObjectsSection';
 import { SettingsRolePermissionsSettingsSection } from '@/settings/roles/role-permissions/permission-flags/components/SettingsRolePermissionsSettingsSection';
 import { SettingsRolePermissionsToolSection } from '@/settings/roles/role-permissions/permission-flags/components/SettingsRolePermissionsToolSection';
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledRolePermissionsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-`;
+import styles from './SettingsRolePermissions.module.css';
 
 type SettingsRolePermissionsProps = {
   roleId: string;
@@ -26,7 +20,7 @@ export const SettingsRolePermissions = ({
   objectMetadataItemsFromMarketplaceApp,
 }: SettingsRolePermissionsProps) => {
   return (
-    <StyledRolePermissionsContainer>
+    <div className={styles.rolePermissionsContainer}>
       <SettingsRolePermissionsObjectsSection
         roleId={roleId}
         isEditable={isEditable}
@@ -47,6 +41,6 @@ export const SettingsRolePermissions = ({
         roleId={roleId}
         isEditable={isEditable}
       />
-    </StyledRolePermissionsContainer>
+    </div>
   );
 };

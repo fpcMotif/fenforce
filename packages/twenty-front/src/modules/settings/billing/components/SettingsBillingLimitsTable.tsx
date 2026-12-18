@@ -1,11 +1,10 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 import { SearchInput } from 'twenty-ui/components';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
 import { SettingsBillingLimitSpenderCell } from '@/settings/billing/components/SettingsBillingLimitSpenderCell';
 import { SettingsBillingLimitsFilterDropdown } from '@/settings/billing/components/SettingsBillingLimitsFilterDropdown';
@@ -23,62 +22,9 @@ import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { type UsageResourceType } from '~/generated-metadata/graphql';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
+import styles from './SettingsBillingLimitsTable.module.css';
+
 const GRID_AUTO_COLUMNS = '1.2fr 1fr 120px 96px';
-
-const StyledCell = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-`;
-
-const StyledName = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledNameContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledNameIcon = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  flex-shrink: 0;
-`;
-
-const StyledUsed = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-end;
-`;
-
-const StyledEmptyValue = styled.span`
-  color: ${themeCssVariables.font.color.light};
-`;
-
-const StyledToolbar = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTooltipRows = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledTooltipRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
 
 const NameCell = ({ item }: { item: UsageLimitRow }) => {
   const { t } = useLingui();
@@ -87,15 +33,15 @@ const NameCell = ({ item }: { item: UsageLimitRow }) => {
   const deactivatedAnchorId = `usage-limit-deactivated-${item.id}`;
 
   return (
-    <StyledCell>
-      <StyledNameIcon>
+    <div className={styles.cell}>
+      <div className={styles.nameIcon}>
         <item.NameIcon
           size={theme.icon.size.md}
           stroke={theme.icon.stroke.sm}
         />
-      </StyledNameIcon>
-      <StyledNameContainer>
-        <StyledName>{item.name}</StyledName>
+      </div>
+      <div className={styles.nameContainer}>
+        <span className={styles.name}>{item.name}</span>
         {!item.isEnforced && (
           <Tooltip
             content={t`Limits on members, API keys and apps require the Organization plan.`}
@@ -108,8 +54,8 @@ const NameCell = ({ item }: { item: UsageLimitRow }) => {
             </SettingsNameCellSecondaryLabel>
           </Tooltip>
         )}
-      </StyledNameContainer>
-    </StyledCell>
+      </div>
+    </div>
   );
 };
 
@@ -124,27 +70,27 @@ const UsedCell = ({ item }: { item: UsageLimitRow }) => {
       delay={TooltipDelay.shortDelay}
       positionMethod="fixed"
       content={
-        <StyledTooltipRows>
+        <div className={styles.tooltipRows}>
           {isDefined(item.consumedText) && (
-            <StyledTooltipRow>
+            <div className={styles.tooltipRow}>
               {t`Used`}
               <SettingsBillingLimitAmount
                 text={item.consumedText}
                 isCreditsMeter={item.isCreditsMeter}
               />
-            </StyledTooltipRow>
+            </div>
           )}
-          <StyledTooltipRow>
+          <div className={styles.tooltipRow}>
             {t`Limit`}
             <SettingsBillingLimitAmount
               text={item.limitText}
               isCreditsMeter={item.isCreditsMeter}
             />
-          </StyledTooltipRow>
-        </StyledTooltipRows>
+          </div>
+        </div>
       }
     >
-      <StyledUsed id={anchorId}>
+      <div className={styles.used} id={anchorId}>
         {isDefined(item.consumedPercentage) ? (
           <ProgressRingWithLabel
             value={item.consumedPercentage}
@@ -154,9 +100,9 @@ const UsedCell = ({ item }: { item: UsageLimitRow }) => {
             })}
           />
         ) : (
-          <StyledEmptyValue>—</StyledEmptyValue>
+          <span className={styles.emptyValue}>—</span>
         )}
-      </StyledUsed>
+      </div>
     </Tooltip>
   );
 };
@@ -204,7 +150,7 @@ export const SettingsBillingLimitsTable = ({
         title={t`Limits`}
         description={t`Caps on what your workspace can spend and who they apply to`}
         toolbar={
-          <StyledToolbar>
+          <div className={styles.toolbar}>
             <SearchInput
               placeholder={t`Search a limit`}
               value={searchText}
@@ -222,7 +168,7 @@ export const SettingsBillingLimitsTable = ({
                 />
               )}
             />
-          </StyledToolbar>
+          </div>
         }
         items={filteredRows}
         columns={[

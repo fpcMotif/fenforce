@@ -1,6 +1,5 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
-import { useState } from 'react';
+import { useState, type ComponentProps, type CSSProperties } from 'react';
 
 import { isNonEmptyString } from '@sniptt/guards';
 import { isDefined } from 'twenty-shared/utils';
@@ -14,88 +13,121 @@ import { type AdminChatThreadMessagePart } from '@/settings/admin-panel/types/Ad
 import { getAdminToolDisplayName } from '@/settings/admin-panel/utils/getAdminToolDisplayName';
 import { parseAdminToolJson } from '@/settings/admin-panel/utils/parseAdminToolJson';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
+import { clsx } from 'clsx';
+
+import styles from './SettingsAdminChatToolCallPart.module.css';
 
 type SettingsAdminChatToolCallPartProps = {
   part: AdminChatThreadMessagePart;
 };
-
-const StyledContainer = styled.div`
-  border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  display: flex;
-  flex-direction: column;
-  padding: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledToggleRow = styled.button`
-  align-items: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: space-between;
-  padding: 0;
-  width: 100%;
-`;
-
-const StyledToolLabel = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  font-family: ${themeCssVariables.font.family};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledRightContent = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledTabContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTab = styled.button<{ isActive: boolean }>`
-  background: none;
-  border: none;
-  border-bottom: 1px solid
-    ${({ isActive }) =>
-      isActive ? themeCssVariables.font.color.primary : 'transparent'};
-  color: ${({ isActive }) =>
-    isActive
-      ? themeCssVariables.font.color.primary
-      : themeCssVariables.font.color.tertiary};
-  cursor: pointer;
-  font-size: ${themeCssVariables.font.size.sm};
-  padding: ${themeCssVariables.spacing[1]} 0;
-`;
-
-const StyledJsonTreeContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[2]};
-  max-height: 300px;
-  overflow: auto;
-`;
-
-const StyledErrorMessage = styled.div`
-  color: ${themeCssVariables.color.red};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-top: ${themeCssVariables.spacing[2]};
-  white-space: pre-wrap;
-`;
-
-const StyledEmptyTabLabel = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
+type StyledContainerProps = ComponentProps<'div'>;
+const StyledContainer = ({ className, ...props }: StyledContainerProps) => (
+  <div
+    className={clsx(styles.container, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledToggleRowProps = ComponentProps<'button'>;
+const StyledToggleRow = ({ className, ...props }: StyledToggleRowProps) => (
+  <button
+    className={clsx(styles.toggleRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledToolLabelProps = ComponentProps<'span'>;
+const StyledToolLabel = ({ className, ...props }: StyledToolLabelProps) => (
+  <span
+    className={clsx(styles.toolLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledRightContentProps = ComponentProps<'span'>;
+const StyledRightContent = ({
+  className,
+  ...props
+}: StyledRightContentProps) => (
+  <span
+    className={clsx(styles.rightContent, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTabContainerProps = ComponentProps<'div'>;
+const StyledTabContainer = ({
+  className,
+  ...props
+}: StyledTabContainerProps) => (
+  <div
+    className={clsx(styles.tabContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTabProps = ComponentProps<'button'> & { isActive: boolean };
+const StyledTab = ({
+  className,
+  style,
+  isActive,
+  ...props
+}: StyledTabProps) => (
+  <button
+    className={clsx(styles.tab, className)}
+    style={
+      {
+        ...style,
+        '--tab-1': (({ isActive }) =>
+          isActive ? themeCssVariables.font.color.primary : 'transparent')({
+          isActive,
+          ...props,
+        } as { isActive: boolean }),
+        '--tab-2': (({ isActive }) =>
+          isActive
+            ? themeCssVariables.font.color.primary
+            : themeCssVariables.font.color.tertiary)({ isActive, ...props } as {
+          isActive: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledJsonTreeContainerProps = ComponentProps<'div'>;
+const StyledJsonTreeContainer = ({
+  className,
+  ...props
+}: StyledJsonTreeContainerProps) => (
+  <div
+    className={clsx(styles.jsonTreeContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledErrorMessageProps = ComponentProps<'div'>;
+const StyledErrorMessage = ({
+  className,
+  ...props
+}: StyledErrorMessageProps) => (
+  <div
+    className={clsx(styles.errorMessage, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledEmptyTabLabelProps = ComponentProps<'div'>;
+const StyledEmptyTabLabel = ({
+  className,
+  ...props
+}: StyledEmptyTabLabelProps) => (
+  <div
+    className={clsx(styles.emptyTabLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsAdminChatToolCallPart = ({
   part,

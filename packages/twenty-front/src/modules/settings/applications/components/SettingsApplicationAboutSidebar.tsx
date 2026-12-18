@@ -1,7 +1,6 @@
 import { AppChip } from '@/applications/components/AppChip';
 import { useNumberFormat } from '@/localization/hooks/useNumberFormat';
 import { getInstallCountEstimate } from '@/settings/applications/utils/getInstallCountEstimate';
-import { styled } from '@linaria/react';
 import { plural, t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { isDefined, isSafeUrl } from 'twenty-shared/utils';
@@ -21,7 +20,9 @@ import {
   IconWorld,
 } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsApplicationAboutSidebar.module.css';
 
 export type DeveloperLinks = {
   websiteUrl?: string;
@@ -57,88 +58,6 @@ type ResourceLink = AboutRow & {
 
 const isResourceLinkUrl = (url: string | undefined): url is string =>
   isNonEmptyString(url) && isSafeUrl(url);
-
-const StyledSidebar = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[5]};
-  min-width: 0;
-`;
-
-const StyledHeader = styled.div`
-  align-items: flex-start;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledIdentity = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  width: 100%;
-`;
-
-const StyledName = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  line-height: 1.4;
-  min-width: 0;
-`;
-
-const StyledDescription = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-`;
-
-const StyledSection = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledSectionLabel = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  min-height: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledRow = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[1]};
-  line-height: 1.4;
-  min-height: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledResourceLink = styled.a`
-  align-items: center;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[1]};
-  line-height: 1.4;
-  min-height: ${themeCssVariables.spacing[6]};
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-
-const StyledRowIcon = styled.div`
-  display: flex;
-  flex-shrink: 0;
-`;
 
 export const SettingsApplicationAboutSidebar = ({
   applicationId,
@@ -235,8 +154,8 @@ export const SettingsApplicationAboutSidebar = ({
   ];
 
   return (
-    <StyledSidebar>
-      <StyledHeader>
+    <div className={styles.sidebar}>
+      <div className={styles.header}>
         <AppChip
           applicationId={applicationId}
           logoUrl={logoUrl}
@@ -244,14 +163,14 @@ export const SettingsApplicationAboutSidebar = ({
           size="xl"
           chipOnly
         />
-        <StyledIdentity>
-          <StyledName>
+        <div className={styles.identity}>
+          <div className={styles.name}>
             <OverflowingTextWithTooltip text={displayName} />
-          </StyledName>
+          </div>
           {isNonEmptyString(description) && (
-            <StyledDescription>{description}</StyledDescription>
+            <div className={styles.description}>{description}</div>
           )}
-        </StyledIdentity>
+        </div>
         {isDefined(onShare) && (
           <Button
             startIcon={<IconShare2 />}
@@ -260,44 +179,45 @@ export const SettingsApplicationAboutSidebar = ({
             onClick={onShare}
           >{t`Share`}</Button>
         )}
-      </StyledHeader>
+      </div>
 
       {aboutRows.length > 0 && (
-        <StyledSection>
-          <StyledSectionLabel>{t`About`}</StyledSectionLabel>
+        <div className={styles.section}>
+          <div className={styles.sectionLabel}>{t`About`}</div>
           {aboutRows.map(({ Icon, label, tooltip }) => (
-            <StyledRow key={label}>
-              <StyledRowIcon>
+            <div className={styles.row} key={label}>
+              <div className={styles.rowIcon}>
                 <Icon size={theme.icon.size.sm} />
-              </StyledRowIcon>
+              </div>
               <OverflowingTextWithTooltip
                 text={label}
                 tooltipContent={tooltip}
                 alwaysShowTooltip={isDefined(tooltip)}
               />
-            </StyledRow>
+            </div>
           ))}
-        </StyledSection>
+        </div>
       )}
 
       {resourceLinks.length > 0 && (
-        <StyledSection>
-          <StyledSectionLabel>{t`Resources`}</StyledSectionLabel>
+        <div className={styles.section}>
+          <div className={styles.sectionLabel}>{t`Resources`}</div>
           {resourceLinks.map(({ Icon, label, href }) => (
-            <StyledResourceLink
+            <a
+              className={styles.resourceLink}
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <StyledRowIcon>
+              <div className={styles.rowIcon}>
                 <Icon size={theme.icon.size.sm} />
-              </StyledRowIcon>
+              </div>
               <OverflowingTextWithTooltip text={label} />
-            </StyledResourceLink>
+            </a>
           ))}
-        </StyledSection>
+        </div>
       )}
-    </StyledSidebar>
+    </div>
   );
 };

@@ -1,5 +1,4 @@
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
@@ -18,7 +17,7 @@ import {
   IconTag,
   IconUsers,
 } from 'twenty-ui/icon';
-import { type ThemeColor, themeCssVariables } from 'twenty-ui/theme';
+import { type ThemeColor } from 'twenty-ui/theme';
 
 import { useApolloAdminClient } from '@/settings/admin-panel/apollo/hooks/useApolloAdminClient';
 import { SettingsAdminWorkspaceCreditGrantModal } from '@/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantModal';
@@ -42,6 +41,8 @@ import {
   type WorkspaceBillingAdminPanelQuery,
 } from '~/generated-admin/graphql';
 
+import styles from './SettingsAdminWorkspaceBillingContent.module.css';
+
 const STRIPE_DASHBOARD_BASE_URL = 'https://dashboard.stripe.com';
 const EM_DASH = '\u2014';
 const GRANT_CREDITS_MODAL_ID = 'settings-admin-grant-workspace-credits';
@@ -49,35 +50,6 @@ const GRANT_CREDITS_MODAL_ID = 'settings-admin-grant-workspace-credits';
 type SettingsAdminWorkspaceBillingContentProps = {
   workspaceId: string;
 };
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  margin-top: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledExternalLink = styled.a`
-  align-items: center;
-  color: inherit;
-  display: inline-flex;
-  gap: ${themeCssVariables.spacing[1]};
-  text-decoration: none;
-
-  &:hover {
-    color: ${themeCssVariables.font.color.primary};
-  }
-`;
-
-const StyledMono = styled.span`
-  font-family: ${themeCssVariables.code.font.family};
-`;
-
-const StyledItemValue = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
 
 const STATUS_COLORS: Record<SubscriptionStatus, ThemeColor> = {
   [SubscriptionStatus.Active]: 'green',
@@ -115,14 +87,15 @@ const StripeLink = ({
   path: 'customers' | 'subscriptions';
   id: string;
 }) => (
-  <StyledExternalLink
+  <a
+    className={styles.externalLink}
     href={`${STRIPE_DASHBOARD_BASE_URL}/${path}/${id}`}
     target="_blank"
     rel="noopener noreferrer"
   >
-    <StyledMono>{id}</StyledMono>
+    <span className={styles.mono}>{id}</span>
     <IconExternalLink size={12} />
-  </StyledExternalLink>
+  </a>
 );
 
 export const SettingsAdminWorkspaceBillingContent = ({
@@ -144,9 +117,9 @@ export const SettingsAdminWorkspaceBillingContent = ({
 
   if (loading) {
     return (
-      <StyledContainer>
+      <div className={styles.container}>
         <SettingsSectionSkeletonLoader rowCount={6} />
-      </StyledContainer>
+      </div>
     );
   }
 
@@ -154,7 +127,7 @@ export const SettingsAdminWorkspaceBillingContent = ({
 
   if (!billing) {
     return (
-      <StyledContainer>
+      <div className={styles.container}>
         <Section.Root>
           <Section.Header
             title={t`Billing`}
@@ -162,7 +135,7 @@ export const SettingsAdminWorkspaceBillingContent = ({
           />
         </Section.Root>
         <SettingsAdminWorkspaceUsageLimitsSection workspaceId={workspaceId} />
-      </StyledContainer>
+      </div>
     );
   }
 
@@ -344,19 +317,19 @@ export const SettingsAdminWorkspaceBillingContent = ({
                 : IconBox,
           label: item.productName || t`Unnamed product`,
           value: (
-            <StyledItemValue>
+            <div className={styles.itemValue}>
               <span>{formatItemValue(item)}</span>
               {isDefined(item.productKey) && (
                 <Tag color="gray">{item.productKey}</Tag>
               )}
-            </StyledItemValue>
+            </div>
           ),
         })),
       ]
     : [];
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Section.Root>
         <Section.Header
           title={t`Customer`}
@@ -417,6 +390,6 @@ export const SettingsAdminWorkspaceBillingContent = ({
         modalInstanceId={GRANT_CREDITS_MODAL_ID}
         workspaceId={workspaceId}
       />
-    </StyledContainer>
+    </div>
   );
 };

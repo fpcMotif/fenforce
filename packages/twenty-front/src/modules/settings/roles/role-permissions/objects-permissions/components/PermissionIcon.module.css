@@ -1,0 +1,17 @@
+.iconWrapper {
+  align-items: center;
+  background: var(--icon-wrapper-1);
+  border: 1px solid var(--icon-wrapper-2);
+  border-radius: var(--t-border-radius-sm);
+  display: flex;
+  height: var(--t-spacing-4);
+  justify-content: center;
+  width: var(--t-spacing-4);
+}
+
+.icon {
+  align-items: center;
+  color: var(--icon-1);
+  display: flex;
+  justify-content: center;
+}

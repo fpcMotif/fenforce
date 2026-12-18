@@ -1,0 +1,12 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.fieldLabel {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-xs);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin-bottom: var(--t-spacing-1);
+}

@@ -1,64 +1,84 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { IconChevronDown, IconChevronRight } from 'twenty-ui/icon';
 import { AnimatedExpandableContainer } from 'twenty-ui/primitives/layout';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
 
-const StyledAccordionHeaderButton = styled.button`
-  align-items: center;
-  background: transparent;
-  border: none;
-  color: ${themeCssVariables.font.color.primary};
-  cursor: pointer;
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  justify-content: space-between;
-  padding: ${themeCssVariables.spacing[3]} ${themeCssVariables.spacing[4]};
-  text-align: left;
-  width: 100%;
-`;
-
-const StyledAccordionHeaderButtonDisabled = styled(StyledAccordionHeaderButton)`
-  cursor: default;
-`;
-
-const StyledAccordionContent = styled.div`
-  border-top: 1px solid ${themeCssVariables.border.color.medium};
-  padding: ${themeCssVariables.spacing[3]} ${themeCssVariables.spacing[4]};
-`;
-
-const StyledWorkspaceList = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-`;
-
-const StyledWorkspaceListItem = styled.li`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  font-size: ${themeCssVariables.font.size.sm};
-
-  &:last-child {
-    border-bottom: none;
-  }
-`;
-
-const StyledWorkspaceLink = styled(Link)`
-  color: ${themeCssVariables.font.color.secondary};
-  display: block;
-  padding: ${themeCssVariables.spacing[2]} 0;
-  text-decoration: none;
-
-  &:hover {
-    color: ${themeCssVariables.font.color.primary};
-    text-decoration: underline;
-  }
-`;
+import styles from './SettingsAdminWorkspacesByHealthAccordion.module.css';
+type StyledAccordionHeaderButtonProps = ComponentProps<'button'>;
+const StyledAccordionHeaderButton = ({
+  className,
+  ...props
+}: StyledAccordionHeaderButtonProps) => (
+  <button
+    className={clsx(styles.accordionHeaderButton, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledAccordionHeaderButtonDisabledProps = ComponentProps<'button'>;
+const StyledAccordionHeaderButtonDisabled = ({
+  className,
+  ...props
+}: StyledAccordionHeaderButtonDisabledProps) => (
+  <button
+    className={clsx(
+      styles.accordionHeaderButton,
+      styles.accordionHeaderButtonDisabled,
+      className,
+    )}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledAccordionContentProps = ComponentProps<'div'>;
+const StyledAccordionContent = ({
+  className,
+  ...props
+}: StyledAccordionContentProps) => (
+  <div
+    className={clsx(styles.accordionContent, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledWorkspaceListProps = ComponentProps<'ul'>;
+const StyledWorkspaceList = ({
+  className,
+  ...props
+}: StyledWorkspaceListProps) => (
+  <ul
+    className={clsx(styles.workspaceList, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledWorkspaceListItemProps = ComponentProps<'li'>;
+const StyledWorkspaceListItem = ({
+  className,
+  ...props
+}: StyledWorkspaceListItemProps) => (
+  <li
+    className={clsx(styles.workspaceListItem, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledWorkspaceLinkProps = ComponentProps<typeof Link>;
+const StyledWorkspaceLink = ({
+  className,
+  ...props
+}: StyledWorkspaceLinkProps) => (
+  <Link
+    className={clsx(styles.workspaceLink, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type WorkspaceUpgradeRefItem = {
   id: string;

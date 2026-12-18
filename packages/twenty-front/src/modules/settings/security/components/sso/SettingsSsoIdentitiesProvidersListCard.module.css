@@ -1,0 +1,7 @@
+.linkContainer {
+  pointer-events: var(--link-container-1);
+
+  > a {
+    text-decoration: none;
+  }
+}

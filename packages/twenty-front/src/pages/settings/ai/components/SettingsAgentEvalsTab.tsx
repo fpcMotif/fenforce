@@ -9,7 +9,6 @@ import { DropdownContent } from '@/ui/layout/dropdown/components/DropdownContent
 import { activeTabIdComponentState } from '@/ui/layout/tab-list/states/activeTabIdComponentState';
 import { useSetAtomComponentState } from '@/ui/utilities/state/jotai/hooks/useSetAtomComponentState';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -27,23 +26,12 @@ import {
   IconTrash,
 } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { SETTINGS_AGENT_DETAIL_TABS } from '~/pages/settings/ai/constants/SettingsAgentDetailTabs';
 import { getOperationName } from '~/utils/getOperationName';
 
+import styles from './SettingsAgentEvalsTab.module.css';
+
 const DELETE_EVAL_INPUT_MODAL_ID = 'delete-eval-input-modal';
-
-const StyledInputContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[6]};
-  margin-top: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledEmptyMessage = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
 
 type SettingsAgentEvalsTabProps = {
   agentId: string;
@@ -129,7 +117,7 @@ export const SettingsAgentEvalsTab = ({
   return (
     <>
       <Section.Root>
-        <StyledInputContainer>
+        <div className={styles.inputContainer}>
           <TextInput
             placeholder={t`Add test input for evaluation (e.g., "Find all customers in NY")`}
             value={newInput}
@@ -151,7 +139,7 @@ export const SettingsAgentEvalsTab = ({
             variant="solid"
             color="accent"
           >{t`Add`}</Button>
-        </StyledInputContainer>
+        </div>
 
         {evalInputs.length > 0 ? (
           <SettingsListCard
@@ -193,7 +181,9 @@ export const SettingsAgentEvalsTab = ({
             hasFooter={false}
           />
         ) : (
-          <StyledEmptyMessage>{t`No evaluation inputs yet. Add your first test input above.`}</StyledEmptyMessage>
+          <div
+            className={styles.emptyMessage}
+          >{t`No evaluation inputs yet. Add your first test input above.`}</div>
         )}
       </Section.Root>
 

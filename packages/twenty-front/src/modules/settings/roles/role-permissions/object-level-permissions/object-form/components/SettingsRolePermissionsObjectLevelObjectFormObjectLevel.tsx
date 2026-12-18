@@ -4,19 +4,10 @@ import { SettingsRolePermissionsObjectLevelObjectFormObjectLevelTableRow } from 
 import { type SettingsRolePermissionsObjectLevelPermission } from '@/settings/roles/role-permissions/objects-permissions/types/SettingsRolePermissionsObjectPermission';
 import { settingsDraftRoleFamilyState } from '@/settings/roles/states/settingsDraftRoleFamilyState';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledTable = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
-
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsRolePermissionsObjectLevelObjectFormObjectLevel.module.css';
 
 type SettingsRolePermissionsObjectLevelObjectFormObjectLevelProps = {
   roleId: string;
@@ -69,9 +60,9 @@ export const SettingsRolePermissionsObjectLevelObjectFormObjectLevel = ({
         title={t`Object-Level`}
         description={t`Actions users can perform on this object`}
       />
-      <StyledTable>
+      <div className={styles.table}>
         <SettingsRolePermissionsObjectLevelObjectFormObjectLevelTableHeader />
-        <StyledTableRows>
+        <div className={styles.tableRows}>
           {objectPermissionsConfig.map((permission) => (
             <SettingsRolePermissionsObjectLevelObjectFormObjectLevelTableRow
               key={permission.key}
@@ -84,8 +75,8 @@ export const SettingsRolePermissionsObjectLevelObjectFormObjectLevel = ({
               objectMetadataItemId={objectMetadataItem.id}
             />
           ))}
-        </StyledTableRows>
-      </StyledTable>
+        </div>
+      </div>
     </Section.Root>
   );
 };

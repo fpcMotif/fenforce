@@ -1,10 +1,8 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { INTERNAL_CREDITS_PER_DISPLAY_CREDIT } from 'twenty-shared/constants';
 import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { SettingsBillingLimitUsageSelect } from '@/settings/billing/components/SettingsBillingLimitUsageSelect';
 import { SettingsBillingLimitAmount } from '@/settings/billing/components/internal/SettingsBillingLimitAmount';
@@ -34,36 +32,9 @@ import {
   type UsageResourceType,
 } from '~/generated-metadata/graphql';
 
+import styles from './SettingsBillingLimitForm.module.css';
+
 const RING_ANCHOR_ID = 'usage-limit-form-ring';
-
-const StyledRow = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[4]};
-  grid-template-columns: 1fr 1fr;
-`;
-
-const StyledTooltipRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  white-space: nowrap;
-`;
-
-const StyledMeterRow = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[2]};
-  grid-template-columns: 1fr 1fr;
-`;
-
-const StyledAmountField = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
-
-const StyledRingAnchor = styled.div`
-  align-items: center;
-  display: flex;
-`;
 
 type SettingsBillingLimitFormProps = {
   definitions: UsageQuotaDefinitionsQuery['usageQuotaDefinitions'];
@@ -160,7 +131,7 @@ export const SettingsBillingLimitForm = ({
           title={t`Scope`}
           description={t`The usage this limit applies to.`}
         />
-        <StyledRow>
+        <div className={styles.row}>
           <SettingsBillingLimitUsageSelect
             definitions={definitions}
             resourceType={values.resourceType}
@@ -177,15 +148,15 @@ export const SettingsBillingLimitForm = ({
             isDisabled={!hasResource}
             onChange={(spender) => onChange({ ...values, ...spender })}
           />
-        </StyledRow>
+        </div>
       </Section.Root>
       <Section.Root>
         <Section.Header
           title={t`Limit`}
           description={t`How much can be spent, and how often it resets.`}
         />
-        <StyledRow>
-          <StyledAmountField>
+        <div className={styles.row}>
+          <div className={styles.amountField}>
             <StyledSettingsBillingFieldLabel>
               {isCreditsMeter ? t`Credits` : t`Amount`}
             </StyledSettingsBillingFieldLabel>
@@ -206,21 +177,21 @@ export const SettingsBillingLimitForm = ({
                   content={
                     <>
                       {hasConsumption ? (
-                        <StyledTooltipRow>
+                        <div className={styles.tooltipRow}>
                           {t`Used`}
                           <SettingsBillingLimitAmount
                             text={consumedText}
                             isCreditsMeter={isCreditsMeter}
                           />
                           {`· ${periodSpanLabel}`}
-                        </StyledTooltipRow>
+                        </div>
                       ) : (
                         t`Nothing counted against this scope yet`
                       )}
                     </>
                   }
                 >
-                  <StyledRingAnchor id={RING_ANCHOR_ID}>
+                  <div className={styles.ringAnchor} id={RING_ANCHOR_ID}>
                     <ProgressRing
                       value={consumedPercentage}
                       barColor={getUsageLimitRingColor({
@@ -228,12 +199,12 @@ export const SettingsBillingLimitForm = ({
                         isExhausted,
                       })}
                     />
-                  </StyledRingAnchor>
+                  </div>
                 </Tooltip>
               )}
             />
-          </StyledAmountField>
-          <StyledMeterRow>
+          </div>
+          <div className={styles.meterRow}>
             <Select
               dropdownId="usage-limit-meter"
               label={t`Meter`}
@@ -268,8 +239,8 @@ export const SettingsBillingLimitForm = ({
                 isDefined(periodUnit) && onChange({ ...values, periodUnit })
               }
             />
-          </StyledMeterRow>
-        </StyledRow>
+          </div>
+        </div>
       </Section.Root>
     </>
   );

@@ -1,6 +1,6 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsAdminVersionDisplay.module.css';
 
 type SettingsAdminVersionDisplayProps = {
   version: string | undefined | null;
@@ -8,47 +8,27 @@ type SettingsAdminVersionDisplayProps = {
   noVersionMessage: string;
 };
 
-const StyledActionLink = styled.a`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  gap: ${themeCssVariables.spacing[1]};
-  text-decoration: none;
-
-  :hover {
-    color: ${themeCssVariables.font.color.primary};
-    cursor: pointer;
-  }
-`;
-
-const StyledSpan = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.regular};
-`;
-
 export const SettingsAdminVersionDisplay = ({
   version,
   loading,
   noVersionMessage,
 }: SettingsAdminVersionDisplayProps) => {
   if (loading) {
-    return <StyledSpan>{t`Loading...`}</StyledSpan>;
+    return <span className={styles.span}>{t`Loading...`}</span>;
   }
 
   if (!version) {
-    return <StyledSpan>{noVersionMessage}</StyledSpan>;
+    return <span className={styles.span}>{noVersionMessage}</span>;
   }
 
   return (
-    <StyledActionLink
+    <a
+      className={styles.actionLink}
       href={`https://hub.docker.com/r/twentycrm/twenty/tags?name=${version}`}
       target="_blank"
       rel="noreferrer"
     >
       {version}
-    </StyledActionLink>
+    </a>
   );
 };

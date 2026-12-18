@@ -1,0 +1,62 @@
+.card {
+  display: flex;
+  min-height: 150px;
+}
+
+.identity {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  min-width: 0;
+  padding: var(--t-spacing-4);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--t-spacing-1);
+  justify-content: center;
+  min-width: 0;
+}
+
+.name {
+  color: var(--t-font-color-primary);
+  font-weight: var(--t-font-weight-medium);
+}
+
+.description {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  line-height: var(--t-text-line-height-lg);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--t-spacing-2);
+}
+
+.cover {
+  background: var(--t-background-secondary);
+  flex: 0 1 272px;
+  overflow: hidden;
+  position: relative;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.coverImage {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: left top;
+  position: absolute;
+  width: 100%;
+}

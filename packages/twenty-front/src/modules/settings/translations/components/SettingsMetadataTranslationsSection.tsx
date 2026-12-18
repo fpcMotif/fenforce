@@ -2,19 +2,15 @@ import { MetadataTranslationsTable } from '@/settings/translations/components/Me
 import { useMetadataTranslations } from '@/settings/translations/hooks/useMetadataTranslations';
 import { buildMetadataTranslationsTable } from '@/settings/translations/utils/buildMetadataTranslationsTable';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { Section } from 'twenty-ui/components';
 import { IconSearch } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type MetadataTranslationsInput } from '~/generated-metadata/graphql';
 import { useLocaleOptions } from '~/localization/hooks/useLocaleOptions';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsMetadataTranslationsSection.module.css';
 
 type SettingsMetadataTranslationsSectionProps = {
   input: MetadataTranslationsInput;
@@ -58,7 +54,7 @@ export const SettingsMetadataTranslationsSection = ({
         title={t`Languages`}
         description={t`Languages without a translation show the source text.`}
       />
-      <StyledSearchInputContainer>
+      <div className={styles.searchInputContainer}>
         <SettingsTextInput
           instanceId="settings-metadata-translations-search"
           LeftIcon={IconSearch}
@@ -66,7 +62,7 @@ export const SettingsMetadataTranslationsSection = ({
           value={searchTerm}
           onChange={setSearchTerm}
         />
-      </StyledSearchInputContainer>
+      </div>
       <MetadataTranslationsTable
         columns={columns}
         languageRows={languageRows}

@@ -7,7 +7,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import Skeleton from 'react-loading-skeleton';
 import { Suspense } from 'react';
@@ -22,37 +21,7 @@ import {
   GetAgentTurnsDocument,
 } from '~/generated-metadata/graphql';
 
-const StyledTableContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledTableHeaderRowContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledMessagesContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledMessageBubble = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledMessageRole = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  text-transform: uppercase;
-`;
-
-const StyledMessageContent = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  max-width: 100%;
-`;
+import styles from './SettingsAgentTurnDetail.module.css';
 
 export const SettingsAgentTurnDetail = () => {
   const { agentId, turnId } = useParams<{
@@ -150,7 +119,7 @@ export const SettingsAgentTurnDetail = () => {
           />
           {turn.messages.length > 0 ? (
             <Suspense fallback={<Skeleton height={16} width={200} />}>
-              <StyledMessagesContainer>
+              <div className={styles.messagesContainer}>
                 {mapDBMessagesToUIMessages(
                   ([...turn.messages] as AgentMessage[])
                     .filter((msg) => msg.parts.length > 0)
@@ -171,18 +140,18 @@ export const SettingsAgentTurnDetail = () => {
                         ? t`System`
                         : t`Assistant`;
                   return (
-                    <StyledMessageBubble key={message.id}>
-                      <StyledMessageRole>{roleLabel}</StyledMessageRole>
-                      <StyledMessageContent>
+                    <div className={styles.messageBubble} key={message.id}>
+                      <div className={styles.messageRole}>{roleLabel}</div>
+                      <div className={styles.messageContent}>
                         <AiChatAssistantMessageRenderer
                           messageParts={message.parts}
                           isLastMessageStreaming={false}
                         />
-                      </StyledMessageContent>
-                    </StyledMessageBubble>
+                      </div>
+                    </div>
                   );
                 })}
-              </StyledMessagesContainer>
+              </div>
             </Suspense>
           ) : (
             <div>{t`No messages found for this turn`}</div>
@@ -192,15 +161,15 @@ export const SettingsAgentTurnDetail = () => {
         <Section.Root>
           <Section.Header title={t`Evaluations`} />
           {turn.evaluations.length > 0 ? (
-            <StyledTableContainer>
+            <div className={styles.tableContainer}>
               <Table>
-                <StyledTableHeaderRowContainer>
+                <div className={styles.tableHeaderRowContainer}>
                   <TableRow gridTemplateColumns="140px 80px 1fr">
                     <TableHeader>{t`Date`}</TableHeader>
                     <TableHeader>{t`Score`}</TableHeader>
                     <TableHeader>{t`Comment`}</TableHeader>
                   </TableRow>
-                </StyledTableHeaderRowContainer>
+                </div>
                 {[...turn.evaluations]
                   .sort(
                     (a, b) =>
@@ -238,7 +207,7 @@ export const SettingsAgentTurnDetail = () => {
                     </TableRow>
                   ))}
               </Table>
-            </StyledTableContainer>
+            </div>
           ) : (
             <div>{t`No evaluations yet for this turn`}</div>
           )}

@@ -1,0 +1,21 @@
+.recordLevelPermissionPickerContainer {
+  align-items: center;
+  background-color: var(--record-level-permission-picker-container-1);
+  border: var(--record-level-permission-picker-container-2);
+
+  border-bottom-right-radius: var(--record-level-permission-picker-container-3);
+  border-radius: var(--record-level-permission-picker-container-4);
+  border-top-right-radius: var(--record-level-permission-picker-container-5);
+  color: var(--record-level-permission-picker-container-6);
+  cursor: var(--record-level-permission-picker-container-7);
+  display: flex;
+  justify-content: center;
+  padding: var(--record-level-permission-picker-container-8);
+  position: var(--record-level-permission-picker-container-9);
+  right: var(--record-level-permission-picker-container-10);
+  top: var(--record-level-permission-picker-container-11);
+
+  &:hover {
+    background-color: var(--record-level-permission-picker-container-12);
+  }
+}

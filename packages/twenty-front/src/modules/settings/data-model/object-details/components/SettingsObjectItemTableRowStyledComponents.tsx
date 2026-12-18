@@ -1,7 +1,9 @@
 import { TableCell } from '@/ui/layout/table/components/TableCell';
-import { styled } from '@linaria/react';
-import { MOBILE_VIEWPORT, themeCssVariables } from 'twenty-ui/theme';
-import React from 'react';
+import { clsx } from 'clsx';
+import React, { type ComponentPropsWithoutRef } from 'react';
+import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsObjectItemTableRowStyledComponents.module.css';
 
 export const SETTINGS_OBJECT_TABLE_COLUMN_WIDTH = '98.7px';
 
@@ -9,18 +11,20 @@ export const SETTINGS_OBJECT_TABLE_ROW_GRID_TEMPLATE_COLUMNS = `minmax(180px, 1f
 
 export const SETTINGS_OBJECT_TABLE_ROW_MOBILE_MIN_WIDTH = '520px';
 
-export const StyledStickyFirstCell = styled.div`
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    background: ${themeCssVariables.background.primary};
-    left: 0;
-    position: sticky;
-    z-index: 1;
-  }
-`;
+type StyledStickyFirstCellProps = ComponentPropsWithoutRef<'div'>;
+export const StyledStickyFirstCell = ({
+  className,
+  ...props
+}: StyledStickyFirstCellProps) => (
+  <div
+    className={clsx(styles.stickyFirstCell, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
-export const StyledNameTableCell = (
-  props: React.ComponentProps<typeof TableCell>,
-) => (
+type StyledNameTableCellProps = React.ComponentProps<typeof TableCell>;
+export const StyledNameTableCell = (props: StyledNameTableCellProps) => (
   <TableCell
     color={themeCssVariables.font.color.primary}
     gap={themeCssVariables.spacing[2]}
@@ -29,9 +33,8 @@ export const StyledNameTableCell = (
   />
 );
 
-export const StyledActionTableCell = (
-  props: React.ComponentProps<typeof TableCell>,
-) => (
+type StyledActionTableCellProps = React.ComponentProps<typeof TableCell>;
+export const StyledActionTableCell = (props: StyledActionTableCellProps) => (
   <TableCell
     align="center"
     padding={`0 ${themeCssVariables.spacing[1]} 0 ${themeCssVariables.spacing[2]}`}

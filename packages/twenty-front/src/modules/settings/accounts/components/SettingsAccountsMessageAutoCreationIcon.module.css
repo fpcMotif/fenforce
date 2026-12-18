@@ -1,0 +1,25 @@
+.iconContainer {
+  align-items: stretch;
+  border: 2px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  color: var(--t-font-color-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-0_5);
+  height: 40px;
+  justify-content: center;
+  padding: var(--t-spacing-0_5);
+  width: 32px;
+}
+
+.directionSkeleton {
+  align-items: center;
+  background-color: var(--direction-skeleton-1);
+  border-radius: 1px;
+  color: var(--t-font-color-inverted);
+  display: flex;
+  flex: 1 0 0;
+  justify-content: center;
+  min-height: 0;
+}

@@ -1,0 +1,5 @@
+.iconChevronRightContainer {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+}

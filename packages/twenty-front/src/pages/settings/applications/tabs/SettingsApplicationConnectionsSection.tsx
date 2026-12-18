@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { SettingsPath } from 'twenty-shared/types';
@@ -18,19 +17,10 @@ import { useFindApplicationConnectionProviders } from '~/pages/settings/applicat
 import { useTriggerAppOAuth } from '~/pages/settings/applications/hooks/useTriggerAppOAuth';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 
+import styles from './SettingsApplicationConnectionsSection.module.css';
+
 const CONNECTION_TABLE_ROW_GRID_TEMPLATE_COLUMNS =
   'minmax(0, 1fr) 160px 180px 36px';
-
-const StyledFooter = styled.div`
-  display: flex;
-  justify-content: flex-start;
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTableRowsContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  padding: ${themeCssVariables.spacing[2]} 0;
-`;
 
 export const SettingsApplicationConnectionsSection = ({
   applicationId,
@@ -94,7 +84,7 @@ export const SettingsApplicationConnectionsSection = ({
                   <TableHeader>{t`Visibility`}</TableHeader>
                   <TableHeader />
                 </TableRow>
-                <StyledTableRowsContainer>
+                <div className={styles.tableRowsContainer}>
                   {providerConnections.map((connection) => (
                     <TableRow
                       key={connection.id}
@@ -152,11 +142,11 @@ export const SettingsApplicationConnectionsSection = ({
                       </TableCell>
                     </TableRow>
                   ))}
-                </StyledTableRowsContainer>
+                </div>
               </Table>
             )}
             {isClientCredentialsConfigured && (
-              <StyledFooter>
+              <div className={styles.footer}>
                 <Button
                   startIcon={<IconPlus />}
                   size="sm"
@@ -169,7 +159,7 @@ export const SettingsApplicationConnectionsSection = ({
                   }
                   variant="outline"
                 >{t`Add connection`}</Button>
-              </StyledFooter>
+              </div>
             )}
           </Section.Root>
         );

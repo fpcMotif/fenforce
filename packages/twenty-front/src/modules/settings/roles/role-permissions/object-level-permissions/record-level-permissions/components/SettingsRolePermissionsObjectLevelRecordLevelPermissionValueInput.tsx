@@ -1,6 +1,3 @@
-/* @license Enterprise */
-
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useContext, useMemo } from 'react';
 import { FieldMetadataType, CoreObjectNameSingular } from 'twenty-shared/types';
@@ -26,70 +23,9 @@ import { type CompositeFieldType } from '@/settings/data-model/types/CompositeFi
 import { createRecordLevelPermissionVariablePicker } from '@/settings/roles/role-permissions/object-level-permissions/record-level-permissions/components/SettingsRolePermissionsObjectLevelRecordLevelPermissionVariablePicker';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  align-items: stretch;
-  display: flex;
-  flex: 3;
-  flex-direction: row;
-  max-width: 100%;
-  min-width: 0;
-`;
-
-const StyledIconContainer = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-bottom-right-radius: ${themeCssVariables.border.radius.sm};
-  border-left: none;
-  border-top-right-radius: ${themeCssVariables.border.radius.sm};
-  color: ${themeCssVariables.font.color.tertiary};
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  padding: ${themeCssVariables.spacing[2]};
-
-  &:hover {
-    background-color: ${themeCssVariables.background.transparent.light};
-  }
-`;
-
-const StyledReadOnlyInput = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-bottom-left-radius: ${themeCssVariables.border.radius.sm};
-  border-top-left-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  flex: 1;
-  font-size: ${themeCssVariables.font.size.md};
-  gap: ${themeCssVariables.spacing[1]};
-  height: 32px;
-  overflow: hidden;
-  padding: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledMeText = styled.span`
-  color: ${themeCssVariables.color.blue};
-  flex-shrink: 0;
-`;
-
-const StyledFieldLabel = styled.span`
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledFormFieldInputWrapper = styled.div`
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  overflow: visible;
-`;
+import styles from './SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput.module.css';
 
 type SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInputProps = {
   recordFilterId: string;
@@ -209,27 +145,30 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput =
         : 'Me';
 
       return (
-        <StyledContainer>
+        <div className={styles.container}>
           <Tooltip
             content={fullLabel}
             delay={TooltipDelay.shortDelay}
             side="bottom"
             positionMethod="fixed"
           >
-            <StyledReadOnlyInput id={tooltipId}>
-              <StyledMeText>{t`Me`}</StyledMeText>
+            <div className={styles.readOnlyInput} id={tooltipId}>
+              <span className={styles.meText}>{t`Me`}</span>
               {isDefined(workspaceMemberFieldLabel) && (
-                <StyledFieldLabel>{` / ${workspaceMemberFieldLabel}`}</StyledFieldLabel>
+                <span
+                  className={styles.fieldLabel}
+                >{` / ${workspaceMemberFieldLabel}`}</span>
               )}
-            </StyledReadOnlyInput>
+            </div>
           </Tooltip>
-          <StyledIconContainer
+          <div
+            className={styles.iconContainer}
             onClick={handleResetToStaticValue}
             aria-label={t`Reset to static value`}
           >
             <IconEraser size={theme.icon.size.sm} />
-          </StyledIconContainer>
-        </StyledContainer>
+          </div>
+        </div>
       );
     }
 
@@ -238,7 +177,7 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput =
     }
 
     if (operandHasNoInput) {
-      return <StyledContainer />;
+      return <div className={styles.container} />;
     }
 
     const handleChange = (value: JsonValue) => {
@@ -302,8 +241,8 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput =
       }
 
       return (
-        <StyledContainer>
-          <StyledFormFieldInputWrapper>
+        <div className={styles.container}>
+          <div className={styles.formFieldInputWrapper}>
             <FormMultiSelectFieldInput
               label=""
               defaultValue={formattedValue}
@@ -312,21 +251,21 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput =
               VariablePicker={RecordLevelPermissionPicker}
               dropdownWidth={200}
             />
-          </StyledFormFieldInputWrapper>
-        </StyledContainer>
+          </div>
+        </div>
       );
     }
 
     return (
-      <StyledContainer>
-        <StyledFormFieldInputWrapper>
+      <div className={styles.container}>
+        <div className={styles.formFieldInputWrapper}>
           <FormFieldInput
             field={fieldDefinition}
             defaultValue={recordFilter.value}
             onChange={handleChange}
             VariablePicker={RecordLevelPermissionPicker}
           />
-        </StyledFormFieldInputWrapper>
-      </StyledContainer>
+        </div>
+      </div>
     );
   };

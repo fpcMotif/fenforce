@@ -7,25 +7,19 @@ import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDi
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   DeleteUserAccountDocument,
   DeleteUserWorkspaceDocument,
 } from '~/generated-metadata/graphql';
 
+import styles from './DeleteAccount.module.css';
+
 const DELETE_ACCOUNT_MODAL_ID = 'delete-account-modal';
 const LEAVE_WORKSPACE_MODAL_ID = 'leave-workspace-modal';
-
-const StyledDangerActions = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-`;
 
 export const DeleteAccount = () => {
   const { t } = useLingui();
@@ -77,7 +71,7 @@ export const DeleteAccount = () => {
             : t`Delete account and all the associated data`
         }
       />
-      <StyledDangerActions>
+      <div className={styles.dangerActions}>
         {userHasMultipleWorkspaces && (
           <Button
             onClick={() => openDialog(LEAVE_WORKSPACE_MODAL_ID)}
@@ -90,7 +84,7 @@ export const DeleteAccount = () => {
           variant="outline"
           color="danger"
         >{t`Delete account`}</Button>
-      </StyledDangerActions>
+      </div>
       {userHasMultipleWorkspaces && (
         <ConfirmationDialog
           confirmationValue={userEmail}

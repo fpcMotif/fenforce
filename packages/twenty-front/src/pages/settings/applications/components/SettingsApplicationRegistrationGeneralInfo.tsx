@@ -5,7 +5,6 @@ import {
 } from '@/settings/components/SettingsTableCard';
 import { AvatarOrIcon } from '@/ui/field/display/components/internal/AvatarOrIcon/AvatarOrIcon';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { SettingsPath } from 'twenty-shared/types';
@@ -19,7 +18,6 @@ import {
   IconWorld,
 } from 'twenty-ui/icon';
 import { Chip, Tag } from 'twenty-ui/primitives/data-display';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   type ApplicationRegistration,
   ApplicationRegistrationSourceType,
@@ -30,26 +28,7 @@ import {
 import { SettingsApplicationRegistrationShareLinkButtons } from '~/pages/settings/applications/components/SettingsApplicationRegistrationShareLinkButtons';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 
-const StyledSourceRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledDownloadLink = styled.a`
-  color: ${themeCssVariables.font.color.tertiary};
-  cursor: pointer;
-  text-decoration: underline;
-  &:hover {
-    color: ${themeCssVariables.font.color.primary};
-  }
-`;
-
-const StyledGeneralContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsApplicationRegistrationGeneralInfo.module.css';
 
 export const SettingsApplicationRegistrationGeneralInfo = ({
   registration,
@@ -139,15 +118,16 @@ export const SettingsApplicationRegistrationGeneralInfo = ({
           value: isNonEmptyString(
             tarballUrlData?.applicationRegistrationTarballUrl,
           ) ? (
-            <StyledSourceRow>
+            <div className={styles.sourceRow}>
               <span>Tarball</span>
-              <StyledDownloadLink
+              <a
+                className={styles.downloadLink}
                 href={tarballUrlData.applicationRegistrationTarballUrl}
                 download
               >
                 <Trans>Download</Trans>
-              </StyledDownloadLink>
-            </StyledSourceRow>
+              </a>
+            </div>
           ) : (
             'Tarball'
           ),
@@ -193,7 +173,7 @@ export const SettingsApplicationRegistrationGeneralInfo = ({
   return (
     <Section.Root>
       <Section.Header title={t`General`} description={t`About your app`} />
-      <StyledGeneralContainer>
+      <div className={styles.generalContainer}>
         <SettingsTableCard
           rounded
           items={generateItems()}
@@ -207,7 +187,7 @@ export const SettingsApplicationRegistrationGeneralInfo = ({
             registration.sourceType === ApplicationRegistrationSourceType.NPM
           }
         />
-      </StyledGeneralContainer>
+      </div>
     </Section.Root>
   );
 };

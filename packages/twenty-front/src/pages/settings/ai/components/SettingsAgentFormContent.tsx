@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -11,7 +10,7 @@ import {
   IconTerminal,
   useIcons,
 } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
 import { SaveAndCancelButtons } from '@/settings/components/SaveAndCancelButtons/SaveAndCancelButtons';
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
@@ -41,13 +40,7 @@ import { getSettingsAiBreadcrumbLinks } from '~/pages/settings/ai/utils/getSetti
 import { isOwnedByInstalledApplication } from '~/pages/settings/ai/utils/isOwnedByInstalledApplication';
 import { isDeeplyEqual } from '~/utils/isDeeplyEqual';
 
-const StyledContentContainer = styled.div`
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-  width: 100%;
-`;
+import styles from './SettingsAgentFormContent.module.css';
 
 type SettingsAgentFormContentProps = {
   agent?: FindOneAgentQuery['findOneAgent'];
@@ -196,7 +189,7 @@ export const SettingsAgentFormContent = ({
       >
         <SettingsPageContainer>
           <Section.Root>
-            <StyledContentContainer>
+            <div className={styles.contentContainer}>
               {isRoleTab && (
                 <SettingsAgentRoleTab
                   formValues={formValues}
@@ -225,7 +218,7 @@ export const SettingsAgentFormContent = ({
                 />
               )}
               {isLogsTab && <SettingsAgentLogsTab agentId={agentId} />}
-            </StyledContentContainer>
+            </div>
           </Section.Root>
         </SettingsPageContainer>
       </SettingsPageLayout>

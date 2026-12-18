@@ -9,7 +9,6 @@ import { ssoIdentitiesProvidersState } from '@/settings/security/states/ssoIdent
 import { Select } from '@/ui/input/components/Select';
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { ConnectedAccountProvider } from 'twenty-shared/types';
 import { capitalize } from 'twenty-shared/utils';
@@ -22,7 +21,6 @@ import {
   IconPassword,
 } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   type AuthProviders,
   UpdateWorkspaceDocument,
@@ -32,11 +30,7 @@ import {
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { TwoFactorAuthenticationSwitch } from './TwoFactorAuthenticationSwitch';
 
-const StyledSettingsSecurityOptionsList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsSecurityAuthProvidersOptionsList.module.css';
 
 export const SettingsSecurityAuthProvidersOptionsList = () => {
   const { t } = useLingui();
@@ -194,7 +188,7 @@ export const SettingsSecurityAuthProvidersOptionsList = () => {
   };
 
   return (
-    <StyledSettingsSecurityOptionsList>
+    <div className={styles.settingsSecurityOptionsList}>
       {currentWorkspace && (
         <>
           <Card.Root rounded>
@@ -271,6 +265,6 @@ export const SettingsSecurityAuthProvidersOptionsList = () => {
           </Card.Root>
         </>
       )}
-    </StyledSettingsSecurityOptionsList>
+    </div>
   );
 };

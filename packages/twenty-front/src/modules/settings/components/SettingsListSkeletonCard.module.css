@@ -1,0 +1,8 @@
+.cardContainer {
+  height: 40px;
+
+  > div {
+    background-color: var(--t-background-secondary);
+    height: 100%;
+  }
+}

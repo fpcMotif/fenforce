@@ -1,0 +1,10 @@
+.refreshButtonContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--t-spacing-4);
+  margin-top: var(--t-spacing-3);
+}
+
+.commandValue {
+  word-break: break-word;
+}

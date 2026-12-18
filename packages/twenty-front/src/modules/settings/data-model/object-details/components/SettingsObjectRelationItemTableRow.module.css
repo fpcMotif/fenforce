@@ -1,0 +1,26 @@
+.nameContainer {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}
+
+.nameLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iconChevronRightContainer {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+}
+
+.relationType {
+  align-items: center;
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-1);
+}

@@ -1,0 +1,25 @@
+.inputsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-bottom: var(--t-spacing-1);
+  width: 100%;
+}
+
+.advancedSettingsSectionInputWrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  width: 100%;
+}
+
+.advancedSettingsOuterContainer {
+  padding-top: var(--t-spacing-4);
+}
+
+.advancedSettingsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  position: relative;
+  width: 100%;
+}

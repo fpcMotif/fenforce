@@ -1,0 +1,21 @@
+.actions {
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-top: var(--t-spacing-3);
+}
+
+.monoText {
+  color: var(--t-font-color-primary);
+  font-family: var(--t-code-font-family), monospace;
+  font-size: var(--t-font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scopeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}

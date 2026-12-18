@@ -1,0 +1,5 @@
+.previewContent {
+  display: flex;
+  flex-direction: var(--preview-content-1);
+  gap: 6px;
+}

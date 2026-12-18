@@ -7,27 +7,52 @@ import { TableBody } from '@/ui/layout/table/components/TableBody';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import Skeleton from 'react-loading-skeleton';
 import { isNonEmptyArray } from 'twenty-shared/utils';
-import { MOBILE_VIEWPORT, themeCssVariables } from 'twenty-ui/theme';
+import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './MetadataTranslationsTable.module.css';
 
 const LANGUAGE_AND_RESET_COLUMNS_WIDTH = 184;
 const TRANSLATION_COLUMN_MOBILE_MIN_WIDTH = 150;
-
-const StyledScrollWrapper = styled.div`
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-`;
-
-const StyledScrollableContent = styled.div<{ mobileMinWidth: number }>`
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    min-width: ${({ mobileMinWidth }) => `${mobileMinWidth}px`};
-  }
-`;
+type StyledScrollWrapperProps = ComponentProps<'div'>;
+const StyledScrollWrapper = ({
+  className,
+  ...props
+}: StyledScrollWrapperProps) => (
+  <div
+    className={clsx(styles.scrollWrapper, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledScrollableContentProps = ComponentProps<'div'> & {
+  mobileMinWidth: number;
+};
+const StyledScrollableContent = ({
+  className,
+  style,
+  mobileMinWidth,
+  ...props
+}: StyledScrollableContentProps) => (
+  <div
+    className={clsx(styles.scrollableContent, className)}
+    style={
+      {
+        ...style,
+        '--scrollable-content-1': (({ mobileMinWidth }) =>
+          `${mobileMinWidth}px`)({ mobileMinWidth, ...props } as {
+          mobileMinWidth: number;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type MetadataTranslationsTableProps = {
   columns: { property: string; label: string }[];

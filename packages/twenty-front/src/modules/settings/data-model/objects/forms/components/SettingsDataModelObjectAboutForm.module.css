@@ -1,0 +1,37 @@
+.inputsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-bottom: var(--t-spacing-2);
+  width: 100%;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.advancedSettingsSectionInputWrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  width: 100%;
+}
+
+.advancedSettingsOuterContainer {
+  padding-top: var(--t-spacing-4);
+}
+
+.advancedSettingsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  position: relative;
+  width: 100%;
+}
+
+.label {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-xs);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin-bottom: var(--t-spacing-1);
+}

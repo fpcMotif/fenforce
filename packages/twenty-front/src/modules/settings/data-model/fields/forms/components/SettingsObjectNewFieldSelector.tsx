@@ -9,7 +9,6 @@ import { useSelectSettingsFormInitialValues } from '@/settings/data-model/fields
 import { type FieldType } from '@/settings/data-model/types/FieldType';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { UndecoratedLink } from '@/ui/navigation/link/components/UndecoratedLink/UndecoratedLink';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -17,9 +16,11 @@ import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconSearch } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { FieldMetadataType } from '~/generated-metadata/graphql';
 import { type SettingsDataModelFieldTypeFormValues } from '~/pages/settings/data-model/new-field/SettingsObjectNewFieldSelect';
+
+import styles from './SettingsObjectNewFieldSelector.module.css';
 
 type SettingsObjectNewFieldSelectorProps = {
   className?: string;
@@ -31,37 +32,6 @@ type SettingsObjectNewFieldSelectorProps = {
 
   objectNamePlural: string;
 };
-
-const StyledTypeSelectContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: inherit;
-  width: 100%;
-`;
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-start;
-  width: 100%;
-`;
-
-const StyledCardContainer = styled.div`
-  display: flex;
-
-  position: relative;
-  width: calc(50% - ${themeCssVariables.spacing[1]});
-`;
-
-const StyledSearchInputContainer = styled.div`
-  width: 100%;
-`;
-
-const StyledFieldTypeIconContainer = styled.span`
-  display: flex;
-  opacity: 0.64;
-`;
 
 export const SettingsObjectNewFieldSelector = ({
   excludedFieldTypes = [],
@@ -121,7 +91,7 @@ export const SettingsObjectNewFieldSelector = ({
     <>
       {' '}
       <Section.Root>
-        <StyledSearchInputContainer>
+        <div className={styles.searchInputContainer}>
           <SettingsTextInput
             instanceId="new-field-type-search"
             LeftIcon={IconSearch}
@@ -129,13 +99,13 @@ export const SettingsObjectNewFieldSelector = ({
             value={searchQuery}
             onChange={setSearchQuery}
           />
-        </StyledSearchInputContainer>
+        </div>
       </Section.Root>
       <Controller
         name="type"
         control={control}
         render={() => (
-          <StyledTypeSelectContainer>
+          <div className={styles.typeSelectContainer}>
             {SETTINGS_FIELD_TYPE_CATEGORIES.map((category) => (
               <Section.Root key={category}>
                 <Section.Header
@@ -144,7 +114,7 @@ export const SettingsObjectNewFieldSelector = ({
                     SETTINGS_FIELD_TYPE_CATEGORY_DESCRIPTIONS[category]
                   }
                 />
-                <StyledContainer>
+                <div className={styles.container}>
                   {fieldTypeConfigs
                     .filter(({ config }) => config.category === category)
                     .filter(
@@ -159,7 +129,7 @@ export const SettingsObjectNewFieldSelector = ({
                           : config,
                     }))
                     .map(({ fieldType, config }) => (
-                      <StyledCardContainer key={fieldType}>
+                      <div className={styles.cardContainer} key={fieldType}>
                         <UndecoratedLink
                           to={getSettingsPath(
                             SettingsPath.ObjectNewFieldConfigure,
@@ -175,22 +145,22 @@ export const SettingsObjectNewFieldSelector = ({
                           <SettingsCard
                             key={fieldType}
                             Icon={
-                              <StyledFieldTypeIconContainer>
+                              <span className={styles.fieldTypeIconContainer}>
                                 <config.Icon
                                   size={theme.icon.size.xl}
                                   stroke={theme.icon.stroke.sm}
                                 />
-                              </StyledFieldTypeIconContainer>
+                              </span>
                             }
                             title={config.label}
                           />
                         </UndecoratedLink>
-                      </StyledCardContainer>
+                      </div>
                     ))}
-                </StyledContainer>
+                </div>
               </Section.Root>
             ))}
-          </StyledTypeSelectContainer>
+          </div>
         )}
       />
     </>

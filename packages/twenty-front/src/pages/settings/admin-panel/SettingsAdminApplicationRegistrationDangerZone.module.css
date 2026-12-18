@@ -1,0 +1,12 @@
+.actionButton {
+  margin-top: var(--t-spacing-2);
+}
+
+.descriptionSection {
+  margin-bottom: var(--t-spacing-6);
+}
+
+.dangerButtonGroup {
+  display: flex;
+  gap: var(--t-spacing-2);
+}

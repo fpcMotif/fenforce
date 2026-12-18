@@ -1,0 +1,5 @@
+.fullWidthInfo {
+  & > * {
+    max-width: 100%;
+  }
+}

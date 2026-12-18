@@ -4,7 +4,6 @@ import { SettingsApplicationInstallPermissionValidationModal } from '@/marketpla
 import { useCopyMarketplaceAppLink } from '@/marketplace/hooks/useCopyMarketplaceAppLink';
 import { useInstallMarketplaceAppWithPermissionValidation } from '@/marketplace/hooks/useInstallMarketplaceAppWithPermissionValidation';
 import { getMarketplaceAppDefaultRoleManifest } from '@/marketplace/utils/getMarketplaceAppDefaultRoleManifest';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useQuery } from '@apollo/client/react';
 import { isDefined } from 'twenty-shared/utils';
@@ -15,13 +14,9 @@ import {
   IconInfoCircle,
 } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { FindMarketplaceAppDetailDocument } from '~/generated-metadata/graphql';
 
-const StyledButtonGroup = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsApplicationRegistrationShareLinkButtons.module.css';
 
 export const SettingsApplicationRegistrationShareLinkButtons = ({
   shareLink,
@@ -59,7 +54,7 @@ export const SettingsApplicationRegistrationShareLinkButtons = ({
   const defaultRole = getMarketplaceAppDefaultRoleManifest(detail);
 
   return (
-    <StyledButtonGroup>
+    <div className={styles.buttonGroup}>
       {installable && (
         <>
           <Button
@@ -101,6 +96,6 @@ export const SettingsApplicationRegistrationShareLinkButtons = ({
       >
         {isNpmSource ? t`See on marketplace` : t`See app page`}
       </NavigationButton>
-    </StyledButtonGroup>
+    </div>
   );
 };

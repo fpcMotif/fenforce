@@ -4,62 +4,111 @@ import {
   type SettingsBillingPlanComparisonRow,
 } from '@/settings/billing/types/SettingsBillingPlanComparison';
 import { useLingui } from '@lingui/react/macro';
-import { styled } from '@linaria/react';
 import { IconCheck, IconX } from 'twenty-ui/icon';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledFeatureCell = styled.div<{
+import styles from './SettingsBillingPlanComparisonTableRow.module.css';
+type StyledFeatureCellProps = ComponentProps<'div'> & {
   hasTopBorder?: boolean;
   isLabel?: boolean;
-}>`
-  align-items: center;
-  background: ${themeCssVariables.background.primary};
-  border-top: ${({ hasTopBorder }) =>
-    hasTopBorder ? `1px solid ${themeCssVariables.border.color.medium}` : '0'};
-  box-sizing: border-box;
-  color: ${({ isLabel }) =>
-    isLabel
-      ? themeCssVariables.font.color.secondary
-      : themeCssVariables.font.color.primary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  line-height: 1.4;
-  min-height: 40px;
-  min-width: 0;
-  padding: 0 ${themeCssVariables.spacing[4]};
-`;
-
-const StyledCategoryCell = styled.div<{ hasTopBorder?: boolean }>`
-  align-items: center;
-  background: ${themeCssVariables.background.secondary};
-  border-top: ${({ hasTopBorder }) =>
-    hasTopBorder ? `1px solid ${themeCssVariables.border.color.medium}` : '0'};
-  box-sizing: border-box;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  grid-column: 1 / -1;
-  line-height: 1.4;
-  min-height: 40px;
-  padding: 0 ${themeCssVariables.spacing[4]};
-`;
-
-const StyledCellText = styled.span`
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledComparisonCellIcon = styled.div<{ isIncluded: boolean }>`
-  color: ${({ isIncluded }) =>
-    isIncluded
-      ? themeCssVariables.accent.accent9
-      : themeCssVariables.font.color.tertiary};
-  display: flex;
-`;
+};
+const StyledFeatureCell = ({
+  className,
+  style,
+  hasTopBorder,
+  isLabel,
+  ...props
+}: StyledFeatureCellProps) => (
+  <div
+    className={clsx(styles.featureCell, className)}
+    style={
+      {
+        ...style,
+        '--feature-cell-1': (({ hasTopBorder }) =>
+          hasTopBorder
+            ? `1px solid ${themeCssVariables.border.color.medium}`
+            : '0')({ hasTopBorder, isLabel, ...props } as {
+          hasTopBorder?: boolean;
+          isLabel?: boolean;
+        }),
+        '--feature-cell-2': (({ isLabel }) =>
+          isLabel
+            ? themeCssVariables.font.color.secondary
+            : themeCssVariables.font.color.primary)({
+          hasTopBorder,
+          isLabel,
+          ...props,
+        } as {
+          hasTopBorder?: boolean;
+          isLabel?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCategoryCellProps = ComponentProps<'div'> & {
+  hasTopBorder?: boolean;
+};
+const StyledCategoryCell = ({
+  className,
+  style,
+  hasTopBorder,
+  ...props
+}: StyledCategoryCellProps) => (
+  <div
+    className={clsx(styles.categoryCell, className)}
+    style={
+      {
+        ...style,
+        '--category-cell-1': (({ hasTopBorder }) =>
+          hasTopBorder
+            ? `1px solid ${themeCssVariables.border.color.medium}`
+            : '0')({ hasTopBorder, ...props } as { hasTopBorder?: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCellTextProps = ComponentProps<'span'>;
+const StyledCellText = ({ className, ...props }: StyledCellTextProps) => (
+  <span
+    className={clsx(styles.cellText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledComparisonCellIconProps = ComponentProps<'div'> & {
+  isIncluded: boolean;
+};
+const StyledComparisonCellIcon = ({
+  className,
+  style,
+  isIncluded,
+  ...props
+}: StyledComparisonCellIconProps) => (
+  <div
+    className={clsx(styles.comparisonCellIcon, className)}
+    style={
+      {
+        ...style,
+        '--comparison-cell-icon-1': (({ isIncluded }) =>
+          isIncluded
+            ? themeCssVariables.accent.accent9
+            : themeCssVariables.font.color.tertiary)({
+          isIncluded,
+          ...props,
+        } as { isIncluded: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 const SettingsBillingPlanComparisonCellContent = ({
   cell,

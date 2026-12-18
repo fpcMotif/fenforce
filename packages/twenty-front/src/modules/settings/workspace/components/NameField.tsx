@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -9,19 +8,12 @@ import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { useLingui } from '@lingui/react/macro';
 import isEmpty from 'lodash.isempty';
 import { isDefined } from 'twenty-shared/utils';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useMutation } from '@apollo/client/react';
 import { UpdateWorkspaceDocument } from '~/generated-metadata/graphql';
 import { isUndefinedOrNull } from '~/utils/isUndefinedOrNull';
 import { logError } from '~/utils/logError';
 
-const StyledComboInputContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  > * + * {
-    margin-left: ${themeCssVariables.spacing[4]};
-  }
-`;
+import styles from './NameField.module.css';
 
 type NameFieldProps = {
   autoSave?: boolean;
@@ -91,7 +83,7 @@ export const NameField = ({
   }, [debouncedUpdate, displayName]);
 
   return (
-    <StyledComboInputContainer>
+    <div className={styles.comboInputContainer}>
       <SettingsTextInput
         instanceId="workspace-name"
         label={t`Name`}
@@ -100,6 +92,6 @@ export const NameField = ({
         placeholder={t`Apple`}
         fullWidth
       />
-    </StyledComboInputContainer>
+    </div>
   );
 };

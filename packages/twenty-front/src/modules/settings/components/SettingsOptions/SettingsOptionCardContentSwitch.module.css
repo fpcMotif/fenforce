@@ -1,0 +1,37 @@
+.switch {
+  &[data-centered] {
+    align-self: center;
+  }
+
+  &[data-advanced-mode] {
+    color: var(--t-color-yellow);
+  }
+}
+
+.settingsCardSwitchContent {
+  align-items: center;
+  background-color: var(--t-background-secondary);
+  cursor: var(--settings-card-switch-content-1);
+  display: flex;
+  gap: var(--t-spacing-3);
+  padding: var(--t-spacing-4);
+  pointer-events: var(--settings-card-switch-content-2);
+  position: relative;
+
+  &:hover {
+    background: var(--t-background-transparent-lighter);
+  }
+}
+
+.settingsCardSwitchButtonContainer {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.settingsCardSwitchCover {
+  cursor: pointer;
+  inset: 0;
+  position: absolute;
+}

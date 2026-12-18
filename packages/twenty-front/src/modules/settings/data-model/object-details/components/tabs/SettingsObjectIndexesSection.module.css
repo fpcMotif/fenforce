@@ -1,0 +1,11 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--t-spacing-2);
+}

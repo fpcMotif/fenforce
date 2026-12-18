@@ -12,7 +12,6 @@ import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { Table } from '@/ui/layout/table/components/Table';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { Section, useToast } from 'twenty-ui/components';
@@ -20,43 +19,7 @@ import { Checkbox } from 'twenty-ui/primitives/input';
 import { Text } from 'twenty-ui/primitives/typography';
 import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledTreeList = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-`;
-
-const StyledFoldersContainer = styled.div`
-  max-height: 400px;
-  overflow-y: auto;
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSearchInputContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledSectionHeader = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  cursor: pointer;
-  display: flex;
-  height: ${themeCssVariables.spacing[6]};
-  justify-content: space-between;
-  padding-left: ${themeCssVariables.spacing[1]};
-  text-align: left;
-`;
-
-const StyledLabelContainer = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAccountsMessageFoldersCard.module.css';
 
 export const SettingsAccountsMessageFoldersCard = () => {
   const { t } = useLingui();
@@ -133,20 +96,20 @@ export const SettingsAccountsMessageFoldersCard = () => {
   return (
     <Section.Root>
       <Table>
-        <StyledSearchInputContainer>
+        <div className={styles.searchInputContainer}>
           <SettingsTextInput
             placeholder={t`Search folders...`}
             value={search}
             onChange={setSearch}
             instanceId={'message-folders-search'}
           />
-        </StyledSearchInputContainer>
-        <StyledLabelContainer>
-          <StyledDisplayLabel>{t`Folders`}</StyledDisplayLabel>
-        </StyledLabelContainer>
+        </div>
+        <span className={styles.labelContainer}>
+          <Text className={styles.displayLabel}>{t`Folders`}</Text>
+        </span>
 
-        <StyledSectionHeader>
-          <StyledDisplayLabel>{t`Toggle all folders`}</StyledDisplayLabel>
+        <div className={styles.sectionHeader}>
+          <Text className={styles.displayLabel}>{t`Toggle all folders`}</Text>
           <TableCell
             align="right"
             padding={`0 ${themeCssVariables.spacing[1]} 0 ${themeCssVariables.spacing[2]}`}
@@ -157,10 +120,10 @@ export const SettingsAccountsMessageFoldersCard = () => {
               size={'sm'}
             />
           </TableCell>
-        </StyledSectionHeader>
+        </div>
 
-        <StyledFoldersContainer>
-          <StyledTreeList>
+        <div className={styles.foldersContainer}>
+          <ul className={styles.treeList}>
             {folderTreeNodes.map((rootFolder) => (
               <SettingsMessageFoldersTreeItem
                 key={rootFolder.folder.id}
@@ -168,15 +131,9 @@ export const SettingsAccountsMessageFoldersCard = () => {
                 onToggleFolder={handleToggleFolder}
               />
             ))}
-          </StyledTreeList>
-        </StyledFoldersContainer>
+          </ul>
+        </div>
       </Table>
     </Section.Root>
   );
 };
-
-const StyledDisplayLabel = styled(Text)`
-  color: var(--t-font-color-light);
-  font-size: 11px;
-  font-weight: var(--t-font-weight-semi-bold);
-`;

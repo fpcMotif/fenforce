@@ -5,28 +5,14 @@ import { TextArea } from '@/ui/input/components/TextArea';
 import { TextInput } from '@/ui/input/components/TextInput';
 import { DropdownRoot } from '@/ui/layout/dropdown/components/DropdownRoot';
 import { DropdownContent } from '@/ui/layout/dropdown/components/DropdownContent';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ConfigVariableValue } from 'twenty-shared/types';
 import { CustomError } from 'twenty-shared/utils';
 import { Dropdown } from 'twenty-ui/components';
 import { CodeEditor } from 'twenty-ui/components/code-editor';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { ConfigVariableType } from '~/generated-admin/graphql';
 
-const StyledJsonEditorContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-`;
-
-const StyledJsonEditorLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  display: block;
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
+import styles from './ConfigVariableDatabaseInput.module.css';
 
 type ConfigVariableDatabaseInputProps = {
   label: string;
@@ -209,8 +195,8 @@ export const ConfigVariableDatabaseInput = ({
 
     case ConfigVariableType.JSON:
       return (
-        <StyledJsonEditorContainer>
-          <StyledJsonEditorLabel>{label}</StyledJsonEditorLabel>
+        <div className={styles.jsonEditorContainer}>
+          <span className={styles.jsonEditorLabel}>{label}</span>
           <CodeEditor
             value={
               typeof value === 'string'
@@ -232,7 +218,7 @@ export const ConfigVariableDatabaseInput = ({
               }
             }}
           />
-        </StyledJsonEditorContainer>
+        </div>
       );
 
     default:

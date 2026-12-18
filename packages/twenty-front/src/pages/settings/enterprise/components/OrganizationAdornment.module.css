@@ -1,0 +1,21 @@
+.pill {
+  align-items: center;
+  background: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-light);
+  border-radius: var(--t-border-radius-pill);
+  color: var(--t-font-color-tertiary);
+  corner-shape: round;
+  display: inline-flex;
+  font-weight: var(--t-font-weight-medium);
+  gap: var(--t-spacing-1);
+  padding: var(--t-spacing-1) var(--t-spacing-2);
+}
+
+.pillLink {
+  text-decoration: none;
+
+  &:hover {
+    background: var(--t-background-transparent-lighter);
+    color: var(--t-font-color-secondary);
+  }
+}

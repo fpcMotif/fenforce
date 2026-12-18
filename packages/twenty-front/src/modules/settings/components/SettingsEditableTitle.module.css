@@ -1,0 +1,5 @@
+.titleInputContainer {
+  max-width: 420px;
+  min-width: 0;
+  width: fit-content;
+}

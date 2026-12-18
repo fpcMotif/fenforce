@@ -5,15 +5,16 @@ import { type MessageFolderTreeNode } from '@/settings/accounts/components/messa
 import { countNestedFolders } from '@/settings/accounts/components/message-folders/utils/countNestedFolders';
 import { formatFolderName } from '@/settings/accounts/components/message-folders/utils/formatFolderName';
 import { isFolderTreePartiallySelected } from '@/settings/accounts/components/message-folders/utils/isFolderTreePartiallySelected';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { useState } from 'react';
+import { useState, type ComponentProps, type CSSProperties } from 'react';
 import { MessageFolderPendingSyncAction } from 'twenty-shared/types';
 import { Status } from 'twenty-ui/primitives/data-display';
 import { Checkbox } from 'twenty-ui/primitives/input';
 import { IconChevronDown, IconChevronUp } from 'twenty-ui/icon';
 
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsMessageFoldersTreeItem.module.css';
 
 type SettingsMessageFoldersTreeItemProps = {
   depth?: number;
@@ -24,106 +25,144 @@ type SettingsMessageFoldersTreeItemProps = {
 };
 
 const BREADCRUMB_WIDTH = 24;
-
-const StyledTreeItem = styled.li`
-  position: relative;
-`;
-
-const StyledNestedList = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-`;
-
-const StyledCollapsibleWrapper = styled.div<{ isExpanded: boolean }>`
-  display: grid;
-  grid-template-rows: ${({ isExpanded }) => (isExpanded ? '1fr' : '0fr')};
-  transition: grid-template-rows
-    calc(${themeCssVariables.animation.duration.fast} * 1s) ease-out;
-`;
-
-const StyledCollapsibleContent = styled.div`
-  overflow: hidden;
-`;
-
-const StyledTreeItemContent = styled.div<{ depth: number }>`
-  align-items: center;
-  border-radius: ${themeCssVariables.border.radius.sm};
-  cursor: pointer;
-  display: flex;
-  height: 28px;
-  padding-left: ${({ depth }) => depth * BREADCRUMB_WIDTH}px;
-  transition: background-color
-    calc(${themeCssVariables.animation.duration.instant} * 1s);
-  user-select: none;
-
-  &:hover {
-    background-color: ${themeCssVariables.background.transparent.lighter};
-  }
-`;
-
-const StyledFolderContent = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-  padding-left: ${themeCssVariables.spacing[1]};
-  padding-right: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledFolderInfo = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-`;
-
-const StyledFolderName = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledRightSection = styled.div`
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-  gap: ${themeCssVariables.spacing[1]};
-  margin-left: auto;
-`;
-
-const StyledChildCount = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  min-width: ${themeCssVariables.spacing[3]};
-  text-align: right;
-`;
-
-const StyledExpandButton = styled.button`
-  align-items: center;
-  background: none;
-  border: none;
-  color: ${themeCssVariables.font.color.tertiary};
-  cursor: pointer;
-  display: flex;
-  height: ${themeCssVariables.spacing[4]};
-  justify-content: center;
-  padding: 0;
-  width: ${themeCssVariables.spacing[4]};
-
-  &:hover {
-    color: ${themeCssVariables.font.color.primary};
-  }
-`;
-
-const StyledCheckboxWrapper = styled.div`
-  align-items: center;
-  display: flex;
-`;
+type StyledTreeItemProps = ComponentProps<'li'>;
+const StyledTreeItem = ({ className, ...props }: StyledTreeItemProps) => (
+  <li
+    className={clsx(styles.treeItem, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledNestedListProps = ComponentProps<'ul'>;
+const StyledNestedList = ({ className, ...props }: StyledNestedListProps) => (
+  <ul
+    className={clsx(styles.nestedList, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCollapsibleWrapperProps = ComponentProps<'div'> & {
+  isExpanded: boolean;
+};
+const StyledCollapsibleWrapper = ({
+  className,
+  style,
+  isExpanded,
+  ...props
+}: StyledCollapsibleWrapperProps) => (
+  <div
+    className={clsx(styles.collapsibleWrapper, className)}
+    style={
+      {
+        ...style,
+        '--collapsible-wrapper-1': (({ isExpanded }) =>
+          isExpanded ? '1fr' : '0fr')({ isExpanded, ...props } as {
+          isExpanded: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCollapsibleContentProps = ComponentProps<'div'>;
+const StyledCollapsibleContent = ({
+  className,
+  ...props
+}: StyledCollapsibleContentProps) => (
+  <div
+    className={clsx(styles.collapsibleContent, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTreeItemContentProps = ComponentProps<'div'> & { depth: number };
+const StyledTreeItemContent = ({
+  className,
+  style,
+  depth,
+  ...props
+}: StyledTreeItemContentProps) => (
+  <div
+    className={clsx(styles.treeItemContent, className)}
+    style={
+      {
+        ...style,
+        '--tree-item-content-1': `${(({ depth }) => depth * BREADCRUMB_WIDTH)({ depth, ...props } as { depth: number })}px`,
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFolderContentProps = ComponentProps<'div'>;
+const StyledFolderContent = ({
+  className,
+  ...props
+}: StyledFolderContentProps) => (
+  <div
+    className={clsx(styles.folderContent, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFolderInfoProps = ComponentProps<'div'>;
+const StyledFolderInfo = ({ className, ...props }: StyledFolderInfoProps) => (
+  <div
+    className={clsx(styles.folderInfo, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFolderNameProps = ComponentProps<'span'>;
+const StyledFolderName = ({ className, ...props }: StyledFolderNameProps) => (
+  <span
+    className={clsx(styles.folderName, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledRightSectionProps = ComponentProps<'div'>;
+const StyledRightSection = ({
+  className,
+  ...props
+}: StyledRightSectionProps) => (
+  <div
+    className={clsx(styles.rightSection, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledChildCountProps = ComponentProps<'span'>;
+const StyledChildCount = ({ className, ...props }: StyledChildCountProps) => (
+  <span
+    className={clsx(styles.childCount, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledExpandButtonProps = ComponentProps<'button'>;
+const StyledExpandButton = ({
+  className,
+  ...props
+}: StyledExpandButtonProps) => (
+  <button
+    className={clsx(styles.expandButton, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCheckboxWrapperProps = ComponentProps<'div'>;
+const StyledCheckboxWrapper = ({
+  className,
+  ...props
+}: StyledCheckboxWrapperProps) => (
+  <div
+    className={clsx(styles.checkboxWrapper, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsMessageFoldersTreeItem = ({
   depth = 0,

@@ -9,7 +9,6 @@ import { useUpsertFieldPermissionInDraftRole } from '@/settings/roles/role-permi
 import { OverridableCheckbox } from '@/settings/roles/role-permissions/object-level-permissions/object-form/components/OverridableCheckbox';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { useMemo } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import { useIcons } from 'twenty-ui/icon';
@@ -20,16 +19,10 @@ import {
   RelationType,
 } from '~/generated-metadata/graphql';
 
+import styles from './SettingsRolePermissionsObjectLevelObjectFieldPermissionTableRow.module.css';
+
 export const FIELD_PERMISSION_TABLE_ROW_GRID_TEMPLATE_COLUMNS =
   '180px minmax(0, 1fr) 60px 60px';
-
-const StyledNameLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  user-select: none;
-
-  white-space: nowrap;
-`;
 
 type SettingsRolePermissionsObjectLevelObjectFieldPermissionTableRowProps = {
   fieldMetadataItem: FieldMetadataItem;
@@ -166,9 +159,9 @@ export const SettingsRolePermissionsObjectLevelObjectFieldPermissionTableRow =
               stroke={theme.icon.stroke.sm}
             />
           )}
-          <StyledNameLabel title={fieldMetadataItem.label}>
+          <div className={styles.nameLabel} title={fieldMetadataItem.label}>
             {fieldMetadataItem.label}
-          </StyledNameLabel>
+          </div>
         </TableCell>
         <TableCell>
           <SettingsObjectFieldDataType

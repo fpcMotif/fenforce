@@ -8,25 +8,20 @@ import { UndecoratedLink } from '@/ui/navigation/link/components/UndecoratedLink
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { CombinedGraphQLErrors } from '@apollo/client';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Fragment, useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconBook, IconMessage, IconSparkles, IconTool } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { useDebouncedCallback } from 'use-debounce';
 import {
   FindWorkspaceAiStatsDocument,
   UpdateWorkspaceDocument,
 } from '~/generated-metadata/graphql';
 
-const StyledInstructionsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsAiOverviewTab.module.css';
 
 const MCP_DEEP_LINK = `${getSettingsPath(SettingsPath.ApiWebhooks)}#mcp`;
 
@@ -128,7 +123,7 @@ export const SettingsAiOverviewTab = () => {
           title={t`Workspace Instructions`}
           description={t`Custom instructions appended to every system prompt`}
         />
-        <StyledInstructionsContainer>
+        <div className={styles.instructionsContainer}>
           <FormAdvancedTextFieldInput
             key={originalInstructions}
             readonly={false}
@@ -146,7 +141,7 @@ export const SettingsAiOverviewTab = () => {
             placeholder={t`E.g., "We are a B2B SaaS company. Always use formal language..."`}
             minHeight={150}
           />
-        </StyledInstructionsContainer>
+        </div>
       </Section.Root>
     </Fragment>
   );

@@ -1,5 +1,3 @@
-import { styled } from '@linaria/react';
-
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { DateFormat } from '@/localization/constants/DateFormat';
@@ -18,13 +16,8 @@ import {
   WorkspaceMemberTimeFormatEnum,
 } from '~/generated-metadata/graphql';
 import { DateTimeSettingsCalendarStartDaySelect } from '~/pages/settings/profile/appearance/components/DateTimeSettingsCalendarStartDaySelect';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './FormatPreferencesSettings.module.css';
 
 export const FormatPreferencesSettings = () => {
   const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
@@ -80,7 +73,7 @@ export const FormatPreferencesSettings = () => {
       : formatPreferences.calendarStartDay;
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <DateTimeSettingsTimeZoneSelect
         value={displayTimeZone}
         onChange={handleTimeZoneChange}
@@ -103,6 +96,6 @@ export const FormatPreferencesSettings = () => {
         value={displayCalendarStartDay}
         onChange={handleCalendarStartDayChange}
       />
-    </StyledContainer>
+    </div>
   );
 };

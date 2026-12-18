@@ -1,0 +1,36 @@
+.compositeContainer {
+  align-items: center;
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  height: 16px;
+  justify-content: center;
+  position: relative;
+  width: 16px;
+}
+
+.mainIconWrapper {
+  align-items: center;
+  background-color: var(--settings-tool-icon-bg);
+  border: var(--settings-tool-icon-border, none);
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+.operationOverlay {
+  align-items: center;
+  background-color: var(--t-gray-scale-gray4);
+  border-radius: var(--t-border-radius-sm);
+  bottom: -5px;
+  display: flex;
+  height: 14px;
+  justify-content: center;
+  position: absolute;
+  right: -6px;
+  width: 12px;
+}

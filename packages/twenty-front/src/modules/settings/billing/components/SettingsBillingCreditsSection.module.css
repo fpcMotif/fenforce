@@ -1,0 +1,75 @@
+.settingsBillingCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+  padding: var(--t-spacing-3);
+}
+
+.creditsHeading {
+  align-items: baseline;
+  display: flex;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}
+
+.creditsHeadingLeft {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.creditsAmount {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  white-space: nowrap;
+}
+
+.creditsInterval {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  white-space: nowrap;
+}
+
+.creditsFooter {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-2);
+  justify-content: flex-end;
+}
+
+.creditsCardBody {
+  padding: var(--t-spacing-4) var(--t-spacing-3) var(--t-spacing-3);
+}
+
+.rolloverText {
+  align-items: center;
+  display: flex;
+  flex: 1 1 280px;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}
+
+.usageMetrics {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--t-spacing-2);
+  white-space: nowrap;
+}
+
+.metricValue {
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+}
+
+.creditUsageFooterActions {
+  display: flex;
+  gap: var(--t-spacing-3);
+  margin-top: var(--t-spacing-3);
+}

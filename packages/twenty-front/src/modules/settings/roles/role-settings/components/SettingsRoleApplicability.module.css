@@ -1,0 +1,20 @@
+.checkboxContainer {
+  align-items: center;
+  border-radius: var(--t-border-radius-sm);
+  cursor: var(--checkbox-container-1);
+  display: flex;
+  justify-content: space-between;
+  padding: var(--t-spacing-1);
+  transition: background-color calc(var(--t-animation-duration-normal) * 1s)
+    ease;
+
+  &:hover {
+    background-color: var(--t-background-transparent-light);
+  }
+}
+
+.checkboxLabel {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+}

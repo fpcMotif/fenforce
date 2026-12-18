@@ -1,0 +1,20 @@
+.card {
+  background-color: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.cardHeader {
+  align-items: center;
+  background-color: var(--t-background-transparent-lighter);
+  border-bottom: 1px solid var(--t-background-transparent-light);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--t-spacing-2);
+  justify-content: space-between;
+  padding: var(--t-spacing-3);
+}

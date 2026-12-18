@@ -1,0 +1,7 @@
+.searchInputContainer {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.iconChevronRightContainer {
+  color: var(--t-font-color-tertiary);
+}

@@ -6,15 +6,11 @@ import { UsageSectionSkeleton } from '@/settings/usage/components/UsageSectionSk
 import { useUsageAnalyticsData } from '@/settings/usage/hooks/useUsageAnalyticsData';
 import { useUsageValueFormatter } from '@/settings/usage/hooks/useUsageValueFormatter';
 import { Select } from '@/ui/input/components/Select';
-import { styled } from '@linaria/react';
 import { type UsageOperationType } from '~/generated-metadata/graphql';
 import { formatDate } from '~/utils/date-utils';
 import { Section } from 'twenty-ui/components';
 
-const StyledLineChartContainer = styled.div`
-  height: 200px;
-  width: 100%;
-`;
+import styles from './UsageDailyChartSection.module.css';
 
 type UsageDailyChartSectionProps = {
   title: string;
@@ -88,7 +84,7 @@ export const UsageDailyChartSection = ({
         }
       />
       <SubscriptionInfoContainer>
-        <StyledLineChartContainer>
+        <div className={styles.lineChartContainer}>
           <WidgetComponentInstanceContext.Provider
             value={{ instanceId: `${chartId}-line-chart` }}
           >
@@ -102,7 +98,7 @@ export const UsageDailyChartSection = ({
               customFormatter={formatUsageValue}
             />
           </WidgetComponentInstanceContext.Provider>
-        </StyledLineChartContainer>
+        </div>
       </SubscriptionInfoContainer>
     </Section.Root>
   );

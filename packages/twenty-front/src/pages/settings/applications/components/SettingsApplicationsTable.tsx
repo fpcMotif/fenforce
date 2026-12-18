@@ -1,14 +1,13 @@
 import { Table } from '@/ui/layout/table/components/Table';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { SearchInput, Section } from 'twenty-ui/components';
 import { IconChevronRight } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { ApplicationRegistrationSourceType } from '~/generated-metadata/graphql';
 import {
   APPLICATION_TABLE_ROW_GRID_TEMPLATE_COLUMNS,
@@ -17,15 +16,7 @@ import {
 import { type ApplicationWithoutRelation } from '~/pages/settings/applications/types/ApplicationWithoutRelation';
 import { isNewerSemver } from '~/pages/settings/applications/utils/isNewerSemver';
 
-const StyledTableRowsContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  padding: ${themeCssVariables.spacing[2]} 0;
-`;
-
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
+import styles from './SettingsApplicationsTable.module.css';
 
 export const SettingsApplicationsTable = ({
   applications,
@@ -64,13 +55,13 @@ export const SettingsApplicationsTable = ({
         title={t`Installed apps`}
         description={t`All the applications currently installed on this workspace`}
       />
-      <StyledSearchInputContainer>
+      <div className={styles.searchInputContainer}>
         <SearchInput
           placeholder={t`Search an application`}
           value={searchTerm}
           onChange={setSearchTerm}
         />
-      </StyledSearchInputContainer>
+      </div>
       <Table>
         <TableRow
           gridTemplateColumns={APPLICATION_TABLE_ROW_GRID_TEMPLATE_COLUMNS}
@@ -81,7 +72,7 @@ export const SettingsApplicationsTable = ({
           <TableHeader> {''}</TableHeader>
           <TableHeader />
         </TableRow>
-        <StyledTableRowsContainer>
+        <div className={styles.tableRowsContainer}>
           {filteredApplications.map((application) => {
             const isNpmApp =
               application.applicationRegistration?.sourceType ===
@@ -115,7 +106,7 @@ export const SettingsApplicationsTable = ({
               />
             );
           })}
-        </StyledTableRowsContainer>
+        </div>
       </Table>
     </Section.Root>
   );

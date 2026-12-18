@@ -3,13 +3,14 @@ import { Table } from '@/ui/layout/table/components/Table';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { capitalize, isDefined } from 'twenty-shared/utils';
 import { Status } from 'twenty-ui/primitives/data-display';
-import { type ThemeColor, themeCssVariables } from 'twenty-ui/theme';
+import { type ThemeColor } from 'twenty-ui/theme';
 
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
+
+import styles from './SettingsDnsRecordsTable.module.css';
 
 type DnsRecord = {
   type: string;
@@ -24,30 +25,6 @@ type DnsRecord = {
 type SettingsDnsRecordsTableProps = {
   records: DnsRecord[];
 };
-
-const StyledRecordTableRow = styled(TableRow)`
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledCopyableCell = styled.div`
-  min-width: 0;
-  width: 100%;
-
-  & input {
-    cursor: pointer;
-    pointer-events: none;
-    transition:
-      background-color calc(${themeCssVariables.animation.duration.normal} * 1s)
-        ease,
-      border-color calc(${themeCssVariables.animation.duration.normal} * 1s)
-        ease;
-  }
-
-  &:hover input {
-    background-color: ${themeCssVariables.background.transparent.light};
-    border-color: ${themeCssVariables.border.color.strong};
-  }
-`;
 
 export const SettingsDnsRecordsTable = ({
   records,
@@ -89,12 +66,14 @@ export const SettingsDnsRecordsTable = ({
       </TableRow>
 
       {records.map((record, index) => (
-        <StyledRecordTableRow
+        <TableRow
+          className={styles.recordTableRow}
           key={`${index}-${record.type}-${record.key}`}
           gridAutoColumns={gridAutoColumns}
         >
           <TableCell>
-            <StyledCopyableCell
+            <div
+              className={styles.copyableCell}
               onClick={() =>
                 copyToClipboard(record.type, t`Copied to clipboard`)
               }
@@ -106,10 +85,11 @@ export const SettingsDnsRecordsTable = ({
                 disabled
                 fullWidth
               />
-            </StyledCopyableCell>
+            </div>
           </TableCell>
           <TableCell>
-            <StyledCopyableCell
+            <div
+              className={styles.copyableCell}
               onClick={() =>
                 copyToClipboard(record.key, t`Copied to clipboard`)
               }
@@ -121,10 +101,11 @@ export const SettingsDnsRecordsTable = ({
                 disabled
                 fullWidth
               />
-            </StyledCopyableCell>
+            </div>
           </TableCell>
           <TableCell>
-            <StyledCopyableCell
+            <div
+              className={styles.copyableCell}
               onClick={() =>
                 copyToClipboard(record.value, t`Copied to clipboard`)
               }
@@ -136,7 +117,7 @@ export const SettingsDnsRecordsTable = ({
                 disabled
                 fullWidth
               />
-            </StyledCopyableCell>
+            </div>
           </TableCell>
           {hasPriorityColumn && (
             <TableCell align="center">{record.priority}</TableCell>
@@ -151,7 +132,7 @@ export const SettingsDnsRecordsTable = ({
               )}
             </TableCell>
           )}
-        </StyledRecordTableRow>
+        </TableRow>
       ))}
     </Table>
   );

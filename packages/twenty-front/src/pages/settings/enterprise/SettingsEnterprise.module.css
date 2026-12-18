@@ -1,0 +1,49 @@
+.statusDot {
+  border-radius: 50%;
+  corner-shape: round;
+  height: 8px;
+  width: 8px;
+
+  &[data-variant='active'] {
+    background-color: var(--t-color-green);
+  }
+
+  &[data-variant='warning'] {
+    background-color: var(--t-color-orange);
+  }
+
+  &[data-variant='inactive'] {
+    background-color: var(--t-color-red);
+  }
+}
+
+.statusContainer {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.cancellationNotice {
+  color: var(--t-font-color-danger);
+  font-size: var(--t-font-size-sm);
+  margin-top: var(--t-spacing-3);
+}
+
+.inputContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  width: 100%;
+}
+
+.inputWrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.activateButtonWrapper {
+  flex-shrink: 0;
+}
+
+.spacer {
+  height: var(--t-spacing-4);
+}

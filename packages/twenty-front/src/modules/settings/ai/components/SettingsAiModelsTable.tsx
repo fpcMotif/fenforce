@@ -1,8 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { useRef, useState } from 'react';
 
-import { css } from '@linaria/core';
-import { styled } from '@linaria/react';
 import { Trans } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { IconTrash } from 'twenty-ui/icon';
@@ -20,45 +18,12 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 
+import styles from './SettingsAiModelsTable.module.css';
+
 const GRID_COLUMNS = '1fr 120px 40px';
 const GRID_COLUMNS_WITHOUT_PROVIDER = '1fr 40px';
 const GRID_COLUMNS_WITH_REMOVE = '1fr 120px 40px 32px';
 const GRID_COLUMNS_WITH_REMOVE_WITHOUT_PROVIDER = '1fr 40px 32px';
-
-const StyledModelNameCell = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  overflow: hidden;
-`;
-
-const StyledModelLabel = styled.span`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledDeprecatedSuffix = styled.span`
-  color: ${themeCssVariables.font.color.light};
-`;
-
-// An evaluation model cannot be chatted with or given to an agent, so a row
-// that looks like every other row would read as interchangeable with them.
-const StyledKindBadge = styled.span`
-  background: ${themeCssVariables.background.transparent.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  color: ${themeCssVariables.font.color.tertiary};
-  flex-shrink: 0;
-  font-size: ${themeCssVariables.font.size.xs};
-  padding: 0 ${themeCssVariables.spacing[1]};
-`;
-
-const hoverCardTooltipClass = css`
-  border-radius: ${themeCssVariables.border.radius.rounded} !important;
-  corner-shape: round;
-
-  padding: 0 !important;
-`;
 
 const sanitizeIdForSelector = (id: string): string =>
   id.replace(/[^a-zA-Z0-9-_]/g, '_');
@@ -171,7 +136,7 @@ export const SettingsAiModelsTable = <TModel extends AiModelSummary>({
                       : themeCssVariables.font.color.primary
                   }
                 >
-                  <StyledModelNameCell>
+                  <div className={styles.modelNameCell}>
                     <ModelIcon
                       size={theme.icon.size.md}
                       stroke={theme.icon.stroke.sm}
@@ -181,18 +146,18 @@ export const SettingsAiModelsTable = <TModel extends AiModelSummary>({
                           : theme.font.color.secondary
                       }
                     />
-                    <StyledModelLabel>{model.label}</StyledModelLabel>
+                    <span className={styles.modelLabel}>{model.label}</span>
                     {model.kind === 'evaluation' && (
-                      <StyledKindBadge>
+                      <span className={styles.kindBadge}>
                         <Trans>Evaluation</Trans>
-                      </StyledKindBadge>
+                      </span>
                     )}
                     {disabled && model.isDeprecated && (
-                      <StyledDeprecatedSuffix>
+                      <span className={styles.deprecatedSuffix}>
                         · <Trans>Deprecated</Trans>
-                      </StyledDeprecatedSuffix>
+                      </span>
                     )}
-                  </StyledModelNameCell>
+                  </div>
                 </TableCell>
                 {showProviderColumn && (
                   <TableCell
@@ -241,7 +206,7 @@ export const SettingsAiModelsTable = <TModel extends AiModelSummary>({
             side="top"
             align="end"
             sideOffset={8}
-            className={hoverCardTooltipClass}
+            className={styles.hoverCardTooltip}
             maxWidth="320px"
           >
             <SettingsAiModelHoverCard model={hoveredModel} />

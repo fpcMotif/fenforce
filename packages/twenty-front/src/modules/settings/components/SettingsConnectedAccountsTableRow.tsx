@@ -3,24 +3,9 @@ import { SettingsAccountsConnectedAccountsRowRightContainer } from '@/settings/a
 import { SettingsConnectedAccountIcon } from '@/settings/accounts/components/SettingsConnectedAccountIcon';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledNameCell = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledTableRowContainer = styled.div`
-  > * {
-    &:hover {
-      background-color: ${themeCssVariables.background.transparent.light};
-      cursor: pointer;
-    }
-  }
-`;
+import styles from './SettingsConnectedAccountsTableRow.module.css';
 
 type SettingsConnectedAccountsTableRowProps = {
   account: ConnectedAccount;
@@ -33,16 +18,16 @@ export const SettingsConnectedAccountsTableRow = ({
   const IconComponent = SettingsConnectedAccountIcon({ account });
 
   return (
-    <StyledTableRowContainer>
+    <div className={styles.tableRowContainer}>
       <TableRow key={account.id} gridTemplateColumns="minmax(0, 1fr) auto">
         <TableCell>
-          <StyledNameCell>
+          <div className={styles.nameCell}>
             <IconComponent
               size={theme.icon.size.md}
               stroke={theme.icon.stroke.sm}
             />
             {account.handle}
-          </StyledNameCell>
+          </div>
         </TableCell>
         <TableCell align="right">
           <SettingsAccountsConnectedAccountsRowRightContainer
@@ -50,6 +35,6 @@ export const SettingsConnectedAccountsTableRow = ({
           />
         </TableCell>
       </TableRow>
-    </StyledTableRowContainer>
+    </div>
   );
 };

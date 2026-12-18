@@ -1,0 +1,16 @@
+.fieldRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-bottom: var(--t-spacing-2);
+}
+
+.selectWrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.placeholder {
+  height: var(--t-spacing-8);
+  width: var(--t-spacing-8);
+}

@@ -1,0 +1,7 @@
+.contentContainer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--t-spacing-8);
+  width: 100%;
+}

@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { type ReactNode } from 'react';
 
 import { SettingsItemTypeTag } from '@/settings/components/SettingsItemTypeTag';
@@ -10,17 +9,13 @@ import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 
 import { type Skill } from '~/generated-metadata/graphql';
 
+import styles from './SettingsSkillTableRow.module.css';
+
 export type SettingsSkillTableRowProps = {
   skill: Skill;
   action?: ReactNode;
   link?: string;
 };
-
-const StyledIconContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-`;
 
 export const SettingsSkillTableRow = ({
   skill,
@@ -44,9 +39,9 @@ export const SettingsSkillTableRow = ({
         minWidth="0"
         overflow="hidden"
       >
-        <StyledIconContainer>
+        <div className={styles.iconContainer}>
           <Icon size={theme.icon.size.md} color={theme.color.blue9} />
-        </StyledIconContainer>
+        </div>
         <OverflowingTextWithTooltip text={skill.label} />
       </TableCell>
       <TableCell>

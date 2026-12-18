@@ -1,0 +1,4 @@
+.emptyState {
+  color: var(--t-font-color-tertiary);
+  padding: var(--t-spacing-4) 0;
+}

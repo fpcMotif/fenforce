@@ -1,49 +1,75 @@
-import { styled } from '@linaria/react';
 import type { LineSeries, Point } from '@nivo/line';
-import { type ReactElement } from 'react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import {
+  type ReactElement,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
+import { clsx } from 'clsx';
 
-const StyledTooltipContainer = styled.div`
-  backdrop-filter: ${themeCssVariables.blur.medium};
-  background-color: ${themeCssVariables.background.transparent.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  box-shadow: ${themeCssVariables.boxShadow.light};
-  display: flex;
-  flex-direction: column;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[2]};
-  padding: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTooltipItem = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-`;
-
-const StyledTooltipColorCircle = styled.div<{ color: string }>`
-  background-color: ${({ color }) => color};
-  border-radius: 50%;
-  corner-shape: round;
-  height: 8px;
-  margin-right: ${themeCssVariables.spacing[2]};
-  width: 8px;
-`;
-
-const StyledTooltipDataRow = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: space-between;
-  width: 100%;
-`;
-
-const StyledTooltipValue = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
+import styles from './SettingsAdminWorkerMetricsTooltip.module.css';
+type StyledTooltipContainerProps = ComponentProps<'div'>;
+const StyledTooltipContainer = ({
+  className,
+  ...props
+}: StyledTooltipContainerProps) => (
+  <div
+    className={clsx(styles.tooltipContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTooltipItemProps = ComponentProps<'div'>;
+const StyledTooltipItem = ({ className, ...props }: StyledTooltipItemProps) => (
+  <div
+    className={clsx(styles.tooltipItem, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTooltipColorCircleProps = ComponentProps<'div'> & { color: string };
+const StyledTooltipColorCircle = ({
+  className,
+  style,
+  color,
+  ...props
+}: StyledTooltipColorCircleProps) => (
+  <div
+    className={clsx(styles.tooltipColorCircle, className)}
+    style={
+      {
+        ...style,
+        '--tooltip-color-circle-1': (({ color }) => color)({
+          color,
+          ...props,
+        } as { color: string }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTooltipDataRowProps = ComponentProps<'div'>;
+const StyledTooltipDataRow = ({
+  className,
+  ...props
+}: StyledTooltipDataRowProps) => (
+  <div
+    className={clsx(styles.tooltipDataRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTooltipValueProps = ComponentProps<'span'>;
+const StyledTooltipValue = ({
+  className,
+  ...props
+}: StyledTooltipValueProps) => (
+  <span
+    className={clsx(styles.tooltipValue, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type SettingsAdminWorkerMetricsTooltipProps = {
   slice: {

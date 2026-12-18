@@ -1,0 +1,48 @@
+.cardMedia {
+  align-items: center;
+  background-color: var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  padding: 2px;
+  width: 32px;
+}
+
+.cardMediaContent {
+  align-items: stretch;
+  background-color: var(--t-background-secondary);
+  border-radius: var(--t-border-radius-xs);
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px;
+}
+
+.folderRow {
+  align-items: center;
+  display: flex;
+  flex: 1 0 0;
+  gap: 2px;
+  min-height: 0;
+}
+
+.folderIcon {
+  background-color: var(--folder-icon-1);
+  border-radius: 1px;
+  height: 100%;
+  width: 4.8px;
+}
+
+.folderLabel {
+  background-color: var(--folder-label-1);
+  border-radius: 1px;
+  flex: 1;
+  height: 100%;
+}

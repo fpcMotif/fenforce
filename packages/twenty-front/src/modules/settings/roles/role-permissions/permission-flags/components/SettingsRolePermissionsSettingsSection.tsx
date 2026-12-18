@@ -6,26 +6,13 @@ import { useRolePermissionFlagConfig } from '@/settings/roles/role-permissions/p
 import { settingsDraftRoleFamilyState } from '@/settings/roles/states/settingsDraftRoleFamilyState';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
 import { useSetAtomFamilyState } from '@/ui/utilities/state/jotai/hooks/useSetAtomFamilyState';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
 import { IconSettings } from 'twenty-ui/icon';
 import { AnimatedExpandableContainer } from 'twenty-ui/primitives/layout';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledTable = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
-
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledCardContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsRolePermissionsSettingsSection.module.css';
 
 type SettingsRolePermissionsSettingsSectionProps = {
   roleId: string;
@@ -68,7 +55,7 @@ export const SettingsRolePermissionsSettingsSection = ({
     <Section.Root>
       <Section.Header title={t`Layout`} description={t`Layout permissions`} />
       {shouldShowAllAccessToggle && (
-        <StyledCardContainer>
+        <div className={styles.cardContainer}>
           <Card.Root rounded>
             <SettingsOptionCardContentSwitch
               Icon={IconSettings}
@@ -84,7 +71,7 @@ export const SettingsRolePermissionsSettingsSection = ({
               }}
             />
           </Card.Root>
-        </StyledCardContainer>
+        </div>
       )}
       <AnimatedExpandableContainer
         isExpanded={
@@ -98,13 +85,13 @@ export const SettingsRolePermissionsSettingsSection = ({
         mode="scroll-height"
         containAnimation={false}
       >
-        <StyledTable>
+        <div className={styles.table}>
           <SettingsRolePermissionsSettingsTableHeader
             roleId={roleId}
             settingsPermissionsConfig={settingsPermissionsConfig}
             isEditable={isEditable}
           />
-          <StyledTableRows>
+          <div className={styles.tableRows}>
             {settingsPermissionsConfig.map((permission) => (
               <SettingsRolePermissionsSettingsTableRow
                 key={permission.key}
@@ -113,8 +100,8 @@ export const SettingsRolePermissionsSettingsSection = ({
                 isEditable={isEditable}
               />
             ))}
-          </StyledTableRows>
-        </StyledTable>
+          </div>
+        </div>
       </AnimatedExpandableContainer>
     </Section.Root>
   );

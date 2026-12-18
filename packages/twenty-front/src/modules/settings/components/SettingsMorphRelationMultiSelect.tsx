@@ -1,8 +1,15 @@
 import { ListItem } from 'twenty-ui/primitives/navigation';
 import { SelectOptionIcon } from '@/ui/input/components/SelectOptionIcon';
-import { styled } from '@linaria/react';
 import { plural, t } from '@lingui/core/macro';
-import { Fragment, useMemo, useRef, useState, type MouseEvent } from 'react';
+import {
+  Fragment,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
 
 import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
 import { DropdownMenuItemsContainer } from '@/ui/layout/dropdown/components/DropdownMenuItemsContainer';
@@ -27,7 +34,9 @@ import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/use
 import { isNonEmptyString } from '@sniptt/guards';
 import { isDefined } from 'twenty-shared/utils';
 import { IconBox, type IconComponent } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsMorphRelationMultiSelect.module.css';
 
 export type SelectSizeVariant = 'small' | 'default';
 
@@ -57,31 +66,52 @@ export type SettingsMorphRelationMultiSelectProps = {
   hasRightElement?: boolean;
   error?: string;
 };
-
-const StyledContainer = styled.div<{ fullWidth?: boolean }>`
-  width: ${({ fullWidth }) => (fullWidth ? '100%' : 'auto')};
-`;
-
-const StyledLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  display: block;
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledDescription = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: ${themeCssVariables.text.lineHeight.lg};
-`;
-
-const StyledError = styled.span`
-  color: ${themeCssVariables.color.red};
-  display: block;
-  font-size: ${themeCssVariables.font.size.xs};
-  margin-top: ${themeCssVariables.spacing[1]};
-`;
+type StyledContainerProps = ComponentProps<'div'> & { fullWidth?: boolean };
+const StyledContainer = ({
+  className,
+  style,
+  fullWidth,
+  ...props
+}: StyledContainerProps) => (
+  <div
+    className={clsx(styles.container, className)}
+    style={
+      {
+        ...style,
+        '--container-1': (({ fullWidth }) => (fullWidth ? '100%' : 'auto'))({
+          fullWidth,
+          ...props,
+        } as { fullWidth?: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLabelProps = ComponentProps<'span'>;
+const StyledLabel = ({ className, ...props }: StyledLabelProps) => (
+  <span
+    className={clsx(styles.label, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledDescriptionProps = ComponentProps<'span'>;
+const StyledDescription = ({ className, ...props }: StyledDescriptionProps) => (
+  <span
+    className={clsx(styles.description, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledErrorProps = ComponentProps<'span'>;
+const StyledError = ({ className, ...props }: StyledErrorProps) => (
+  <span
+    className={clsx(styles.error, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsMorphRelationMultiSelect = ({
   className,

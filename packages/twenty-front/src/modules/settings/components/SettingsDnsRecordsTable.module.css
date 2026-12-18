@@ -1,0 +1,21 @@
+.recordTableRow {
+  margin-top: var(--t-spacing-2);
+}
+
+.copyableCell {
+  min-width: 0;
+  width: 100%;
+
+  & input {
+    cursor: pointer;
+    pointer-events: none;
+    transition:
+      background-color calc(var(--t-animation-duration-normal) * 1s) ease,
+      border-color calc(var(--t-animation-duration-normal) * 1s) ease;
+  }
+
+  &:hover input {
+    background-color: var(--t-background-transparent-light);
+    border-color: var(--t-border-color-strong);
+  }
+}

@@ -1,59 +1,87 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+import { type ComponentPropsWithoutRef } from 'react';
 
-type StyledCardContentProps = {
+import styles from './SettingsCardContentBase.module.css';
+
+type StyledCardContentProps = ComponentPropsWithoutRef<'div'> & {
   disabled?: boolean;
   alignItems?: 'center' | 'flex-start';
   fullHeight?: boolean;
 };
 
-export const StyledSettingsCardContent = styled.div<StyledCardContentProps>`
-  align-items: ${({ alignItems }) => alignItems ?? 'center'};
-  background-color: ${themeCssVariables.background.secondary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-  height: ${({ fullHeight }) => (fullHeight ? '100%' : 'auto')};
-  padding: ${themeCssVariables.spacing[4]};
-`;
-export const StyledSettingsCardIcon = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.primary};
-  border: 2px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  display: flex;
-  height: ${themeCssVariables.spacing[8]};
-  justify-content: center;
-  min-width: ${themeCssVariables.spacing[8]};
-  width: ${themeCssVariables.spacing[8]};
-`;
+type StyledSettingsCardContentProps = StyledCardContentProps;
+export const StyledSettingsCardContent = ({
+  className,
+  disabled: _disabled,
+  alignItems = 'center',
+  fullHeight,
+  ...props
+}: StyledSettingsCardContentProps) => (
+  <div
+    className={clsx(styles.cardContent, className)}
+    data-align-items={alignItems}
+    data-full-height={fullHeight || undefined}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
-export const StyledSettingsCardTitle = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
+type StyledSettingsCardIconProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsCardIcon = ({
+  className,
+  ...props
+}: StyledSettingsCardIconProps) => (
+  <div
+    className={clsx(styles.cardIcon, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
-export const StyledSettingsCardTextContainer = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
+type StyledSettingsCardTitleProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsCardTitle = ({
+  className,
+  ...props
+}: StyledSettingsCardTitleProps) => (
+  <div
+    className={clsx(styles.cardTitle, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
-export const StyledSettingsCardDescription = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: ${themeCssVariables.text.lineHeight.lg};
-  overflow: hidden;
+type StyledSettingsCardTextContainerProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsCardTextContainer = ({
+  className,
+  ...props
+}: StyledSettingsCardTextContainerProps) => (
+  <div
+    className={clsx(styles.cardTextContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
-  a {
-    pointer-events: auto;
-    position: relative;
-    z-index: 1;
-  }
-`;
+type StyledSettingsCardDescriptionProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsCardDescription = ({
+  className,
+  ...props
+}: StyledSettingsCardDescriptionProps) => (
+  <div
+    className={clsx(styles.cardDescription, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
-export const StyledSettingsCardThirdLine = styled.div`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  margin-top: ${themeCssVariables.spacing[1]};
-`;
+type StyledSettingsCardThirdLineProps = ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsCardThirdLine = ({
+  className,
+  ...props
+}: StyledSettingsCardThirdLineProps) => (
+  <div
+    className={clsx(styles.cardThirdLine, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);

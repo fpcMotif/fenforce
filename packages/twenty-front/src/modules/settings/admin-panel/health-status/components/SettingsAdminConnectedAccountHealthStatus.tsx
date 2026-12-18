@@ -1,21 +1,10 @@
 import { SettingsAdminHealthAccountSyncCountersTable } from '@/settings/admin-panel/health-status/components/SettingsAdminHealthAccountSyncCountersTable';
 import { SettingsAdminIndicatorHealthContext } from '@/settings/admin-panel/health-status/contexts/SettingsAdminIndicatorHealthContext';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useContext } from 'react';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { AdminPanelHealthServiceStatus } from '~/generated-admin/graphql';
 
-const StyledErrorMessage = styled.div`
-  color: ${themeCssVariables.color.red};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-`;
+import styles from './SettingsAdminConnectedAccountHealthStatus.module.css';
 
 export const SettingsAdminConnectedAccountHealthStatus = () => {
   const { indicatorHealth } = useContext(SettingsAdminIndicatorHealthContext);
@@ -49,8 +38,10 @@ export const SettingsAdminConnectedAccountHealthStatus = () => {
   const errorMessage = getErrorMessage();
 
   return (
-    <StyledContainer>
-      {errorMessage && <StyledErrorMessage>{errorMessage}</StyledErrorMessage>}
+    <div className={styles.container}>
+      {errorMessage && (
+        <div className={styles.errorMessage}>{errorMessage}</div>
+      )}
 
       {!isMessageSyncDown && serviceDetails.messageSync?.details && (
         <SettingsAdminHealthAccountSyncCountersTable
@@ -67,6 +58,6 @@ export const SettingsAdminConnectedAccountHealthStatus = () => {
           description={t`Monitor the execution of your calendar events sync job`}
         />
       )}
-    </StyledContainer>
+    </div>
   );
 };

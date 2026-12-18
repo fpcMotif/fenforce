@@ -1,0 +1,10 @@
+.filterRow {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: var(--t-spacing-2);
+}
+
+.operandSelectContainer {
+  width: 50px;
+}

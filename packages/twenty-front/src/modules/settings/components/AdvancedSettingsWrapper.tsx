@@ -2,23 +2,9 @@ import { AdvancedSettingsContentWrapperWithDot } from '@/settings/components/Adv
 import { ADVANCED_SETTINGS_ANIMATION_DURATION } from '@/settings/constants/AdvancedSettingsAnimationDurations';
 import { isAdvancedModeEnabledState } from '@/ui/navigation/navigation-drawer/states/isAdvancedModeEnabledState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { AnimatedExpandableContainer } from 'twenty-ui/primitives/layout';
 
-const StyledContainer = styled.div`
-  display: contents;
-
-  // The collapsed panel unmounts but leaves its empty root, which would still
-  // take a gap in the parent's layout. It stays rendered, out of the flow, so
-  // the panel can measure its height when it opens again.
-  > :empty {
-    position: absolute;
-  }
-`;
-
-const StyledContent = styled.div`
-  width: 100%;
-`;
+import styles from './AdvancedSettingsWrapper.module.css';
 
 type DotPosition = 'top' | 'centered';
 
@@ -38,7 +24,7 @@ export const AdvancedSettingsWrapper = ({
   const isAdvancedModeEnabled = useAtomStateValue(isAdvancedModeEnabledState);
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <AnimatedExpandableContainer
         isExpanded={isAdvancedModeEnabled}
         dimension={animationDimension}
@@ -50,9 +36,9 @@ export const AdvancedSettingsWrapper = ({
           hideDot={hideDot}
           dotPosition={dotPosition}
         >
-          <StyledContent>{children}</StyledContent>
+          <div className={styles.content}>{children}</div>
         </AdvancedSettingsContentWrapperWithDot>
       </AnimatedExpandableContainer>
-    </StyledContainer>
+    </div>
   );
 };

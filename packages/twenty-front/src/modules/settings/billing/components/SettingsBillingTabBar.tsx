@@ -2,7 +2,6 @@ import { billingState } from '@/client-config/states/billingState';
 import { TAB_LIST_GAP } from '@/ui/layout/tab-list/constants/TabListGap';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useLingui } from '@lingui/react/macro';
-import { styled } from '@linaria/react';
 import { matchPath, useLocation } from 'react-router-dom';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
@@ -10,13 +9,7 @@ import { NavigationLink } from '@/ui/input/components/NavigationLink';
 import { TabButton } from 'twenty-ui/components';
 import { IconColorSwatch, IconCreditCard, IconGauge } from 'twenty-ui/icon';
 
-const StyledTabBar = styled.div`
-  display: flex;
-  flex: 1;
-  gap: ${TAB_LIST_GAP}px;
-  justify-content: center;
-  min-width: 0;
-`;
+import styles from './SettingsBillingTabBar.module.css';
 
 export const SettingsBillingTabBar = () => {
   const { t } = useLingui();
@@ -48,7 +41,7 @@ export const SettingsBillingTabBar = () => {
   ];
 
   return (
-    <StyledTabBar>
+    <div className={styles.tabBar} style={{ gap: `${TAB_LIST_GAP}px` }}>
       {tabs.map(({ id, title, Icon, path }) => (
         <NavigationLink key={id} to={path}>
           {({ href, render }) => (
@@ -65,6 +58,6 @@ export const SettingsBillingTabBar = () => {
           )}
         </NavigationLink>
       ))}
-    </StyledTabBar>
+    </div>
   );
 };

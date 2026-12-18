@@ -1,6 +1,17 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+import { type ComponentPropsWithoutRef } from 'react';
 
-export const StyledSettingsDataModelTableBodyContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
+import styles from './SettingsDataModelTableBodyContainer.module.css';
+
+type StyledSettingsDataModelTableBodyContainerProps =
+  ComponentPropsWithoutRef<'div'>;
+export const StyledSettingsDataModelTableBodyContainer = ({
+  className,
+  ...props
+}: StyledSettingsDataModelTableBodyContainerProps) => (
+  <div
+    className={clsx(styles.tableBodyContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);

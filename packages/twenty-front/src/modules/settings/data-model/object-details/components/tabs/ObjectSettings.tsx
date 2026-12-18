@@ -19,7 +19,6 @@ import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDi
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useForm } from 'react-hook-form';
 import { SettingsPath } from 'twenty-shared/types';
@@ -27,31 +26,15 @@ import { isEmptyObject } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconArchive, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
+
+import styles from './ObjectSettings.module.css';
 
 type ObjectSettingsProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
   isDeleting: boolean;
   setIsDeleting: (isDeleting: boolean) => void;
 };
-
-const StyledContentContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-`;
-
-const StyledFormSectionContainer = styled.div`
-  > * {
-    padding-left: 0 !important;
-  }
-`;
-
-const StyledDangerButtonsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
 
 const DELETE_OBJECT_MODAL_ID = 'delete-object-confirmation-modal';
 
@@ -126,8 +109,8 @@ export const ObjectSettings = ({
   const objectLabel = objectMetadataItem.labelPlural;
 
   return (
-    <StyledContentContainer>
-      <StyledFormSectionContainer>
+    <div className={styles.contentContainer}>
+      <div className={styles.formSectionContainer}>
         <Section.Root>
           <Section.Header
             title={t`About`}
@@ -138,8 +121,8 @@ export const ObjectSettings = ({
             formConfig={aboutFormConfig}
           />
         </Section.Root>
-      </StyledFormSectionContainer>
-      <StyledFormSectionContainer>
+      </div>
+      <div className={styles.formSectionContainer}>
         <Section.Root>
           <Section.Header
             title={t`Options`}
@@ -149,8 +132,8 @@ export const ObjectSettings = ({
             objectMetadataItem={objectMetadataItem}
           />
         </Section.Root>
-      </StyledFormSectionContainer>
-      <StyledFormSectionContainer>
+      </div>
+      <div className={styles.formSectionContainer}>
         <Section.Root>
           <Section.Header
             title={t`Translations`}
@@ -161,9 +144,9 @@ export const ObjectSettings = ({
             disabled={hasUnsavedAboutEdits}
           />
         </Section.Root>
-      </StyledFormSectionContainer>
+      </div>
       <AdvancedSettingsWrapper>
-        <StyledFormSectionContainer>
+        <div className={styles.formSectionContainer}>
           <Section.Root>
             <Section.Header
               title={t`Search`}
@@ -174,10 +157,10 @@ export const ObjectSettings = ({
               isReadOnly={isReadOnly}
             />
           </Section.Root>
-        </StyledFormSectionContainer>
+        </div>
       </AdvancedSettingsWrapper>
       <AdvancedSettingsWrapper>
-        <StyledFormSectionContainer>
+        <div className={styles.formSectionContainer}>
           <Section.Root>
             <Section.Header
               title={t`Indexes`}
@@ -188,16 +171,16 @@ export const ObjectSettings = ({
               isReadOnly={isReadOnly}
             />
           </Section.Root>
-        </StyledFormSectionContainer>
+        </div>
       </AdvancedSettingsWrapper>
       {!isReadOnly && (
-        <StyledFormSectionContainer>
+        <div className={styles.formSectionContainer}>
           <Section.Root>
             <Section.Header
               title={t`Danger zone`}
               description={t`Deactivate object`}
             />
-            <StyledDangerButtonsContainer>
+            <div className={styles.dangerButtonsContainer}>
               <Button
                 startIcon={<IconArchive />}
                 size="sm"
@@ -212,9 +195,9 @@ export const ObjectSettings = ({
                   color="danger"
                 >{t`Delete`}</Button>
               )}
-            </StyledDangerButtonsContainer>
+            </div>
           </Section.Root>
-        </StyledFormSectionContainer>
+        </div>
       )}
       <ConfirmationDialog
         dialogId={DELETE_OBJECT_MODAL_ID}
@@ -227,6 +210,6 @@ export const ObjectSettings = ({
         confirmationPlaceholder="yes"
         loading={isDeleting}
       />
-    </StyledContentContainer>
+    </div>
   );
 };

@@ -257,6 +257,8 @@ export default defineConfig(({ mode }) => {
             '**/fragments/**',
             '**/graphql/**',
             '**/decorators/**',
+            '**/pages/settings/**',
+            '**/modules/settings/**',
           ],
           babelOptions: {
             presets: ['@babel/preset-typescript', '@babel/preset-react'],

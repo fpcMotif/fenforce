@@ -6,50 +6,71 @@ import {
   StyledSettingsCardTitle,
 } from '@/settings/components/SettingsOptions/SettingsCardContentBase';
 import { SettingsOptionIconCustomizer } from '@/settings/components/SettingsOptions/SettingsOptionIconCustomizer';
-import { styled } from '@linaria/react';
-import { useId } from 'react';
+import { useId, type ComponentProps, type CSSProperties } from 'react';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
 import { type IconComponent } from 'twenty-ui/icon';
 import { Switch } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
 
-const StyledSwitch = styled(Switch)`
-  &[data-centered] {
-    align-self: center;
-  }
-
-  &[data-advanced-mode] {
-    color: ${themeCssVariables.color.yellow};
-  }
-`;
-
-const StyledSettingsCardSwitchContent = styled.div<{ disabled?: boolean }>`
-  align-items: center;
-  background-color: ${themeCssVariables.background.secondary};
-  cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-  padding: ${themeCssVariables.spacing[4]};
-  pointer-events: ${({ disabled }) => (disabled ? 'none' : 'auto')};
-  position: relative;
-
-  &:hover {
-    background: ${themeCssVariables.background.transparent.lighter};
-  }
-`;
-
-const StyledSettingsCardSwitchButtonContainer = styled.span`
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-  margin-left: auto;
-`;
-
-const StyledSettingsCardSwitchCover = styled.span`
-  cursor: pointer;
-  inset: 0;
-  position: absolute;
-`;
+import styles from './SettingsOptionCardContentSwitch.module.css';
+type StyledSwitchProps = ComponentProps<typeof Switch>;
+const StyledSwitch = ({ className, ...props }: StyledSwitchProps) => (
+  <Switch
+    className={clsx(styles.switch, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSettingsCardSwitchContentProps = ComponentProps<'div'> & {
+  disabled?: boolean;
+};
+const StyledSettingsCardSwitchContent = ({
+  className,
+  style,
+  disabled,
+  ...props
+}: StyledSettingsCardSwitchContentProps) => (
+  <div
+    className={clsx(styles.settingsCardSwitchContent, className)}
+    style={
+      {
+        ...style,
+        '--settings-card-switch-content-1': (({ disabled }) =>
+          disabled ? 'default' : 'pointer')({ disabled, ...props } as {
+          disabled?: boolean;
+        }),
+        '--settings-card-switch-content-2': (({ disabled }) =>
+          disabled ? 'none' : 'auto')({ disabled, ...props } as {
+          disabled?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSettingsCardSwitchButtonContainerProps = ComponentProps<'span'>;
+const StyledSettingsCardSwitchButtonContainer = ({
+  className,
+  ...props
+}: StyledSettingsCardSwitchButtonContainerProps) => (
+  <span
+    className={clsx(styles.settingsCardSwitchButtonContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSettingsCardSwitchCoverProps = ComponentProps<'span'>;
+const StyledSettingsCardSwitchCover = ({
+  className,
+  ...props
+}: StyledSettingsCardSwitchCoverProps) => (
+  <span
+    className={clsx(styles.settingsCardSwitchCover, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type SettingsOptionCardContentSwitchProps = {
   Icon?: IconComponent;

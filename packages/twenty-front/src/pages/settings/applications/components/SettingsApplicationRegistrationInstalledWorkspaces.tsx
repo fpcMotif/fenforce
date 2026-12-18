@@ -1,5 +1,4 @@
 import { useQuery } from '@apollo/client/react';
-import styled from '@emotion/styled';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
@@ -25,23 +24,11 @@ import { FindAdminApplicationRegistrationInstalledWorkspacesDocument } from '~/g
 import { type ApplicationRegistration } from '~/generated-metadata/graphql';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 
+import styles from './SettingsApplicationRegistrationInstalledWorkspaces.module.css';
+
 const INITIAL_VISIBLE_WORKSPACES = 3;
 const SHOW_MORE_PAGE_SIZE = 20;
 const INSTALLED_WORKSPACES_GRID_TEMPLATE_COLUMNS = '1fr 120px';
-
-const StyledSection = styled(Section.Root)`
-  margin-top: ${themeCssVariables.spacing[5]};
-`;
-
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledButtonContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
 
 export const SettingsApplicationRegistrationInstalledWorkspaces = ({
   registration,
@@ -127,8 +114,8 @@ export const SettingsApplicationRegistrationInstalledWorkspaces = ({
   };
 
   return (
-    <StyledSection>
-      <StyledSearchInputContainer>
+    <Section.Root className={styles.section}>
+      <div className={styles.searchInputContainer}>
         <SettingsTextInput
           instanceId="installed-workspaces-search"
           value={searchTerm}
@@ -136,7 +123,7 @@ export const SettingsApplicationRegistrationInstalledWorkspaces = ({
           placeholder={t`Search by workspace name or version...`}
           fullWidth
         />
-      </StyledSearchInputContainer>
+      </div>
       {loading ? (
         <SettingsSectionSkeletonLoader />
       ) : hasFailed ? (
@@ -191,25 +178,25 @@ export const SettingsApplicationRegistrationInstalledWorkspaces = ({
         </Table>
       )}
       {!hasFailed && !isExpanded && totalCount > INITIAL_VISIBLE_WORKSPACES && (
-        <StyledButtonContainer>
+        <div className={styles.buttonContainer}>
           <Button
             startIcon={<IconChevronDown />}
             size="sm"
             onClick={() => setIsExpanded(true)}
             variant="outline"
           >{t`Show all`}</Button>
-        </StyledButtonContainer>
+        </div>
       )}
       {!hasFailed && isExpanded && hasMore && (
-        <StyledButtonContainer>
+        <div className={styles.buttonContainer}>
           <Button
             startIcon={<IconDotsVertical />}
             size="sm"
             onClick={handleShowMore}
             variant="outline"
           >{t`Show more`}</Button>
-        </StyledButtonContainer>
+        </div>
       )}
-    </StyledSection>
+    </Section.Root>
   );
 };

@@ -6,18 +6,13 @@ import { SETTINGS_LOGIC_FUNCTION_TAB_LIST_COMPONENT_ID } from '@/settings/logic-
 import { TabList } from '@/ui/layout/tab-list/components/TabList';
 import { activeTabIdComponentState } from '@/ui/layout/tab-list/states/activeTabIdComponentState';
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
 import { CodeEditorHeader } from 'twenty-ui/components/code-editor';
 import { IconPlayerPlay } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 
-const StyledTabListContainer = styled.div`
-  > * {
-    border-bottom: none;
-  }
-`;
+import styles from './SettingsLogicFunctionCodeEditorTab.module.css';
 
 export const SettingsLogicFunctionCodeEditorTab = ({
   files,
@@ -48,7 +43,7 @@ export const SettingsLogicFunctionCodeEditorTab = ({
   );
 
   const HeaderTabList = (
-    <StyledTabListContainer>
+    <div className={styles.tabListContainer}>
       <TabList
         aria-label={t`Function files`}
         tabs={files.map((file) => {
@@ -56,7 +51,7 @@ export const SettingsLogicFunctionCodeEditorTab = ({
         })}
         componentInstanceId={SETTINGS_LOGIC_FUNCTION_TAB_LIST_COMPONENT_ID}
       />
-    </StyledTabListContainer>
+    </div>
   );
 
   return (

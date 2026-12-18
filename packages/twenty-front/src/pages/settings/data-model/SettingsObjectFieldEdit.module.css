@@ -1,0 +1,4 @@
+.dangerButtons {
+  display: flex;
+  gap: var(--t-spacing-2);
+}

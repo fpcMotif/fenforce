@@ -2,39 +2,68 @@ import {
   SETTINGS_ROLE_OBJECT_PERMISSION_ICON_CONFIG,
   type SettingsRoleObjectPermissionKey,
 } from '@/settings/roles/role-permissions/objects-permissions/constants/SettingsRoleObjectPermissionIconConfig';
-import { styled } from '@linaria/react';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './PermissionIcon.module.css';
 
 type PermissionIconProps = {
   permission: SettingsRoleObjectPermissionKey;
   state: 'granted' | 'revoked';
 };
-
-const StyledIconWrapper = styled.div<{ isRevoked?: boolean }>`
-  align-items: center;
-  background: ${({ isRevoked }) =>
-    isRevoked
-      ? themeCssVariables.color.orange3
-      : themeCssVariables.color.blue3};
-  border: 1px solid
-    ${({ isRevoked }) =>
-      isRevoked
-        ? themeCssVariables.color.orange7
-        : themeCssVariables.color.blue7};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  display: flex;
-  height: ${themeCssVariables.spacing[4]};
-  justify-content: center;
-  width: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledIcon = styled.div<{ isRevoked?: boolean }>`
-  align-items: center;
-  color: ${({ isRevoked }) =>
-    isRevoked ? themeCssVariables.color.orange : themeCssVariables.color.blue};
-  display: flex;
-  justify-content: center;
-`;
+const StyledIconWrapper = ({
+  className,
+  style,
+  isRevoked,
+  ...props
+}: ComponentProps<'div'> & { isRevoked?: boolean }) => (
+  <div
+    className={clsx(styles.iconWrapper, className)}
+    style={
+      {
+        ...style,
+        '--icon-wrapper-1': (({ isRevoked }) =>
+          isRevoked
+            ? themeCssVariables.color.orange3
+            : themeCssVariables.color.blue3)({ isRevoked, ...props } as {
+          isRevoked?: boolean;
+        }),
+        '--icon-wrapper-2': (({ isRevoked }) =>
+          isRevoked
+            ? themeCssVariables.color.orange7
+            : themeCssVariables.color.blue7)({ isRevoked, ...props } as {
+          isRevoked?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+const StyledIcon = ({
+  className,
+  style,
+  isRevoked,
+  ...props
+}: ComponentProps<'div'> & { isRevoked?: boolean }) => (
+  <div
+    className={clsx(styles.icon, className)}
+    style={
+      {
+        ...style,
+        '--icon-1': (({ isRevoked }) =>
+          isRevoked
+            ? themeCssVariables.color.orange
+            : themeCssVariables.color.blue)({ isRevoked, ...props } as {
+          isRevoked?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const PermissionIcon = ({ permission, state }: PermissionIconProps) => {
   const { Icon, IconForbidden } =

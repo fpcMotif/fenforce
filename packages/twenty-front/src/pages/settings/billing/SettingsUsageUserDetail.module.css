@@ -1,0 +1,22 @@
+.userHeader {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-bottom: var(--t-spacing-4);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-lg);
+  font-weight: var(--t-font-weight-semi-bold);
+}
+
+.userCredits {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+}

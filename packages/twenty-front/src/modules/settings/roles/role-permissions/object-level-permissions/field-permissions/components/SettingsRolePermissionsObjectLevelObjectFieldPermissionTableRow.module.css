@@ -1,0 +1,7 @@
+.nameLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+
+  white-space: nowrap;
+}

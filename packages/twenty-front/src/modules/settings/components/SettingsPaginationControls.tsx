@@ -1,8 +1,8 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsPaginationControls.module.css';
 
 type SettingsPaginationControlsProps = {
   page: number;
@@ -11,14 +11,6 @@ type SettingsPaginationControlsProps = {
   isLoading?: boolean;
   hasNextPage?: boolean;
 };
-
-const StyledContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-end;
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
 
 export const SettingsPaginationControls = ({
   page,
@@ -34,7 +26,7 @@ export const SettingsPaginationControls = ({
     : page + 1 >= pageCount;
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Button
         size="sm"
         disabled={page === 0 || isLoading}
@@ -48,6 +40,6 @@ export const SettingsPaginationControls = ({
         onClick={() => onPageChange(page + 1)}
         variant="outline"
       >{t`Next`}</Button>
-    </StyledContainer>
+    </div>
   );
 };

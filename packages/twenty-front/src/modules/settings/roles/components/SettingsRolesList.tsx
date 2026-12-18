@@ -7,7 +7,6 @@ import { LegacyDropdownContent } from '@/ui/layout/dropdown/components/LegacyDro
 import { DropdownMenuItemsContainer } from '@/ui/layout/dropdown/components/DropdownMenuItemsContainer';
 import { Table } from '@/ui/layout/table/components/Table';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -24,31 +23,7 @@ import { themeCssVariables } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { sortByAscString } from '~/utils/array/sortByAscString';
 
-const StyledCreateRoleSectionContainer = styled.div`
-  > * {
-    border-top: 1px solid ${themeCssVariables.border.color.light};
-    display: flex;
-    justify-content: flex-end;
-    padding-bottom: ${themeCssVariables.spacing[2]};
-    padding-top: ${themeCssVariables.spacing[2]};
-  }
-`;
-
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSearchAndFilterContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledSearchInputContainer = styled.div`
-  flex: 1;
-`;
+import styles from './SettingsRolesList.module.css';
 
 export const SettingsRolesList = () => {
   const navigateSettings = useNavigateSettings();
@@ -82,8 +57,8 @@ export const SettingsRolesList = () => {
         description={t`Assign roles to specify access permissions`}
       />
 
-      <StyledSearchAndFilterContainer>
-        <StyledSearchInputContainer>
+      <div className={styles.searchAndFilterContainer}>
+        <div className={styles.searchInputContainer}>
           <SettingsTextInput
             instanceId="settings-roles-search"
             LeftIcon={IconSearch}
@@ -91,7 +66,7 @@ export const SettingsRolesList = () => {
             value={searchTerm}
             onChange={setSearchTerm}
           />
-        </StyledSearchInputContainer>
+        </div>
         <Dropdown
           dropdownId="settings-roles-filter-dropdown"
           dropdownPlacement="bottom-end"
@@ -121,11 +96,11 @@ export const SettingsRolesList = () => {
             </LegacyDropdownContent>
           }
         />
-      </StyledSearchAndFilterContainer>
+      </div>
 
       <Table>
         <SettingsRolesTableHeader />
-        <StyledTableRows>
+        <div className={styles.tableRows}>
           {filteredRoles.length === 0 ? (
             <TableCell color={themeCssVariables.font.color.tertiary}>
               {t`No roles found`}
@@ -135,9 +110,9 @@ export const SettingsRolesList = () => {
               <SettingsRolesTableRow key={role.id} role={role} />
             ))
           )}
-        </StyledTableRows>
+        </div>
       </Table>
-      <StyledCreateRoleSectionContainer>
+      <div className={styles.createRoleSectionContainer}>
         <Section.Root>
           <Button
             startIcon={<IconPlus />}
@@ -146,7 +121,7 @@ export const SettingsRolesList = () => {
             variant="outline"
           >{t`Create Role`}</Button>
         </Section.Root>
-      </StyledCreateRoleSectionContainer>
+      </div>
     </Section.Root>
   );
 };

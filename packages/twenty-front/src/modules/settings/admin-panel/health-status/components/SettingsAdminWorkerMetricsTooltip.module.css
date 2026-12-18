@@ -1,0 +1,41 @@
+.tooltipContainer {
+  backdrop-filter: var(--t-blur-medium);
+  background-color: var(--t-background-transparent-secondary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  box-shadow: var(--t-box-shadow-light);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-2);
+  padding: var(--t-spacing-2);
+}
+
+.tooltipItem {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+}
+
+.tooltipColorCircle {
+  background-color: var(--tooltip-color-circle-1);
+  border-radius: 50%;
+  corner-shape: round;
+  height: 8px;
+  margin-right: var(--t-spacing-2);
+  width: 8px;
+}
+
+.tooltipDataRow {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  gap: var(--t-spacing-2);
+  justify-content: space-between;
+  width: 100%;
+}
+
+.tooltipValue {
+  color: var(--t-font-color-primary);
+  font-weight: var(--t-font-weight-medium);
+}

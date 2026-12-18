@@ -1,0 +1,20 @@
+.emailAddress {
+  color: var(--t-font-color-primary);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.toolbar {
+  display: flex;
+  gap: var(--t-spacing-2);
+  padding-bottom: var(--t-spacing-2);
+  width: 100%;
+}
+
+.search {
+  flex: 1;
+}

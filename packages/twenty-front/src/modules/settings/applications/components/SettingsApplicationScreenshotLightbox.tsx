@@ -1,12 +1,12 @@
 import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
 import { useHotkeysOnFocusedElement } from '@/ui/utilities/hotkey/hooks/useHotkeysOnFocusedElement';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Key } from 'ts-key-enum';
 import { IconButton } from 'twenty-ui/components';
 import { IconChevronLeft, IconChevronRight, IconX } from 'twenty-ui/icon';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsApplicationScreenshotLightbox.module.css';
 
 type SettingsApplicationScreenshotLightboxProps = {
   modalInstanceId: string;
@@ -16,54 +16,6 @@ type SettingsApplicationScreenshotLightboxProps = {
   onSelectedIndexChange: (index: number) => void;
   onClose: () => void;
 };
-
-const StyledContainer = styled.div`
-  align-items: center;
-  background: ${themeCssVariables.background.secondary};
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-  height: 100%;
-  justify-content: center;
-  padding: ${themeCssVariables.spacing[16]};
-  position: relative;
-  width: 100%;
-`;
-
-const StyledImage = styled.img`
-  display: block;
-  max-height: 100%;
-  max-width: 100%;
-  min-height: 0;
-  object-fit: contain;
-`;
-
-const StyledCounter = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  flex-shrink: 0;
-  font-size: ${themeCssVariables.font.size.sm};
-`;
-
-const StyledCloseButton = styled.div`
-  position: absolute;
-  right: ${themeCssVariables.spacing[4]};
-  top: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledPreviousButton = styled.div`
-  left: ${themeCssVariables.spacing[4]};
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-`;
-
-const StyledNextButton = styled.div`
-  position: absolute;
-  right: ${themeCssVariables.spacing[4]};
-  top: 50%;
-  transform: translateY(-50%);
-`;
 
 export const SettingsApplicationScreenshotLightbox = ({
   modalInstanceId,
@@ -112,8 +64,8 @@ export const SettingsApplicationScreenshotLightbox = ({
           size="fullscreen"
           style={{ padding: 0, background: 'transparent', boxShadow: 'none' }}
         >
-          <StyledContainer>
-            <StyledCloseButton>
+          <div className={styles.container}>
+            <div className={styles.closeButton}>
               <IconButton
                 elevated
                 size="sm"
@@ -122,9 +74,9 @@ export const SettingsApplicationScreenshotLightbox = ({
               >
                 <IconX />
               </IconButton>
-            </StyledCloseButton>
+            </div>
             {hasSeveralScreenshots && (
-              <StyledPreviousButton>
+              <div className={styles.previousButton}>
                 <IconButton
                   elevated
                   size="sm"
@@ -133,15 +85,16 @@ export const SettingsApplicationScreenshotLightbox = ({
                 >
                   <IconChevronLeft />
                 </IconButton>
-              </StyledPreviousButton>
+              </div>
             )}
-            <StyledImage
+            <img
+              className={styles.image}
               src={screenshots[selectedIndex]}
               alt={`${displayName} screenshot ${selectedIndex + 1}`}
             />
             {hasSeveralScreenshots && (
               <>
-                <StyledNextButton>
+                <div className={styles.nextButton}>
                   <IconButton
                     elevated
                     size="sm"
@@ -150,13 +103,13 @@ export const SettingsApplicationScreenshotLightbox = ({
                   >
                     <IconChevronRight />
                   </IconButton>
-                </StyledNextButton>
-                <StyledCounter>
+                </div>
+                <div className={styles.counter}>
                   {selectedIndex + 1} / {screenshotCount}
-                </StyledCounter>
+                </div>
               </>
             )}
-          </StyledContainer>
+          </div>
         </Dialog.Popup>
       )}
     </DialogInstance>

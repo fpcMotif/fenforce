@@ -4,7 +4,6 @@ import { DropdownMenuItemsContainer } from '@/ui/layout/dropdown/components/Drop
 import { DropdownMenuSearchInput } from '@/ui/layout/dropdown/components/DropdownMenuSearchInput';
 import { DropdownMenuSeparator } from '@/ui/layout/dropdown/components/DropdownMenuSeparator';
 import { GenericDropdownContentWidth } from '@/ui/layout/dropdown/constants/GenericDropdownContentWidth';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
@@ -15,26 +14,8 @@ import {
   GetApiKeysDocument,
 } from '~/generated-metadata/graphql';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledLoadingContainer = styled.div`
-  padding: ${themeCssVariables.spacing[2]};
-  text-align: center;
-`;
-
-const StyledDropdownItem = styled.div`
-  cursor: pointer;
-  padding: ${themeCssVariables.spacing[2]};
-
-  &:hover {
-    background-color: ${themeCssVariables.background.transparent.lighter};
-  }
-`;
-
-const StyledItemName = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
+import styles from './SettingsRoleAssignmentEntityPickerDropdown.module.css';
 
 type EntityData = Agent | ApiKeyForRole;
 
@@ -120,17 +101,18 @@ export const SettingsRoleAssignmentEntityPickerDropdown = ({
       <DropdownMenuSeparator />
       <DropdownMenuItemsContainer hasMaxHeight>
         {loading ? (
-          <StyledLoadingContainer>{t`Loading...`}</StyledLoadingContainer>
+          <div className={styles.loadingContainer}>{t`Loading...`}</div>
         ) : filteredEntities.length > 0 ? (
           filteredEntities.map((entity) => (
-            <StyledDropdownItem
+            <div
+              className={styles.dropdownItem}
               key={entity.id}
               onClick={() => onSelect(entity as EntityData)}
             >
-              <StyledItemName>
+              <div className={styles.itemName}>
                 {isAgent ? (entity as Agent).label : entity.name}
-              </StyledItemName>
-            </StyledDropdownItem>
+              </div>
+            </div>
           ))
         ) : (
           <SettingsEmptyPlaceholder padding="2">

@@ -1,14 +1,9 @@
 import { type EnrichedObjectMetadataItem } from '@/object-metadata/types/EnrichedObjectMetadataItem';
 import { SETTINGS_ROLE_OBJECT_LEVEL_PERMISSION_TO_ROLE_OBJECT_PERMISSION_MAPPING } from '@/settings/roles/role-permissions/objects-permissions/constants/SettingsRoleObjectLevelPermissionToRoleObjectPermissionMapping';
 import { type SettingsRoleObjectPermissionKey } from '@/settings/roles/role-permissions/objects-permissions/constants/SettingsRoleObjectPermissionIconConfig';
-import { styled } from '@linaria/react';
 import { SettingsRolePermissionsObjectLevelOverrideCell } from './SettingsRolePermissionsObjectLevelOverrideCell';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledSettingsRolePermissionsObjectLevelOverrideCell = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsRolePermissionsObjectLevelOverrideCellContainer.module.css';
 
 type SettingsRolePermissionsObjectLevelOverrideCellContainerProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -25,7 +20,7 @@ export const SettingsRolePermissionsObjectLevelOverrideCellContainer = ({
     SETTINGS_ROLE_OBJECT_LEVEL_PERMISSION_TO_ROLE_OBJECT_PERMISSION_MAPPING;
 
   return (
-    <StyledSettingsRolePermissionsObjectLevelOverrideCell>
+    <div className={styles.settingsRolePermissionsObjectLevelOverrideCell}>
       {(
         Object.keys(permissionMappings) as SettingsRoleObjectPermissionKey[]
       ).map((permissionKey) => {
@@ -39,6 +34,6 @@ export const SettingsRolePermissionsObjectLevelOverrideCellContainer = ({
           />
         );
       })}
-    </StyledSettingsRolePermissionsObjectLevelOverrideCell>
+    </div>
   );
 };

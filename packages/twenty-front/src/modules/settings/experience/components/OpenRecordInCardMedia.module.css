@@ -1,0 +1,74 @@
+.previewFrame {
+  background-color: var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 2px;
+  width: 32px;
+}
+
+.previewCanvas {
+  background-color: var(--t-background-secondary);
+  border-radius: 2px;
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.memberPreferenceCanvas {
+  flex-direction: column;
+  position: relative;
+}
+
+.memberPreferenceIcon {
+  align-items: center;
+  background-color: var(--t-background-secondary);
+  border-radius: var(--t-border-radius-rounded);
+  box-sizing: border-box;
+  color: var(--t-accent-accent7);
+  corner-shape: round;
+  display: flex;
+  height: 16px;
+  justify-content: center;
+  left: 50%;
+  padding: 1px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+}
+
+.sidePanelPreview {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-height: 0;
+}
+
+.sidePanelContent {
+  background-color: var(--t-border-color-medium);
+  border-radius: 1px;
+  flex: 1;
+}
+
+.sidePanel {
+  background-color: var(--t-accent-accent7);
+  border-radius: 1px;
+  width: 6px;
+}
+
+.fullPage {
+  align-items: center;
+  background-color: var(--t-accent-accent7);
+  border-radius: 1px;
+  color: var(--t-font-color-inverted);
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}

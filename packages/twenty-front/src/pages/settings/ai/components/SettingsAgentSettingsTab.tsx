@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 
 import { AiModelPicker } from '@/ai/components/AiModelPicker';
@@ -12,7 +11,6 @@ import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type Agent } from '~/generated-metadata/graphql';
 import { SettingsAgentDeleteConfirmationModal } from '~/pages/settings/ai/components/SettingsAgentDeleteConfirmationModal';
 import { SettingsAgentResponseFormat } from '~/pages/settings/ai/components/SettingsAgentResponseFormat';
@@ -20,27 +18,7 @@ import { computeMetadataNameFromLabel } from '~/pages/settings/data-model/utils/
 import { type SettingsAiAgentFormValues } from '~/pages/settings/ai/validation-schemas/settingsAiAgentFormSchema';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 
-const StyledFormContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledIconNameRow = styled.div`
-  align-items: flex-start;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledNameContainer = styled.div`
-  flex: 1;
-`;
-
-const StyledErrorMessage = styled.div`
-  color: ${themeCssVariables.color.red};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-top: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsAgentSettingsTab.module.css';
 
 const DELETE_AGENT_MODAL_ID = 'delete-agent-modal';
 
@@ -73,9 +51,9 @@ export const SettingsAgentSettingsTab = ({
   };
 
   return (
-    <StyledFormContainer>
-      <StyledFormContainer>
-        <StyledIconNameRow>
+    <div className={styles.formContainer}>
+      <div className={styles.formContainer}>
+        <div className={styles.iconNameRow}>
           <IconPicker
             selectedIconKey={formValues.icon || 'IconLego'}
             onChange={({ iconKey }) => {
@@ -84,7 +62,7 @@ export const SettingsAgentSettingsTab = ({
             disabled={disabled}
           />
 
-          <StyledNameContainer>
+          <div className={styles.nameContainer}>
             <SettingsTextInput
               instanceId="agent-label-input"
               placeholder={t`Enter agent name*`}
@@ -96,10 +74,10 @@ export const SettingsAgentSettingsTab = ({
               fullWidth
               disabled={disabled}
             />
-          </StyledNameContainer>
-        </StyledIconNameRow>
-      </StyledFormContainer>
-      <StyledFormContainer>
+          </div>
+        </div>
+      </div>
+      <div className={styles.formContainer}>
         <TextArea
           textAreaId="agent-description-textarea"
           placeholder={t`Write a description for this agent`}
@@ -108,12 +86,12 @@ export const SettingsAgentSettingsTab = ({
           onChange={(value) => onFieldChange('description', value)}
           disabled={disabled}
         />
-      </StyledFormContainer>
-      <StyledFormContainer>
+      </div>
+      <div className={styles.formContainer}>
         {noModelsAvailable ? (
-          <StyledErrorMessage>
+          <div className={styles.errorMessage}>
             {t`No AI provider is configured on this instance.`}
-          </StyledErrorMessage>
+          </div>
         ) : (
           <AiModelPicker
             modelId={formValues.modelId}
@@ -121,9 +99,9 @@ export const SettingsAgentSettingsTab = ({
             disabled={disabled}
           />
         )}
-      </StyledFormContainer>
+      </div>
       {formValues.modelId && (
-        <StyledFormContainer>
+        <div className={styles.formContainer}>
           <SettingsAgentModelCapabilities
             selectedModelId={formValues.modelId}
             modelConfiguration={formValues.modelConfiguration || {}}
@@ -132,9 +110,9 @@ export const SettingsAgentSettingsTab = ({
             }
             disabled={disabled}
           />
-        </StyledFormContainer>
+        </div>
       )}
-      <StyledFormContainer>
+      <div className={styles.formContainer}>
         <TextArea
           textAreaId="agent-prompt-textarea"
           label={t`System Prompt`}
@@ -145,8 +123,8 @@ export const SettingsAgentSettingsTab = ({
           onChange={(value) => onFieldChange('prompt', value)}
           disabled={disabled}
         />
-      </StyledFormContainer>
-      <StyledFormContainer>
+      </div>
+      <div className={styles.formContainer}>
         <SettingsAgentResponseFormat
           responseFormat={formValues.responseFormat}
           onResponseFormatChange={(format) =>
@@ -154,7 +132,7 @@ export const SettingsAgentSettingsTab = ({
           }
           disabled={disabled}
         />
-      </StyledFormContainer>
+      </div>
       {!disabled && agent && formValues.isCustom && (
         <Section.Root>
           <Section.Header
@@ -175,6 +153,6 @@ export const SettingsAgentSettingsTab = ({
           agentName={agent.label}
         />
       )}
-    </StyledFormContainer>
+    </div>
   );
 };

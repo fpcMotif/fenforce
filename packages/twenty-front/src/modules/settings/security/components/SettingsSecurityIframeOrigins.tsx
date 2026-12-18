@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined, normalizeAllowedIframeOrigin } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconPlus, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
@@ -15,22 +13,7 @@ import {
   UpdateWorkspaceAllowedIframeOriginsDocument,
 } from '~/generated-metadata/graphql';
 
-const StyledList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: space-between;
-`;
-
-const StyledOrigin = styled.span`
-  overflow-wrap: anywhere;
-`;
+import styles from './SettingsSecurityIframeOrigins.module.css';
 
 export const SettingsSecurityIframeOrigins = () => {
   const { t } = useLingui();
@@ -94,16 +77,19 @@ export const SettingsSecurityIframeOrigins = () => {
         title={t`Iframe embedding`}
         description={t`Allow trusted websites to display this workspace in an iframe. Users who are already signed in may see their workspace inside those websites, so only add origins you fully trust. Leave the list empty to block external embedding.`}
       />
-      <StyledList>
+      <div className={styles.list}>
         {isDefined(policyError) && (
           <>
-            <StyledOrigin role="alert">{t`Unable to load embedding settings.`}</StyledOrigin>
+            <span
+              className={styles.origin}
+              role="alert"
+            >{t`Unable to load embedding settings.`}</span>
             <Button onClick={() => refetch()}>{t`Retry`}</Button>
           </>
         )}
         {origins.map((origin) => (
-          <StyledRow key={origin}>
-            <StyledOrigin>{origin}</StyledOrigin>
+          <div className={styles.row} key={origin}>
+            <span className={styles.origin}>{origin}</span>
             <Button
               aria-label={t`Remove ${origin}`}
               startIcon={<IconTrash size={16} />}
@@ -114,7 +100,7 @@ export const SettingsSecurityIframeOrigins = () => {
             >
               {t`Remove`}
             </Button>
-          </StyledRow>
+          </div>
         ))}
         <SettingsTextInput
           instanceId="allowed-iframe-origin"
@@ -129,7 +115,7 @@ export const SettingsSecurityIframeOrigins = () => {
           onInputEnter={handleAddOrigin}
           error={error}
         />
-        <StyledRow>
+        <div className={styles.row}>
           <Button
             variant="outline"
             size="sm"
@@ -139,8 +125,8 @@ export const SettingsSecurityIframeOrigins = () => {
           >
             {t`Add origin`}
           </Button>
-        </StyledRow>
-      </StyledList>
+        </div>
+      </div>
     </Section.Root>
   );
 };

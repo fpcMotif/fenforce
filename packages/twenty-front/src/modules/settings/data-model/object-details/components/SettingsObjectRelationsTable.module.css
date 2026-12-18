@@ -1,0 +1,10 @@
+.searchAndFilterContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  padding-bottom: var(--t-spacing-2);
+  width: 100%;
+}
+
+.searchInputContainer {
+  flex: 1;
+}

@@ -1,0 +1,17 @@
+.benefitContainer {
+  color: var(--t-font-color-secondary);
+  display: flex;
+  flex-direction: row;
+  gap: var(--t-spacing-2);
+}
+
+.checkContainer {
+  align-items: center;
+  background-color: var(--t-background-tertiary);
+  border-radius: 50%;
+  corner-shape: round;
+  display: flex;
+  height: 16px;
+  justify-content: center;
+  width: 16px;
+}

@@ -1,0 +1,72 @@
+.container {
+  border: 1px solid var(--t-border-color-light);
+  border-radius: var(--t-border-radius-sm);
+  display: flex;
+  flex-direction: column;
+  padding: var(--t-spacing-2);
+  width: 100%;
+}
+
+.toggleRow {
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  gap: var(--t-spacing-2);
+  justify-content: space-between;
+  padding: 0;
+  width: 100%;
+}
+
+.toolLabel {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  font-family: var(--t-font-family);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+  gap: var(--t-spacing-1);
+}
+
+.rightContent {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  gap: var(--t-spacing-1);
+}
+
+.tabContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-top: var(--t-spacing-2);
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--tab-1);
+  color: var(--tab-2);
+  cursor: pointer;
+  font-size: var(--t-font-size-sm);
+  padding: var(--t-spacing-1) 0;
+}
+
+.jsonTreeContainer {
+  margin-top: var(--t-spacing-2);
+  max-height: 300px;
+  overflow: auto;
+}
+
+.errorMessage {
+  color: var(--t-color-red);
+  font-size: var(--t-font-size-sm);
+  margin-top: var(--t-spacing-2);
+  white-space: pre-wrap;
+}
+
+.emptyTabLabel {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  margin-top: var(--t-spacing-2);
+}

@@ -15,7 +15,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { UndecoratedLink } from '@/ui/navigation/link/components/UndecoratedLink/UndecoratedLink';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { type MouseEvent, useMemo } from 'react';
 import { FieldMetadataType, SettingsPath } from 'twenty-shared/types';
@@ -28,6 +27,8 @@ import {
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
+import styles from './SettingsObjectRelationItemTableRow.module.css';
+
 type SettingsObjectRelationItemTableRowProps = {
   fieldMetadataItem: FieldMetadataItem;
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -35,33 +36,6 @@ type SettingsObjectRelationItemTableRowProps = {
 
 export const OBJECT_RELATION_TABLE_ROW_GRID_TEMPLATE_COLUMNS =
   'minmax(0, 1fr) 148px 148px 36px';
-
-const StyledNameContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledNameLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledIconChevronRightContainer = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-`;
-
-const StyledRelationType = styled.div`
-  align-items: center;
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[1]};
-`;
 
 export const SettingsObjectRelationItemTableRow = ({
   fieldMetadataItem,
@@ -168,7 +142,7 @@ export const SettingsObjectRelationItemTableRow = ({
             stroke={theme.icon.stroke.sm}
           />
         )}
-        <StyledNameContainer>
+        <div className={styles.nameContainer}>
           {isRelatedObjectLinkable ? (
             <SettingsTextLink
               to={getSettingsPath(SettingsPath.ObjectDetail, {
@@ -182,9 +156,9 @@ export const SettingsObjectRelationItemTableRow = ({
               {targetObjectLabel}
             </SettingsTextLink>
           ) : (
-            <StyledNameLabel title={targetObjectLabel}>
+            <div className={styles.nameLabel} title={targetObjectLabel}>
               {targetObjectLabel}
-            </StyledNameLabel>
+            </div>
           )}
           {shouldDisplayFieldLabelAsSubtitle && (
             <SettingsNameCellSecondaryLabel title={fieldLabelSubtitle}>
@@ -196,7 +170,7 @@ export const SettingsObjectRelationItemTableRow = ({
               {t`Deactivated`}
             </SettingsNameCellSecondaryLabel>
           )}
-        </StyledNameContainer>
+        </div>
       </TableCell>
 
       <TableCell>
@@ -209,7 +183,7 @@ export const SettingsObjectRelationItemTableRow = ({
       </TableCell>
 
       <TableCell>
-        <StyledRelationType>
+        <div className={styles.relationType}>
           {RelationIcon && (
             <RelationIcon
               size={theme.icon.size.sm}
@@ -217,7 +191,7 @@ export const SettingsObjectRelationItemTableRow = ({
             />
           )}
           {relationTypeLabel}
-        </StyledRelationType>
+        </div>
       </TableCell>
 
       <TableCell
@@ -233,12 +207,12 @@ export const SettingsObjectRelationItemTableRow = ({
             to={linkToNavigate}
             onClick={(event) => event.stopPropagation()}
           >
-            <StyledIconChevronRightContainer>
+            <span className={styles.iconChevronRightContainer}>
               <IconChevronRight
                 size={theme.icon.size.md}
                 stroke={theme.icon.stroke.sm}
               />
-            </StyledIconChevronRightContainer>
+            </span>
           </UndecoratedLink>
         ) : (
           <SettingsObjectFieldInactiveActionDropdown

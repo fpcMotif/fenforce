@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { isDefined } from 'twenty-shared/utils';
 
 import { type McpSetupCard } from '@/settings/mcp-and-apis/types/McpSetup';
@@ -6,91 +5,9 @@ import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { IconExternalLink } from 'twenty-ui/icon';
 import { Pill } from 'twenty-ui/primitives/data-display';
 import { Card, Tooltip } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledCardContent = styled(Card.Content)`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[4]};
-  min-width: 0;
-  padding: ${themeCssVariables.spacing[3]} ${themeCssVariables.spacing[3]}
-    ${themeCssVariables.spacing[3]} ${themeCssVariables.spacing[4]};
-`;
-
-const StyledLogo = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  flex: 0 0 ${themeCssVariables.spacing[8]};
-  height: ${themeCssVariables.spacing[8]};
-  justify-content: center;
-  width: ${themeCssVariables.spacing[8]};
-`;
-
-const StyledBody = styled.div`
-  align-self: stretch;
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-`;
-
-const StyledHeader = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  min-width: 0;
-`;
-
-const StyledTitle = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledActionSlot = styled.div`
-  display: flex;
-  flex: 0 0 auto;
-  margin-left: auto;
-`;
-
-const StyledDescription = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
-
-// Install links use custom URI schemes (goose://, vscode:, lmstudio://) that
-// twenty-ui Button/RawLink/RoundedLink strip through react-router or getSafeUrl,
-// so the call to action has to stay a raw anchor with the untouched href.
-const StyledInstallAction = styled.a`
-  align-items: center;
-  background: ${themeCssVariables.background.transparent.lighter};
-  border: 1px solid ${themeCssVariables.background.transparent.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[1]};
-  height: ${themeCssVariables.spacing[6]};
-  padding: 0 ${themeCssVariables.spacing[2]};
-  text-decoration: none;
-  white-space: nowrap;
-
-  &:hover {
-    background: ${themeCssVariables.background.transparent.light};
-  }
-
-  &[aria-disabled='true'] {
-    color: ${themeCssVariables.font.color.light};
-    cursor: not-allowed;
-  }
-`;
+import styles from './SettingsMcpSetupCard.module.css';
 
 type SettingsMcpSetupCardActionProps = {
   card: McpSetupCard;
@@ -112,14 +29,14 @@ const SettingsMcpSetupCardAction = ({
           !(isDefined(card.disabledTooltip) && isDefined(card.tooltipId))
         }
       >
-        <StyledInstallAction
-          as="span"
+        <span
+          className={styles.installAction}
           aria-disabled="true"
           data-tooltip-id={card.tooltipId}
         >
           <IconExternalLink size={theme.icon.size.sm} />
           {card.ctaLabel}
-        </StyledInstallAction>
+        </span>
       </Tooltip>
     );
   }
@@ -129,14 +46,15 @@ const SettingsMcpSetupCardAction = ({
   }
 
   return (
-    <StyledInstallAction
+    <a
+      className={styles.installAction}
       href={card.href}
       rel="noopener noreferrer"
       target="_blank"
     >
       <IconExternalLink size={theme.icon.size.sm} />
       {card.ctaLabel}
-    </StyledInstallAction>
+    </a>
   );
 };
 
@@ -146,18 +64,20 @@ type SettingsMcpSetupCardProps = {
 
 export const SettingsMcpSetupCard = ({ card }: SettingsMcpSetupCardProps) => (
   <Card.Root rounded>
-    <StyledCardContent>
-      <StyledLogo aria-hidden>{card.logo}</StyledLogo>
-      <StyledBody>
-        <StyledHeader>
-          <StyledTitle>{card.title}</StyledTitle>
+    <Card.Content className={styles.cardContent}>
+      <div className={styles.logo} aria-hidden>
+        {card.logo}
+      </div>
+      <div className={styles.body}>
+        <div className={styles.header}>
+          <div className={styles.title}>{card.title}</div>
           <Pill label={card.badge} />
-          <StyledActionSlot>
+          <div className={styles.actionSlot}>
             <SettingsMcpSetupCardAction card={card} />
-          </StyledActionSlot>
-        </StyledHeader>
-        <StyledDescription>{card.description}</StyledDescription>
-      </StyledBody>
-    </StyledCardContent>
+          </div>
+        </div>
+        <div className={styles.description}>{card.description}</div>
+      </div>
+    </Card.Content>
   </Card.Root>
 );

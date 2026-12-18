@@ -1,0 +1,42 @@
+.viewport {
+  align-items: center;
+  background: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  display: flex;
+  justify-content: center;
+  padding: var(--t-spacing-10) var(--t-spacing-6);
+}
+
+.card {
+  --card-background-color: var(--t-background-primary);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-5);
+  max-width: 420px;
+  padding: var(--t-spacing-8);
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+
+  h2 {
+    font-size: 20px;
+  }
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}
+
+.topicRow {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  gap: var(--t-spacing-2);
+}

@@ -1,0 +1,22 @@
+.textContent {
+  background: var(--text-content-1);
+  border-radius: var(--t-border-radius-sm);
+  color: var(--text-content-2);
+  font-weight: var(--text-content-3);
+  line-height: 1.4em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  padding: var(--text-content-4);
+  white-space: var(--text-content-5);
+  width: var(--text-content-6);
+}
+
+.reasoningContent {
+  background: var(--t-background-transparent-lighter);
+  border: 1px solid var(--t-border-color-light);
+  border-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-sm);
+  padding: var(--t-spacing-3);
+  white-space: pre-wrap;
+}

@@ -3,29 +3,11 @@ import { type SettingsRoleObjectPermissionKey } from '@/settings/roles/role-perm
 import { type SettingsRolePermissionsObjectPermission } from '@/settings/roles/role-permissions/objects-permissions/types/SettingsRolePermissionsObjectPermission';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { plural } from '@lingui/core/macro';
 import { Checkbox } from 'twenty-ui/primitives/input';
 import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledPermissionContent = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  white-space: nowrap;
-`;
-
-const StyledPermissionLabel = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-`;
-
-const StyledOverrideInfo = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  white-space: nowrap;
-`;
+import styles from './SettingsRolePermissionsObjectsTableRow.module.css';
 
 type SettingsRolePermissionsObjectsTableRowProps = {
   permission: SettingsRolePermissionsObjectPermission;
@@ -55,14 +37,14 @@ export const SettingsRolePermissionsObjectsTableRow = ({
       cursor={isDisabled ? 'default' : 'pointer'}
     >
       <TableCell gap={themeCssVariables.spacing[1]}>
-        <StyledPermissionContent>
+        <div className={styles.permissionContent}>
           <PermissionIcon
             permission={permission.key as SettingsRoleObjectPermissionKey}
             state={isRevoked ? 'revoked' : 'granted'}
           />
-          <StyledPermissionLabel>{label}</StyledPermissionLabel>
-        </StyledPermissionContent>
-        <StyledOverrideInfo>
+          <span className={styles.permissionLabel}>{label}</span>
+        </div>
+        <div className={styles.overrideInfo}>
           {isRevoked && revokedBy > 0 ? (
             <>
               {' · '}
@@ -80,7 +62,7 @@ export const SettingsRolePermissionsObjectsTableRow = ({
               })}
             </>
           ) : null}
-        </StyledOverrideInfo>
+        </div>
       </TableCell>
       <TableCell
         align="right"

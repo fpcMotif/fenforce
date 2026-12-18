@@ -1,0 +1,7 @@
+.header {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-3);
+  justify-content: space-between;
+  margin-bottom: var(--t-spacing-4);
+}

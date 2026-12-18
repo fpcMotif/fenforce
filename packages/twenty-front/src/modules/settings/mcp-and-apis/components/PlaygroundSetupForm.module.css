@@ -1,0 +1,7 @@
+.form {
+  align-items: end;
+  display: grid;
+  gap: var(--t-spacing-2);
+  grid-template-columns: 1fr 1fr auto;
+  width: 100%;
+}

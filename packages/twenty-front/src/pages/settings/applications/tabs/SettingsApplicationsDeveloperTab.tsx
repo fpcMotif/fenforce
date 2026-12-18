@@ -7,7 +7,6 @@ import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -15,7 +14,7 @@ import { getSettingsPath } from 'twenty-shared/utils';
 import { CommandBlock, SearchInput, Section } from 'twenty-ui/components';
 import { IconArrowUpRight, IconChevronRight, IconCopy } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import {
   type ApplicationRegistrationListItemFragment,
   FindManyApplicationRegistrationsDocument,
@@ -28,20 +27,7 @@ import {
 } from '~/pages/settings/applications/components/SettingsApplicationTableRow';
 import { SettingsClaimApplicationSection } from '~/pages/settings/applications/components/SettingsClaimApplicationSection';
 
-const StyledButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTableRowsContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  padding: ${themeCssVariables.spacing[2]} 0;
-`;
+import styles from './SettingsApplicationsDeveloperTab.module.css';
 
 export const SettingsApplicationsDeveloperTab = () => {
   const { t } = useLingui();
@@ -98,7 +84,7 @@ export const SettingsApplicationsDeveloperTab = () => {
           description={t`You can either create a private app or share it to others`}
         />
         <CommandBlock commands={createCommands} button={createCopyButton} />
-        <StyledButtonContainer>
+        <div className={styles.buttonContainer}>
           <Button
             startIcon={<IconArrowUpRight />}
             size="sm"
@@ -113,7 +99,7 @@ export const SettingsApplicationsDeveloperTab = () => {
             }
             variant="outline"
           >{t`Read documentation`}</Button>
-        </StyledButtonContainer>
+        </div>
       </Section.Root>
 
       {canClaimApplications && <SettingsClaimApplicationSection />}
@@ -124,13 +110,13 @@ export const SettingsApplicationsDeveloperTab = () => {
             title={t`My apps`}
             description={t`Apps you're the developer of`}
           />
-          <StyledSearchInputContainer>
+          <div className={styles.searchInputContainer}>
             <SearchInput
               placeholder={t`Search an application`}
               value={myAppsSearchTerm}
               onChange={setMyAppsSearchTerm}
             />
-          </StyledSearchInputContainer>
+          </div>
           <Table>
             <TableRow
               gridTemplateColumns={APPLICATION_TABLE_ROW_GRID_TEMPLATE_COLUMNS}
@@ -140,7 +126,7 @@ export const SettingsApplicationsDeveloperTab = () => {
               <TableHeader>{''}</TableHeader>
               <TableHeader />
             </TableRow>
-            <StyledTableRowsContainer>
+            <div className={styles.tableRowsContainer}>
               {registrations.map((registration) => {
                 return (
                   <SettingsApplicationTableRow
@@ -158,7 +144,7 @@ export const SettingsApplicationsDeveloperTab = () => {
                   />
                 );
               })}
-            </StyledTableRowsContainer>
+            </div>
           </Table>
         </Section.Root>
       )}

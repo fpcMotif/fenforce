@@ -12,7 +12,6 @@ import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -31,14 +30,7 @@ import {
 } from '~/generated-admin/graphql';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 
-const StyledEmptyState = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  padding: ${themeCssVariables.spacing[4]} 0;
-`;
-
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAdminGeneral.module.css';
 
 const RECENT_USERS_GRID_TEMPLATE_COLUMNS = '1fr 2fr 1fr 36px';
 const TOP_WORKSPACES_GRID_TEMPLATE_COLUMNS = '2fr 1fr 36px';
@@ -104,7 +96,7 @@ export const SettingsAdminGeneral = () => {
                 : t`Last 10 users created. Click to impersonate.`
             }
           />
-          <StyledSearchInputContainer>
+          <div className={styles.searchInputContainer}>
             <SettingsTextInput
               instanceId="admin-panel-user-search"
               value={userSearchTerm}
@@ -112,13 +104,13 @@ export const SettingsAdminGeneral = () => {
               placeholder={t`Search by name, email, or user ID...`}
               fullWidth
             />
-          </StyledSearchInputContainer>
+          </div>
           {isLoadingUsers ? (
             <SettingsSectionSkeletonLoader />
           ) : recentUsers.length === 0 ? (
-            <StyledEmptyState>
+            <div className={styles.emptyState}>
               {t`No users found matching your search criteria.`}
-            </StyledEmptyState>
+            </div>
           ) : (
             <Table>
               <TableRow
@@ -202,7 +194,7 @@ export const SettingsAdminGeneral = () => {
             title={t`Top Workspaces`}
             description={t`Top 10 workspaces by number of users`}
           />
-          <StyledSearchInputContainer>
+          <div className={styles.searchInputContainer}>
             <SettingsTextInput
               instanceId="admin-panel-workspace-search"
               value={workspaceSearchTerm}
@@ -210,13 +202,13 @@ export const SettingsAdminGeneral = () => {
               placeholder={t`Search by workspace name, subdomain, or ID...`}
               fullWidth
             />
-          </StyledSearchInputContainer>
+          </div>
           {isLoadingWorkspaces ? (
             <SettingsSectionSkeletonLoader />
           ) : topWorkspaces.length === 0 ? (
-            <StyledEmptyState>
+            <div className={styles.emptyState}>
               {t`No workspaces found matching your search criteria.`}
-            </StyledEmptyState>
+            </div>
           ) : (
             <Table>
               <TableRow

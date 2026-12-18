@@ -1,0 +1,18 @@
+.hoverCardWrapper {
+  border-radius: var(--t-border-radius-md);
+  box-shadow: var(--t-box-shadow-strong);
+  overflow: hidden;
+  width: 320px;
+}
+
+.chipContainer {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.valueText {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

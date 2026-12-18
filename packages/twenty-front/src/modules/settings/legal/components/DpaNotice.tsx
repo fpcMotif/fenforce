@@ -1,18 +1,13 @@
-import { styled } from '@linaria/react';
 import { Info } from 'twenty-ui/components';
 
-const StyledFullWidthInfo = styled.div`
-  & > * {
-    max-width: 100%;
-  }
-`;
+import styles from './DpaNotice.module.css';
 
 type DpaNoticeProps = {
   text: string;
 };
 
 export const DpaNotice = ({ text }: DpaNoticeProps) => (
-  <StyledFullWidthInfo>
+  <div className={styles.fullWidthInfo}>
     <Info accent="danger" text={text} />
-  </StyledFullWidthInfo>
+  </div>
 );

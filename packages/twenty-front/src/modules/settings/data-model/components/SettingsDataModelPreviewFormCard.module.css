@@ -1,0 +1,11 @@
+.previewContainerWrapper {
+  > div {
+    background-color: var(--t-background-transparent-lighter);
+  }
+}
+
+.formContainerWrapper {
+  > div {
+    padding: 0;
+  }
+}

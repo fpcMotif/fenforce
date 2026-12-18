@@ -1,25 +1,7 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { CodeEditor } from 'twenty-ui/components/code-editor';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-`;
-
-const StyledHint = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
+import styles from './SettingsLogicFunctionTriggerPayloadFormat.module.css';
 
 export const SettingsLogicFunctionTriggerPayloadFormat = ({
   payload,
@@ -31,15 +13,15 @@ export const SettingsLogicFunctionTriggerPayloadFormat = ({
   const { t } = useLingui();
 
   return (
-    <StyledContainer>
-      <StyledLabel>{t`Sample input`}</StyledLabel>
+    <div className={styles.container}>
+      <span className={styles.label}>{t`Sample input`}</span>
       <CodeEditor
         value={JSON.stringify(payload, null, 2)}
         language="json"
         height={140}
         options={{ readOnly: true }}
       />
-      {hint !== undefined && <StyledHint>{hint}</StyledHint>}
-    </StyledContainer>
+      {hint !== undefined && <span className={styles.hint}>{hint}</span>}
+    </div>
   );
 };

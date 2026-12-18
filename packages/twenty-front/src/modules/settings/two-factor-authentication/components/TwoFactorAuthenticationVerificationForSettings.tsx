@@ -1,24 +1,14 @@
-import { styled } from '@linaria/react';
 import { OTPInput } from 'input-otp';
 import { Controller, useFormContext } from 'react-hook-form';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { TwoFactorAuthenticationVerificationCodeDash } from '@/settings/two-factor-authentication/components/TwoFactorAuthenticationVerificationCodeDash';
 import { TwoFactorAuthenticationVerificationCodeSlot } from '@/settings/two-factor-authentication/components/TwoFactorAuthenticationVerificationCodeSlot';
 
+import styles from './TwoFactorAuthenticationVerificationForSettings.module.css';
+
 type OTPFormValues = {
   otp: string;
 };
-
-const StyledOTPContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  margin-bottom: ${themeCssVariables.spacing[8]};
-
-  &:has(:disabled) {
-    opacity: 0.3;
-  }
-`;
 
 export const TwoFactorAuthenticationVerificationForSettings = () => {
   const formContext = useFormContext<OTPFormValues>();
@@ -35,7 +25,7 @@ export const TwoFactorAuthenticationVerificationForSettings = () => {
           value={value}
           autoFocus
           render={({ slots }) => (
-            <StyledOTPContainer>
+            <div className={styles.oTPContainer}>
               {slots.slice(0, 3).map((slot, idx) => (
                 <TwoFactorAuthenticationVerificationCodeSlot
                   key={idx}
@@ -55,7 +45,7 @@ export const TwoFactorAuthenticationVerificationForSettings = () => {
                   hasFakeCaret={slot.hasFakeCaret}
                 />
               ))}
-            </StyledOTPContainer>
+            </div>
           )}
         />
       )}

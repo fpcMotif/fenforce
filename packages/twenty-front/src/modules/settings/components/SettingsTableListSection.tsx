@@ -2,8 +2,6 @@ import { type ComponentType, type ReactNode } from 'react';
 
 import { isDefined } from 'twenty-shared/utils';
 
-import { styled } from '@linaria/react';
-
 import { Table } from '@/ui/layout/table/components/Table';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
@@ -13,31 +11,7 @@ import { IconChevronRight, IconPlus } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledRowWrapper = styled.div<{ clickable: boolean }>`
-  ${({ clickable }) =>
-    clickable
-      ? `
-        > * {
-          &:hover {
-            background-color: ${themeCssVariables.background.transparent.light};
-            cursor: pointer;
-          }
-        }
-      `
-      : ''}
-`;
-
-const StyledFooter = styled.div`
-  border-top: 1px solid ${themeCssVariables.border.color.light};
-  display: flex;
-  justify-content: flex-end;
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsTableListSection.module.css';
 
 const HEADER_PADDING = `0 ${themeCssVariables.spacing[2]} 0 ${themeCssVariables.spacing[2]}`;
 
@@ -106,9 +80,12 @@ export const SettingsTableListSection = <
             ))}
             {showRowChevron && <TableHeader padding={HEADER_PADDING} />}
           </TableRow>
-          <StyledTableRows>
+          <div className={styles.tableRows}>
             {items.map((item) => (
-              <StyledRowWrapper key={item.id} clickable={Boolean(onRowClick)}>
+              <div
+                key={item.id}
+                className={onRowClick ? styles.rowWrapperClickable : undefined}
+              >
                 <TableRow
                   gridAutoColumns={resolvedGridAutoColumns}
                   onClick={onRowClick ? () => onRowClick(item) : undefined}
@@ -131,13 +108,13 @@ export const SettingsTableListSection = <
                     </TableCell>
                   )}
                 </TableRow>
-              </StyledRowWrapper>
+              </div>
             ))}
-          </StyledTableRows>
+          </div>
         </Table>
       )}
       {isDefined(footerButtonLabel) && isDefined(onFooterButtonClick) && (
-        <StyledFooter>
+        <div className={styles.footer}>
           <Button
             startIcon={<IconPlus />}
             size="sm"
@@ -146,7 +123,7 @@ export const SettingsTableListSection = <
           >
             {footerButtonLabel}
           </Button>
-        </StyledFooter>
+        </div>
       )}
     </Section.Root>
   );

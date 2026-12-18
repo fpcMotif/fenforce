@@ -18,32 +18,17 @@ import { ImpersonationSwitch } from '@/settings/workspace/components/Impersonati
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconClockHour8, IconHistory, IconTrash } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useDebouncedCallback } from 'use-debounce';
 import { UpdateWorkspaceDocument } from '~/generated-metadata/graphql';
 import { OrganizationAdornment } from '~/pages/settings/enterprise/components/OrganizationAdornment';
 
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 
-const StyledContainer = styled.div`
-  width: 100%;
-`;
-
-const StyledMainContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[10]};
-  min-height: 200px;
-`;
-
-const StyledSectionContainer = styled.div`
-  flex-shrink: 0;
-`;
+import styles from './SettingsSecuritySettings.module.css';
 
 export const SettingsSecuritySettings = () => {
   const { t } = useLingui();
@@ -145,8 +130,8 @@ export const SettingsSecuritySettings = () => {
   return (
     <>
       <SettingsRolesQueryEffect />
-      <StyledMainContent>
-        <StyledSectionContainer>
+      <div className={styles.mainContent}>
+        <div className={styles.sectionContainer}>
           <Section.Root>
             <Section.Header
               title={t`SSO`}
@@ -155,37 +140,37 @@ export const SettingsSecuritySettings = () => {
             />
             <SettingsSsoIdentitiesProvidersListCard />
           </Section.Root>
-        </StyledSectionContainer>
+        </div>
 
         <Section.Root>
-          <StyledContainer>
+          <div className={styles.container}>
             <Section.Header
               title={t`Authentication`}
               description={t`Customize your workspace security`}
             />
             <SettingsSecurityAuthProvidersOptionsList />
-          </StyledContainer>
+          </div>
         </Section.Root>
         <Section.Root>
-          <StyledContainer>
+          <div className={styles.container}>
             <Section.Header
               title={t`Editable Profile Fields`}
               description={t`Choose which profile fields users with the Edit Profile permission can modify`}
             />
             <SettingsSecurityEditableProfileFields />
-          </StyledContainer>
+          </div>
         </Section.Root>
         <SettingsRoleDefaultRole roles={roles} />
         <SettingsSecurityIframeOrigins />
         {shouldShowBypassSection && (
           <Section.Root>
-            <StyledContainer>
+            <div className={styles.container}>
               <Section.Header
                 title={t`SSO Bypass`}
                 description={t`Configure fallback login methods for users with SSO bypass permissions`}
               />
               <SettingsSecurityAuthBypassOptionsList />
-            </StyledContainer>
+            </div>
           </Section.Root>
         )}
         {isMultiWorkspaceEnabled && (
@@ -249,7 +234,7 @@ export const SettingsSecuritySettings = () => {
             />
           </Card.Root>
         </Section.Root>
-      </StyledMainContent>
+      </div>
     </>
   );
 };

@@ -8,7 +8,6 @@ import {
   buildToolPayloadFromSchema,
   type TriggerKind,
 } from '@/settings/logic-functions/utils/getTriggerSamplePayload';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
@@ -22,36 +21,14 @@ import {
   type IconComponent,
 } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsLogicFunctionTestTab.module.css';
 
 type TriggerButton = {
   kind: TriggerKind;
   label: string;
   Icon: IconComponent;
 };
-
-const StyledInputsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledCodeEditorContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const StyledTriggerButtonRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTriggerLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-`;
 
 export const SettingsLogicFunctionTestTab = ({
   handleExecute,
@@ -130,11 +107,13 @@ export const SettingsLogicFunctionTestTab = ({
         title={t`Test your function`}
         description={t`Insert a JSON input, then press "Run Function".`}
       />
-      <StyledInputsContainer>
+      <div className={styles.inputsContainer}>
         {triggerButtons.length > 0 && (
           <div>
-            <StyledTriggerLabel>{t`Fill with sample input from`}</StyledTriggerLabel>
-            <StyledTriggerButtonRow>
+            <span
+              className={styles.triggerLabel}
+            >{t`Fill with sample input from`}</span>
+            <div className={styles.triggerButtonRow}>
               {triggerButtons.map((trigger) => (
                 <Button
                   key={trigger.kind}
@@ -148,10 +127,10 @@ export const SettingsLogicFunctionTestTab = ({
                   {trigger.label}
                 </Button>
               ))}
-            </StyledTriggerButtonRow>
+            </div>
           </div>
         )}
-        <StyledCodeEditorContainer>
+        <div className={styles.codeEditorContainer}>
           <CodeEditorHeader
             title={t`Input`}
             rightNodes={[
@@ -174,20 +153,20 @@ export const SettingsLogicFunctionTestTab = ({
             resizable
             resizeLabel={t`Resize input`}
           />
-        </StyledCodeEditorContainer>
+        </div>
         <LogicFunctionExecutionResult
           logicFunctionTestData={logicFunctionTestData}
           isTesting={isTesting}
         />
         {logicFunctionTestData.output.logs.length > 0 && (
-          <StyledCodeEditorContainer>
+          <div className={styles.codeEditorContainer}>
             <LogicFunctionLogs
               componentInstanceId={`settings-logic-function-logs-${logicFunctionId}`}
               value={isTesting ? '' : logicFunctionTestData.output.logs}
             />
-          </StyledCodeEditorContainer>
+          </div>
         )}
-      </StyledInputsContainer>
+      </div>
     </Section.Root>
   );
 };

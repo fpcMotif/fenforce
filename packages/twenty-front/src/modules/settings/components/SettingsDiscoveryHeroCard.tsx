@@ -2,44 +2,60 @@ import { type SettingsCustomizeVideoModalTab } from '@/settings/types/SettingsCu
 import { SettingsCustomizeVideoModal } from '@/settings/components/SettingsCustomizeVideoModal';
 import { HeroPlayButton } from '@/ui/layout/hero/components/HeroPlayButton';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { type ReactNode } from 'react';
+import { type ReactNode, type ComponentProps, type CSSProperties } from 'react';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { useThemeColorScheme, themeCssVariables } from 'twenty-ui/theme';
+import { useThemeColorScheme } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDiscoveryHeroCard.module.css';
 
 const DEFAULT_COVER_HEIGHT = 150;
-
-const StyledCoverContainer = styled.div<{ coverHeight: number }>`
-  background: ${themeCssVariables.background.secondary};
-  box-sizing: border-box;
-  height: ${({ coverHeight }) => coverHeight}px;
-  overflow: hidden;
-  position: relative;
-`;
-
-const StyledImage = styled.img`
-  display: block;
-  height: 100%;
-  inset: 0;
-  object-fit: cover;
-  object-position: center top;
-  position: absolute;
-  width: 100%;
-`;
-
-const StyledOverlay = styled.div`
-  align-items: center;
-  display: flex;
-  inset: 0;
-  justify-content: center;
-  position: absolute;
-`;
-
-const StyledFooter = styled.div`
-  background: ${themeCssVariables.background.secondary};
-  border-top: 1px solid ${themeCssVariables.border.color.medium};
-`;
+type StyledCoverContainerProps = ComponentProps<'div'> & {
+  coverHeight: number;
+};
+const StyledCoverContainer = ({
+  className,
+  style,
+  coverHeight,
+  ...props
+}: StyledCoverContainerProps) => (
+  <div
+    className={clsx(styles.coverContainer, className)}
+    style={
+      {
+        ...style,
+        '--cover-container-1': `${(({ coverHeight }) => coverHeight)({ coverHeight, ...props } as { coverHeight: number })}px`,
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledImageProps = ComponentProps<'img'>;
+const StyledImage = ({ className, ...props }: StyledImageProps) => (
+  <img
+    className={clsx(styles.image, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOverlayProps = ComponentProps<'div'>;
+const StyledOverlay = ({ className, ...props }: StyledOverlayProps) => (
+  <div
+    className={clsx(styles.overlay, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFooterProps = ComponentProps<'div'>;
+const StyledFooter = ({ className, ...props }: StyledFooterProps) => (
+  <div
+    className={clsx(styles.footer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type SettingsDiscoveryHeroCardProps = {
   lightSrc: string;

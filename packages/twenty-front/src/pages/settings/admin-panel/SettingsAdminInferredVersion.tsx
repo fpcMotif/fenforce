@@ -3,25 +3,18 @@ import { SettingsPageContainer } from '@/settings/components/SettingsPageContain
 import { SettingsTableCard } from '@/settings/components/SettingsTableCard';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconId } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   GetInstanceAndAllWorkspacesUpgradeStatusDocument,
   RefreshUpgradeStatusDocument,
 } from '~/generated-admin/graphql';
 
-const StyledRefreshButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
+import styles from './SettingsAdminInferredVersion.module.css';
 
 export const SettingsAdminInferredVersion = () => {
   const apolloAdminClient = useApolloAdminClient();
@@ -95,13 +88,13 @@ export const SettingsAdminInferredVersion = () => {
             ]}
             gridAutoColumns="3fr 4fr"
           />
-          <StyledRefreshButtonContainer>
+          <div className={styles.refreshButtonContainer}>
             <Button
               onClick={handleRefreshUpgradeStatus}
               disabled={isRefreshingUpgradeStatus || isLoadingUpgradeStatus}
               variant="outline"
             >{t`Refresh status`}</Button>
-          </StyledRefreshButtonContainer>
+          </div>
         </Section.Root>
       </SettingsPageContainer>
     </SettingsPageLayout>

@@ -1,0 +1,33 @@
+.searchInputContainer {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}
+
+.notVettedContainer {
+  margin-top: var(--t-spacing-3);
+}
+
+.cardsGrid {
+  display: grid;
+  gap: var(--t-spacing-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hintLink {
+  background: none;
+  border: none;
+  color: var(--t-color-blue);
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
