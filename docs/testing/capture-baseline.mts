@@ -286,7 +286,7 @@ const revision = await command('.', ['git', 'rev-parse', 'HEAD']);
 const branch = await command('.', ['git', 'branch', '--show-current']);
 const status = await command('.', ['git', 'status', '--porcelain=v1']);
 const diff = await command('.', ['git', 'diff', '--binary', 'HEAD', '--', '.', ':!docs/testing']);
-const lockfiles = ['bun.lock', 'deployments/convex/bun.lock', 'deployments/cloudflare-front/bun.lock', 'experiments/cloudflare-workflows/bun.lock']
+const lockfiles = ['bun.lock', 'deployments/convex/bun.lock', 'deployments/cloudflare-front/bun.lock']
   .filter((path) => existsSync(resolve(ROOT, path))).map((path) => ({ path, sha256: digest(readFileSync(resolve(ROOT, path))) }));
 const packages = sourceFiles.filter((path) => path.endsWith('/package.json') && !path.includes('/code-interpreter/'))
   .map((path) => ({ path, data: readJson<PackageManifest>(resolve(ROOT, path)) }));

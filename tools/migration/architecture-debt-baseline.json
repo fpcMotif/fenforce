@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "policySha256": "c95cd00ef2a4109e97cf0df0f1cdb73cecb18683ffed51522344648efdaca4c6",
-  "sourceRevision": "5334465d56383f652cb408333991889c326032ff",
+  "policySha256": "eced323e2353239a47f80cfd82c75aa399468fcf34641e89a7b012ff1726ceb4",
+  "sourceRevision": "b184c0905c21a0f87e8830c42d41a23c7f5c18ca",
   "snapshotKind": "dirty-working-tree-audit-not-runtime-parity",
   "legacy": {
-    "sourceFiles": 16253,
+    "sourceFiles": 16251,
     "countsByRule": {
       "react-router": 227,
       "apollo": 874,
@@ -12,14 +12,9 @@
       "typeorm": 672,
       "postgres": 2,
       "queue": 4,
-      "redis": 4,
-      "cloudflare-workflows": 2,
-      "cloudflare-durable-objects": 1
+      "redis": 4
     },
     "sites": {
-      "experiments/cloudflare-workflows/src/index.ts#cloudflare-durable-objects#cloudflare:workers": 1,
-      "experiments/cloudflare-workflows/src/index.ts#cloudflare-workflows#cloudflare:workers": 1,
-      "experiments/cloudflare-workflows/src/index.ts#cloudflare-workflows#cloudflare:workflows": 1,
       "packages/twenty-front/src/hooks/useNavigateApp.ts#react-router#react-router-dom": 1,
       "packages/twenty-front/src/hooks/useNavigateSettings.ts#react-router#react-router-dom": 1,
       "packages/twenty-front/src/hooks/usePageChangeEffectNavigateLocation.ts#apollo#@apollo/client/react": 1,

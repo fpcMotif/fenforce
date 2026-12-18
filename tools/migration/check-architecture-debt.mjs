@@ -3,13 +3,17 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
   existsSync,
+  mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
   realpathSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,12 +27,12 @@ const repository = realpathSync(resolve(value('--repo', process.cwd())));
 const policyPath = resolve(
   value('--policy', join(artifactDirectory, 'architecture-debt-policy.json')),
 );
-const baselinePath = resolve(
-  value(
-    '--baseline',
-    join(artifactDirectory, 'architecture-debt-baseline.json'),
-  ),
+const defaultBaselinePath = join(
+  artifactDirectory,
+  'architecture-debt-baseline.json',
 );
+const explicitBaseline = value('--baseline', undefined);
+const baselinePath = resolve(explicitBaseline ?? defaultBaselinePath);
 const reportPath = value('--report', undefined);
 const policy = JSON.parse(readFileSync(policyPath, 'utf8'));
 const typescript = createRequire(join(repository, 'package.json'))(
@@ -50,14 +54,115 @@ const targetPathRules = policy.forbiddenTargetPaths.map(
 );
 const sourceCache = new Map();
 const optionsCache = new Map();
-const workspaceNames = JSON.parse(
-  readFileSync(join(repository, 'package.json'), 'utf8'),
-).workspaces.packages.map(
-  (directory) =>
-    JSON.parse(
-      readFileSync(join(repository, directory, 'package.json'), 'utf8'),
-    ).name,
-);
+
+class MissingBaselineError extends Error {}
+
+function globSegmentPattern(segment) {
+  const escaped = segment
+    .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+    .replace(/\*/g, '[^/]*')
+    .replace(/\?/g, '[^/]');
+  return new RegExp(`^${escaped}$`);
+}
+
+function expandWorkspacePattern(rootDirectory, rawPattern) {
+  const segments = rawPattern
+    .replace(/\/+$/, '')
+    .split('/')
+    .filter((segment) => segment.length > 0 && segment !== '.');
+  let currentDirectories = [rootDirectory];
+  for (const segment of segments) {
+    const nextDirectories = [];
+    for (const directory of currentDirectories) {
+      if (segment === '**') {
+        const stack = [directory];
+        while (stack.length > 0) {
+          const candidate = stack.pop();
+          nextDirectories.push(candidate);
+          for (const entry of readdirSync(candidate, { withFileTypes: true })) {
+            if (
+              entry.isDirectory() &&
+              entry.name !== 'node_modules' &&
+              entry.name !== '.git'
+            )
+              stack.push(join(candidate, entry.name));
+          }
+        }
+      } else if (segment.includes('*') || segment.includes('?')) {
+        const matcher = globSegmentPattern(segment);
+        for (const entry of readdirSync(directory, { withFileTypes: true })) {
+          if (
+            entry.isDirectory() &&
+            entry.name !== 'node_modules' &&
+            entry.name !== '.git' &&
+            matcher.test(entry.name)
+          )
+            nextDirectories.push(join(directory, entry.name));
+        }
+      } else {
+        const candidate = join(directory, segment);
+        if (existsSync(candidate) && statSync(candidate).isDirectory())
+          nextDirectories.push(candidate);
+      }
+    }
+    currentDirectories = [...new Set(nextDirectories)];
+    if (currentDirectories.length === 0) break;
+  }
+  return currentDirectories;
+}
+
+function discoverWorkspaceNames(rootDirectory) {
+  const manifestPath = join(rootDirectory, 'package.json');
+  if (!existsSync(manifestPath)) return [];
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const rawEntries = Array.isArray(manifest.workspaces)
+    ? manifest.workspaces
+    : Array.isArray(manifest.workspaces?.packages)
+      ? manifest.workspaces.packages
+      : [];
+  const matchedDirectories = new Set();
+  for (const entry of rawEntries) {
+    if (typeof entry !== 'string' || entry.length === 0) continue;
+    const negated = entry.startsWith('!');
+    const pattern = negated ? entry.slice(1) : entry;
+    for (const directory of expandWorkspacePattern(rootDirectory, pattern)) {
+      if (negated) matchedDirectories.delete(directory);
+      else matchedDirectories.add(directory);
+    }
+  }
+  const names = new Set();
+  for (const directory of matchedDirectories) {
+    const packageJsonPath = join(directory, 'package.json');
+    if (!existsSync(packageJsonPath) || !statSync(packageJsonPath).isFile())
+      continue;
+    const packageManifest = JSON.parse(readFileSync(packageJsonPath, 'utf8'));
+    if (
+      typeof packageManifest.name === 'string' &&
+      packageManifest.name.length > 0
+    )
+      names.add(packageManifest.name);
+  }
+  return [...names].sort();
+}
+
+function assertRecordDestination(destination, explicitArgument) {
+  if (destination.startsWith(`${repository}${sep}`)) return;
+  assert(
+    typeof explicitArgument === 'string' && isAbsolute(explicitArgument),
+    `Refusing to write baseline outside repository via relative path (${destination}). Pass an explicit absolute --baseline=<path> to write outside the checkout.`,
+  );
+}
+
+function loadBaseline(path) {
+  if (!existsSync(path)) {
+    throw new MissingBaselineError(
+      `Missing architecture debt baseline at ${path}. Generate one with \`bun tools/migration/check-architecture-debt.mjs --record-baseline\` or pass \`--baseline=<path>\`.`,
+    );
+  }
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+const workspaceNames = discoverWorkspaceNames(repository);
 
 assert.equal(policy.schemaVersion, 1);
 assert(
@@ -563,12 +668,90 @@ function selfTest() {
     canonicalRuntime(dirname(repository)).error,
     'local-import-escapes-repository',
   );
+  assert.throws(
+    () =>
+      loadBaseline(join(tmpdir(), 'missing-architecture-debt-baseline.json')),
+    /Missing architecture debt baseline.*--record-baseline/,
+  );
+  assert.doesNotThrow(() =>
+    assertRecordDestination(defaultBaselinePath, undefined),
+  );
+  assert.doesNotThrow(() =>
+    assertRecordDestination(
+      '/tmp/external-architecture-debt-baseline.json',
+      '/tmp/external-architecture-debt-baseline.json',
+    ),
+  );
+  assert.throws(
+    () =>
+      assertRecordDestination(
+        resolve(repository, '../outside-baseline.json'),
+        '../outside-baseline.json',
+      ),
+    /outside repository/,
+  );
+  const workspaceFixture = mkdtempSync(join(tmpdir(), 'arch-debt-workspaces-'));
+  try {
+    mkdirSync(join(workspaceFixture, 'packages/alpha'), { recursive: true });
+    mkdirSync(join(workspaceFixture, 'packages/empty-dir'), {
+      recursive: true,
+    });
+    mkdirSync(join(workspaceFixture, 'packages/ignored'), { recursive: true });
+    mkdirSync(join(workspaceFixture, 'apps/web'), { recursive: true });
+    writeFileSync(
+      join(workspaceFixture, 'packages/alpha/package.json'),
+      JSON.stringify({ name: '@fixture/alpha' }),
+    );
+    writeFileSync(
+      join(workspaceFixture, 'packages/ignored/package.json'),
+      JSON.stringify({ name: '@fixture/ignored' }),
+    );
+    writeFileSync(
+      join(workspaceFixture, 'apps/web/package.json'),
+      JSON.stringify({ name: '@fixture/web' }),
+    );
+    writeFileSync(
+      join(workspaceFixture, 'package.json'),
+      JSON.stringify({
+        workspaces: ['packages/*', '!packages/ignored', 'missing/*'],
+      }),
+    );
+    assert.deepEqual(discoverWorkspaceNames(workspaceFixture), [
+      '@fixture/alpha',
+    ]);
+    writeFileSync(
+      join(workspaceFixture, 'package.json'),
+      JSON.stringify({
+        workspaces: { packages: ['apps/*', 'packages/empty-dir'] },
+      }),
+    );
+    assert.deepEqual(discoverWorkspaceNames(workspaceFixture), [
+      '@fixture/web',
+    ]);
+  } finally {
+    rmSync(workspaceFixture, { recursive: true, force: true });
+  }
   console.log(
-    'PASS: 20 architecture and ratchet controls, including real TypeScript-alias resolution and dynamic-import ablations.',
+    'PASS: 26 architecture, ratchet, baseline, and workspace discovery controls, including real TypeScript-alias resolution and dynamic-import ablations.',
   );
 }
 
 if (argumentsList.includes('--self-test')) selfTest();
+const recordingBaseline = argumentsList.includes('--record-baseline');
+let baseline;
+if (recordingBaseline) {
+  assertRecordDestination(baselinePath, explicitBaseline);
+} else {
+  try {
+    baseline = loadBaseline(baselinePath);
+  } catch (error) {
+    if (error instanceof MissingBaselineError) {
+      console.error(error.message);
+      process.exit(1);
+    }
+    throw error;
+  }
+}
 const policySha256 = createHash('sha256')
   .update(JSON.stringify(policy))
   .digest('hex');
@@ -578,11 +761,7 @@ const targets = policy.targets.map((target) => ({
   root: target.root,
   ...scanGraph(targetSeeds(target)),
 }));
-if (argumentsList.includes('--record-baseline')) {
-  assert(
-    !baselinePath.startsWith(`${repository}${sep}`),
-    'Proposal recording writes outside the checkout only',
-  );
+if (recordingBaseline) {
   const sourceRevision = execFileSync('git', ['rev-parse', 'HEAD'], {
     cwd: repository,
     encoding: 'utf8',
@@ -601,8 +780,8 @@ if (argumentsList.includes('--record-baseline')) {
       2,
     ) + '\n',
   );
+  baseline = loadBaseline(baselinePath);
 }
-const baseline = JSON.parse(readFileSync(baselinePath, 'utf8'));
 assert.equal(baseline.schemaVersion, 1);
 assert.equal(
   baseline.policySha256,

@@ -16,11 +16,7 @@
       "root": "packages/twenty-front/src/convex.tsx"
     }
   ],
-  "legacyRoots": [
-    "packages/twenty-front/src",
-    "packages/twenty-server/src",
-    "experiments/cloudflare-workflows/src"
-  ],
+  "legacyRoots": ["packages/twenty-front/src", "packages/twenty-server/src"],
   "workspaceSourceRoots": {
     "twenty-ui": "packages/twenty-ui/src",
     "twenty-shared": "packages/twenty-shared/src"
