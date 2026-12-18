@@ -11,7 +11,7 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const site = yield* Cloudflare.Website.StaticSite('Frontend', {
       command: 'bun run build',
-      outdir: '../../packages/twenty-front/build-convex',
+      outdir: './dist-assets',
       main: './src/index.ts',
       compatibility: { date: '2026-09-28' },
       assets: {

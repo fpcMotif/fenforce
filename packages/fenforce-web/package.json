@@ -1,0 +1,43 @@
+{
+  "name": "fenforce-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-tsgo patch --typescript",
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "effect:check": "effect-tsgo diagnostics --project tsconfig.json --strict",
+    "lint": "oxlint --type-aware --tsconfig tsconfig.json --deny-warnings src oxlint.config.ts vite.config.ts",
+    "format:check": "oxfmt --check src oxlint.config.ts vite.config.ts",
+    "fallow": "fallow --quiet",
+    "env:check": "varlock load --agent",
+    "check": "bun run typecheck && bun run effect:check && bun run lint && bun run fallow && bun run env:check && bun run test"
+  },
+  "dependencies": {
+    "@effect/ui-devtools": "^4.2.1",
+    "@lingui/core": "^5.9.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "convex": "^1.46.0",
+    "effect": "^4.2.1"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "^0.78.0",
+    "@stylexjs/babel-plugin": "^0.19.2",
+    "@stylexjs/unplugin": "^0.19.2",
+    "@types/node": "^24.0.0",
+    "fallow": "^3.59.0",
+    "happy-dom": "^20.0.11",
+    "oxfmt": "^0.70.0",
+    "oxlint": "^1.98.0",
+    "oxlint-plugin-complexity": "^4.2.0",
+    "oxlint-tsgolint": "^7.0.2003",
+    "typescript": "7.0.2",
+    "varlock": "^1.26.0",
+    "vite-plus": "1.0.0",
+    "vitest": "^5.0.2"
+  }
+}
