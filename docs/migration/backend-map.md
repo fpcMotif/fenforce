@@ -74,6 +74,7 @@ Existing contract anchors include [merge tests](../../packages/twenty-server/tes
 [field permission tests](../../packages/twenty-server/test/integration/rest/suites/field-permissions.integration-spec.ts),
 and [nested relation permission tests](../../packages/twenty-server/test/integration/rest/suites/rest-api-depth-relation-field-permissions.integration-spec.ts).
 These tests were discovered, not executed during this inventory.
+Legacy dependency patch tracking and removal criteria for `@nestjs/graphql@13.4.5` and `typeorm@0.3.31` are maintained in [patch retirement](patch-retirement.md).
 
 This grouped map does not enumerate every endpoint, field, provider branch, or enterprise entitlement.
 Source presence does not establish configured availability, successful runtime execution, or migration parity.

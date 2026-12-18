@@ -11,7 +11,7 @@ import { PasswordUpdateNotifyEmail, renderEmail } from 'twenty-emails';
 import { PermissionFlagType } from 'twenty-shared/constants';
 import { AppPath, ConnectedAccountProvider } from 'twenty-shared/types';
 import { assertIsDefinedOrThrow, isDefined } from 'twenty-shared/utils';
-import { IsNull, Repository } from 'typeorm';
+import { IsNull, type Repository } from 'typeorm';
 
 import {
   AppTokenEntity,
@@ -19,6 +19,7 @@ import {
 } from 'src/engine/core-modules/app-token/app-token.entity';
 import { ApplicationRegistrationService } from 'src/engine/core-modules/application/application-registration/application-registration.service';
 import { isEmailInApprovedAccessDomains } from 'src/engine/core-modules/approved-access-domain/utils/is-email-in-approved-access-domains.util';
+import { isEmailVerificationBlocked } from 'src/engine/core-modules/auth/domain/auth-session.domain';
 import {
   AuthException,
   AuthExceptionCode,
@@ -220,7 +221,12 @@ export class AuthService {
       'IS_EMAIL_VERIFICATION_REQUIRED',
     );
 
-    if (isEmailVerificationRequired && !isEmailVerified) {
+    if (
+      isEmailVerificationBlocked({
+        isEmailVerificationRequired,
+        isEmailVerified,
+      })
+    ) {
       throw new AuthException(
         'Email is not verified',
         AuthExceptionCode.EMAIL_NOT_VERIFIED,

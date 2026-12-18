@@ -1,10 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { msg } from '@lingui/core/macro';
-import {
-  PermissionFlagType,
-  SystemPermissionFlag,
-} from 'twenty-shared/constants';
+import { PermissionFlagType } from 'twenty-shared/constants';
 import { isDefined } from 'twenty-shared/utils';
 
 import { ApiKeyRoleService } from 'src/engine/core-modules/api-key/services/api-key-role.service';
@@ -16,7 +13,14 @@ import {
 import { type FlatRolePermissionFlagMaps } from 'src/engine/metadata-modules/flat-role-permission-flag/types/flat-role-permission-flag-maps.type';
 import { type FlatRole } from 'src/engine/metadata-modules/flat-role/types/flat-role.type';
 import { flatRoleHasPermissionFlag } from 'src/engine/metadata-modules/flat-role/utils/flat-role-has-permission-flag.util';
-import { TOOL_PERMISSION_FLAGS } from 'src/engine/metadata-modules/permissions/constants/tool-permission-flags';
+import {
+  computePermissionFlagsForRole,
+  createDefaultPermissionFlags,
+  evaluateRoleFlagPermission,
+  isToolPermissionFlag,
+  validateRoleIdsSelection,
+} from 'src/engine/metadata-modules/permissions/domain/permissions-evaluation.domain';
+import { type RolePermissionSnapshot } from 'src/engine/metadata-modules/permissions/domain/permissions.port';
 import {
   PermissionsException,
   PermissionsExceptionCode,
@@ -51,7 +55,19 @@ export class PermissionsService {
   ) {}
 
   private isToolPermission(feature: string) {
-    return TOOL_PERMISSION_FLAGS.includes(feature);
+    return isToolPermissionFlag(feature);
+  }
+
+  private toRolePermissionSnapshot(role: RoleEntity): RolePermissionSnapshot {
+    return {
+      id: role.id,
+      canAccessAllTools: role.canAccessAllTools === true,
+      canUpdateAllSettings: role.canUpdateAllSettings === true,
+      grantedFlagUniversalIdentifiers: (role.rolePermissionFlags ?? []).map(
+        (rolePermissionFlag) =>
+          rolePermissionFlag.permissionFlag.universalIdentifier,
+      ),
+    };
   }
 
   public async getUserWorkspacePermissions({
@@ -78,22 +94,8 @@ export class PermissionsService {
       );
     }
 
-    const defaultSettingsPermissions =
-      this.getDefaultUserWorkspacePermissions().permissionFlags;
-    const permissionFlags = Object.values(PermissionFlagType).reduce(
-      (acc, feature) => {
-        const hasBasePermission = this.isToolPermission(feature)
-          ? roleOfUserWorkspace.canAccessAllTools
-          : roleOfUserWorkspace.canUpdateAllSettings;
-
-        return {
-          ...acc,
-          [feature]:
-            hasBasePermission ||
-            this.roleHasPermissionFlag(roleOfUserWorkspace, feature),
-        };
-      },
-      defaultSettingsPermissions,
+    const permissionFlags = computePermissionFlagsForRole(
+      this.toRolePermissionSnapshot(roleOfUserWorkspace),
     );
 
     const { rolesPermissions } =
@@ -111,34 +113,7 @@ export class PermissionsService {
 
   public getDefaultUserWorkspacePermissions = () =>
     ({
-      permissionFlags: {
-        [PermissionFlagType.API_KEYS_AND_WEBHOOKS]: false,
-        [PermissionFlagType.WORKSPACE]: false,
-        [PermissionFlagType.WORKSPACE_MEMBERS]: false,
-        [PermissionFlagType.ROLES]: false,
-        [PermissionFlagType.DATA_MODEL]: false,
-        [PermissionFlagType.SECURITY]: false,
-        [PermissionFlagType.WORKFLOWS]: false,
-        [PermissionFlagType.APPLICATIONS]: false,
-        [PermissionFlagType.LAYOUTS]: false,
-        [PermissionFlagType.VIEWS]: false,
-        [PermissionFlagType.BILLING]: false,
-        [PermissionFlagType.AI_SETTINGS]: false,
-        [PermissionFlagType.AI]: false,
-        [PermissionFlagType.UPLOAD_FILE]: false,
-        [PermissionFlagType.DOWNLOAD_FILE]: false,
-        [PermissionFlagType.SEND_EMAIL_TOOL]: false,
-        [PermissionFlagType.CREATE_CALENDAR_EVENT_TOOL]: false,
-        [PermissionFlagType.HTTP_REQUEST_TOOL]: false,
-        [PermissionFlagType.CODE_INTERPRETER_TOOL]: false,
-        [PermissionFlagType.IMPORT_CSV]: false,
-        [PermissionFlagType.EXPORT_CSV]: false,
-        [PermissionFlagType.CONNECTED_ACCOUNTS]: false,
-        [PermissionFlagType.IMPERSONATE]: false,
-        [PermissionFlagType.SSO_BYPASS]: false,
-        [PermissionFlagType.PROFILE_INFORMATION]: false,
-        [PermissionFlagType.MARKETPLACE_APPS]: false,
-      },
+      permissionFlags: createDefaultPermissionFlags(),
       objectsPermissions: {},
     }) as const satisfies UserWorkspacePermissions;
 
@@ -297,29 +272,9 @@ export class PermissionsService {
     role: RoleEntity,
     setting: PermissionFlagType,
   ): boolean {
-    const hasBasePermission = this.isToolPermission(setting)
-      ? role.canAccessAllTools
-      : role.canUpdateAllSettings;
-
-    if (hasBasePermission === true) {
-      return true;
-    }
-
-    return this.roleHasPermissionFlag(role, setting);
-  }
-
-  private roleHasPermissionFlag(
-    role: RoleEntity,
-    flag: PermissionFlagType,
-  ): boolean {
-    const rolePermissionFlags = role.rolePermissionFlags ?? [];
-
-    const permissionFlagUniversalIdentifier = SystemPermissionFlag[flag];
-
-    return rolePermissionFlags.some(
-      (rolePermissionFlag) =>
-        rolePermissionFlag.permissionFlag.universalIdentifier ===
-        permissionFlagUniversalIdentifier,
+    return evaluateRoleFlagPermission(
+      this.toRolePermissionSnapshot(role),
+      setting,
     );
   }
 
@@ -334,13 +289,7 @@ export class PermissionsService {
     const roleIds = getRoleIdsFromRolePermissionConfig(rolePermissionConfig);
     const useIntersection = 'intersectionOf' in rolePermissionConfig;
 
-    if (roleIds.length === 0) {
-      throw new Error('No role IDs provided');
-    }
-
-    if (new Set(roleIds).size !== roleIds.length) {
-      throw new Error('Duplicate role IDs provided');
-    }
+    validateRoleIdsSelection(roleIds);
 
     const { flatRoleMaps, flatRolePermissionFlagMaps } =
       await this.workspaceCacheService.getOrRecompute(workspaceId, [

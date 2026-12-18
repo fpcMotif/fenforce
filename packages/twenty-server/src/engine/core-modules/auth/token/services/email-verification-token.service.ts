@@ -6,7 +6,7 @@ import crypto from 'crypto';
 import { isDefined } from 'twenty-shared/utils';
 import { addMilliseconds } from 'date-fns';
 import ms from 'ms';
-import { Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import {
   AppTokenEntity,

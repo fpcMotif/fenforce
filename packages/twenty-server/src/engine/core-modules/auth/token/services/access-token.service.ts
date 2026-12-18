@@ -7,7 +7,7 @@ import { type Request } from 'express';
 import ms from 'ms';
 import { assertIsDefinedOrThrow } from 'twenty-shared/utils';
 import { isWorkspaceProvisioned } from 'twenty-shared/workspace';
-import { Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import {
   AuthException,

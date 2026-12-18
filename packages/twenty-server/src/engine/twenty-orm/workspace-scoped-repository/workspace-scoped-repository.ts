@@ -15,6 +15,14 @@ import {
 import { type QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { type UpsertOptions } from 'typeorm/repository/UpsertOptions';
 
+import {
+  assertWorkspaceId,
+  extractUpsertConflictTargetFilters,
+  mergeWorkspaceIdIntoWhereClauses,
+  prependWorkspaceIdToCriteria,
+  stampWorkspaceIdOnRecordOrRecords,
+} from 'src/engine/twenty-orm/domain/workspace-scoped-repository.domain';
+import { type WorkspaceRecordMap } from 'src/engine/twenty-orm/domain/workspace-orm.port';
 import { type WorkspaceScopedEntity } from 'src/engine/twenty-orm/workspace-scoped-repository/workspace-scoped-entity.type';
 
 // For workspace-data entities, use WorkspaceRepository instead.
@@ -329,55 +337,28 @@ export class WorkspaceScopedRepository<T extends WorkspaceScopedEntity> {
     );
   }
 
-  // TypeORM drops `undefined` values from WHERE, which would emit an
-  // unscoped query.
   private assertWorkspaceId(workspaceId: string): void {
-    if (
-      workspaceId === undefined ||
-      workspaceId === null ||
-      workspaceId === ''
-    ) {
-      throw new Error(
-        'WorkspaceScopedRepository: workspaceId must be a non-empty string.',
-      );
-    }
+    assertWorkspaceId(workspaceId);
   }
 
   private mergeWorkspaceIdIntoWhere(
     workspaceId: string,
     where: FindOneOptions<T>['where'] | undefined,
   ): FindOptionsWhere<T> | FindOptionsWhere<T>[] {
-    if (where === undefined) {
-      return { workspaceId } as FindOptionsWhere<T>;
-    }
-
-    if (Array.isArray(where)) {
-      return where.map((clause) =>
-        this.prependWorkspaceId(workspaceId, clause),
-      );
-    }
-
-    return this.prependWorkspaceId(workspaceId, where as FindOptionsWhere<T>);
+    return mergeWorkspaceIdIntoWhereClauses(
+      workspaceId,
+      where as WorkspaceRecordMap | WorkspaceRecordMap[] | undefined,
+    ) as FindOptionsWhere<T> | FindOptionsWhere<T>[];
   }
 
   private mergeWorkspaceIdIntoCriteria(
     workspaceId: string,
     criteria: FindOptionsWhere<T>,
   ): FindOptionsWhere<T> {
-    return this.prependWorkspaceId(workspaceId, criteria);
-  }
-
-  private prependWorkspaceId(
-    workspaceId: string,
-    clause: FindOptionsWhere<T>,
-  ): FindOptionsWhere<T> {
-    if ('workspaceId' in clause) {
-      throw new Error(
-        'WorkspaceScopedRepository: do not include `workspaceId` in the WHERE clause — it is provided as the first argument and merged automatically.',
-      );
-    }
-
-    return { workspaceId, ...clause } as FindOptionsWhere<T>;
+    return prependWorkspaceIdToCriteria(
+      workspaceId,
+      criteria as WorkspaceRecordMap,
+    ) as FindOptionsWhere<T>;
   }
 
   // ON CONFLICT matches on the conflict target alone. When that target does
@@ -396,28 +377,10 @@ export class WorkspaceScopedRepository<T extends WorkspaceScopedEntity> {
       ? conflictPaths
       : Object.keys(conflictPaths);
 
-    if (
-      conflictPathNames.length === 0 ||
-      conflictPathNames.includes('workspaceId')
-    ) {
-      return;
-    }
-
-    const entities = Array.isArray(entity) ? entity : [entity];
-
-    const conflictTargets = entities
-      .map((item) =>
-        conflictPathNames.reduce<FindOptionsWhere<T>>(
-          (target, path) => ({
-            ...target,
-            [path]: (item as Record<string, unknown>)[path],
-          }),
-          {} as FindOptionsWhere<T>,
-        ),
-      )
-      .filter((target) =>
-        Object.values(target).every((value) => isDefined(value)),
-      );
+    const conflictTargets = extractUpsertConflictTargetFilters(
+      entity as WorkspaceRecordMap | WorkspaceRecordMap[],
+      conflictPathNames,
+    ) as FindOptionsWhere<T>[];
 
     if (conflictTargets.length === 0) {
       return;
@@ -442,12 +405,9 @@ export class WorkspaceScopedRepository<T extends WorkspaceScopedEntity> {
     workspaceId: string,
     entity: QueryDeepPartialEntity<T> | QueryDeepPartialEntity<T>[],
   ): QueryDeepPartialEntity<T> | QueryDeepPartialEntity<T>[] {
-    if (Array.isArray(entity)) {
-      return entity.map(
-        (item) => ({ ...item, workspaceId }) as QueryDeepPartialEntity<T>,
-      );
-    }
-
-    return { ...entity, workspaceId } as QueryDeepPartialEntity<T>;
+    return stampWorkspaceIdOnRecordOrRecords(
+      workspaceId,
+      entity as WorkspaceRecordMap | WorkspaceRecordMap[],
+    ) as QueryDeepPartialEntity<T> | QueryDeepPartialEntity<T>[];
   }
 }

@@ -19,7 +19,7 @@ import {
   ConnectedAccountProvider,
 } from 'twenty-shared/types';
 import { assertIsDefinedOrThrow } from 'twenty-shared/utils';
-import { Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import {
   AuthException,

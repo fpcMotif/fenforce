@@ -11,7 +11,7 @@ import {
   WebhookSubscriptionChannelType,
 } from 'twenty-shared/types';
 import { v4 } from 'uuid';
-import { EntityManager, Repository } from 'typeorm';
+import type { EntityManager, Repository } from 'typeorm';
 
 import {
   AuthException,
