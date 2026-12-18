@@ -1,4 +1,0 @@
-{
-  "singleQuote": true,
-  "ignorePatterns": ["bun.lock", "env.d.ts", "test-results/**", ".wrangler/**", ".fallow/**"]
-}
