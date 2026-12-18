@@ -3,7 +3,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { InjectRepository } from '@nestjs/typeorm';
 
 import { type Request } from 'express';
-import { Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import {
   AuthException,

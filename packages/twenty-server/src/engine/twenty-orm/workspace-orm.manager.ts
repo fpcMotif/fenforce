@@ -14,6 +14,11 @@ import { isDefined } from 'twenty-shared/utils';
 import { getWorkspaceAuthContext } from 'src/engine/core-modules/auth/storage/workspace-auth-context.storage';
 import { type WorkspaceAuthContext } from 'src/engine/core-modules/auth/types/workspace-auth-context.type';
 import { buildObjectIdByNameMaps } from 'src/engine/metadata-modules/flat-object-metadata/utils/build-object-id-by-name-maps.util';
+import {
+  createEmptyFlatEntityMaps,
+  resolveObjectMetadataNameFromTarget,
+} from 'src/engine/twenty-orm/domain/workspace-orm-context.domain';
+import { type WorkspaceOrmPort } from 'src/engine/twenty-orm/domain/workspace-orm.port';
 import { ExecuteInWorkspaceContextOptions } from 'src/engine/twenty-orm/types/execute-in-workspace-context-options.type';
 import { type WorkspaceTransactionScope } from 'src/engine/twenty-orm/types/workspace-transaction-scope.type';
 import {
@@ -29,7 +34,11 @@ import { WorkspaceCacheService } from 'src/engine/workspace-cache/services/works
 import { convertClassNameToObjectMetadataName } from 'src/engine/workspace-manager/utils/convert-class-to-object-metadata-name.util';
 
 @Injectable()
-export class WorkspaceOrmManager {
+export class WorkspaceOrmManager implements WorkspaceOrmPort<
+  WorkspaceRepository<ObjectLiteral>,
+  WorkspaceAuthContext,
+  WorkspaceTransactionScope
+> {
   constructor(
     private readonly workspaceCacheService: WorkspaceCacheService,
     private readonly workspaceDataSourceService: WorkspaceDataSourceService,
@@ -100,12 +109,9 @@ export class WorkspaceOrmManager {
   private resolveObjectMetadataName<T extends ObjectLiteral>(
     workspaceEntityOrObjectMetadataName: Type<T> | string,
   ): string {
-    if (typeof workspaceEntityOrObjectMetadataName === 'string') {
-      return workspaceEntityOrObjectMetadataName;
-    }
-
-    return convertClassNameToObjectMetadataName(
-      workspaceEntityOrObjectMetadataName.name,
+    return resolveObjectMetadataNameFromTarget(
+      workspaceEntityOrObjectMetadataName,
+      convertClassNameToObjectMetadataName,
     );
   }
 
@@ -209,21 +215,9 @@ export class WorkspaceOrmManager {
       authContext,
       flatObjectMetadataMaps,
       flatFieldMetadataMaps: flatFieldMetadataMapsOrm,
-      flatIndexMaps: {
-        byUniversalIdentifier: {},
-        universalIdentifierById: {},
-        universalIdentifiersByApplicationId: {},
-      },
-      flatRowLevelPermissionPredicateMaps: {
-        byUniversalIdentifier: {},
-        universalIdentifierById: {},
-        universalIdentifiersByApplicationId: {},
-      },
-      flatRowLevelPermissionPredicateGroupMaps: {
-        byUniversalIdentifier: {},
-        universalIdentifierById: {},
-        universalIdentifiersByApplicationId: {},
-      },
+      flatIndexMaps: createEmptyFlatEntityMaps(),
+      flatRowLevelPermissionPredicateMaps: createEmptyFlatEntityMaps(),
+      flatRowLevelPermissionPredicateGroupMaps: createEmptyFlatEntityMaps(),
       objectIdByNameSingular,
       featureFlagsMap: {} as ORMWorkspaceContext['featureFlagsMap'],
       billingEntitlements,

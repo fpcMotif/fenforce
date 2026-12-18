@@ -21,6 +21,28 @@
     "packages/twenty-server/src",
     "experiments/cloudflare-workflows/src"
   ],
+  "extractedDomainRoots": [
+    {
+      "name": "twenty-orm-domain",
+      "root": "packages/twenty-server/src/engine/twenty-orm/domain"
+    },
+    {
+      "name": "auth-domain",
+      "root": "packages/twenty-server/src/engine/core-modules/auth/domain"
+    },
+    {
+      "name": "permissions-domain",
+      "root": "packages/twenty-server/src/engine/metadata-modules/permissions/domain"
+    },
+    {
+      "name": "api-common-domain",
+      "root": "packages/twenty-server/src/engine/api/common/domain"
+    },
+    {
+      "name": "workspace-manager-domain",
+      "root": "packages/twenty-server/src/engine/workspace-manager/domain"
+    }
+  ],
   "workspaceSourceRoots": {
     "twenty-ui": "packages/twenty-ui/src",
     "twenty-shared": "packages/twenty-shared/src"

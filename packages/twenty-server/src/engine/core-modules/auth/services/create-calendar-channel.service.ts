@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { v4 } from 'uuid';
-import { EntityManager } from 'typeorm';
+import type { EntityManager } from 'typeorm';
 
 import {
   CalendarChannelSyncStage,

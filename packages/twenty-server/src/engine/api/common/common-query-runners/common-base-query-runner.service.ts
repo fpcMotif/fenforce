@@ -22,6 +22,12 @@ import {
 import { STANDARD_ERROR_MESSAGE } from 'src/engine/api/common/common-query-runners/errors/standard-error-message.constant';
 import { buildMutationQueryBuilder } from 'src/engine/api/common/common-query-runners/utils/build-mutation-query-builder.util';
 import { isRecordFilterEmpty } from 'src/engine/api/common/common-query-runners/utils/is-record-filter-empty.util';
+import {
+  computeBaseQueryComplexity,
+  resolveReplicaRouting,
+  stripExcludedFieldsFromRecord,
+} from 'src/engine/api/common/domain/common-query-execution.domain';
+import { type CommonQueryExecutionPort } from 'src/engine/api/common/domain/common-query-execution.port';
 import { CommonResultGettersService } from 'src/engine/api/common/common-result-getters/common-result-getters.service';
 import { CommonBaseQueryRunnerContext } from 'src/engine/api/common/types/common-base-query-runner-context.type';
 import { CommonExtendedQueryRunnerContext } from 'src/engine/api/common/types/common-extended-query-runner-context.type';
@@ -80,6 +86,10 @@ import { WorkspaceCacheService } from 'src/engine/workspace-cache/services/works
 export abstract class CommonBaseQueryRunnerService<
   Args extends CommonQueryArgs,
   Output extends CommonQueryResult,
+> implements CommonQueryExecutionPort<
+  CommonInput<Args>,
+  CommonBaseQueryRunnerContext,
+  CommonQueryExecutionResult<Output, Args>
 > {
   @Inject()
   protected readonly workspaceQueryHookService: WorkspaceQueryHookService;
@@ -214,11 +224,7 @@ export abstract class CommonBaseQueryRunnerService<
     _args: CommonExtendedInput<Args>,
     _queryRunnerContext: CommonBaseQueryRunnerContext,
   ): number {
-    const simpleFieldsComplexity = 1;
-    const selectedFieldsComplexity =
-      simpleFieldsComplexity + (selectedFieldsResult.relationFieldsCount ?? 0);
-
-    return selectedFieldsComplexity;
+    return computeBaseQueryComplexity(selectedFieldsResult.relationFieldsCount);
   }
 
   private async processArgs(
@@ -519,34 +525,27 @@ export abstract class CommonBaseQueryRunnerService<
       flatObjectMetadata,
     );
 
-    return resolvedRecords.map((record) => {
-      const columnKeyedRecord: Partial<ObjectRecord> = {};
+    return resolvedRecords.map((record) =>
+      stripExcludedFieldsFromRecord<Partial<ObjectRecord>>(
+        record as Partial<ObjectRecord>,
+        (fieldName) => {
+          const fieldMetadata = findFlatEntityByIdInFlatEntityMaps({
+            flatEntityId: fieldIdByName[fieldName],
+            flatEntityMaps: flatFieldMetadataMaps,
+          });
 
-      for (const [fieldName, value] of Object.entries(record)) {
-        const fieldMetadata = findFlatEntityByIdInFlatEntityMaps({
-          flatEntityId: fieldIdByName[fieldName],
-          flatEntityMaps: flatFieldMetadataMaps,
-        });
-
-        if (
-          isDefined(fieldMetadata) &&
-          (fieldMetadata.type === FieldMetadataType.RELATION ||
-            fieldMetadata.type === FieldMetadataType.MORPH_RELATION)
-        ) {
-          continue;
-        }
-
-        columnKeyedRecord[fieldName] = value;
-      }
-
-      return columnKeyedRecord;
-    });
+          return (
+            isDefined(fieldMetadata) &&
+            (fieldMetadata.type === FieldMetadataType.RELATION ||
+              fieldMetadata.type === FieldMetadataType.MORPH_RELATION)
+          );
+        },
+      ),
+    );
   }
 
   protected getNestedRelationsReadPathOptions(): NestedRelationsReadPathOptions {
-    return {
-      useReplica: this.isReadOnly,
-    };
+    return resolveReplicaRouting(this.isReadOnly);
   }
 
   private recordApiComplexityUsage(

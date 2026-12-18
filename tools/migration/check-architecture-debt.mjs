@@ -74,6 +74,17 @@ assert.equal(
   policy.targets.length,
   'Duplicate target roots',
 );
+const extractedDomainRoots = policy.extractedDomainRoots ?? [];
+assert.equal(
+  new Set(extractedDomainRoots.map((domain) => domain.name)).size,
+  extractedDomainRoots.length,
+  'Duplicate extracted domain names',
+);
+assert.equal(
+  new Set(extractedDomainRoots.map((domain) => domain.root)).size,
+  extractedDomainRoots.length,
+  'Duplicate extracted domain roots',
+);
 for (const argument of argumentsList)
   assert(
     /^(--repo=|--policy=|--baseline=|--report=|--record-baseline$|--self-test$)/.test(
@@ -111,7 +122,11 @@ function filesUnder(directory) {
     .sort();
 }
 
-function importsOf(path, sourceText = readFileSync(path, 'utf8')) {
+function importsOf(
+  path,
+  sourceText = readFileSync(path, 'utf8'),
+  { includeTypeOnly = false } = {},
+) {
   const source = typescript.createSourceFile(
     path,
     sourceText,
@@ -129,13 +144,16 @@ function importsOf(path, sourceText = readFileSync(path, 'utf8')) {
     });
   const visit = (node) => {
     if (typescript.isImportDeclaration(node)) {
-      if (node.importClause?.isTypeOnly) return;
+      if (!includeTypeOnly && node.importClause?.isTypeOnly) return;
       const bindings = node.importClause?.namedBindings;
       const elements =
         bindings && typescript.isNamedImports(bindings)
-          ? bindings.elements.filter((element) => !element.isTypeOnly)
+          ? includeTypeOnly
+            ? bindings.elements
+            : bindings.elements.filter((element) => !element.isTypeOnly)
           : [];
       if (
+        !includeTypeOnly &&
         bindings &&
         typescript.isNamedImports(bindings) &&
         elements.length === 0 &&
@@ -151,13 +169,18 @@ function importsOf(path, sourceText = readFileSync(path, 'utf8')) {
     } else if (
       typescript.isExportDeclaration(node) &&
       node.moduleSpecifier &&
-      !node.isTypeOnly
+      (includeTypeOnly || !node.isTypeOnly)
     ) {
       const elements =
         node.exportClause && typescript.isNamedExports(node.exportClause)
-          ? node.exportClause.elements.filter((element) => !element.isTypeOnly)
+          ? includeTypeOnly
+            ? node.exportClause.elements
+            : node.exportClause.elements.filter(
+                (element) => !element.isTypeOnly,
+              )
           : [];
       if (
+        !includeTypeOnly &&
         node.exportClause &&
         typescript.isNamedExports(node.exportClause) &&
         elements.length === 0
@@ -171,7 +194,7 @@ function importsOf(path, sourceText = readFileSync(path, 'utf8')) {
       );
     } else if (
       typescript.isImportEqualsDeclaration(node) &&
-      !node.isTypeOnly &&
+      (includeTypeOnly || !node.isTypeOnly) &&
       typescript.isExternalModuleReference(node.moduleReference)
     ) {
       add(node, node.moduleReference.expression?.text ?? null, [], true);
@@ -383,6 +406,27 @@ function scanGraph(seeds, readImports = imported, resolver = resolveRuntime) {
   return { modules: visited.size, violations };
 }
 
+function scanExtractedDomain(
+  seeds,
+  readAllImports = (path) =>
+    importsOf(path, readFileSync(path, 'utf8'), { includeTypeOnly: true }),
+) {
+  const violations = [];
+  for (const path of seeds) {
+    for (const importedModule of readAllImports(path)) {
+      for (const rule of forbiddenImports(importedModule)) {
+        violations.push({
+          path: pathInRepository(path),
+          line: importedModule.line,
+          specifier: importedModule.specifier,
+          rule,
+        });
+      }
+    }
+  }
+  return { modules: seeds.length, violations };
+}
+
 function inventoryLegacy() {
   const targetRoots = policy.targets.map((target) =>
     resolve(repository, target.root),
@@ -563,8 +607,31 @@ function selfTest() {
     canonicalRuntime(dirname(repository)).error,
     'local-import-escapes-repository',
   );
+  const domainFile = resolve(repository, 'virtual/domain/sample.ts');
+  assert(
+    scanExtractedDomain([domainFile], (path) =>
+      importsOf(path, "import { Injectable } from '@nestjs/common';", {
+        includeTypeOnly: true,
+      }),
+    ).violations.some((item) => item.rule === 'nest'),
+  );
+  assert(
+    scanExtractedDomain([domainFile], (path) =>
+      importsOf(path, "import type { Repository } from 'typeorm';", {
+        includeTypeOnly: true,
+      }),
+    ).violations.some((item) => item.rule === 'typeorm'),
+  );
+  assert.equal(
+    scanExtractedDomain([domainFile], (path) =>
+      importsOf(path, "import { isDefined } from 'twenty-shared/utils';", {
+        includeTypeOnly: true,
+      }),
+    ).violations.length,
+    0,
+  );
   console.log(
-    'PASS: 20 architecture and ratchet controls, including real TypeScript-alias resolution and dynamic-import ablations.',
+    'PASS: 23 architecture, extracted-domain, and ratchet controls, including real TypeScript-alias resolution and dynamic-import ablations.',
   );
 }
 
@@ -577,6 +644,11 @@ const targets = policy.targets.map((target) => ({
   name: target.name,
   root: target.root,
   ...scanGraph(targetSeeds(target)),
+}));
+const extractedDomains = extractedDomainRoots.map((domain) => ({
+  name: domain.name,
+  root: domain.root,
+  ...scanExtractedDomain(targetSeeds(domain)),
 }));
 if (argumentsList.includes('--record-baseline')) {
   assert(
@@ -620,6 +692,7 @@ const report = {
     regressions,
   },
   targets,
+  extractedDomains,
 };
 if (reportPath) {
   const reportDestination = resolve(reportPath);
@@ -630,5 +703,9 @@ if (reportPath) {
   writeFileSync(reportDestination, JSON.stringify(report, null, 2) + '\n');
 }
 console.log(JSON.stringify(report, null, 2));
-if (regressions.length || targets.some((target) => target.violations.length))
+if (
+  regressions.length ||
+  targets.some((target) => target.violations.length) ||
+  extractedDomains.some((domain) => domain.violations.length)
+)
   process.exitCode = 1;

@@ -5,7 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { type Request } from 'express';
 import { ApiPath } from 'twenty-shared/types';
 import { parseJson } from 'twenty-shared/utils';
-import { Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import { MICROSOFT_OAUTH_MAX_RETRY_ATTEMPTS } from 'src/engine/core-modules/auth/constants/microsoft-oauth-max-retry-attempts.constants';
 import { type SocialSsoState } from 'src/engine/core-modules/auth/types/social-sso-state.type';

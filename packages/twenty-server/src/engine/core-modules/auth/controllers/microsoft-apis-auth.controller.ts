@@ -11,7 +11,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Response } from 'express';
 import { ApiPath, AppPath, SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
-import { Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import {
   AuthException,

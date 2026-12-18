@@ -8,7 +8,7 @@ import {
 } from 'twenty-shared/constants';
 import { ObjectRecord, OrderByDirection } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
-import { FindOptionsRelations, ObjectLiteral } from 'typeorm';
+import type { FindOptionsRelations, ObjectLiteral } from 'typeorm';
 
 import {
   ObjectRecordFilter,
