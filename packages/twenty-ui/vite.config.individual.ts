@@ -21,7 +21,7 @@ const entries = Object.keys(packageJson.exports)
       return 'src/individual-entry.ts';
     }
     if (subpath === './tokens.stylex') {
-      return 'src/theme/tokens.stylex.ts';
+      return 'src/tokens.stylex.ts';
     }
     return `src/${subpath}/index.ts`;
   });

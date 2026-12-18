@@ -224,7 +224,7 @@ const generateModulePackageExports = (moduleDirectories: string[]) => {
       './theme-light.css': './dist/theme-light.css',
       './theme-dark.css': './dist/theme-dark.css',
       './tokens.stylex': {
-        types: './dist/theme/tokens.stylex.d.ts',
+        types: './dist/tokens.stylex.d.ts',
         import: './dist/tokens.stylex.mjs',
         require: './dist/tokens.stylex.cjs',
       },
@@ -251,7 +251,7 @@ const computePackageJsonFilesAndExportsConfig = (
       [`${moduleName}`]: [`dist/${moduleName}/index.d.ts`],
     }),
     {
-      'tokens.stylex': ['dist/theme/tokens.stylex.d.ts'],
+      'tokens.stylex': ['dist/tokens.stylex.d.ts'],
     },
   );
 

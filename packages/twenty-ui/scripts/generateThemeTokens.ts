@@ -37,7 +37,7 @@ const sourceOutputs = [
     content: buildThemeCssVariables(leaves),
   },
   {
-    path: resolve(themeDirectory, 'tokens.stylex.ts'),
+    path: resolve(packageRoot, 'src/tokens.stylex.ts'),
     content: buildStylexTokens(leaves),
   },
   {

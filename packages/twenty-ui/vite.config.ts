@@ -21,7 +21,7 @@ const entries = Object.fromEntries(
     .filter((subpath) => !subpath.endsWith('.css'))
     .map((subpath) => {
       if (subpath === './tokens.stylex') {
-        return ['tokens.stylex', 'src/theme/tokens.stylex.ts'];
+        return ['tokens.stylex', 'src/tokens.stylex.ts'];
       }
       return [
         subpath === '.' ? 'index' : subpath.slice(2),
