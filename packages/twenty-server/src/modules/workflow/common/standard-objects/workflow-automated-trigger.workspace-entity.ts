@@ -4,10 +4,13 @@ import { type AutomatedTriggerSettings } from 'src/modules/workflow/workflow-tri
 
 import { type WorkflowWorkspaceEntity } from './workflow.workspace-entity';
 
-export enum AutomatedTriggerType {
-  DATABASE_EVENT = 'DATABASE_EVENT',
-  CRON = 'CRON',
-}
+export const AutomatedTriggerType = {
+  DATABASE_EVENT: 'DATABASE_EVENT',
+  CRON: 'CRON',
+} as const;
+
+export type AutomatedTriggerType =
+  (typeof AutomatedTriggerType)[keyof typeof AutomatedTriggerType];
 
 export class WorkflowAutomatedTriggerWorkspaceEntity extends BaseWorkspaceEntity {
   type: AutomatedTriggerType;

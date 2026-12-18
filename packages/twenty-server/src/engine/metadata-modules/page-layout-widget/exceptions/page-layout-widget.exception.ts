@@ -4,20 +4,26 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum PageLayoutWidgetExceptionCode {
-  PAGE_LAYOUT_WIDGET_NOT_FOUND = 'PAGE_LAYOUT_WIDGET_NOT_FOUND',
-  INVALID_PAGE_LAYOUT_WIDGET_DATA = 'INVALID_PAGE_LAYOUT_WIDGET_DATA',
-}
+export const PageLayoutWidgetExceptionCode = {
+  PAGE_LAYOUT_WIDGET_NOT_FOUND: 'PAGE_LAYOUT_WIDGET_NOT_FOUND',
+  INVALID_PAGE_LAYOUT_WIDGET_DATA: 'INVALID_PAGE_LAYOUT_WIDGET_DATA',
+} as const;
 
-export enum PageLayoutWidgetExceptionMessageKey {
-  PAGE_LAYOUT_WIDGET_NOT_FOUND = 'PAGE_LAYOUT_WIDGET_NOT_FOUND',
-  TITLE_REQUIRED = 'TITLE_REQUIRED',
-  PAGE_LAYOUT_TAB_ID_REQUIRED = 'PAGE_LAYOUT_TAB_ID_REQUIRED',
-  PAGE_LAYOUT_TAB_NOT_FOUND = 'PAGE_LAYOUT_TAB_NOT_FOUND',
-  PAGE_LAYOUT_WIDGET_NOT_DELETED = 'PAGE_LAYOUT_WIDGET_NOT_DELETED',
-  INVALID_WIDGET_POSITION = 'INVALID_WIDGET_POSITION',
-  INVALID_WIDGET_CONFIGURATION = 'INVALID_WIDGET_CONFIGURATION',
-}
+export type PageLayoutWidgetExceptionCode =
+  (typeof PageLayoutWidgetExceptionCode)[keyof typeof PageLayoutWidgetExceptionCode];
+
+export const PageLayoutWidgetExceptionMessageKey = {
+  PAGE_LAYOUT_WIDGET_NOT_FOUND: 'PAGE_LAYOUT_WIDGET_NOT_FOUND',
+  TITLE_REQUIRED: 'TITLE_REQUIRED',
+  PAGE_LAYOUT_TAB_ID_REQUIRED: 'PAGE_LAYOUT_TAB_ID_REQUIRED',
+  PAGE_LAYOUT_TAB_NOT_FOUND: 'PAGE_LAYOUT_TAB_NOT_FOUND',
+  PAGE_LAYOUT_WIDGET_NOT_DELETED: 'PAGE_LAYOUT_WIDGET_NOT_DELETED',
+  INVALID_WIDGET_POSITION: 'INVALID_WIDGET_POSITION',
+  INVALID_WIDGET_CONFIGURATION: 'INVALID_WIDGET_CONFIGURATION',
+} as const;
+
+export type PageLayoutWidgetExceptionMessageKey =
+  (typeof PageLayoutWidgetExceptionMessageKey)[keyof typeof PageLayoutWidgetExceptionMessageKey];
 
 const getPageLayoutWidgetExceptionUserFriendlyMessage = (
   code: PageLayoutWidgetExceptionCode,

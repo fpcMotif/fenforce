@@ -4,12 +4,16 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum PublicDomainExceptionCode {
-  PUBLIC_DOMAIN_ALREADY_REGISTERED = 'PUBLIC_DOMAIN_ALREADY_REGISTERED',
-  DOMAIN_ALREADY_REGISTERED_AS_CUSTOM_DOMAIN = 'DOMAIN_ALREADY_REGISTERED_AS_CUSTOM_DOMAIN',
-  PUBLIC_DOMAIN_NOT_FOUND = 'PUBLIC_DOMAIN_NOT_FOUND',
-  APPLICATION_NOT_FOUND = 'APPLICATION_NOT_FOUND',
-}
+export const PublicDomainExceptionCode = {
+  PUBLIC_DOMAIN_ALREADY_REGISTERED: 'PUBLIC_DOMAIN_ALREADY_REGISTERED',
+  DOMAIN_ALREADY_REGISTERED_AS_CUSTOM_DOMAIN:
+    'DOMAIN_ALREADY_REGISTERED_AS_CUSTOM_DOMAIN',
+  PUBLIC_DOMAIN_NOT_FOUND: 'PUBLIC_DOMAIN_NOT_FOUND',
+  APPLICATION_NOT_FOUND: 'APPLICATION_NOT_FOUND',
+} as const;
+
+export type PublicDomainExceptionCode =
+  (typeof PublicDomainExceptionCode)[keyof typeof PublicDomainExceptionCode];
 
 const getPublicDomainExceptionUserFriendlyMessage = (
   code: PublicDomainExceptionCode,

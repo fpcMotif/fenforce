@@ -4,12 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WebhookExceptionCode {
-  WEBHOOK_NOT_FOUND = 'WEBHOOK_NOT_FOUND',
-  WEBHOOK_ALREADY_EXISTS = 'WEBHOOK_ALREADY_EXISTS',
-  INVALID_WEBHOOK_INPUT = 'INVALID_WEBHOOK_INPUT',
-  INVALID_TARGET_URL = 'INVALID_TARGET_URL',
-}
+export const WebhookExceptionCode = {
+  WEBHOOK_NOT_FOUND: 'WEBHOOK_NOT_FOUND',
+  WEBHOOK_ALREADY_EXISTS: 'WEBHOOK_ALREADY_EXISTS',
+  INVALID_WEBHOOK_INPUT: 'INVALID_WEBHOOK_INPUT',
+  INVALID_TARGET_URL: 'INVALID_TARGET_URL',
+} as const;
+
+export type WebhookExceptionCode =
+  (typeof WebhookExceptionCode)[keyof typeof WebhookExceptionCode];
 
 const getWebhookExceptionUserFriendlyMessage = (code: WebhookExceptionCode) => {
   switch (code) {

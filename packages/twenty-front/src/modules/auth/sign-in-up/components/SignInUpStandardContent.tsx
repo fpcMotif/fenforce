@@ -58,13 +58,15 @@ export const SignInUpStandardContent = ({
       {signInUpStep === SignInUpStep.WorkspaceSelection && (
         <WorkspaceSelectionFooter />
       )}
-      {![
-        SignInUpStep.Password,
-        SignInUpStep.TwoFactorAuthenticationProvision,
-        SignInUpStep.TwoFactorAuthenticationVerification,
-        SignInUpStep.WorkspaceSelection,
-        SignInUpStep.WorkspaceCreation,
-      ].includes(signInUpStep) && (
+      {!(
+        [
+          SignInUpStep.Password,
+          SignInUpStep.TwoFactorAuthenticationProvision,
+          SignInUpStep.TwoFactorAuthenticationVerification,
+          SignInUpStep.WorkspaceSelection,
+          SignInUpStep.WorkspaceCreation,
+        ] as SignInUpStep[]
+      ).includes(signInUpStep) && (
         <FooterNote secondaryAgreement="dataProcessingAgreement" />
       )}
     </StyledAuthContent>

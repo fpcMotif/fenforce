@@ -49,11 +49,11 @@ const LEGACY_API_WEBHOOKS_SETTINGS_PATHS = {
 
 type LegacySettingsPathRedirectProps = {
   to:
-    | SettingsPath.ApiWebhooks
-    | SettingsPath.NewApiKey
-    | SettingsPath.ApiKeyDetail
-    | SettingsPath.NewWebhook
-    | SettingsPath.WebhookDetail;
+    | typeof SettingsPath.ApiWebhooks
+    | typeof SettingsPath.NewApiKey
+    | typeof SettingsPath.ApiKeyDetail
+    | typeof SettingsPath.NewWebhook
+    | typeof SettingsPath.WebhookDetail;
 };
 
 const getLegacySettingsPathRedirectPathname = (

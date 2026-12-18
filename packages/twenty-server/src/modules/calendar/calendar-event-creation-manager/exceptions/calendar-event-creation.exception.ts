@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CalendarEventCreationExceptionCode {
-  PROVIDER_NOT_SUPPORTED = 'PROVIDER_NOT_SUPPORTED',
-  PROVIDER_REQUEST_FAILED = 'PROVIDER_REQUEST_FAILED',
-}
+export const CalendarEventCreationExceptionCode = {
+  PROVIDER_NOT_SUPPORTED: 'PROVIDER_NOT_SUPPORTED',
+  PROVIDER_REQUEST_FAILED: 'PROVIDER_REQUEST_FAILED',
+} as const;
+
+export type CalendarEventCreationExceptionCode =
+  (typeof CalendarEventCreationExceptionCode)[keyof typeof CalendarEventCreationExceptionCode];
 
 const getCalendarEventCreationExceptionUserFriendlyMessage = (
   code: CalendarEventCreationExceptionCode,

@@ -15,8 +15,8 @@ export const useUpsertActivity = ({
   activityObjectNameSingular,
 }: {
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Task
-    | CoreObjectNameSingular.Note;
+    | typeof CoreObjectNameSingular.Task
+    | typeof CoreObjectNameSingular.Note;
 }) => {
   const [isActivityInCreateMode] = useAtomState(isActivityInCreateModeState);
 

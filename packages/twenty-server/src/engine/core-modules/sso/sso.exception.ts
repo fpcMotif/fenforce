@@ -6,15 +6,18 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum SsoExceptionCode {
-  USER_NOT_FOUND = 'USER_NOT_FOUND',
-  IDENTITY_PROVIDER_NOT_FOUND = 'IDENTITY_PROVIDER_NOT_FOUND',
-  IDENTITY_PROVIDER_ALREADY_EXISTS = 'IDENTITY_PROVIDER_ALREADY_EXISTS',
-  INVALID_ISSUER_URL = 'INVALID_ISSUER_URL',
-  INVALID_IDP_TYPE = 'INVALID_IDP_TYPE',
-  UNKNOWN_SSO_CONFIGURATION_ERROR = 'UNKNOWN_SSO_CONFIGURATION_ERROR',
-  SSO_DISABLE = 'SSO_DISABLE',
-}
+export const SsoExceptionCode = {
+  USER_NOT_FOUND: 'USER_NOT_FOUND',
+  IDENTITY_PROVIDER_NOT_FOUND: 'IDENTITY_PROVIDER_NOT_FOUND',
+  IDENTITY_PROVIDER_ALREADY_EXISTS: 'IDENTITY_PROVIDER_ALREADY_EXISTS',
+  INVALID_ISSUER_URL: 'INVALID_ISSUER_URL',
+  INVALID_IDP_TYPE: 'INVALID_IDP_TYPE',
+  UNKNOWN_SSO_CONFIGURATION_ERROR: 'UNKNOWN_SSO_CONFIGURATION_ERROR',
+  SSO_DISABLE: 'SSO_DISABLE',
+} as const;
+
+export type SsoExceptionCode =
+  (typeof SsoExceptionCode)[keyof typeof SsoExceptionCode];
 
 const getSsoExceptionUserFriendlyMessage = (code: SsoExceptionCode) => {
   switch (code) {

@@ -17,22 +17,28 @@ export class ViewFilterGroupException extends CustomException<ViewFilterGroupExc
   }
 }
 
-export enum ViewFilterGroupExceptionCode {
-  VIEW_FILTER_GROUP_NOT_FOUND = 'VIEW_FILTER_GROUP_NOT_FOUND',
-  INVALID_VIEW_FILTER_GROUP_DATA = 'INVALID_VIEW_FILTER_GROUP_DATA',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-  CIRCULAR_DEPENDENCY = 'CIRCULAR_DEPENDENCY',
-  MAX_DEPTH_EXCEEDED = 'MAX_DEPTH_EXCEEDED',
-}
+export const ViewFilterGroupExceptionCode = {
+  VIEW_FILTER_GROUP_NOT_FOUND: 'VIEW_FILTER_GROUP_NOT_FOUND',
+  INVALID_VIEW_FILTER_GROUP_DATA: 'INVALID_VIEW_FILTER_GROUP_DATA',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+  CIRCULAR_DEPENDENCY: 'CIRCULAR_DEPENDENCY',
+  MAX_DEPTH_EXCEEDED: 'MAX_DEPTH_EXCEEDED',
+} as const;
 
-export enum ViewFilterGroupExceptionMessageKey {
-  WORKSPACE_ID_REQUIRED = 'WORKSPACE_ID_REQUIRED',
-  VIEW_ID_REQUIRED = 'VIEW_ID_REQUIRED',
-  VIEW_FILTER_GROUP_NOT_FOUND = 'VIEW_FILTER_GROUP_NOT_FOUND',
-  INVALID_VIEW_FILTER_GROUP_DATA = 'INVALID_VIEW_FILTER_GROUP_DATA',
-  FIELD_METADATA_ID_REQUIRED = 'FIELD_METADATA_ID_REQUIRED',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-}
+export type ViewFilterGroupExceptionCode =
+  (typeof ViewFilterGroupExceptionCode)[keyof typeof ViewFilterGroupExceptionCode];
+
+export const ViewFilterGroupExceptionMessageKey = {
+  WORKSPACE_ID_REQUIRED: 'WORKSPACE_ID_REQUIRED',
+  VIEW_ID_REQUIRED: 'VIEW_ID_REQUIRED',
+  VIEW_FILTER_GROUP_NOT_FOUND: 'VIEW_FILTER_GROUP_NOT_FOUND',
+  INVALID_VIEW_FILTER_GROUP_DATA: 'INVALID_VIEW_FILTER_GROUP_DATA',
+  FIELD_METADATA_ID_REQUIRED: 'FIELD_METADATA_ID_REQUIRED',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+} as const;
+
+export type ViewFilterGroupExceptionMessageKey =
+  (typeof ViewFilterGroupExceptionMessageKey)[keyof typeof ViewFilterGroupExceptionMessageKey];
 
 export const generateViewFilterGroupExceptionMessage = (
   key: ViewFilterGroupExceptionMessageKey,

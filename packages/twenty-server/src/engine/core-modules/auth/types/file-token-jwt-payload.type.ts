@@ -2,7 +2,7 @@ import { type CommonPropertiesJwtPayload } from 'src/engine/core-modules/auth/ty
 import { JwtTokenTypeEnum } from 'src/engine/core-modules/auth/types/jwt-token-type.enum';
 
 export type FileTokenJwtPayload = CommonPropertiesJwtPayload & {
-  type: JwtTokenTypeEnum.FILE;
+  type: typeof JwtTokenTypeEnum.FILE;
   workspaceId: string;
   fileId: string;
 };

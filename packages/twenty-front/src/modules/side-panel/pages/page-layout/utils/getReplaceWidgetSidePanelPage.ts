@@ -4,8 +4,8 @@ import { PageLayoutType } from '~/generated-metadata/graphql';
 export const getReplaceWidgetSidePanelPage = (
   pageLayoutType: PageLayoutType,
 ):
-  | SidePanelPages.PageLayoutDashboardWidgetTypeSelect
-  | SidePanelPages.PageLayoutRecordPageWidgetTypeSelect =>
+  | typeof SidePanelPages.PageLayoutDashboardWidgetTypeSelect
+  | typeof SidePanelPages.PageLayoutRecordPageWidgetTypeSelect =>
   pageLayoutType === PageLayoutType.DASHBOARD
     ? SidePanelPages.PageLayoutDashboardWidgetTypeSelect
     : SidePanelPages.PageLayoutRecordPageWidgetTypeSelect;

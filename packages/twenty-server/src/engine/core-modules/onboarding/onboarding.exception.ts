@@ -4,11 +4,14 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum OnboardingExceptionCode {
-  NO_PREVIOUS_ONBOARDING_STEP = 'NO_PREVIOUS_ONBOARDING_STEP',
-  MISSING_TRANSACTION_QUERY_RUNNER = 'MISSING_TRANSACTION_QUERY_RUNNER',
-  INSTALL_APPS_JOB_ENQUEUE_FAILED = 'INSTALL_APPS_JOB_ENQUEUE_FAILED',
-}
+export const OnboardingExceptionCode = {
+  NO_PREVIOUS_ONBOARDING_STEP: 'NO_PREVIOUS_ONBOARDING_STEP',
+  MISSING_TRANSACTION_QUERY_RUNNER: 'MISSING_TRANSACTION_QUERY_RUNNER',
+  INSTALL_APPS_JOB_ENQUEUE_FAILED: 'INSTALL_APPS_JOB_ENQUEUE_FAILED',
+} as const;
+
+export type OnboardingExceptionCode =
+  (typeof OnboardingExceptionCode)[keyof typeof OnboardingExceptionCode];
 
 const getOnboardingExceptionUserFriendlyMessage = (
   code: OnboardingExceptionCode,

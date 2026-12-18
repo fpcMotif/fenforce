@@ -4,9 +4,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkflowQueryValidationExceptionCode {
-  FORBIDDEN = 'FORBIDDEN',
-}
+export const WorkflowQueryValidationExceptionCode = {
+  FORBIDDEN: 'FORBIDDEN',
+} as const;
+
+export type WorkflowQueryValidationExceptionCode =
+  (typeof WorkflowQueryValidationExceptionCode)[keyof typeof WorkflowQueryValidationExceptionCode];
 
 const getWorkflowQueryValidationExceptionUserFriendlyMessage = (
   code: WorkflowQueryValidationExceptionCode,

@@ -22,10 +22,13 @@ import {
   CalendarEventImportExceptionCode,
 } from 'src/modules/calendar/calendar-event-import-manager/exceptions/calendar-event-import.exception';
 import { CalendarChannelSyncStatusService } from 'src/modules/calendar/common/services/calendar-channel-sync-status.service';
-export enum CalendarEventImportSyncStep {
-  CALENDAR_EVENT_LIST_FETCH = 'CALENDAR_EVENT_LIST_FETCH',
-  CALENDAR_EVENTS_IMPORT = 'CALENDAR_EVENTS_IMPORT',
-}
+export const CalendarEventImportSyncStep = {
+  CALENDAR_EVENT_LIST_FETCH: 'CALENDAR_EVENT_LIST_FETCH',
+  CALENDAR_EVENTS_IMPORT: 'CALENDAR_EVENTS_IMPORT',
+} as const;
+
+export type CalendarEventImportSyncStep =
+  (typeof CalendarEventImportSyncStep)[keyof typeof CalendarEventImportSyncStep];
 
 @Injectable()
 export class CalendarEventImportErrorHandlerService {

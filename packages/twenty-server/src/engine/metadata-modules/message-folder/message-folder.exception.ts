@@ -4,11 +4,14 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum MessageFolderExceptionCode {
-  MESSAGE_FOLDER_NOT_FOUND = 'MESSAGE_FOLDER_NOT_FOUND',
-  INVALID_MESSAGE_FOLDER_INPUT = 'INVALID_MESSAGE_FOLDER_INPUT',
-  MESSAGE_FOLDER_OWNERSHIP_VIOLATION = 'MESSAGE_FOLDER_OWNERSHIP_VIOLATION',
-}
+export const MessageFolderExceptionCode = {
+  MESSAGE_FOLDER_NOT_FOUND: 'MESSAGE_FOLDER_NOT_FOUND',
+  INVALID_MESSAGE_FOLDER_INPUT: 'INVALID_MESSAGE_FOLDER_INPUT',
+  MESSAGE_FOLDER_OWNERSHIP_VIOLATION: 'MESSAGE_FOLDER_OWNERSHIP_VIOLATION',
+} as const;
+
+export type MessageFolderExceptionCode =
+  (typeof MessageFolderExceptionCode)[keyof typeof MessageFolderExceptionCode];
 
 const getMessageFolderExceptionUserFriendlyMessage = (
   code: MessageFolderExceptionCode,

@@ -8,8 +8,8 @@ import { IconCheckbox, IconNotes } from 'twenty-ui/icon';
 type UseCreateActivityRelatedRecordActionParams = {
   targetRecord: ActivityTargetableObject;
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Note
-    | CoreObjectNameSingular.Task;
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
 };
 
 export const useCreateActivityRelatedRecordAction = ({

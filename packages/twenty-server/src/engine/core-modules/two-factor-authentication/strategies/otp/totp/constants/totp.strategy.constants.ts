@@ -3,19 +3,25 @@ import { z } from 'zod';
 import { type PlaintextString } from 'src/engine/core-modules/secret-encryption/branded-strings/plaintext-string.type';
 import { type OTPStatus } from 'src/engine/core-modules/two-factor-authentication/strategies/otp/otp.constants';
 
-export enum TOTPHashAlgorithms {
-  SHA1 = 'sha1',
-  SHA256 = 'sha256',
-  SHA512 = 'sha512',
-}
+export const TOTPHashAlgorithms = {
+  SHA1: 'sha1',
+  SHA256: 'sha256',
+  SHA512: 'sha512',
+} as const;
 
-export enum TOTPKeyEncodings {
-  ASCII = 'ascii',
-  BASE64 = 'base64',
-  HEX = 'hex',
-  LATIN1 = 'latin1',
-  UTF8 = 'utf8',
-}
+export type TOTPHashAlgorithms =
+  (typeof TOTPHashAlgorithms)[keyof typeof TOTPHashAlgorithms];
+
+export const TOTPKeyEncodings = {
+  ASCII: 'ascii',
+  BASE64: 'base64',
+  HEX: 'hex',
+  LATIN1: 'latin1',
+  UTF8: 'utf8',
+} as const;
+
+export type TOTPKeyEncodings =
+  (typeof TOTPKeyEncodings)[keyof typeof TOTPKeyEncodings];
 
 export const TOTP_DEFAULT_CONFIGURATION = {
   algorithm: TOTPHashAlgorithms.SHA1,

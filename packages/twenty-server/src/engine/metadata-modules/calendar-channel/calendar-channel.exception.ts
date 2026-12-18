@@ -4,11 +4,14 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CalendarChannelExceptionCode {
-  CALENDAR_CHANNEL_NOT_FOUND = 'CALENDAR_CHANNEL_NOT_FOUND',
-  INVALID_CALENDAR_CHANNEL_INPUT = 'INVALID_CALENDAR_CHANNEL_INPUT',
-  CALENDAR_CHANNEL_OWNERSHIP_VIOLATION = 'CALENDAR_CHANNEL_OWNERSHIP_VIOLATION',
-}
+export const CalendarChannelExceptionCode = {
+  CALENDAR_CHANNEL_NOT_FOUND: 'CALENDAR_CHANNEL_NOT_FOUND',
+  INVALID_CALENDAR_CHANNEL_INPUT: 'INVALID_CALENDAR_CHANNEL_INPUT',
+  CALENDAR_CHANNEL_OWNERSHIP_VIOLATION: 'CALENDAR_CHANNEL_OWNERSHIP_VIOLATION',
+} as const;
+
+export type CalendarChannelExceptionCode =
+  (typeof CalendarChannelExceptionCode)[keyof typeof CalendarChannelExceptionCode];
 
 const getCalendarChannelExceptionUserFriendlyMessage = (
   code: CalendarChannelExceptionCode,

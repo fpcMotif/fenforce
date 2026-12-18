@@ -19,8 +19,8 @@ export const useOpenCreateActivityDrawer = ({
   activityObjectNameSingular,
 }: {
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Note
-    | CoreObjectNameSingular.Task;
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
 }) => {
   const { createOneRecord: createOneActivity } = useCreateOneRecord<
     (Task | Note) & { position: 'first' | 'last' }

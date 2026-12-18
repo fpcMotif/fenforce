@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 import { STANDARD_ERROR_MESSAGE } from 'src/engine/api/common/common-query-runners/errors/standard-error-message.constant';
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkspaceGraphQLSchemaExceptionCode {
-  QUERY_TYPE_NOT_FOUND = 'QUERY_TYPE_NOT_FOUND',
-  MUTATION_TYPE_NOT_FOUND = 'MUTATION_TYPE_NOT_FOUND',
-}
+export const WorkspaceGraphQLSchemaExceptionCode = {
+  QUERY_TYPE_NOT_FOUND: 'QUERY_TYPE_NOT_FOUND',
+  MUTATION_TYPE_NOT_FOUND: 'MUTATION_TYPE_NOT_FOUND',
+} as const;
+
+export type WorkspaceGraphQLSchemaExceptionCode =
+  (typeof WorkspaceGraphQLSchemaExceptionCode)[keyof typeof WorkspaceGraphQLSchemaExceptionCode];
 
 const getWorkspaceGraphQLSchemaExceptionUserFriendlyMessage = (
   code: WorkspaceGraphQLSchemaExceptionCode,

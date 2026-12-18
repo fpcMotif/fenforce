@@ -232,7 +232,7 @@ export class AuthService {
     userData: ExistingUserOrNewUser['userData'],
     authParams: Extract<
       AuthProviderWithPasswordType['authParams'],
-      { provider: AuthProviderEnum.Password }
+      { provider: typeof AuthProviderEnum.Password }
     >,
   ) {
     if (userData.type === 'newUser') {
@@ -848,10 +848,18 @@ export class AuthService {
       workspaceInviteHash?: string;
     } & (
       | {
-          authProvider: Exclude<AuthProviderEnum, AuthProviderEnum.Password>;
+          authProvider: Exclude<
+            AuthProviderEnum,
+            typeof AuthProviderEnum.Password
+          >;
           email: string;
         }
-      | { authProvider: Extract<AuthProviderEnum, AuthProviderEnum.Password> }
+      | {
+          authProvider: Extract<
+            AuthProviderEnum,
+            typeof AuthProviderEnum.Password
+          >;
+        }
     ),
   ) {
     if (params.workspaceInviteHash) {
@@ -984,7 +992,9 @@ export class AuthService {
       locale,
       returnToPath,
     }: MicrosoftRequest['user'] | GoogleRequest['user'],
-    authProvider: AuthProviderEnum.Google | AuthProviderEnum.Microsoft,
+    authProvider:
+      | typeof AuthProviderEnum.Google
+      | typeof AuthProviderEnum.Microsoft,
   ): Promise<string> {
     const email = rawEmail.toLowerCase();
 
@@ -1112,9 +1122,9 @@ export class AuthService {
     userId: string;
     handle: string;
     authProvider:
-      | AuthProviderEnum.Google
-      | AuthProviderEnum.Microsoft
-      | AuthProviderEnum.SSO;
+      | typeof AuthProviderEnum.Google
+      | typeof AuthProviderEnum.Microsoft
+      | typeof AuthProviderEnum.SSO;
     oidcTokenClaims?: Record<string, unknown>;
     connectedAccountProvider?: ConnectedAccountProvider;
   }): Promise<void> {
@@ -1138,9 +1148,9 @@ export class AuthService {
 
   private mapAuthProviderToConnectedAccountProvider(
     authProvider:
-      | AuthProviderEnum.Google
-      | AuthProviderEnum.Microsoft
-      | AuthProviderEnum.SSO,
+      | typeof AuthProviderEnum.Google
+      | typeof AuthProviderEnum.Microsoft
+      | typeof AuthProviderEnum.SSO,
   ): ConnectedAccountProvider {
     switch (authProvider) {
       case AuthProviderEnum.Google:

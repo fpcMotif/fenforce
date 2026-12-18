@@ -35,21 +35,24 @@ export type FieldTextMetadata = BaseFieldMetadata & {
   };
 };
 
-export enum FieldDateDisplayFormat {
-  RELATIVE = 'RELATIVE',
-  USER_SETTINGS = 'USER_SETTINGS',
-  CUSTOM = 'CUSTOM',
-}
+export const FieldDateDisplayFormat = {
+  RELATIVE: 'RELATIVE',
+  USER_SETTINGS: 'USER_SETTINGS',
+  CUSTOM: 'CUSTOM',
+} as const;
+
+export type FieldDateDisplayFormat =
+  (typeof FieldDateDisplayFormat)[keyof typeof FieldDateDisplayFormat];
 
 export type FieldDateMetadataSettings =
   | {
-      displayFormat?: FieldDateDisplayFormat.CUSTOM;
+      displayFormat?: typeof FieldDateDisplayFormat.CUSTOM;
       customUnicodeDateFormat: string;
     }
   | {
       displayFormat?: Exclude<
         FieldDateDisplayFormat,
-        FieldDateDisplayFormat.CUSTOM
+        typeof FieldDateDisplayFormat.CUSTOM
       >;
     };
 

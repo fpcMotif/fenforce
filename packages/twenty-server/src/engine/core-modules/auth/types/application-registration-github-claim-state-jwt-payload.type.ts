@@ -3,7 +3,7 @@ import { JwtTokenTypeEnum } from 'src/engine/core-modules/auth/types/jwt-token-t
 
 export type ApplicationRegistrationGithubClaimStateJwtPayload =
   CommonPropertiesJwtPayload & {
-    type: JwtTokenTypeEnum.APPLICATION_REGISTRATION_GITHUB_CLAIM_STATE;
+    type: typeof JwtTokenTypeEnum.APPLICATION_REGISTRATION_GITHUB_CLAIM_STATE;
     applicationRegistrationId: string;
     workspaceId: string;
     userId: string | null;

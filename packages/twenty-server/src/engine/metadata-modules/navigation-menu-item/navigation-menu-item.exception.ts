@@ -4,12 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum NavigationMenuItemExceptionCode {
-  NAVIGATION_MENU_ITEM_NOT_FOUND = 'NAVIGATION_MENU_ITEM_NOT_FOUND',
-  INVALID_NAVIGATION_MENU_ITEM_INPUT = 'INVALID_NAVIGATION_MENU_ITEM_INPUT',
-  CIRCULAR_DEPENDENCY = 'CIRCULAR_DEPENDENCY',
-  MAX_DEPTH_EXCEEDED = 'MAX_DEPTH_EXCEEDED',
-}
+export const NavigationMenuItemExceptionCode = {
+  NAVIGATION_MENU_ITEM_NOT_FOUND: 'NAVIGATION_MENU_ITEM_NOT_FOUND',
+  INVALID_NAVIGATION_MENU_ITEM_INPUT: 'INVALID_NAVIGATION_MENU_ITEM_INPUT',
+  CIRCULAR_DEPENDENCY: 'CIRCULAR_DEPENDENCY',
+  MAX_DEPTH_EXCEEDED: 'MAX_DEPTH_EXCEEDED',
+} as const;
+
+export type NavigationMenuItemExceptionCode =
+  (typeof NavigationMenuItemExceptionCode)[keyof typeof NavigationMenuItemExceptionCode];
 
 const getNavigationMenuItemExceptionUserFriendlyMessage = (
   code: NavigationMenuItemExceptionCode,

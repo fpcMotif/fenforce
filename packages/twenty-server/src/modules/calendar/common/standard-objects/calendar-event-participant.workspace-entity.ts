@@ -4,12 +4,15 @@ import { type CalendarEventWorkspaceEntity } from 'src/modules/calendar/common/s
 import { type PersonWorkspaceEntity } from 'src/modules/person/standard-objects/person.workspace-entity';
 import { type WorkspaceMemberWorkspaceEntity } from 'src/modules/workspace-member/standard-objects/workspace-member.workspace-entity';
 
-export enum CalendarEventParticipantResponseStatus {
-  NEEDS_ACTION = 'NEEDS_ACTION',
-  DECLINED = 'DECLINED',
-  TENTATIVE = 'TENTATIVE',
-  ACCEPTED = 'ACCEPTED',
-}
+export const CalendarEventParticipantResponseStatus = {
+  NEEDS_ACTION: 'NEEDS_ACTION',
+  DECLINED: 'DECLINED',
+  TENTATIVE: 'TENTATIVE',
+  ACCEPTED: 'ACCEPTED',
+} as const;
+
+export type CalendarEventParticipantResponseStatus =
+  (typeof CalendarEventParticipantResponseStatus)[keyof typeof CalendarEventParticipantResponseStatus];
 
 export class CalendarEventParticipantWorkspaceEntity extends BaseWorkspaceEntity {
   handle: string | null;

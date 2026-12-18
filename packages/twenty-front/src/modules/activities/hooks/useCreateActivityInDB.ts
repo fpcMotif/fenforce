@@ -23,8 +23,8 @@ export const useCreateActivityInDB = ({
   activityObjectNameSingular,
 }: {
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Task
-    | CoreObjectNameSingular.Note;
+    | typeof CoreObjectNameSingular.Task
+    | typeof CoreObjectNameSingular.Note;
 }) => {
   const createOneActivityOperationSignature =
     createOneActivityOperationSignatureFactory({

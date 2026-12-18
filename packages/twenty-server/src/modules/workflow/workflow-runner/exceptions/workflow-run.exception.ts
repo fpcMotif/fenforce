@@ -4,14 +4,17 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkflowRunExceptionCode {
-  WORKFLOW_RUN_NOT_FOUND = 'WORKFLOW_RUN_NOT_FOUND',
-  WORKFLOW_ROOT_STEP_NOT_FOUND = 'WORKFLOW_ROOT_STEP_NOT_FOUND',
-  INVALID_OPERATION = 'INVALID_OPERATION',
-  INVALID_INPUT = 'INVALID_INPUT',
-  WORKFLOW_RUN_LIMIT_REACHED = 'WORKFLOW_RUN_LIMIT_REACHED',
-  WORKFLOW_RUN_INVALID = 'WORKFLOW_RUN_INVALID',
-}
+export const WorkflowRunExceptionCode = {
+  WORKFLOW_RUN_NOT_FOUND: 'WORKFLOW_RUN_NOT_FOUND',
+  WORKFLOW_ROOT_STEP_NOT_FOUND: 'WORKFLOW_ROOT_STEP_NOT_FOUND',
+  INVALID_OPERATION: 'INVALID_OPERATION',
+  INVALID_INPUT: 'INVALID_INPUT',
+  WORKFLOW_RUN_LIMIT_REACHED: 'WORKFLOW_RUN_LIMIT_REACHED',
+  WORKFLOW_RUN_INVALID: 'WORKFLOW_RUN_INVALID',
+} as const;
+
+export type WorkflowRunExceptionCode =
+  (typeof WorkflowRunExceptionCode)[keyof typeof WorkflowRunExceptionCode];
 
 const getWorkflowRunExceptionUserFriendlyMessage = (
   code: WorkflowRunExceptionCode,

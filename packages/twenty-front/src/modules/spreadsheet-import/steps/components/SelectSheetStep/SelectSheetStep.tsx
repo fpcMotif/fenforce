@@ -31,7 +31,7 @@ type SelectSheetStepProps = {
   onError: (message: string) => void;
   setPreviousStepState: (data: SpreadsheetImportStep) => void;
   currentStepState: {
-    type: SpreadsheetImportStepType.selectSheet;
+    type: typeof SpreadsheetImportStepType.selectSheet;
     workbook: WorkBook;
   };
 };

@@ -5,10 +5,13 @@ import { type WorkflowValidationIssue } from 'twenty-shared/workflow';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkflowVersionValidationExceptionCode {
-  MALFORMED_WORKFLOW_VERSION = 'MALFORMED_WORKFLOW_VERSION',
-  NON_ACTIVABLE_WORKFLOW_VERSION = 'NON_ACTIVABLE_WORKFLOW_VERSION',
-}
+export const WorkflowVersionValidationExceptionCode = {
+  MALFORMED_WORKFLOW_VERSION: 'MALFORMED_WORKFLOW_VERSION',
+  NON_ACTIVABLE_WORKFLOW_VERSION: 'NON_ACTIVABLE_WORKFLOW_VERSION',
+} as const;
+
+export type WorkflowVersionValidationExceptionCode =
+  (typeof WorkflowVersionValidationExceptionCode)[keyof typeof WorkflowVersionValidationExceptionCode];
 
 // A long list would fill the toast and bury the first thing to fix, and the
 // rest are still in the exception's own message for the logs.

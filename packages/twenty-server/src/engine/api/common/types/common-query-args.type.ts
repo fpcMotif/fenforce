@@ -15,23 +15,26 @@ import {
 } from 'src/engine/api/common/types/common-selected-fields-result.type';
 import { type ShareWithInput } from 'src/engine/core-modules/record-share/types/share-with-input.type';
 
-export enum CommonQueryNames {
-  FIND_ONE = 'findOne',
-  FIND_MANY = 'findMany',
-  CREATE_ONE = 'createOne',
-  CREATE_MANY = 'createMany',
-  GROUP_BY = 'groupBy',
-  DESTROY_MANY = 'destroyMany',
-  DESTROY_ONE = 'destroyOne',
-  DELETE_MANY = 'deleteMany',
-  DELETE_ONE = 'deleteOne',
-  UPDATE_ONE = 'updateOne',
-  UPDATE_MANY = 'updateMany',
-  FIND_DUPLICATES = 'findDuplicates',
-  RESTORE_MANY = 'restoreMany',
-  RESTORE_ONE = 'restoreOne',
-  MERGE_MANY = 'mergeMany',
-}
+export const CommonQueryNames = {
+  FIND_ONE: 'findOne',
+  FIND_MANY: 'findMany',
+  CREATE_ONE: 'createOne',
+  CREATE_MANY: 'createMany',
+  GROUP_BY: 'groupBy',
+  DESTROY_MANY: 'destroyMany',
+  DESTROY_ONE: 'destroyOne',
+  DELETE_MANY: 'deleteMany',
+  DELETE_ONE: 'deleteOne',
+  UPDATE_ONE: 'updateOne',
+  UPDATE_MANY: 'updateMany',
+  FIND_DUPLICATES: 'findDuplicates',
+  RESTORE_MANY: 'restoreMany',
+  RESTORE_ONE: 'restoreOne',
+  MERGE_MANY: 'mergeMany',
+} as const;
+
+export type CommonQueryNames =
+  (typeof CommonQueryNames)[keyof typeof CommonQueryNames];
 
 interface BaseQueryArgs {
   selectedFields: CommonSelectedFields;

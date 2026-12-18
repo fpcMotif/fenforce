@@ -8,8 +8,8 @@ import { type CoreObjectNameSingular } from 'twenty-shared/types';
 type UseCreateActivityForTargetRecordParams = {
   targetRecord: ActivityTargetableObject;
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Note
-    | CoreObjectNameSingular.Task;
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
 };
 
 // Creating an activity attaches it to the target record, so it requires

@@ -1,6 +1,9 @@
 /* @license Enterprise */
 
-export enum BillingMeterStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-}
+export const BillingMeterStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+} as const;
+
+export type BillingMeterStatus =
+  (typeof BillingMeterStatus)[keyof typeof BillingMeterStatus];

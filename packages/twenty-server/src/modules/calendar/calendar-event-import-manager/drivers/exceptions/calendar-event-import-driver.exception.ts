@@ -4,16 +4,19 @@ import { assertUnreachable, isDefined } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CalendarEventImportDriverExceptionCode {
-  NOT_FOUND = 'NOT_FOUND',
-  TEMPORARY_ERROR = 'TEMPORARY_ERROR',
-  INSUFFICIENT_PERMISSIONS = 'INSUFFICIENT_PERMISSIONS',
-  SYNC_CURSOR_ERROR = 'SYNC_CURSOR_ERROR',
-  UNKNOWN = 'UNKNOWN',
-  UNKNOWN_NETWORK_ERROR = 'UNKNOWN_NETWORK_ERROR',
-  HANDLE_ALIASES_REQUIRED = 'HANDLE_ALIASES_REQUIRED',
-  CHANNEL_MISCONFIGURED = 'CHANNEL_MISCONFIGURED',
-}
+export const CalendarEventImportDriverExceptionCode = {
+  NOT_FOUND: 'NOT_FOUND',
+  TEMPORARY_ERROR: 'TEMPORARY_ERROR',
+  INSUFFICIENT_PERMISSIONS: 'INSUFFICIENT_PERMISSIONS',
+  SYNC_CURSOR_ERROR: 'SYNC_CURSOR_ERROR',
+  UNKNOWN: 'UNKNOWN',
+  UNKNOWN_NETWORK_ERROR: 'UNKNOWN_NETWORK_ERROR',
+  HANDLE_ALIASES_REQUIRED: 'HANDLE_ALIASES_REQUIRED',
+  CHANNEL_MISCONFIGURED: 'CHANNEL_MISCONFIGURED',
+} as const;
+
+export type CalendarEventImportDriverExceptionCode =
+  (typeof CalendarEventImportDriverExceptionCode)[keyof typeof CalendarEventImportDriverExceptionCode];
 
 const getCalendarEventImportDriverExceptionUserFriendlyMessage = (
   code: CalendarEventImportDriverExceptionCode,

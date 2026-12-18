@@ -6,12 +6,15 @@ import {
 
 import { type OutputSchema } from 'src/modules/workflow/workflow-builder/workflow-schema/types/output-schema.type';
 
-export enum WorkflowTriggerType {
-  DATABASE_EVENT = 'DATABASE_EVENT',
-  MANUAL = 'MANUAL',
-  CRON = 'CRON',
-  WEBHOOK = 'WEBHOOK',
-}
+export const WorkflowTriggerType = {
+  DATABASE_EVENT: 'DATABASE_EVENT',
+  MANUAL: 'MANUAL',
+  CRON: 'CRON',
+  WEBHOOK: 'WEBHOOK',
+} as const;
+
+export type WorkflowTriggerType =
+  (typeof WorkflowTriggerType)[keyof typeof WorkflowTriggerType];
 
 type BaseWorkflowTriggerSettings = {
   outputSchema: OutputSchema;
@@ -29,14 +32,14 @@ type BaseTrigger = {
 };
 
 export type WorkflowDatabaseEventTrigger = BaseTrigger & {
-  type: WorkflowTriggerType.DATABASE_EVENT;
+  type: typeof WorkflowTriggerType.DATABASE_EVENT;
   settings: BaseWorkflowTriggerSettings & {
     eventName: string;
   };
 };
 
 export type WorkflowManualTrigger = BaseTrigger & {
-  type: WorkflowTriggerType.MANUAL;
+  type: typeof WorkflowTriggerType.MANUAL;
   settings: BaseWorkflowTriggerSettings & {
     objectType?: string;
     icon?: string;
@@ -49,7 +52,7 @@ export type WorkflowManualTrigger = BaseTrigger & {
 };
 
 export type WorkflowCronTrigger = BaseTrigger & {
-  type: WorkflowTriggerType.CRON;
+  type: typeof WorkflowTriggerType.CRON;
   settings: BaseWorkflowTriggerSettings &
     (
       | {
@@ -72,7 +75,7 @@ export type WorkflowCronTrigger = BaseTrigger & {
 };
 
 export type WorkflowWebhookTrigger = BaseTrigger & {
-  type: WorkflowTriggerType.WEBHOOK;
+  type: typeof WorkflowTriggerType.WEBHOOK;
   settings: BaseWorkflowTriggerSettings &
     (
       | {

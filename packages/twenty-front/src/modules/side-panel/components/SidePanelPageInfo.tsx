@@ -20,11 +20,13 @@ export const SidePanelPageInfo = ({ pageChip }: SidePanelPageInfoProps) => {
   }
 
   const isWorkflowStepPage = pageChip.page?.page
-    ? [
-        SidePanelPages.WorkflowStepEdit,
-        SidePanelPages.WorkflowStepView,
-        SidePanelPages.WorkflowRunStepView,
-      ].includes(pageChip.page?.page)
+    ? (
+        [
+          SidePanelPages.WorkflowStepEdit,
+          SidePanelPages.WorkflowStepView,
+          SidePanelPages.WorkflowRunStepView,
+        ] as string[]
+      ).includes(pageChip.page?.page)
     : false;
 
   if (isWorkflowStepPage && isDefined(pageChip.page?.pageId)) {

@@ -4,9 +4,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkflowCommonExceptionCode {
-  OBJECT_METADATA_NOT_FOUND = 'OBJECT_METADATA_NOT_FOUND',
-}
+export const WorkflowCommonExceptionCode = {
+  OBJECT_METADATA_NOT_FOUND: 'OBJECT_METADATA_NOT_FOUND',
+} as const;
+
+export type WorkflowCommonExceptionCode =
+  (typeof WorkflowCommonExceptionCode)[keyof typeof WorkflowCommonExceptionCode];
 
 const getWorkflowCommonExceptionUserFriendlyMessage = (
   code: WorkflowCommonExceptionCode,

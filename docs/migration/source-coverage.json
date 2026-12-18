@@ -7,7 +7,7 @@
     {
       "kind": "routes",
       "source": "packages/twenty-shared/src/types/AppPath.ts",
-      "sourceSha256": "789ed35c17bf3887f8b780f3af31620f0462c48a5d41ff1c5c77707af21903cc",
+      "sourceSha256": "ef330b336cf57e701af9fd45792d29005bb2126561940f089f9dd785df5bb575",
       "entries": [
         {
           "member": "Verify",
@@ -205,7 +205,7 @@
     {
       "kind": "settings",
       "source": "packages/twenty-shared/src/types/SettingsPath.ts",
-      "sourceSha256": "d6384ca4fde4c58682fb7abfbf6961e440b791629c53ad2a2d88d4ed199911da",
+      "sourceSha256": "db63765245ac1706cf482b465412a8ed1ccd4db4f89bc3e0e0019a68904434d8",
       "entries": [
         {
           "member": "ProfilePage",
@@ -1075,7 +1075,7 @@
     {
       "kind": "objects",
       "source": "packages/twenty-shared/src/types/CoreObjectNameSingular.ts",
-      "sourceSha256": "7c941d036aafd15329ca691e8993d917a5235e3ccc99c4d676d5c1c0ff86a1c1",
+      "sourceSha256": "0dc54d3529136efab5e13a8e5437ab00514e6ba35bf6cbd342a6c0f6d96ec8ec",
       "entries": [
         {
           "member": "Activity",

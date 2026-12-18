@@ -21,7 +21,9 @@ export const useActivityTargetsForTargetableObjects = ({
   activityTargetsOrderByVariables,
   limit,
 }: {
-  objectNameSingular: CoreObjectNameSingular.Note | CoreObjectNameSingular.Task;
+  objectNameSingular:
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
   targetableObjects: Pick<
     ActivityTargetableObject,
     'id' | 'targetObjectNameSingular'

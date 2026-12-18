@@ -4,17 +4,23 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum PageLayoutExceptionCode {
-  PAGE_LAYOUT_NOT_FOUND = 'PAGE_LAYOUT_NOT_FOUND',
-  INVALID_PAGE_LAYOUT_DATA = 'INVALID_PAGE_LAYOUT_DATA',
-  TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION = 'TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION',
-}
+export const PageLayoutExceptionCode = {
+  PAGE_LAYOUT_NOT_FOUND: 'PAGE_LAYOUT_NOT_FOUND',
+  INVALID_PAGE_LAYOUT_DATA: 'INVALID_PAGE_LAYOUT_DATA',
+  TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION: 'TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION',
+} as const;
 
-export enum PageLayoutExceptionMessageKey {
-  PAGE_LAYOUT_NOT_FOUND = 'PAGE_LAYOUT_NOT_FOUND',
-  NAME_REQUIRED = 'NAME_REQUIRED',
-  TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION = 'TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION',
-}
+export type PageLayoutExceptionCode =
+  (typeof PageLayoutExceptionCode)[keyof typeof PageLayoutExceptionCode];
+
+export const PageLayoutExceptionMessageKey = {
+  PAGE_LAYOUT_NOT_FOUND: 'PAGE_LAYOUT_NOT_FOUND',
+  NAME_REQUIRED: 'NAME_REQUIRED',
+  TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION: 'TAB_NOT_FOUND_FOR_WIDGET_DUPLICATION',
+} as const;
+
+export type PageLayoutExceptionMessageKey =
+  (typeof PageLayoutExceptionMessageKey)[keyof typeof PageLayoutExceptionMessageKey];
 
 const getPageLayoutExceptionUserFriendlyMessage = (
   code: PageLayoutExceptionCode,

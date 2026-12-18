@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkflowVersionEdgeExceptionCode {
-  NOT_FOUND = 'NOT_FOUND',
-  INVALID_REQUEST = 'INVALID_REQUEST',
-}
+export const WorkflowVersionEdgeExceptionCode = {
+  NOT_FOUND: 'NOT_FOUND',
+  INVALID_REQUEST: 'INVALID_REQUEST',
+} as const;
+
+export type WorkflowVersionEdgeExceptionCode =
+  (typeof WorkflowVersionEdgeExceptionCode)[keyof typeof WorkflowVersionEdgeExceptionCode];
 
 const getWorkflowVersionEdgeExceptionUserFriendlyMessage = (
   code: WorkflowVersionEdgeExceptionCode,

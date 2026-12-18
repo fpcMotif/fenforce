@@ -73,29 +73,29 @@ type OpenSidePanelPageParams = Parameters<
 
 type AskAiOpenSidePanelPageParams = Extract<
   OpenSidePanelPageParams,
-  { page: SidePanelPages.AskAI }
+  { page: typeof SidePanelPages.AskAI }
 >;
 
 // Runtime-only compatibility for front components built with older SDKs.
 type LegacyOpenSidePanelPageParams =
   | {
-      page: SidePanelPages.RoutedPage;
+      page: typeof SidePanelPages.RoutedPage;
       path: string;
       pageTitle?: string;
       resetNavigationStack?: boolean;
     }
   | {
-      page: SidePanelPages.ViewRecord;
+      page: typeof SidePanelPages.ViewRecord;
       recordId: string;
       objectNameSingular: string;
       tab?: string;
       resetNavigationStack?: boolean;
     }
   | (Omit<AskAiOpenSidePanelPageParams, 'page'> & {
-      page: SidePanelPages.Copilot;
+      page: typeof SidePanelPages.Copilot;
     })
   | {
-      page: SidePanelPages.ViewRecords;
+      page: typeof SidePanelPages.ViewRecords;
       pageTitle?: string;
       pageIcon?: string;
       shouldResetSearchState?: boolean;

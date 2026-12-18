@@ -4,13 +4,16 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum FrontComponentExceptionCode {
-  FRONT_COMPONENT_NOT_FOUND = 'FRONT_COMPONENT_NOT_FOUND',
-  FRONT_COMPONENT_ALREADY_EXISTS = 'FRONT_COMPONENT_ALREADY_EXISTS',
-  INVALID_FRONT_COMPONENT_INPUT = 'INVALID_FRONT_COMPONENT_INPUT',
-  FRONT_COMPONENT_CREATE_FAILED = 'FRONT_COMPONENT_CREATE_FAILED',
-  FRONT_COMPONENT_NOT_READY = 'FRONT_COMPONENT_NOT_READY',
-}
+export const FrontComponentExceptionCode = {
+  FRONT_COMPONENT_NOT_FOUND: 'FRONT_COMPONENT_NOT_FOUND',
+  FRONT_COMPONENT_ALREADY_EXISTS: 'FRONT_COMPONENT_ALREADY_EXISTS',
+  INVALID_FRONT_COMPONENT_INPUT: 'INVALID_FRONT_COMPONENT_INPUT',
+  FRONT_COMPONENT_CREATE_FAILED: 'FRONT_COMPONENT_CREATE_FAILED',
+  FRONT_COMPONENT_NOT_READY: 'FRONT_COMPONENT_NOT_READY',
+} as const;
+
+export type FrontComponentExceptionCode =
+  (typeof FrontComponentExceptionCode)[keyof typeof FrontComponentExceptionCode];
 
 const getFrontComponentExceptionUserFriendlyMessage = (
   code: FrontComponentExceptionCode,

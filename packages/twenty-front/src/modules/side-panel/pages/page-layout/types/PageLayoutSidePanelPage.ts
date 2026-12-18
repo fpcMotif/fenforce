@@ -1,12 +1,12 @@
 import { type SidePanelPages } from 'twenty-shared/types';
 
 export type PageLayoutSidePanelPage =
-  | SidePanelPages.PageLayoutDashboardWidgetTypeSelect
-  | SidePanelPages.PageLayoutTabSettings
-  | SidePanelPages.PageLayoutWidgetSettings
-  | SidePanelPages.DashboardChartSettings
-  | SidePanelPages.DashboardIframeSettings
-  | SidePanelPages.DashboardRecordTableSettings
-  | SidePanelPages.RecordPageFieldsSettings
-  | SidePanelPages.RecordPageFieldSettings
-  | SidePanelPages.PageLayoutRecordPageWidgetTypeSelect;
+  | typeof SidePanelPages.PageLayoutDashboardWidgetTypeSelect
+  | typeof SidePanelPages.PageLayoutTabSettings
+  | typeof SidePanelPages.PageLayoutWidgetSettings
+  | typeof SidePanelPages.DashboardChartSettings
+  | typeof SidePanelPages.DashboardIframeSettings
+  | typeof SidePanelPages.DashboardRecordTableSettings
+  | typeof SidePanelPages.RecordPageFieldsSettings
+  | typeof SidePanelPages.RecordPageFieldSettings
+  | typeof SidePanelPages.PageLayoutRecordPageWidgetTypeSelect;

@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CacheStorageExceptionCode {
-  SCRIPT_EXECUTION_FAILED = 'SCRIPT_EXECUTION_FAILED',
-  REDIS_CACHE_REQUIRED = 'REDIS_CACHE_REQUIRED',
-}
+export const CacheStorageExceptionCode = {
+  SCRIPT_EXECUTION_FAILED: 'SCRIPT_EXECUTION_FAILED',
+  REDIS_CACHE_REQUIRED: 'REDIS_CACHE_REQUIRED',
+} as const;
+
+export type CacheStorageExceptionCode =
+  (typeof CacheStorageExceptionCode)[keyof typeof CacheStorageExceptionCode];
 
 const getCacheStorageExceptionUserFriendlyMessage = (
   code: CacheStorageExceptionCode,

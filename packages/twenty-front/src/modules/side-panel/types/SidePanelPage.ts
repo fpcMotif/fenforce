@@ -1,15 +1,15 @@
 import { type SidePanelPages } from 'twenty-shared/types';
 
 type LegacySidePanelPage =
-  | SidePanelPages.ViewRecord
-  | SidePanelPages.ViewRecords
-  | SidePanelPages.Copilot;
+  | typeof SidePanelPages.ViewRecord
+  | typeof SidePanelPages.ViewRecords
+  | typeof SidePanelPages.Copilot;
 
 export type PurposeBuiltSidePanelPage = Exclude<
   SidePanelPages,
-  LegacySidePanelPage | SidePanelPages.RoutedPage
+  LegacySidePanelPage | typeof SidePanelPages.RoutedPage
 >;
 
 export type ActiveSidePanelPage =
   | PurposeBuiltSidePanelPage
-  | SidePanelPages.RoutedPage;
+  | typeof SidePanelPages.RoutedPage;

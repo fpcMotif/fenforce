@@ -17,21 +17,28 @@ export class ViewGroupException extends CustomException<ViewGroupExceptionCode> 
   }
 }
 
-export enum ViewGroupExceptionCode {
-  VIEW_GROUP_NOT_FOUND = 'VIEW_GROUP_NOT_FOUND',
-  INVALID_VIEW_GROUP_DATA = 'INVALID_VIEW_GROUP_DATA',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-  MISSING_MAIN_GROUP_BY_FIELD_METADATA_ID = 'MISSING_MAIN_GROUP_BY_FIELD_METADATA_ID',
-}
+export const ViewGroupExceptionCode = {
+  VIEW_GROUP_NOT_FOUND: 'VIEW_GROUP_NOT_FOUND',
+  INVALID_VIEW_GROUP_DATA: 'INVALID_VIEW_GROUP_DATA',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+  MISSING_MAIN_GROUP_BY_FIELD_METADATA_ID:
+    'MISSING_MAIN_GROUP_BY_FIELD_METADATA_ID',
+} as const;
 
-export enum ViewGroupExceptionMessageKey {
-  WORKSPACE_ID_REQUIRED = 'WORKSPACE_ID_REQUIRED',
-  VIEW_ID_REQUIRED = 'VIEW_ID_REQUIRED',
-  VIEW_GROUP_NOT_FOUND = 'VIEW_GROUP_NOT_FOUND',
-  INVALID_VIEW_GROUP_DATA = 'INVALID_VIEW_GROUP_DATA',
-  FIELD_METADATA_ID_REQUIRED = 'FIELD_METADATA_ID_REQUIRED',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-}
+export type ViewGroupExceptionCode =
+  (typeof ViewGroupExceptionCode)[keyof typeof ViewGroupExceptionCode];
+
+export const ViewGroupExceptionMessageKey = {
+  WORKSPACE_ID_REQUIRED: 'WORKSPACE_ID_REQUIRED',
+  VIEW_ID_REQUIRED: 'VIEW_ID_REQUIRED',
+  VIEW_GROUP_NOT_FOUND: 'VIEW_GROUP_NOT_FOUND',
+  INVALID_VIEW_GROUP_DATA: 'INVALID_VIEW_GROUP_DATA',
+  FIELD_METADATA_ID_REQUIRED: 'FIELD_METADATA_ID_REQUIRED',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+} as const;
+
+export type ViewGroupExceptionMessageKey =
+  (typeof ViewGroupExceptionMessageKey)[keyof typeof ViewGroupExceptionMessageKey];
 
 export const generateViewGroupExceptionMessage = (
   key: ViewGroupExceptionMessageKey,

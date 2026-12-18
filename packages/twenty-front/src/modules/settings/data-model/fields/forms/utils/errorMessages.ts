@@ -1,8 +1,10 @@
-export enum errors {
-  LabelNotUnique = 'LABEL_NOT_UNIQUE',
-  LabelNotFormattable = 'LABEL_NOT_FORMATTABLE',
-  LabelEmpty = 'LABEL_EMPTY',
-}
+export const errors = {
+  LabelNotUnique: 'LABEL_NOT_UNIQUE',
+  LabelNotFormattable: 'LABEL_NOT_FORMATTABLE',
+  LabelEmpty: 'LABEL_EMPTY',
+} as const;
+
+export type errors = (typeof errors)[keyof typeof errors];
 
 export const getErrorMessageFromError = (error?: string) => {
   switch (error) {

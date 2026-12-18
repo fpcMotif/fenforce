@@ -4,12 +4,16 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum UserExceptionCode {
-  USER_NOT_FOUND = 'USER_NOT_FOUND',
-  EMAIL_ALREADY_IN_USE = 'EMAIL_ALREADY_IN_USE',
-  EMAIL_UNCHANGED = 'EMAIL_UNCHANGED',
-  EMAIL_UPDATE_RESTRICTED_TO_SINGLE_WORKSPACE = 'EMAIL_UPDATE_RESTRICTED_TO_SINGLE_WORKSPACE',
-}
+export const UserExceptionCode = {
+  USER_NOT_FOUND: 'USER_NOT_FOUND',
+  EMAIL_ALREADY_IN_USE: 'EMAIL_ALREADY_IN_USE',
+  EMAIL_UNCHANGED: 'EMAIL_UNCHANGED',
+  EMAIL_UPDATE_RESTRICTED_TO_SINGLE_WORKSPACE:
+    'EMAIL_UPDATE_RESTRICTED_TO_SINGLE_WORKSPACE',
+} as const;
+
+export type UserExceptionCode =
+  (typeof UserExceptionCode)[keyof typeof UserExceptionCode];
 
 const getUserExceptionUserFriendlyMessage = (code: UserExceptionCode) => {
   switch (code) {

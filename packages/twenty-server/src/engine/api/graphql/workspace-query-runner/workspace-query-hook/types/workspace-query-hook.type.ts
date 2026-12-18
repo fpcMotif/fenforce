@@ -16,10 +16,13 @@ import {
   type UpdateOneResolverArgs,
 } from 'src/engine/api/graphql/workspace-resolver-builder/interfaces/workspace-resolvers-builder.interface';
 
-export enum WorkspaceQueryHookType {
-  PRE_HOOK = 'PRE_HOOK',
-  POST_HOOK = 'POST_HOOK',
-}
+export const WorkspaceQueryHookType = {
+  PRE_HOOK: 'PRE_HOOK',
+  POST_HOOK: 'POST_HOOK',
+} as const;
+
+export type WorkspaceQueryHookType =
+  (typeof WorkspaceQueryHookType)[keyof typeof WorkspaceQueryHookType];
 
 export type WorkspacePreQueryHookPayload<T> = T extends 'createMany'
   ? CreateManyResolverArgs

@@ -4,9 +4,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum FeatureFlagExceptionCode {
-  INVALID_FEATURE_FLAG_KEY = 'INVALID_FEATURE_FLAG_KEY',
-}
+export const FeatureFlagExceptionCode = {
+  INVALID_FEATURE_FLAG_KEY: 'INVALID_FEATURE_FLAG_KEY',
+} as const;
+
+export type FeatureFlagExceptionCode =
+  (typeof FeatureFlagExceptionCode)[keyof typeof FeatureFlagExceptionCode];
 
 const getFeatureFlagExceptionUserFriendlyMessage = (
   code: FeatureFlagExceptionCode,

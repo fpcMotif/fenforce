@@ -6,15 +6,18 @@ import { CustomException } from 'src/utils/custom-exception';
 
 import { type ExhaustedScope } from 'src/engine/core-modules/usage-limit/types/exhausted-scope.type';
 
-export enum UsageLimitExceptionCode {
-  RATE_LIMITED = 'RATE_LIMITED',
-  QUOTA_EXHAUSTED = 'QUOTA_EXHAUSTED',
-  STOCK_EXHAUSTED = 'STOCK_EXHAUSTED',
-  LIMIT_INVALID = 'LIMIT_INVALID',
-  LIMIT_NOT_ENTITLED = 'LIMIT_NOT_ENTITLED',
-  LIMIT_FORBIDDEN = 'LIMIT_FORBIDDEN',
-  LIMIT_CONFLICT = 'LIMIT_CONFLICT',
-}
+export const UsageLimitExceptionCode = {
+  RATE_LIMITED: 'RATE_LIMITED',
+  QUOTA_EXHAUSTED: 'QUOTA_EXHAUSTED',
+  STOCK_EXHAUSTED: 'STOCK_EXHAUSTED',
+  LIMIT_INVALID: 'LIMIT_INVALID',
+  LIMIT_NOT_ENTITLED: 'LIMIT_NOT_ENTITLED',
+  LIMIT_FORBIDDEN: 'LIMIT_FORBIDDEN',
+  LIMIT_CONFLICT: 'LIMIT_CONFLICT',
+} as const;
+
+export type UsageLimitExceptionCode =
+  (typeof UsageLimitExceptionCode)[keyof typeof UsageLimitExceptionCode];
 
 const getUsageLimitExceptionUserFriendlyMessage = (
   code: UsageLimitExceptionCode,

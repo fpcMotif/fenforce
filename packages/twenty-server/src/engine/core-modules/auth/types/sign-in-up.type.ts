@@ -51,10 +51,10 @@ export type ExistingUserOrPartialUserWithPicture = {
 export type AuthProviderWithPasswordType = {
   authParams:
     | {
-        provider: Extract<AuthProviderEnum, AuthProviderEnum.Password>;
+        provider: Extract<AuthProviderEnum, typeof AuthProviderEnum.Password>;
         password: string;
       }
     | {
-        provider: Exclude<AuthProviderEnum, AuthProviderEnum.Password>;
+        provider: Exclude<AuthProviderEnum, typeof AuthProviderEnum.Password>;
       };
 };

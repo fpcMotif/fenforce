@@ -160,7 +160,7 @@ describe('normalizeTableData', () => {
       {
         index: 0,
         header: 'Unrecognized',
-        type: 'Unknown' as unknown as SpreadsheetColumnType.matched,
+        type: 'Unknown' as unknown as typeof SpreadsheetColumnType.matched,
         value: '',
       },
     ];

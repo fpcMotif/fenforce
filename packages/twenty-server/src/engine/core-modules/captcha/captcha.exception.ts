@@ -4,9 +4,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CaptchaExceptionCode {
-  INVALID_CAPTCHA = 'INVALID_CAPTCHA',
-}
+export const CaptchaExceptionCode = {
+  INVALID_CAPTCHA: 'INVALID_CAPTCHA',
+} as const;
+
+export type CaptchaExceptionCode =
+  (typeof CaptchaExceptionCode)[keyof typeof CaptchaExceptionCode];
 
 const getCaptchaExceptionUserFriendlyMessage = (code: CaptchaExceptionCode) => {
   switch (code) {

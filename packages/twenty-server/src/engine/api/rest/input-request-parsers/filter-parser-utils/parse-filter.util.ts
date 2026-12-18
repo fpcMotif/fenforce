@@ -11,11 +11,13 @@ import {
   RestInputRequestParserExceptionCode,
 } from 'src/engine/api/rest/input-request-parsers/rest-input-request-parser.exception';
 
-export enum Conjunctions {
-  or = 'or',
-  and = 'and',
-  not = 'not',
-}
+export const Conjunctions = {
+  or: 'or',
+  and: 'and',
+  not: 'not',
+} as const;
+
+export type Conjunctions = (typeof Conjunctions)[keyof typeof Conjunctions];
 
 export const ROOT_FILTER_CONJUNCTION_REGEX = new RegExp(
   `^(${Object.values(Conjunctions).join('|')})\\((.+)\\)$`,

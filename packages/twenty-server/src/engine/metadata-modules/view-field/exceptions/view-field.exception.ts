@@ -17,21 +17,27 @@ export class ViewFieldException extends CustomException<ViewFieldExceptionCode> 
   }
 }
 
-export enum ViewFieldExceptionCode {
-  VIEW_FIELD_NOT_FOUND = 'VIEW_FIELD_NOT_FOUND',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-  INVALID_VIEW_FIELD_DATA = 'INVALID_VIEW_FIELD_DATA',
-}
+export const ViewFieldExceptionCode = {
+  VIEW_FIELD_NOT_FOUND: 'VIEW_FIELD_NOT_FOUND',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+  INVALID_VIEW_FIELD_DATA: 'INVALID_VIEW_FIELD_DATA',
+} as const;
 
-export enum ViewFieldExceptionMessageKey {
-  WORKSPACE_ID_REQUIRED = 'WORKSPACE_ID_REQUIRED',
-  VIEW_ID_REQUIRED = 'VIEW_ID_REQUIRED',
-  VIEW_FIELD_NOT_FOUND = 'VIEW_FIELD_NOT_FOUND',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-  INVALID_VIEW_FIELD_DATA = 'INVALID_VIEW_FIELD_DATA',
-  FIELD_METADATA_ID_REQUIRED = 'FIELD_METADATA_ID_REQUIRED',
-  VIEW_FIELD_ALREADY_EXISTS = 'VIEW_FIELD_ALREADY_EXISTS',
-}
+export type ViewFieldExceptionCode =
+  (typeof ViewFieldExceptionCode)[keyof typeof ViewFieldExceptionCode];
+
+export const ViewFieldExceptionMessageKey = {
+  WORKSPACE_ID_REQUIRED: 'WORKSPACE_ID_REQUIRED',
+  VIEW_ID_REQUIRED: 'VIEW_ID_REQUIRED',
+  VIEW_FIELD_NOT_FOUND: 'VIEW_FIELD_NOT_FOUND',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+  INVALID_VIEW_FIELD_DATA: 'INVALID_VIEW_FIELD_DATA',
+  FIELD_METADATA_ID_REQUIRED: 'FIELD_METADATA_ID_REQUIRED',
+  VIEW_FIELD_ALREADY_EXISTS: 'VIEW_FIELD_ALREADY_EXISTS',
+} as const;
+
+export type ViewFieldExceptionMessageKey =
+  (typeof ViewFieldExceptionMessageKey)[keyof typeof ViewFieldExceptionMessageKey];
 
 export const generateViewFieldExceptionMessage = (
   key: ViewFieldExceptionMessageKey,

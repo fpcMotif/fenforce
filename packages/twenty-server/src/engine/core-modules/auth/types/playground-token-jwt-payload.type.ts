@@ -8,5 +8,5 @@ export type PlaygroundTokenJwtPayload = Omit<
   | 'impersonatorUserWorkspaceId'
   | 'impersonatedUserWorkspaceId'
 > & {
-  type: JwtTokenTypeEnum.PLAYGROUND;
+  type: typeof JwtTokenTypeEnum.PLAYGROUND;
 };

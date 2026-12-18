@@ -4,9 +4,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkspaceMetadataVersionExceptionCode {
-  METADATA_VERSION_NOT_FOUND = 'METADATA_VERSION_NOT_FOUND',
-}
+export const WorkspaceMetadataVersionExceptionCode = {
+  METADATA_VERSION_NOT_FOUND: 'METADATA_VERSION_NOT_FOUND',
+} as const;
+
+export type WorkspaceMetadataVersionExceptionCode =
+  (typeof WorkspaceMetadataVersionExceptionCode)[keyof typeof WorkspaceMetadataVersionExceptionCode];
 
 const getWorkspaceMetadataVersionExceptionUserFriendlyMessage = (
   code: WorkspaceMetadataVersionExceptionCode,

@@ -1,12 +1,12 @@
 import { ConfigVariablesMaskingStrategies } from 'src/engine/core-modules/twenty-config/enums/config-variables-masking-strategies.enum';
 
 type LastNCharsConfig = {
-  strategy: ConfigVariablesMaskingStrategies.LAST_N_CHARS;
+  strategy: typeof ConfigVariablesMaskingStrategies.LAST_N_CHARS;
   chars: number;
 };
 
 type HidePasswordConfig = {
-  strategy: ConfigVariablesMaskingStrategies.HIDE_PASSWORD;
+  strategy: typeof ConfigVariablesMaskingStrategies.HIDE_PASSWORD;
 };
 
 type MaskingConfigType = {

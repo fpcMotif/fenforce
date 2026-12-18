@@ -3,7 +3,7 @@ import { JwtTokenTypeEnum } from 'src/engine/core-modules/auth/types/jwt-token-t
 import { type AuthProviderEnum } from 'src/engine/core-modules/workspace/types/workspace.type';
 
 export type LoginTokenJwtPayload = CommonPropertiesJwtPayload & {
-  type: JwtTokenTypeEnum.LOGIN;
+  type: typeof JwtTokenTypeEnum.LOGIN;
   workspaceId: string;
   authProvider: AuthProviderEnum;
   impersonatorUserWorkspaceId?: string;

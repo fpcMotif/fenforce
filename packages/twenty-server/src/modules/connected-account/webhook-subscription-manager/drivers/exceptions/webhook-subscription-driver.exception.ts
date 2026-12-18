@@ -4,15 +4,18 @@ import { assertUnreachable, isDefined } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WebhookSubscriptionDriverExceptionCode {
-  PROVIDER_NOT_CONFIGURED = 'PROVIDER_NOT_CONFIGURED',
-  PROVIDER_RESPONSE_INVALID = 'PROVIDER_RESPONSE_INVALID',
-  UNSUPPORTED_PROVIDER = 'UNSUPPORTED_PROVIDER',
-  NOT_FOUND = 'NOT_FOUND',
-  INSUFFICIENT_PERMISSIONS = 'INSUFFICIENT_PERMISSIONS',
-  TEMPORARY_ERROR = 'TEMPORARY_ERROR',
-  UNKNOWN = 'UNKNOWN',
-}
+export const WebhookSubscriptionDriverExceptionCode = {
+  PROVIDER_NOT_CONFIGURED: 'PROVIDER_NOT_CONFIGURED',
+  PROVIDER_RESPONSE_INVALID: 'PROVIDER_RESPONSE_INVALID',
+  UNSUPPORTED_PROVIDER: 'UNSUPPORTED_PROVIDER',
+  NOT_FOUND: 'NOT_FOUND',
+  INSUFFICIENT_PERMISSIONS: 'INSUFFICIENT_PERMISSIONS',
+  TEMPORARY_ERROR: 'TEMPORARY_ERROR',
+  UNKNOWN: 'UNKNOWN',
+} as const;
+
+export type WebhookSubscriptionDriverExceptionCode =
+  (typeof WebhookSubscriptionDriverExceptionCode)[keyof typeof WebhookSubscriptionDriverExceptionCode];
 
 const getWebhookSubscriptionDriverExceptionUserFriendlyMessage = (
   code: WebhookSubscriptionDriverExceptionCode,

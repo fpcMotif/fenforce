@@ -3,13 +3,16 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CoreWorkflowMetadataExceptionCode {
-  WORKFLOW_NOT_FOUND = 'WORKFLOW_NOT_FOUND',
-  WORKFLOW_ALREADY_EXISTS = 'WORKFLOW_ALREADY_EXISTS',
-  WORKFLOW_VERSION_NOT_FOUND = 'WORKFLOW_VERSION_NOT_FOUND',
-  WORKFLOW_VERSION_ALREADY_EXISTS = 'WORKFLOW_VERSION_ALREADY_EXISTS',
-  WORKFLOW_VERSION_MISSING_WORKFLOW = 'WORKFLOW_VERSION_MISSING_WORKFLOW',
-}
+export const CoreWorkflowMetadataExceptionCode = {
+  WORKFLOW_NOT_FOUND: 'WORKFLOW_NOT_FOUND',
+  WORKFLOW_ALREADY_EXISTS: 'WORKFLOW_ALREADY_EXISTS',
+  WORKFLOW_VERSION_NOT_FOUND: 'WORKFLOW_VERSION_NOT_FOUND',
+  WORKFLOW_VERSION_ALREADY_EXISTS: 'WORKFLOW_VERSION_ALREADY_EXISTS',
+  WORKFLOW_VERSION_MISSING_WORKFLOW: 'WORKFLOW_VERSION_MISSING_WORKFLOW',
+} as const;
+
+export type CoreWorkflowMetadataExceptionCode =
+  (typeof CoreWorkflowMetadataExceptionCode)[keyof typeof CoreWorkflowMetadataExceptionCode];
 
 const getCoreWorkflowMetadataExceptionUserFriendlyMessage = (
   code: CoreWorkflowMetadataExceptionCode,

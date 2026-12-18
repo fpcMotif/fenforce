@@ -4,12 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum SdkClientExceptionCode {
-  ARCHIVE_NOT_FOUND = 'ARCHIVE_NOT_FOUND',
-  ARCHIVE_EXTRACTION_FAILED = 'ARCHIVE_EXTRACTION_FAILED',
-  FILE_NOT_FOUND_IN_ARCHIVE = 'FILE_NOT_FOUND_IN_ARCHIVE',
-  GENERATION_FAILED = 'GENERATION_FAILED',
-}
+export const SdkClientExceptionCode = {
+  ARCHIVE_NOT_FOUND: 'ARCHIVE_NOT_FOUND',
+  ARCHIVE_EXTRACTION_FAILED: 'ARCHIVE_EXTRACTION_FAILED',
+  FILE_NOT_FOUND_IN_ARCHIVE: 'FILE_NOT_FOUND_IN_ARCHIVE',
+  GENERATION_FAILED: 'GENERATION_FAILED',
+} as const;
+
+export type SdkClientExceptionCode =
+  (typeof SdkClientExceptionCode)[keyof typeof SdkClientExceptionCode];
 
 const getSdkClientExceptionUserFriendlyMessage = (
   code: SdkClientExceptionCode,

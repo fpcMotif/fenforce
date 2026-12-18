@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum ApplicationVariableEntityExceptionCode {
-  APPLICATION_VARIABLE_NOT_FOUND = 'APPLICATION_VARIABLE_NOT_FOUND',
-  INVALID_APPLICATION_VARIABLE_INPUT = 'INVALID_APPLICATION_VARIABLE_INPUT',
-}
+export const ApplicationVariableEntityExceptionCode = {
+  APPLICATION_VARIABLE_NOT_FOUND: 'APPLICATION_VARIABLE_NOT_FOUND',
+  INVALID_APPLICATION_VARIABLE_INPUT: 'INVALID_APPLICATION_VARIABLE_INPUT',
+} as const;
+
+export type ApplicationVariableEntityExceptionCode =
+  (typeof ApplicationVariableEntityExceptionCode)[keyof typeof ApplicationVariableEntityExceptionCode];
 
 const getApplicationVariableEntityExceptionUserFriendlyMessage = (
   code: ApplicationVariableEntityExceptionCode,

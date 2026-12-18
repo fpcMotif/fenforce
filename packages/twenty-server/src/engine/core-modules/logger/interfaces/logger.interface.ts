@@ -2,12 +2,15 @@ import { type LogLevel } from '@nestjs/common';
 
 export type TwentyLogLevel = LogLevel | 'performance';
 
-export enum LoggerDriverType {
-  CONSOLE = 'CONSOLE',
-}
+export const LoggerDriverType = {
+  CONSOLE: 'CONSOLE',
+} as const;
+
+export type LoggerDriverType =
+  (typeof LoggerDriverType)[keyof typeof LoggerDriverType];
 
 export interface ConsoleDriverFactoryOptions {
-  type: LoggerDriverType.CONSOLE;
+  type: typeof LoggerDriverType.CONSOLE;
   logLevels?: TwentyLogLevel[];
 }
 

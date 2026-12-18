@@ -71,8 +71,11 @@ export interface LogicFunctionDriver {
   ): Promise<string | null>;
 }
 
-export enum LogicFunctionDriverType {
-  DISABLED = 'DISABLED',
-  LAMBDA = 'LAMBDA',
-  LOCAL = 'LOCAL',
-}
+export const LogicFunctionDriverType = {
+  DISABLED: 'DISABLED',
+  LAMBDA: 'LAMBDA',
+  LOCAL: 'LOCAL',
+} as const;
+
+export type LogicFunctionDriverType =
+  (typeof LogicFunctionDriverType)[keyof typeof LogicFunctionDriverType];

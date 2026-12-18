@@ -17,11 +17,14 @@ import {
 } from 'src/modules/workflow/common/standard-objects/workflow-version.workspace-entity';
 import { type WorkflowWorkspaceEntity } from 'src/modules/workflow/common/standard-objects/workflow.workspace-entity';
 
-export enum WorkflowVersionEventType {
-  CREATE = 'CREATE',
-  STATUS_UPDATE = 'STATUS_UPDATE',
-  DELETE = 'DELETE',
-}
+export const WorkflowVersionEventType = {
+  CREATE: 'CREATE',
+  STATUS_UPDATE: 'STATUS_UPDATE',
+  DELETE: 'DELETE',
+} as const;
+
+export type WorkflowVersionEventType =
+  (typeof WorkflowVersionEventType)[keyof typeof WorkflowVersionEventType];
 
 export type WorkflowVersionBatchEvent = {
   workspaceId: string;
@@ -32,7 +35,7 @@ export type WorkflowVersionBatchEvent = {
 );
 
 export type WorkflowVersionBatchCreateEvent = {
-  type: WorkflowVersionEventType.CREATE;
+  type: typeof WorkflowVersionEventType.CREATE;
 } & {
   workflowIds: string[];
 };
@@ -45,13 +48,13 @@ export type WorkflowVersionStatusUpdate = {
 };
 
 export type WorkflowVersionBatchStatusUpdate = {
-  type: WorkflowVersionEventType.STATUS_UPDATE;
+  type: typeof WorkflowVersionEventType.STATUS_UPDATE;
 } & {
   statusUpdates: WorkflowVersionStatusUpdate[];
 };
 
 export type WorkflowVersionBatchDelete = {
-  type: WorkflowVersionEventType.DELETE;
+  type: typeof WorkflowVersionEventType.DELETE;
 } & { workflowIds: string[] };
 
 @Processor({ queueName: MessageQueue.workflowQueue, scope: Scope.REQUEST })

@@ -44,8 +44,8 @@ const LoadingSkeleton = () => {
 const isActivityObject = (
   objectNameSingular: string,
 ): objectNameSingular is
-  | CoreObjectNameSingular.Note
-  | CoreObjectNameSingular.Task =>
+  | typeof CoreObjectNameSingular.Note
+  | typeof CoreObjectNameSingular.Task =>
   objectNameSingular === CoreObjectNameSingular.Note ||
   objectNameSingular === CoreObjectNameSingular.Task;
 

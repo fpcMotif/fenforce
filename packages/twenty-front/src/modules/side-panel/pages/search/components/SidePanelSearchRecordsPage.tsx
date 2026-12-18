@@ -61,10 +61,12 @@ export const SidePanelSearchRecordsPage = () => {
         {searchResultItems.length > 0 && (
           <SidePanelGroup heading={t`Results`}>
             {searchResultItems.map((item) => {
-              const isTaskOrNote = [
-                CoreObjectNameSingular.Task,
-                CoreObjectNameSingular.Note,
-              ].includes(item.objectNameSingular as CoreObjectNameSingular);
+              const isTaskOrNote = (
+                [
+                  CoreObjectNameSingular.Task,
+                  CoreObjectNameSingular.Note,
+                ] as CoreObjectNameSingular[]
+              ).includes(item.objectNameSingular as CoreObjectNameSingular);
 
               const handleClick = () => {
                 if (isTaskOrNote) {
