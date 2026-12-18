@@ -8,18 +8,18 @@ import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDi
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { OTPInput } from 'input-otp';
 import { useState } from 'react';
 import { Dropdown, LightIconButton, useToast } from 'twenty-ui/components';
 import { IconDotsVertical } from 'twenty-ui/icon';
 import { Status } from 'twenty-ui/primitives/data-display';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   GetServerAdminsDocument,
   UpdateServerAdminAccessDocument,
 } from '~/generated-admin/graphql';
+
+import styles from './SettingsAdminServerAdminAccess.module.css';
 
 type ServerAdminAccessUpdate = {
   canAccessFullAdminPanel?: boolean;
@@ -34,36 +34,6 @@ type PendingServerAdminChange = {
 
 const SERVER_ADMIN_ACCESS_CONFIRMATION_MODAL_ID =
   'server-admin-access-confirmation';
-
-const StyledValue = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledChips = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledNoAccess = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  flex: 1;
-`;
-
-const StyledConfirmationContent = styled.div`
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledOTPContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
 
 export const SettingsAdminServerAdminAccess = ({
   userId,
@@ -143,18 +113,18 @@ export const SettingsAdminServerAdminAccess = ({
 
   return (
     <>
-      <StyledValue>
+      <div className={styles.value}>
         {hasAnyAccess ? (
-          <StyledChips>
+          <div className={styles.chips}>
             {canAccessFullAdminPanel && (
               <Status color="green" weight="medium">{t`Admin panel`}</Status>
             )}
             {canImpersonate && (
               <Status color="blue" weight="medium">{t`Impersonation`}</Status>
             )}
-          </StyledChips>
+          </div>
         ) : (
-          <StyledNoAccess>{t`No access`}</StyledNoAccess>
+          <span className={styles.noAccess}>{t`No access`}</span>
         )}
         <DropdownRoot type="menu" dropdownId={dropdownId}>
           <Dropdown.Trigger
@@ -212,7 +182,7 @@ export const SettingsAdminServerAdminAccess = ({
             </Dropdown.Section>
           </DropdownContent>
         </DropdownRoot>
-      </StyledValue>
+      </div>
       <ConfirmationDialog
         dialogId={SERVER_ADMIN_ACCESS_CONFIRMATION_MODAL_ID}
         title={pendingChange?.isRevoking ? t`Revoke access` : t`Grant access`}
@@ -224,7 +194,7 @@ export const SettingsAdminServerAdminAccess = ({
           setPendingChange(null);
         }}
         subtitle={
-          <StyledConfirmationContent>
+          <div className={styles.confirmationContent}>
             <div>
               {pendingChange?.isRevoking
                 ? t`This will revoke ${pendingChange?.description ?? ''} for ${userLabel}.`
@@ -237,7 +207,7 @@ export const SettingsAdminServerAdminAccess = ({
               onChange={setOtp}
               autoFocus
               render={({ slots }) => (
-                <StyledOTPContainer>
+                <div className={styles.oTPContainer}>
                   {slots.slice(0, 3).map((slot, index) => (
                     <TwoFactorAuthenticationVerificationCodeSlot
                       key={index}
@@ -257,10 +227,10 @@ export const SettingsAdminServerAdminAccess = ({
                       hasFakeCaret={slot.hasFakeCaret}
                     />
                   ))}
-                </StyledOTPContainer>
+                </div>
               )}
             />
-          </StyledConfirmationContent>
+          </div>
         }
       />
     </>

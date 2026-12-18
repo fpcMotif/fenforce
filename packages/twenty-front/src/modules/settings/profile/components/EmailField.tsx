@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 
@@ -11,35 +10,8 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { IconCheck, IconPencil, IconX } from 'twenty-ui/icon';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
 import { Button, ButtonGroup } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledFieldRow = styled.div`
-  align-items: stretch;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledActionWrapper = styled.div`
-  align-items: stretch;
-  display: flex;
-
-  & > button + button {
-    border-left: none;
-  }
-`;
-
-const StyledActionButtonContainer = styled.div`
-  align-items: stretch;
-  display: inline-flex;
-  height: 100%;
-  justify-content: center;
-`;
+import styles from './EmailField.module.css';
 
 export const EmailField = () => {
   const { t } = useLingui();
@@ -90,8 +62,8 @@ export const EmailField = () => {
     !isEditing && isBlockedByWorkspaceLimit;
 
   return (
-    <StyledContainer>
-      <StyledFieldRow>
+    <div className={styles.container}>
+      <div className={styles.fieldRow}>
         <SettingsTextInput
           instanceId={`user-email-${currentUserId}`}
           value={isEditing ? draftEmail : currentEmail}
@@ -123,14 +95,14 @@ export const EmailField = () => {
             />
           </ButtonGroup>
         ) : (
-          <StyledActionWrapper key="view">
+          <div className={styles.actionWrapper} key="view">
             <Tooltip
               content={t`You can't change your email because you belong to 2 or more workspaces.`}
               delay={TooltipDelay.noDelay}
               side="top"
               disabled={!shouldShowWorkspaceLimitTooltip}
             >
-              <StyledActionButtonContainer>
+              <div className={styles.actionButtonContainer}>
                 <Button
                   startIcon={<IconPencil />}
                   aria-label={t`Edit`}
@@ -140,11 +112,11 @@ export const EmailField = () => {
                   disabled={!canEdit}
                   type="button"
                 />
-              </StyledActionButtonContainer>
+              </div>
             </Tooltip>
-          </StyledActionWrapper>
+          </div>
         )}
-      </StyledFieldRow>
-    </StyledContainer>
+      </div>
+    </div>
   );
 };

@@ -6,7 +6,6 @@ import { Table } from '@/ui/layout/table/components/Table';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { SearchInput, Section } from 'twenty-ui/components';
@@ -16,13 +15,7 @@ import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { type UsageOperationType } from '~/generated-metadata/graphql';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledIconChevronRightContainer = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
+import styles from './UsageByUserTableSection.module.css';
 
 const GRID_TEMPLATE_COLUMNS = '1fr 120px 36px';
 
@@ -90,13 +83,13 @@ export const UsageByUserTableSection = ({
           />
         }
       />
-      <StyledSearchInputContainer>
+      <div className={styles.searchInputContainer}>
         <SearchInput
           placeholder={t`Search for a user...`}
           value={searchTerm}
           onChange={setSearchTerm}
         />
-      </StyledSearchInputContainer>
+      </div>
       <Table>
         <TableRow gridTemplateColumns={GRID_TEMPLATE_COLUMNS}>
           <TableHeader>{t`Name`}</TableHeader>
@@ -127,12 +120,12 @@ export const UsageByUserTableSection = ({
               {formatUsageValue(item.creditsUsed)}
             </TableCell>
             <TableCell align="center">
-              <StyledIconChevronRightContainer>
+              <div className={styles.iconChevronRightContainer}>
                 <IconChevronRight
                   size={theme.icon.size.md}
                   stroke={theme.icon.stroke.sm}
                 />
-              </StyledIconChevronRightContainer>
+              </div>
             </TableCell>
           </TableRow>
         ))}

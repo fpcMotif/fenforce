@@ -1,0 +1,39 @@
+.dataType {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-primary);
+  cursor: default;
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-2);
+  height: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  user-select: none;
+
+  &:hover {
+    color: var(--t-font-color-primary);
+  }
+}
+
+.dataTypeLink {
+  color: var(--t-font-color-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.labelContainer {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iconWrapper {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.span {
+  color: var(--t-font-color-extra-light);
+}

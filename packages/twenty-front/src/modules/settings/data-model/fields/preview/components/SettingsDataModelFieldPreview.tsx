@@ -1,5 +1,3 @@
-import { styled } from '@linaria/react';
-
 import { useLabelIdentifierFieldMetadataItem } from '@/object-metadata/hooks/useLabelIdentifierFieldMetadataItem';
 import { type FieldMetadataItem } from '@/object-metadata/types/FieldMetadataItem';
 import { FieldDisplay } from '@/object-record/record-field/ui/components/FieldDisplay';
@@ -14,6 +12,10 @@ import { useFieldPreviewValue } from '@/settings/data-model/fields/preview/hooks
 import { useIcons } from 'twenty-ui/icon';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { FieldMetadataType } from '~/generated-metadata/graphql';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDataModelFieldPreview.module.css';
 
 type SettingsDataModelFieldPreviewProps = {
   fieldMetadataItem: Pick<
@@ -24,32 +26,36 @@ type SettingsDataModelFieldPreviewProps = {
   shrink?: boolean;
   withFieldLabel?: boolean;
 };
-
-const StyledFieldPreview = styled.div<{ shrink?: boolean }>`
-  align-items: center;
-  background-color: ${themeCssVariables.background.primary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  height: fit-content;
-  line-height: 24px;
-  margin-top: ${themeCssVariables.spacing[2]};
-  overflow: hidden;
-  padding: 0
-    ${({ shrink }) =>
-      shrink ? themeCssVariables.spacing[1] : themeCssVariables.spacing[2]};
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-  white-space: nowrap;
-`;
-
-const StyledFieldLabel = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
+type StyledFieldPreviewProps = ComponentProps<'div'> & { shrink?: boolean };
+const StyledFieldPreview = ({
+  className,
+  style,
+  shrink,
+  ...props
+}: StyledFieldPreviewProps) => (
+  <div
+    className={clsx(styles.fieldPreview, className)}
+    style={
+      {
+        ...style,
+        '--field-preview-1': (({ shrink }) =>
+          shrink ? themeCssVariables.spacing[1] : themeCssVariables.spacing[2])(
+          { shrink, ...props } as { shrink?: boolean },
+        ),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFieldLabelProps = ComponentProps<'div'>;
+const StyledFieldLabel = ({ className, ...props }: StyledFieldLabelProps) => (
+  <div
+    className={clsx(styles.fieldLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsDataModelFieldPreview = ({
   fieldMetadataItem,

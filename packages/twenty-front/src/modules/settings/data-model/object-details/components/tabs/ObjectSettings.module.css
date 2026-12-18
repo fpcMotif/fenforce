@@ -1,0 +1,16 @@
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-8);
+}
+
+.formSectionContainer {
+  > * {
+    padding-left: 0 !important;
+  }
+}
+
+.dangerButtonsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+}

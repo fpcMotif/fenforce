@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 
 import { SettingsRoleApplicability } from '@/settings/roles/role-settings/components/SettingsRoleApplicability';
@@ -13,19 +12,8 @@ import { TextArea } from '@/ui/input/components/TextArea';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { Section } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledInputsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledInputContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
+import styles from './SettingsRoleSettings.module.css';
 
 type SettingsRoleSettingsProps = {
   roleId: string;
@@ -55,8 +43,8 @@ export const SettingsRoleSettings = ({
   return (
     <>
       <Section.Root>
-        <StyledInputsContainer>
-          <StyledInputContainer>
+        <div className={styles.inputsContainer}>
+          <div className={styles.inputContainer}>
             <IconPicker
               selectedIconKey={settingsDraftRole.icon ?? 'IconUser'}
               dropdownId="role-settings-icon-picker"
@@ -68,7 +56,7 @@ export const SettingsRoleSettings = ({
               }}
               disabled={!isEditable}
             />
-          </StyledInputContainer>
+          </div>
           <SettingsTextInput
             instanceId={nameTextInputId}
             value={settingsDraftRole.label}
@@ -82,7 +70,7 @@ export const SettingsRoleSettings = ({
             placeholder={t`Role name`}
             disabled={!isEditable}
           />
-        </StyledInputsContainer>
+        </div>
         <TextArea
           textAreaId={descriptionTextAreaId}
           minRows={4}

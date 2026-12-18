@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { type Node, type NodeProps } from '@xyflow/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,7 +16,9 @@ import '@xyflow/react/dist/style.css';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { IconChevronDown, IconChevronUp } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsDataModelOverviewObject.module.css';
 
 type SettingsDataModelOverviewObjectNode = Node<
   EnrichedObjectMetadataItem,
@@ -25,86 +26,6 @@ type SettingsDataModelOverviewObjectNode = Node<
 >;
 type SettingsDataModelOverviewObjectProps =
   NodeProps<SettingsDataModelOverviewObjectNode>;
-
-const StyledNode = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  box-shadow: ${themeCssVariables.boxShadow.light};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-  padding: ${themeCssVariables.spacing[2]};
-  width: 220px;
-`;
-
-const StyledHeader = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-`;
-
-const StyledObjectName = styled.div`
-  border: 0;
-  border-radius: ${themeCssVariables.border.radius.sm}
-    ${themeCssVariables.border.radius.sm} 0 0;
-  display: flex;
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[1]};
-  position: relative;
-  text-align: center;
-`;
-
-const StyledInnerCard = styled.div`
-  background-color: ${themeCssVariables.background.primary};
-  border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  flex-flow: column nowrap;
-  gap: ${themeCssVariables.spacing['0.5']};
-  padding: ${themeCssVariables.spacing[2]} 0 ${themeCssVariables.spacing[2]} 0;
-`;
-
-const StyledCardRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  height: 24px;
-`;
-
-const StyledCardRowOther = styled.div`
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  height: 24px;
-  padding: 0 ${themeCssVariables.spacing[2]};
-
-  &:hover {
-    background-color: ${themeCssVariables.background.tertiary};
-  }
-`;
-
-const StyledCardRowText = styled.div``;
-
-const StyledObjectInstanceCount = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
-
-const StyledObjectLinkContainer = styled.div`
-  > a {
-    align-items: center;
-    color: ${themeCssVariables.font.color.primary};
-    display: flex;
-    gap: ${themeCssVariables.spacing[1]};
-    text-decoration: none;
-
-    &:hover {
-      color: ${themeCssVariables.font.color.secondary};
-    }
-  }
-`;
 
 export const SettingsDataModelOverviewObject = ({
   data: objectMetadataItem,
@@ -126,10 +47,14 @@ export const SettingsDataModelOverviewObject = ({
   ).length;
 
   return (
-    <StyledNode>
-      <StyledHeader>
-        <StyledObjectName onMouseEnter={() => {}} onMouseLeave={() => {}}>
-          <StyledObjectLinkContainer>
+    <div className={styles.node}>
+      <div className={styles.header}>
+        <div
+          className={styles.objectName}
+          onMouseEnter={() => {}}
+          onMouseLeave={() => {}}
+        >
+          <div className={styles.objectLinkContainer}>
             <Link
               to={getSettingsPath(SettingsPath.Objects, {
                 objectNamePlural: objectMetadataItem.namePlural,
@@ -141,26 +66,27 @@ export const SettingsDataModelOverviewObject = ({
               />
               {objectMetadataItem.labelPlural}
             </Link>
-          </StyledObjectLinkContainer>
-          <StyledObjectInstanceCount>
+          </div>
+          <div className={styles.objectInstanceCount}>
             {' '}
             · {isDefined(totalCount) ? formatNumber(totalCount) : totalCount}
-          </StyledObjectInstanceCount>
-        </StyledObjectName>
+          </div>
+        </div>
         <SettingsItemTypeTag item={objectMetadataItem} />
-      </StyledHeader>
+      </div>
 
-      <StyledInnerCard>
+      <div className={styles.innerCard}>
         {fields
           .filter((x) => x.type === FieldMetadataType.RELATION)
           .map((field) => (
-            <StyledCardRow key={field.id}>
+            <div className={styles.cardRow} key={field.id}>
               <ObjectFieldRow field={field} />
-            </StyledCardRow>
+            </div>
           ))}
         {countNonRelation > 0 && (
           <>
-            <StyledCardRowOther
+            <div
+              className={styles.cardRowOther}
               onClick={() => setOtherFieldsExpanded(!otherFieldsExpanded)}
             >
               {otherFieldsExpanded ? (
@@ -168,19 +94,21 @@ export const SettingsDataModelOverviewObject = ({
               ) : (
                 <IconChevronDown size={theme.icon.size.md} />
               )}
-              <StyledCardRowText>{countNonRelation} fields</StyledCardRowText>
-            </StyledCardRowOther>
+              <div className={styles.cardRowText}>
+                {countNonRelation} fields
+              </div>
+            </div>
             {otherFieldsExpanded &&
               fields
                 .filter((x) => x.type !== FieldMetadataType.RELATION)
                 .map((field) => (
-                  <StyledCardRow key={field.id}>
+                  <div className={styles.cardRow} key={field.id}>
                     <ObjectFieldRowWithoutRelation field={field} />
-                  </StyledCardRow>
+                  </div>
                 ))}
           </>
         )}
-      </StyledInnerCard>
-    </StyledNode>
+      </div>
+    </div>
   );
 };

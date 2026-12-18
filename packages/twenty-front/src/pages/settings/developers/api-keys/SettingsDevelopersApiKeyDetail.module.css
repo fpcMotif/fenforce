@@ -1,0 +1,13 @@
+.info {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-regular);
+}
+
+.inputContainer {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: var(--t-spacing-2);
+  width: 100%;
+}

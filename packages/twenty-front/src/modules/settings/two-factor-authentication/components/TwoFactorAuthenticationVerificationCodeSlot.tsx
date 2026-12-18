@@ -1,69 +1,79 @@
-import { styled } from '@linaria/react';
 import { type SlotProps } from 'input-otp';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledSlot = styled.div<{ isActive: boolean }>`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  height: 32px;
-  justify-content: center;
-  outline: 0;
-  outline-color: ${({ isActive }) =>
-    isActive
-      ? themeCssVariables.border.color.strong
-      : themeCssVariables.border.color.medium};
-  outline-color: ${themeCssVariables.border.color.medium};
-
-  .group:hover &,
-  .group:focus-within & {
-    border-color: ${themeCssVariables.border.color.medium};
-  }
-
-  outline-style: ${({ isActive }) => (isActive ? 'solid' : 'none')};
-  outline-width: ${({ isActive }) => (isActive ? '1px' : '0')};
-
-  position: relative;
-  transition: all 0.3s;
-  width: 24px;
-`;
-
-const StyledCaretContainer = styled.div`
-  align-items: center;
-  animation: caret-blink 1s steps(2, start) infinite;
-  display: flex;
-  inset: 0;
-  justify-content: center;
-  pointer-events: none;
-  position: absolute;
-
-  @keyframes caret-blink {
-    0%,
-    100% {
-      opacity: 1;
+import styles from './TwoFactorAuthenticationVerificationCodeSlot.module.css';
+type StyledSlotProps = ComponentProps<'div'> & { isActive: boolean };
+const StyledSlot = ({
+  className,
+  style,
+  isActive,
+  ...props
+}: StyledSlotProps) => (
+  <div
+    className={clsx(styles.slot, className)}
+    style={
+      {
+        ...style,
+        '--slot-1': (({ isActive }) =>
+          isActive
+            ? themeCssVariables.border.color.strong
+            : themeCssVariables.border.color.medium)({ isActive, ...props } as {
+          isActive: boolean;
+        }),
+        '--slot-2': (({ isActive }) => (isActive ? 'solid' : 'none'))({
+          isActive,
+          ...props,
+        } as { isActive: boolean }),
+        '--slot-3': (({ isActive }) => (isActive ? '1px' : '0'))({
+          isActive,
+          ...props,
+        } as { isActive: boolean }),
+      } as CSSProperties
     }
-    50% {
-      opacity: 0;
-    }
-  }
-`;
-
-const StyledPlaceholderChar = styled.div`
-  opacity: 0.2;
-`;
-
-const StyledInputChar = styled.div`
-  opacity: 1;
-`;
-
-const StyledCaret = styled.div`
-  background-color: ${themeCssVariables.font.color.primary};
-  height: 20px;
-  width: 1px;
-`;
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCaretContainerProps = ComponentProps<'div'>;
+const StyledCaretContainer = ({
+  className,
+  ...props
+}: StyledCaretContainerProps) => (
+  <div
+    className={clsx(styles.caretContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPlaceholderCharProps = ComponentProps<'div'>;
+const StyledPlaceholderChar = ({
+  className,
+  ...props
+}: StyledPlaceholderCharProps) => (
+  <div
+    className={clsx(styles.placeholderChar, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledInputCharProps = ComponentProps<'div'>;
+const StyledInputChar = ({ className, ...props }: StyledInputCharProps) => (
+  <div
+    className={clsx(styles.inputChar, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCaretProps = ComponentProps<'div'>;
+const StyledCaret = ({ className, ...props }: StyledCaretProps) => (
+  <div
+    className={clsx(styles.caret, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type TwoFactorAuthenticationVerificationCodeSlotProps = SlotProps;
 

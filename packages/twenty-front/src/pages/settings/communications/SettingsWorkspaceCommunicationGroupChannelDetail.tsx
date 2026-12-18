@@ -13,7 +13,6 @@ import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDialog';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useState } from 'react';
@@ -23,29 +22,14 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconCopy, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { GetEmailingDomainsDocument } from '~/generated-metadata/graphql';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { NotFound } from '~/pages/not-found/NotFound';
 
+import styles from './SettingsWorkspaceCommunicationGroupChannelDetail.module.css';
+
 const DELETE_EMAIL_GROUP_MODAL_ID = 'delete-email-group-channel-modal';
-
-const StyledInputRow = styled.div`
-  display: flex;
-  flex-direction: row;
-`;
-
-const StyledInputContainer = styled.div`
-  flex: 1;
-  margin-right: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSendingDomainColumn = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
 
 export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
   const { t } = useLingui();
@@ -179,15 +163,15 @@ export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
             title={t`Forwarding address`}
             description={t`Set up forwarding from the source address to this destination.`}
           />
-          <StyledInputRow>
-            <StyledInputContainer>
+          <div className={styles.inputRow}>
+            <div className={styles.inputContainer}>
               <SettingsTextInput
                 instanceId="email-group-forwarding"
                 value={forwardingAddress}
                 disabled
                 fullWidth
               />
-            </StyledInputContainer>
+            </div>
             <Button
               startIcon={<IconCopy />}
               onClick={() =>
@@ -197,7 +181,7 @@ export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
                 )
               }
             >{t`Copy`}</Button>
-          </StyledInputRow>
+          </div>
         </Section.Root>
         {isNonEmptyString(channel.displayName) && (
           <Section.Root>
@@ -219,24 +203,24 @@ export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
               title={t`Sending domain`}
               description={t`Add these records at your DNS provider. Twenty checks them automatically.`}
             />
-            <StyledSendingDomainColumn>
-              <StyledInputRow>
-                <StyledInputContainer>
+            <div className={styles.sendingDomainColumn}>
+              <div className={styles.inputRow}>
+                <div className={styles.inputContainer}>
                   <SettingsTextInput
                     instanceId="email-group-sending-domain"
                     value={emailingDomain.domain}
                     disabled
                     fullWidth
                   />
-                </StyledInputContainer>
+                </div>
                 <SettingsEmailingDomainVerifyButton
                   emailingDomainId={emailingDomain.id}
                 />
-              </StyledInputRow>
+              </div>
               <SettingsEmailingDomainDnsRecords
                 emailingDomain={emailingDomain}
               />
-            </StyledSendingDomainColumn>
+            </div>
           </Section.Root>
         )}
         <SettingsAccountsMessageChannelDetails messageChannel={channel} />

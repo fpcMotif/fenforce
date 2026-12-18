@@ -12,20 +12,35 @@ import { ssoIdentitiesProvidersState } from '@/settings/security/states/ssoIdent
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { useEffect } from 'react';
+import { useEffect, type ComponentProps, type CSSProperties } from 'react';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { IconKey } from 'twenty-ui/icon';
 import { GetSsoIdentityProvidersDocument } from '~/generated-metadata/graphql';
+import { clsx } from 'clsx';
 
-const StyledLinkContainer = styled.div<{ isDisabled: boolean }>`
-  pointer-events: ${({ isDisabled }) => (isDisabled ? 'none' : 'auto')};
-
-  > a {
-    text-decoration: none;
-  }
-`;
+import styles from './SettingsSsoIdentitiesProvidersListCard.module.css';
+const StyledLinkContainer = ({
+  className,
+  style,
+  isDisabled,
+  ...props
+}: ComponentProps<'div'> & { isDisabled: boolean }) => (
+  <div
+    className={clsx(styles.linkContainer, className)}
+    style={
+      {
+        ...style,
+        '--link-container-1': (({ isDisabled }) =>
+          isDisabled ? 'none' : 'auto')({ isDisabled, ...props } as {
+          isDisabled: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsSsoIdentitiesProvidersListCard = () => {
   const currentWorkspace = useAtomStateValue(currentWorkspaceState);

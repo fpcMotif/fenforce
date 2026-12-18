@@ -3,17 +3,11 @@ import { fieldsToSchema } from '@/ai/utils/fieldsToSchema';
 import { schemaToFields } from '@/ai/utils/schemaToFields';
 import { Select } from '@/ui/input/components/Select';
 import { WorkflowOutputSchemaBuilder } from '@/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowOutputSchemaBuilder';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { type AgentResponseSchema } from 'twenty-shared/ai';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAgentResponseFormat.module.css';
 
 type SettingsAgentResponseFormatProps = {
   responseFormat?: {
@@ -64,7 +58,7 @@ export const SettingsAgentResponseFormat = ({
   };
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Select
         dropdownId="agent-response-format-type"
         label={t`Response Format`}
@@ -85,6 +79,6 @@ export const SettingsAgentResponseFormat = ({
           readonly={disabled}
         />
       )}
-    </StyledContainer>
+    </div>
   );
 };

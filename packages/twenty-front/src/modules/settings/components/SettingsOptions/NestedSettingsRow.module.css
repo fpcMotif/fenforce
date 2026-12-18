@@ -1,0 +1,38 @@
+.nestedRow {
+  margin-left: var(--t-spacing-8);
+  padding-left: var(--t-spacing-4);
+  position: relative;
+}
+
+.guide {
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: var(--t-spacing-4);
+
+  &::before {
+    background: var(--t-border-color-strong);
+    bottom: 0;
+    content: '';
+    display: var(--guide-1);
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 1px;
+  }
+
+  &::after {
+    border-bottom: 1px solid var(--t-border-color-strong);
+    border-bottom-left-radius: var(--t-border-radius-sm);
+    border-left: 1px solid var(--t-border-color-strong);
+    box-sizing: border-box;
+    content: '';
+    height: var(--guide-2);
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+}

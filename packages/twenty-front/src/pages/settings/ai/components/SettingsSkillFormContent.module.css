@@ -1,0 +1,26 @@
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.iconNameRow {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.nameContainer {
+  flex: 1;
+}
+
+.advancedSettingsOuterContainer {
+  padding-top: var(--t-spacing-4);
+}
+
+.advancedSettingsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  width: 100%;
+}

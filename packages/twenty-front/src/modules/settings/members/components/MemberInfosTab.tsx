@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useState } from 'react';
 
 import { MemberEmailField } from '@/settings/members/components/MemberEmailField';
@@ -8,7 +7,8 @@ import { type WorkspaceMember } from '@/workspace-member/types/WorkspaceMember';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './MemberInfosTab.module.css';
 
 type MemberInfosTabProps = {
   member: WorkspaceMember;
@@ -16,17 +16,6 @@ type MemberInfosTabProps = {
   onImpersonate?: () => void;
   onDelete: () => void;
 };
-
-const StyledNameRow = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[3]};
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-`;
-
-const StyledActionRow = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
 
 export const MemberInfosTab = ({
   member,
@@ -56,7 +45,7 @@ export const MemberInfosTab = ({
           title={t`Name`}
           description={t`As it will be displayed in the workspace`}
         />
-        <StyledNameRow>
+        <div className={styles.nameRow}>
           <MemberNameFields
             memberId={member.id}
             firstName={firstName}
@@ -71,7 +60,7 @@ export const MemberInfosTab = ({
               }
             }}
           />
-        </StyledNameRow>
+        </div>
       </Section.Root>
 
       <Section.Root>
@@ -87,7 +76,7 @@ export const MemberInfosTab = ({
           title={t`Admin`}
           description={t`Perform administrative actions or permanently delete this user`}
         />
-        <StyledActionRow>
+        <div className={styles.actionRow}>
           {onImpersonate && (
             <Button
               size="sm"
@@ -101,7 +90,7 @@ export const MemberInfosTab = ({
             variant="outline"
             color="danger"
           >{t`Delete account`}</Button>
-        </StyledActionRow>
+        </div>
       </Section.Root>
     </>
   );

@@ -1,38 +1,15 @@
 /* @license Enterprise */
 
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Section } from 'twenty-ui/components';
 import { IconCopy } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
 
-const StyledInputsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]} ${themeCssVariables.spacing[4]};
-  width: 100%;
-`;
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-`;
-
-const StyledLinkContainer = styled.div`
-  flex: 1;
-  margin-right: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledButtonCopy = styled.div`
-  align-items: end;
-  display: flex;
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsSsoOidcForm.module.css';
 
 export const SettingsSsoOidcForm = () => {
   const { control } = useFormContext();
@@ -49,9 +26,9 @@ export const SettingsSsoOidcForm = () => {
           title={t`Client Settings`}
           description={t`Provide your OIDC provider details`}
         />
-        <StyledInputsContainer>
-          <StyledContainer>
-            <StyledLinkContainer>
+        <div className={styles.inputsContainer}>
+          <div className={styles.container}>
+            <div className={styles.linkContainer}>
               <SettingsTextInput
                 instanceId="sso-oidc-authorized-uri"
                 readOnly={true}
@@ -59,8 +36,8 @@ export const SettingsSsoOidcForm = () => {
                 value={authorizedUrl}
                 fullWidth
               />
-            </StyledLinkContainer>
-            <StyledButtonCopy>
+            </div>
+            <div className={styles.buttonCopy}>
               <Button
                 startIcon={<IconCopy />}
                 onClick={() => {
@@ -71,10 +48,10 @@ export const SettingsSsoOidcForm = () => {
                 }}
                 type="button"
               >{t`Copy`}</Button>
-            </StyledButtonCopy>
-          </StyledContainer>
-          <StyledContainer>
-            <StyledLinkContainer>
+            </div>
+          </div>
+          <div className={styles.container}>
+            <div className={styles.linkContainer}>
               <SettingsTextInput
                 instanceId="sso-oidc-redirection-uri"
                 readOnly={true}
@@ -82,8 +59,8 @@ export const SettingsSsoOidcForm = () => {
                 value={redirectionUrl}
                 fullWidth
               />
-            </StyledLinkContainer>
-            <StyledButtonCopy>
+            </div>
+            <div className={styles.buttonCopy}>
               <Button
                 startIcon={<IconCopy />}
                 onClick={() => {
@@ -94,16 +71,16 @@ export const SettingsSsoOidcForm = () => {
                 }}
                 type="button"
               >{t`Copy`}</Button>
-            </StyledButtonCopy>
-          </StyledContainer>
-        </StyledInputsContainer>
+            </div>
+          </div>
+        </div>
       </Section.Root>
       <Section.Root>
         <Section.Header
           title={t`Identity Provider`}
           description={t`Enter the credentials to set the connection`}
         />
-        <StyledInputsContainer>
+        <div className={styles.inputsContainer}>
           <Controller
             name="clientID"
             control={control}
@@ -150,7 +127,7 @@ export const SettingsSsoOidcForm = () => {
               />
             )}
           />
-        </StyledInputsContainer>
+        </div>
       </Section.Root>
     </>
   );

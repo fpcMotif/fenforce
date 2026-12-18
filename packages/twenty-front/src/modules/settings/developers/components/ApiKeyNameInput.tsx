@@ -1,21 +1,13 @@
 import { t } from '@lingui/core/macro';
-import { styled } from '@linaria/react';
 import { useCallback, useEffect } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { isDefined } from 'twenty-shared/utils';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useMutation } from '@apollo/client/react';
 import { UpdateApiKeyDocument } from '~/generated-metadata/graphql';
 
-const StyledComboInputContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  > * + * {
-    margin-left: ${themeCssVariables.spacing[4]};
-  }
-`;
+import styles from './ApiKeyNameInput.module.css';
 
 type ApiKeyNameInputProps = {
   apiKeyName: string;
@@ -66,7 +58,7 @@ export const ApiKeyNameInput = ({
   const nameTextInputId = `${apiKeyId}-name`;
 
   return (
-    <StyledComboInputContainer>
+    <div className={styles.comboInputContainer}>
       <SettingsTextInput
         instanceId={nameTextInputId}
         placeholder={t`E.g. backoffice integration`}
@@ -75,6 +67,6 @@ export const ApiKeyNameInput = ({
         value={apiKeyName}
         disabled={disabled}
       />
-    </StyledComboInputContainer>
+    </div>
   );
 };

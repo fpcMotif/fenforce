@@ -9,42 +9,22 @@ import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { Section, useToast } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { v4 } from 'uuid';
 import { BillingCreditGrantType } from '~/generated-admin/graphql';
 
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 
+import styles from './SettingsAdminWorkspaceCreditGrantModal.module.css';
+
 type SettingsAdminWorkspaceCreditGrantModalProps = {
   modalInstanceId: string;
   workspaceId: string;
 };
-
-const StyledSectionContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledFields = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledModalActions = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledActionSlot = styled.div`
-  flex: 1;
-`;
 
 export const SettingsAdminWorkspaceCreditGrantModal = ({
   modalInstanceId,
@@ -154,13 +134,13 @@ export const SettingsAdminWorkspaceCreditGrantModal = ({
           }}
         >
           <Dialog.Title>{t`Grant credits`}</Dialog.Title>
-          <StyledSectionContainer>
+          <div className={styles.sectionContainer}>
             <Section.Root align="center" color="primary">
               {t`Credits are added on top of the plan allowance and are spent only once it runs out. They carry over in full from one billing period to the next, and stay available until they are used up or, where an expiry is set, until the end of the billing period that expiry falls in.`}
             </Section.Root>
-          </StyledSectionContainer>
+          </div>
 
-          <StyledFields>
+          <div className={styles.fields}>
             <SettingsTextInput
               instanceId={`${modalInstanceId}-amount`}
               label={t`Amount`}
@@ -207,17 +187,17 @@ export const SettingsAdminWorkspaceCreditGrantModal = ({
               maxLength={500}
               fullWidth
             />
-          </StyledFields>
+          </div>
 
-          <StyledModalActions>
-            <StyledActionSlot>
+          <div className={styles.modalActions}>
+            <div className={styles.actionSlot}>
               <Button
                 onClick={handleClose}
                 fullWidth
                 variant="outline"
               >{t`Cancel`}</Button>
-            </StyledActionSlot>
-            <StyledActionSlot>
+            </div>
+            <div className={styles.actionSlot}>
               <Button
                 onClick={handleSubmit}
                 fullWidth
@@ -225,8 +205,8 @@ export const SettingsAdminWorkspaceCreditGrantModal = ({
                 variant="solid"
                 color="accent"
               >{t`Grant`}</Button>
-            </StyledActionSlot>
-          </StyledModalActions>
+            </div>
+          </div>
         </Dialog.Popup>
       )}
     </DialogInstance>

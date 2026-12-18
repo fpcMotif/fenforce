@@ -1,8 +1,9 @@
 import { type IconComponent } from 'twenty-ui/icon';
 import React from 'react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SubscriptionInfoRowContainer.module.css';
 
 type SubscriptionInfoRowContainerProps = {
   Icon: IconComponent;
@@ -11,40 +12,14 @@ type SubscriptionInfoRowContainerProps = {
   nextValue?: React.ReactNode;
 };
 
-const StyledContainer = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: grid;
-  gap: ${themeCssVariables.spacing[1]};
-  grid-template-columns: repeat(3, 1fr);
-`;
-
-const StyledIconLabelContainer = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledLabelContainer = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledHeaderText = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
-
 export const SubscriptionInfoHeaderRow = ({ show }: { show: boolean }) => {
   if (!show) return null;
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <div />
-      <StyledHeaderText>{t`Current`}</StyledHeaderText>
-      <StyledHeaderText>{t`Next`}</StyledHeaderText>
-    </StyledContainer>
+      <div className={styles.headerText}>{t`Current`}</div>
+      <div className={styles.headerText}>{t`Next`}</div>
+    </div>
   );
 };
 
@@ -57,13 +32,13 @@ export const SubscriptionInfoRowContainer = ({
   const theme = useTheme();
 
   return (
-    <StyledContainer>
-      <StyledIconLabelContainer>
+    <div className={styles.container}>
+      <div className={styles.iconLabelContainer}>
         <Icon size={theme.icon.size.md} />
-        <StyledLabelContainer>{label}</StyledLabelContainer>
-      </StyledIconLabelContainer>
+        <div className={styles.labelContainer}>{label}</div>
+      </div>
       {currentValue}
       <div>{nextValue ?? ''}</div>
-    </StyledContainer>
+    </div>
   );
 };

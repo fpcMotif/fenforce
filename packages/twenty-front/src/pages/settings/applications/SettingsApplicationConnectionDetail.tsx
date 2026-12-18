@@ -1,5 +1,4 @@
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { type ReactNode } from 'react';
@@ -37,29 +36,9 @@ import {
 import { useTriggerAppOAuth } from '~/pages/settings/applications/hooks/useTriggerAppOAuth';
 import { type FrontendApplicationConnectionProvider } from '~/pages/settings/applications/types/FrontendApplicationConnectionProvider';
 
+import styles from './SettingsApplicationConnectionDetail.module.css';
+
 const DETAIL_GRID_TEMPLATE = '220px 1fr';
-
-const StyledActions = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledMonoText = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-family: ${themeCssVariables.code.font.family}, monospace;
-  font-size: ${themeCssVariables.font.size.sm};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledScopeList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
 
 const formatDateTime = (isoString?: string | null): string => {
   if (isoString === undefined || isoString === null) {
@@ -211,7 +190,7 @@ export const SettingsApplicationConnectionDetail = () => {
       {
         key: 'handle',
         label: t`Handle`,
-        value: <StyledMonoText>{connection.handle}</StyledMonoText>,
+        value: <span className={styles.monoText}>{connection.handle}</span>,
       },
       {
         key: 'visibility',
@@ -240,13 +219,13 @@ export const SettingsApplicationConnectionDetail = () => {
         label: t`Granted OAuth scopes`,
         value:
           scopes.length > 0 ? (
-            <StyledScopeList>
+            <div className={styles.scopeList}>
               {scopes.map((scope) => (
                 <Tag key={scope} color="gray">
                   {scope}
                 </Tag>
               ))}
-            </StyledScopeList>
+            </div>
           ) : (
             '-'
           ),
@@ -327,7 +306,7 @@ export const SettingsApplicationConnectionDetail = () => {
                 title={connectionLabel}
                 description={t`Manage this application's OAuth connection.`}
               />
-              <StyledActions>
+              <div className={styles.actions}>
                 {connection.authFailedAt && (
                   <Button
                     startIcon={<IconRefresh />}
@@ -349,7 +328,7 @@ export const SettingsApplicationConnectionDetail = () => {
                   variant="outline"
                   color="danger"
                 >{t`Disconnect`}</Button>
-              </StyledActions>
+              </div>
             </Section.Root>
             <Section.Root>
               <Section.Header

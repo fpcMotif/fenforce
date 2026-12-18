@@ -18,7 +18,6 @@ import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { isSubscriptionPaymentOverdue } from '@/settings/billing/utils/isSubscriptionPaymentOverdue';
 import { useSubscriptionStatus } from '@/workspace/hooks/useSubscriptionStatus';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { DOCUMENTATION_PATHS } from 'twenty-shared/constants';
 import { SettingsPath } from 'twenty-shared/types';
@@ -37,85 +36,134 @@ import {
   PermissionFlagType,
   SubscriptionStatus,
 } from '~/generated-metadata/graphql';
+import { type ComponentProps } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsBillingCreditsSection.module.css';
 
 const MIN_VISIBLE_EMPTY_CREDIT_PROGRESS_PERCENTAGE = 4;
-
-const StyledSettingsBillingCardBody = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  padding: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledCreditsHeading = styled.div`
-  align-items: baseline;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledCreditsHeadingLeft = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledCreditsAmount = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  white-space: nowrap;
-`;
-
-const StyledCreditsInterval = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  white-space: nowrap;
-`;
-
-const StyledCreditsFooter = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  flex-wrap: wrap;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-end;
-`;
-
-const StyledCreditsCardBody = styled(StyledSettingsBillingCardBody)`
-  padding: ${themeCssVariables.spacing[4]} ${themeCssVariables.spacing[3]}
-    ${themeCssVariables.spacing[3]};
-`;
-
-const StyledRolloverText = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1 1 280px;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledUsageMetrics = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  gap: ${themeCssVariables.spacing[2]};
-  white-space: nowrap;
-`;
-
-const StyledMetricValue = styled.span`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
-
-const StyledCreditUsageFooterActions = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
+type StyledSettingsBillingCardBodyProps = ComponentProps<'div'>;
+const StyledSettingsBillingCardBody = ({
+  className,
+  ...props
+}: StyledSettingsBillingCardBodyProps) => (
+  <div
+    className={clsx(styles.settingsBillingCardBody, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditsHeadingProps = ComponentProps<'div'>;
+const StyledCreditsHeading = ({
+  className,
+  ...props
+}: StyledCreditsHeadingProps) => (
+  <div
+    className={clsx(styles.creditsHeading, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditsHeadingLeftProps = ComponentProps<'div'>;
+const StyledCreditsHeadingLeft = ({
+  className,
+  ...props
+}: StyledCreditsHeadingLeftProps) => (
+  <div
+    className={clsx(styles.creditsHeadingLeft, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditsAmountProps = ComponentProps<'span'>;
+const StyledCreditsAmount = ({
+  className,
+  ...props
+}: StyledCreditsAmountProps) => (
+  <span
+    className={clsx(styles.creditsAmount, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditsIntervalProps = ComponentProps<'span'>;
+const StyledCreditsInterval = ({
+  className,
+  ...props
+}: StyledCreditsIntervalProps) => (
+  <span
+    className={clsx(styles.creditsInterval, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditsFooterProps = ComponentProps<'div'>;
+const StyledCreditsFooter = ({
+  className,
+  ...props
+}: StyledCreditsFooterProps) => (
+  <div
+    className={clsx(styles.creditsFooter, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditsCardBodyProps = ComponentProps<'div'>;
+const StyledCreditsCardBody = ({
+  className,
+  ...props
+}: StyledCreditsCardBodyProps) => (
+  <div
+    className={clsx(
+      styles.settingsBillingCardBody,
+      styles.creditsCardBody,
+      className,
+    )}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledRolloverTextProps = ComponentProps<'div'>;
+const StyledRolloverText = ({
+  className,
+  ...props
+}: StyledRolloverTextProps) => (
+  <div
+    className={clsx(styles.rolloverText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledUsageMetricsProps = ComponentProps<'div'>;
+const StyledUsageMetrics = ({
+  className,
+  ...props
+}: StyledUsageMetricsProps) => (
+  <div
+    className={clsx(styles.usageMetrics, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledMetricValueProps = ComponentProps<'span'>;
+const StyledMetricValue = ({ className, ...props }: StyledMetricValueProps) => (
+  <span
+    className={clsx(styles.metricValue, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCreditUsageFooterActionsProps = ComponentProps<'div'>;
+const StyledCreditUsageFooterActions = ({
+  className,
+  ...props
+}: StyledCreditUsageFooterActionsProps) => (
+  <div
+    className={clsx(styles.creditUsageFooterActions, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsBillingCreditsSection = ({
   currentBillingSubscription,

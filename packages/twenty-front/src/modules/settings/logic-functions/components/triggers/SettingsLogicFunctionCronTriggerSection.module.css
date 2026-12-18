@@ -1,0 +1,5 @@
+.hint {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  margin-top: var(--t-spacing-2);
+}

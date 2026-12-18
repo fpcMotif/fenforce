@@ -3,17 +3,13 @@ import { Table } from '@/ui/layout/table/components/Table';
 import { TableBody } from '@/ui/layout/table/components/TableBody';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { Trans } from '@lingui/react/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useQuery } from '@apollo/client/react';
 import { GetApiKeysDocument } from '~/generated-metadata/graphql';
 
-const StyledTableBodyContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
+import styles from './SettingsApiKeysTable.module.css';
 
 export const SettingsApiKeysTable = () => {
   const { data: apiKeysData } = useQuery(GetApiKeysDocument);
@@ -37,7 +33,7 @@ export const SettingsApiKeysTable = () => {
         <TableHeader></TableHeader>
       </TableRow>
       {!!apiKeys?.length && (
-        <StyledTableBodyContainer>
+        <div className={styles.tableBodyContainer}>
           <TableBody>
             {apiKeys.map((apiKey) => (
               <SettingsApiKeysFieldItemTableRow
@@ -49,7 +45,7 @@ export const SettingsApiKeysTable = () => {
               />
             ))}
           </TableBody>
-        </StyledTableBodyContainer>
+        </div>
       )}
     </Table>
   );

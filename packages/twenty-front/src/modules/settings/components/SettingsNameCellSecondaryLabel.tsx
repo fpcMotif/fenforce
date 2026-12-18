@@ -1,22 +1,18 @@
-import { styled } from '@linaria/react';
+import { type ComponentProps } from 'react';
+import { clsx } from 'clsx';
 
-import { themeCssVariables } from 'twenty-ui/theme';
-
-const StyledSettingsNameCellSecondaryLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  flex: 0 999 auto;
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  min-width: 48px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  &::before {
-    content: '·';
-    margin-right: ${themeCssVariables.spacing[1]};
-  }
-`;
+import styles from './SettingsNameCellSecondaryLabel.module.css';
+type StyledSettingsNameCellSecondaryLabelProps = ComponentProps<'span'>;
+const StyledSettingsNameCellSecondaryLabel = ({
+  className,
+  ...props
+}: StyledSettingsNameCellSecondaryLabelProps) => (
+  <span
+    className={clsx(styles.settingsNameCellSecondaryLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsNameCellSecondaryLabel =
   StyledSettingsNameCellSecondaryLabel;

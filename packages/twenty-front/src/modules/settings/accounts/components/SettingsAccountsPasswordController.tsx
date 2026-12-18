@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { Trans } from '@lingui/react/macro';
 import { type Control, Controller } from 'react-hook-form';
 
@@ -10,17 +9,8 @@ import {
 } from '@/settings/accounts/hooks/useImapSmtpCaldavConnectionForm';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { ClickToActionLink } from 'twenty-ui/primitives/navigation';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledPasswordFieldContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledChangePasswordLink = styled(ClickToActionLink)`
-  align-self: flex-end;
-`;
+import styles from './SettingsAccountsPasswordController.module.css';
 
 const MASKED_PASSWORD_PLACEHOLDER = '••••••••';
 
@@ -44,7 +34,7 @@ export const SettingsAccountsPasswordController = ({
       name={`${protocol}.password`}
       control={control}
       render={({ field, fieldState }) => (
-        <StyledPasswordFieldContainer>
+        <div className={styles.passwordFieldContainer}>
           <SettingsTextInput
             instanceId={`${protocol.toLowerCase()}-password-connection-form`}
             label={label}
@@ -56,11 +46,14 @@ export const SettingsAccountsPasswordController = ({
             disabled={disabled}
           />
           {disabled && (
-            <StyledChangePasswordLink onClick={onUnlock}>
+            <ClickToActionLink
+              className={styles.changePasswordLink}
+              onClick={onUnlock}
+            >
               <Trans>Change password</Trans>
-            </StyledChangePasswordLink>
+            </ClickToActionLink>
           )}
-        </StyledPasswordFieldContainer>
+        </div>
       )}
     />
   );

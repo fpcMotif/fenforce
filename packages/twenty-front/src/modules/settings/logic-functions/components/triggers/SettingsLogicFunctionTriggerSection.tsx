@@ -1,16 +1,8 @@
-import { styled } from '@linaria/react';
 import { type ReactNode } from 'react';
 import { Section } from 'twenty-ui/components';
 import { Switch } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledHeader = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-  justify-content: space-between;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsLogicFunctionTriggerSection.module.css';
 
 type SettingsLogicFunctionTriggerSectionProps = {
   title: string;
@@ -38,7 +30,7 @@ export const SettingsLogicFunctionTriggerSection = ({
 
   return (
     <Section.Root>
-      <StyledHeader>
+      <div className={styles.header}>
         <Section.Header title={title} description={description} />
         {!readonly && (
           <Switch
@@ -48,7 +40,7 @@ export const SettingsLogicFunctionTriggerSection = ({
             size="sm"
           />
         )}
-      </StyledHeader>
+      </div>
       {enabled && children}
     </Section.Root>
   );

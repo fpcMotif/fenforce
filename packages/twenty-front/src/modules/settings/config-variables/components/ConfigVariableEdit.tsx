@@ -1,30 +1,16 @@
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
 import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDialog';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { type Dispatch, type SetStateAction, useState } from 'react';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconCheck, IconPencil, IconX } from 'twenty-ui/icon';
 import { Button, ButtonGroup } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledSectionHeader = styled(Section.Header)`
-  margin-block-end: 0;
-`;
+import styles from './ConfigVariableEdit.module.css';
 
 const RESET_VARIABLE_MODAL_ID =
   'reset-application-registration-config-variable-modal';
-
-const StyledRow = styled.div`
-  align-items: flex-end;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledButtonContainer = styled(ButtonGroup)`
-  display: flex;
-`;
 
 type ConfigVariableEditProps = {
   title: string;
@@ -116,7 +102,8 @@ export const ConfigVariableEdit = ({
   return (
     <SettingsPageContainer>
       <Section.Root>
-        <StyledSectionHeader
+        <Section.Header
+          className={styles.sectionHeader}
           title={title}
           description={description}
           level={3}
@@ -126,7 +113,7 @@ export const ConfigVariableEdit = ({
       </Section.Root>
 
       <Section.Root>
-        <StyledRow>
+        <div className={styles.row}>
           {input}
           {!isEditing ? (
             <Button
@@ -138,7 +125,10 @@ export const ConfigVariableEdit = ({
               variant="outline"
             />
           ) : (
-            <StyledButtonContainer aria-label={t`Edit variable`}>
+            <ButtonGroup
+              className={styles.buttonContainer}
+              aria-label={t`Edit variable`}
+            >
               <Button
                 startIcon={<IconCheck />}
                 aria-label={t`Save`}
@@ -155,7 +145,7 @@ export const ConfigVariableEdit = ({
                 disabled={isSubmitting}
                 variant="outline"
               />
-            </StyledButtonContainer>
+            </ButtonGroup>
           )}
           <ConfirmationDialog
             dialogId={RESET_VARIABLE_MODAL_ID}
@@ -165,7 +155,7 @@ export const ConfigVariableEdit = ({
             confirmButtonText={t`Reset`}
             confirmButtonColor="danger"
           />
-        </StyledRow>
+        </div>
         {helpContent}
       </Section.Root>
     </SettingsPageContainer>

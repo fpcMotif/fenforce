@@ -1,67 +1,90 @@
-import { styled } from '@linaria/react';
 import { MessageFolderImportPolicy } from 'twenty-shared/types';
 
 import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsAccountsMessageFolderIcon.module.css';
 
 type SettingsAccountsMessageFolderIconProps = {
   className?: string;
   value?: MessageFolderImportPolicy;
 };
-
-const StyledCardMedia = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  display: flex;
-  height: 40px;
-  justify-content: center;
-  padding: 2px;
-  width: 32px;
-`;
-
-const StyledCardMediaContent = styled.div`
-  align-items: stretch;
-  background-color: ${themeCssVariables.background.secondary};
-  border-radius: ${themeCssVariables.border.radius.xs};
-  box-sizing: border-box;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  height: 100%;
-  justify-content: center;
-  min-width: 0;
-  padding: 2px;
-`;
-
-const StyledFolderRow = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1 0 0;
-  gap: 2px;
-  min-height: 0;
-`;
-
-const StyledFolderIcon = styled.div<{ isDisabled?: boolean }>`
-  background-color: ${({ isDisabled }) =>
-    isDisabled
-      ? themeCssVariables.border.color.medium
-      : themeCssVariables.accent.accent7};
-  border-radius: 1px;
-  height: 100%;
-  width: 4.8px;
-`;
-
-const StyledFolderLabel = styled.div<{ isDisabled?: boolean }>`
-  background-color: ${({ isDisabled }) =>
-    isDisabled
-      ? themeCssVariables.border.color.medium
-      : themeCssVariables.accent.accent7};
-  border-radius: 1px;
-  flex: 1;
-  height: 100%;
-`;
+type StyledCardMediaProps = ComponentProps<'div'>;
+const StyledCardMedia = ({ className, ...props }: StyledCardMediaProps) => (
+  <div
+    className={clsx(styles.cardMedia, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCardMediaContentProps = ComponentProps<'div'>;
+const StyledCardMediaContent = ({
+  className,
+  ...props
+}: StyledCardMediaContentProps) => (
+  <div
+    className={clsx(styles.cardMediaContent, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFolderRowProps = ComponentProps<'div'>;
+const StyledFolderRow = ({ className, ...props }: StyledFolderRowProps) => (
+  <div
+    className={clsx(styles.folderRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFolderIconProps = ComponentProps<'div'> & { isDisabled?: boolean };
+const StyledFolderIcon = ({
+  className,
+  style,
+  isDisabled,
+  ...props
+}: StyledFolderIconProps) => (
+  <div
+    className={clsx(styles.folderIcon, className)}
+    style={
+      {
+        ...style,
+        '--folder-icon-1': (({ isDisabled }) =>
+          isDisabled
+            ? themeCssVariables.border.color.medium
+            : themeCssVariables.accent.accent7)({ isDisabled, ...props } as {
+          isDisabled?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFolderLabelProps = ComponentProps<'div'> & { isDisabled?: boolean };
+const StyledFolderLabel = ({
+  className,
+  style,
+  isDisabled,
+  ...props
+}: StyledFolderLabelProps) => (
+  <div
+    className={clsx(styles.folderLabel, className)}
+    style={
+      {
+        ...style,
+        '--folder-label-1': (({ isDisabled }) =>
+          isDisabled
+            ? themeCssVariables.border.color.medium
+            : themeCssVariables.accent.accent7)({ isDisabled, ...props } as {
+          isDisabled?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsAccountsMessageFolderIcon = ({
   className,

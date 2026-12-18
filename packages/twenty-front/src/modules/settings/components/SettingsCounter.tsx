@@ -1,10 +1,13 @@
 import { t } from '@lingui/core/macro';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { IconMinus, IconPlus } from 'twenty-ui/icon';
 import { IconButton } from 'twenty-ui/components';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { castAsNumberOrNull } from '~/utils/cast-as-number-or-null';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsCounter.module.css';
 
 type SettingsCounterProps = {
   value: number;
@@ -14,28 +17,43 @@ type SettingsCounterProps = {
   disabled?: boolean;
   showButtons?: boolean;
 };
-
-const StyledCounterContainer = styled.div<{ showButtons: boolean }>`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  margin-left: auto;
-  width: ${({ showButtons }) =>
-    showButtons
-      ? themeCssVariables.spacing[30]
-      : themeCssVariables.spacing[16]};
-`;
-
-const StyledTextInputContainer = styled.div`
-  width: ${themeCssVariables.spacing[16]};
-
-  > * input {
-    font-weight: ${themeCssVariables.font.weight.medium};
-    height: ${themeCssVariables.spacing[6]};
-    text-align: center;
-    width: ${themeCssVariables.spacing[16]};
-  }
-`;
+type StyledCounterContainerProps = ComponentProps<'div'> & {
+  showButtons: boolean;
+};
+const StyledCounterContainer = ({
+  className,
+  style,
+  showButtons,
+  ...props
+}: StyledCounterContainerProps) => (
+  <div
+    className={clsx(styles.counterContainer, className)}
+    style={
+      {
+        ...style,
+        '--counter-container-1': (({ showButtons }) =>
+          showButtons
+            ? themeCssVariables.spacing[30]
+            : themeCssVariables.spacing[16])({ showButtons, ...props } as {
+          showButtons: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTextInputContainerProps = ComponentProps<'div'>;
+const StyledTextInputContainer = ({
+  className,
+  ...props
+}: StyledTextInputContainerProps) => (
+  <div
+    className={clsx(styles.textInputContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsCounter = ({
   value,

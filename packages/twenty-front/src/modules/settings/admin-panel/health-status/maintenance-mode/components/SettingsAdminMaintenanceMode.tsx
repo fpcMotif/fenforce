@@ -12,7 +12,6 @@ import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useSetAtomState } from '@/ui/utilities/state/jotai/hooks/useSetAtomState';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useCallback } from 'react';
@@ -21,18 +20,8 @@ import { Section, useToast } from 'twenty-ui/components';
 import { IconLink, IconTool } from 'twenty-ui/icon';
 import { Status } from 'twenty-ui/primitives/data-display';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledFormContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledStatusRow = styled.div`
-  display: flex;
-  justify-content: flex-end;
-`;
+import styles from './SettingsAdminMaintenanceMode.module.css';
 
 export const SettingsAdminMaintenanceMode = () => {
   const apolloAdminClient = useApolloAdminClient();
@@ -204,7 +193,7 @@ export const SettingsAdminMaintenanceMode = () => {
         />
         {isEnabled && (
           <Card.Content>
-            <StyledFormContainer>
+            <div className={styles.formContainer}>
               <SettingsDatePickerInput
                 label={t`Start date`}
                 value={startDate}
@@ -238,11 +227,11 @@ export const SettingsAdminMaintenanceMode = () => {
                 </InputHint>
               </div>
               {isScheduled && (
-                <StyledStatusRow>
+                <div className={styles.statusRow}>
                   <Status color="orange">{t`Planned for ${formattedStartDate}`}</Status>
-                </StyledStatusRow>
+                </div>
               )}
-            </StyledFormContainer>
+            </div>
           </Card.Content>
         )}
       </Card.Root>

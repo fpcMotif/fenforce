@@ -1,0 +1,54 @@
+.cell {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+}
+
+.name {
+  color: var(--t-font-color-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nameContainer {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}
+
+.nameIcon {
+  color: var(--t-font-color-primary);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.used {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  justify-content: flex-end;
+}
+
+.emptyValue {
+  color: var(--t-font-color-light);
+}
+
+.toolbar {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.tooltipRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-1);
+}
+
+.tooltipRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+}

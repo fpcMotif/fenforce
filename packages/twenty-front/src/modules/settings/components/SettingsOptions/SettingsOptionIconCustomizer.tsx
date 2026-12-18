@@ -1,19 +1,13 @@
-import { styled } from '@linaria/react';
 import { type IconComponent } from 'twenty-ui/icon';
 import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsOptionIconCustomizer.module.css';
 
 type SettingsOptionIconCustomizerProps = {
   Icon: IconComponent;
   zoom?: number;
   rotate?: number;
 };
-
-const StyledIconCustomizer = styled.div<{ zoom: number; rotate: number }>`
-  align-items: center;
-  display: inline-flex;
-  justify-content: center;
-  transform: scale(${({ zoom }) => zoom}) rotate(${({ rotate }) => rotate}deg);
-`;
 
 export const SettingsOptionIconCustomizer = ({
   Icon,
@@ -23,12 +17,15 @@ export const SettingsOptionIconCustomizer = ({
   const theme = useTheme();
 
   return (
-    <StyledIconCustomizer zoom={zoom} rotate={rotate}>
+    <div
+      className={styles.iconCustomizer}
+      style={{ transform: `scale(${zoom}) rotate(${rotate}deg)` }}
+    >
       <Icon
         size={theme.icon.size.lg}
         color={theme.IllustrationIcon.color.gray}
         stroke={theme.icon.stroke.md}
       />
-    </StyledIconCustomizer>
+    </div>
   );
 };

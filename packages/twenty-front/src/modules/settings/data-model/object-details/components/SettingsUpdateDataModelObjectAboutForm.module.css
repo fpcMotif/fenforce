@@ -1,0 +1,4 @@
+.centeredButton {
+  box-sizing: border-box;
+  margin-top: var(--t-spacing-2);
+}

@@ -1,5 +1,3 @@
-import { styled } from '@linaria/react';
-
 import { WEBHOOK_TABLE_ROW_GRID_TEMPLATE_COLUMNS } from '@/settings/developers/constants/WebhookTableRowGridTemplateColumns';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
@@ -9,11 +7,7 @@ import { IconChevronRight } from 'twenty-ui/icon';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { type Webhook } from '~/generated-metadata/graphql';
 
-const StyledIconChevronRightContainer = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-`;
+import styles from './SettingsDevelopersWebhookTableRow.module.css';
 
 export const SettingsDevelopersWebhookTableRow = ({
   webhook,
@@ -44,12 +38,12 @@ export const SettingsDevelopersWebhookTableRow = ({
         align="center"
         padding={`0 ${themeCssVariables.spacing[1]} 0 0`}
       >
-        <StyledIconChevronRightContainer>
+        <span className={styles.iconChevronRightContainer}>
           <IconChevronRight
             size={theme.icon.size.md}
             stroke={theme.icon.stroke.sm}
           />
-        </StyledIconChevronRightContainer>
+        </span>
       </TableCell>
     </TableRow>
   );

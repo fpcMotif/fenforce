@@ -1,5 +1,3 @@
-import { themeCssVariables } from 'twenty-ui/theme';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 
 import { useUnsubscribeTopics } from '@/activities/emails/hooks/useUnsubscribeTopics';
@@ -12,9 +10,7 @@ import {
 import { Status } from 'twenty-ui/primitives/data-display';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
-const StyledTopicName = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-`;
+import styles from './SettingsWorkspaceUnsubscribeTopicSection.module.css';
 
 type UnsubscribeTopic = UnsubscribeTopicsQuery['unsubscribeTopics'][number];
 
@@ -35,7 +31,9 @@ export const SettingsWorkspaceUnsubscribeTopicSection = () => {
         {
           label: t`Topic`,
           Cell: ({ item }) => (
-            <StyledTopicName>{item.name ?? t`Untitled topic`}</StyledTopicName>
+            <span className={styles.topicName}>
+              {item.name ?? t`Untitled topic`}
+            </span>
           ),
         },
         {

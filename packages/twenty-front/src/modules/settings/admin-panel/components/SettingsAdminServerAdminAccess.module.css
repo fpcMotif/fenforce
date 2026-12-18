@@ -1,0 +1,29 @@
+.value {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+}
+
+.chips {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--t-spacing-2);
+}
+
+.noAccess {
+  color: var(--t-font-color-tertiary);
+  flex: 1;
+}
+
+.confirmationContent {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.oTPContainer {
+  display: flex;
+  gap: var(--t-spacing-1);
+}

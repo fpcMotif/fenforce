@@ -1,17 +1,11 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ApplicationVariableOption } from 'twenty-shared/application';
 import { Section } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type ApplicationVariable } from '~/generated-metadata/graphql';
 import { SettingsApplicationVariableInput } from '~/pages/settings/applications/components/SettingsApplicationVariableInput';
 import { SettingsApplicationVariableLabelRow } from '~/pages/settings/applications/components/SettingsApplicationVariableLabelRow';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsApplicationDetailVariablesTab.module.css';
 
 type SettingsApplicationDetailVariablesTabProps = {
   applicationVariables: ApplicationVariable[];
@@ -30,7 +24,7 @@ export const SettingsApplicationDetailVariablesTab = ({
   return (
     <Section.Root>
       <Section.Header title={t`Variables`} description={sectionDescription} />
-      <StyledContainer>
+      <div className={styles.container}>
         {applicationVariables.map((applicationVariable) => (
           <div key={applicationVariable.key}>
             <SettingsApplicationVariableLabelRow
@@ -56,7 +50,7 @@ export const SettingsApplicationDetailVariablesTab = ({
             />
           </div>
         ))}
-      </StyledContainer>
+      </div>
     </Section.Root>
   );
 };

@@ -4,26 +4,12 @@ import { SettingsLogicFunctionDatabaseEventTriggerSection } from '@/settings/log
 import { SettingsLogicFunctionHttpTriggerSection } from '@/settings/logic-functions/components/triggers/SettingsLogicFunctionHttpTriggerSection';
 import { SettingsLogicFunctionToolTriggerSection } from '@/settings/logic-functions/components/triggers/SettingsLogicFunctionToolTriggerSection';
 import { SettingsLogicFunctionWorkflowActionTriggerSection } from '@/settings/logic-functions/components/triggers/SettingsLogicFunctionWorkflowActionTriggerSection';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Callout } from 'twenty-ui/components';
 import { IconInfoCircle } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledEmptyState = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px dashed ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.md};
-  padding: ${themeCssVariables.spacing[4]};
-  text-align: center;
-`;
-
-const StyledCalloutWrapper = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[6]};
-`;
+import styles from './SettingsLogicFunctionTriggersTab.module.css';
 
 export const SettingsLogicFunctionTriggersTab = ({
   formValues,
@@ -49,18 +35,18 @@ export const SettingsLogicFunctionTriggersTab = ({
 
   if (readonly && !hasAnyTrigger) {
     return isDefined(applicationName) ? (
-      <StyledCalloutWrapper>
+      <div className={styles.calloutWrapper}>
         <Callout
           variant="info"
           Icon={IconInfoCircle}
           title={t`Bundled with ${applicationName}`}
           description={t`This function has no trigger configured, so it can only be invoked from the Test tab or by other functions.`}
         />
-      </StyledCalloutWrapper>
+      </div>
     ) : (
-      <StyledEmptyState>
+      <div className={styles.emptyState}>
         {t`No trigger is configured for this function.`}
-      </StyledEmptyState>
+      </div>
     );
   }
 
@@ -92,9 +78,9 @@ export const SettingsLogicFunctionTriggersTab = ({
         readonly={readonly}
       />
       {!readonly && !hasAnyTrigger && (
-        <StyledEmptyState>
+        <div className={styles.emptyState}>
           {t`No trigger is enabled. Toggle one of the options above to choose how this function gets invoked.`}
-        </StyledEmptyState>
+        </div>
       )}
     </>
   );

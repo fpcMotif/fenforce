@@ -1,12 +1,12 @@
-import { styled } from '@linaria/react';
-
 import { useObjectMetadataItem } from '@/object-metadata/hooks/useObjectMetadataItem';
 import { type FieldMetadataItem } from '@/object-metadata/types/FieldMetadataItem';
 import { SettingsDataModelFieldPreview } from '@/settings/data-model/fields/preview/components/SettingsDataModelFieldPreview';
 import { SettingsDataModelObjectPreview } from '@/settings/data-model/objects/components/SettingsDataModelObjectSummary';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { computeMetadataNameFromLabel } from '~/pages/settings/data-model/utils/computeMetadataNameFromLabel';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDataModelFieldPreviewWidget.module.css';
 
 type SettingsDataModelFieldPreviewWidgetProps = {
   className?: string;
@@ -21,19 +21,6 @@ type SettingsDataModelFieldPreviewWidgetProps = {
   fullWidth?: boolean;
 };
 
-const StyledCardContainer = styled.div`
-  > div {
-    border-radius: ${themeCssVariables.border.radius.md};
-    color: ${themeCssVariables.font.color.primary};
-  }
-`;
-
-const StyledCardContentContainer = styled.div`
-  > div {
-    padding: ${themeCssVariables.spacing[2]};
-  }
-`;
-
 export const SettingsDataModelFieldPreviewWidget = ({
   className,
   fieldMetadataItem,
@@ -47,9 +34,9 @@ export const SettingsDataModelFieldPreviewWidget = ({
   });
 
   return (
-    <StyledCardContainer className={className}>
+    <div className={clsx(styles.cardContainer, className)}>
       <Card.Root fullWidth>
-        <StyledCardContentContainer>
+        <div className={styles.cardContentContainer}>
           <Card.Content>
             <SettingsDataModelObjectPreview
               objectMetadataItems={[objectMetadataItem]}
@@ -70,8 +57,8 @@ export const SettingsDataModelFieldPreviewWidget = ({
               withFieldLabel={withFieldLabel}
             />
           </Card.Content>
-        </StyledCardContentContainer>
+        </div>
       </Card.Root>
-    </StyledCardContainer>
+    </div>
   );
 };

@@ -1,9 +1,11 @@
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
-import { styled } from '@linaria/react';
-import { type ReactNode } from 'react';
+import { type ReactNode, type ComponentProps, type CSSProperties } from 'react';
 import { IconInfoCircle } from 'twenty-ui/icon';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsBillingLabelValueItem.module.css';
 
 type SettingsBillingLabelValueItemProps = {
   label: string;
@@ -12,38 +14,68 @@ type SettingsBillingLabelValueItemProps = {
   tooltipText?: string;
   tooltipId?: string;
 };
-
-const StyledContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
-`;
-
-const StyledLabelWrapper = styled.span`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledLabelSpan = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-`;
-
-const StyledInfoIcon = styled(IconInfoCircle)`
-  color: ${themeCssVariables.font.color.tertiary};
-  cursor: default;
-  flex-shrink: 0;
-`;
-
-const StyledValueSpan = styled.span<{ isPrimaryColor: boolean }>`
-  color: ${({ isPrimaryColor }) =>
-    isPrimaryColor
-      ? themeCssVariables.font.color.primary
-      : themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
+type StyledContainerProps = ComponentProps<'div'>;
+const StyledContainer = ({ className, ...props }: StyledContainerProps) => (
+  <div
+    className={clsx(styles.container, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLabelWrapperProps = ComponentProps<'span'>;
+const StyledLabelWrapper = ({
+  className,
+  ...props
+}: StyledLabelWrapperProps) => (
+  <span
+    className={clsx(styles.labelWrapper, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLabelSpanProps = ComponentProps<'span'>;
+const StyledLabelSpan = ({ className, ...props }: StyledLabelSpanProps) => (
+  <span
+    className={clsx(styles.labelSpan, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledInfoIconProps = ComponentProps<typeof IconInfoCircle>;
+const StyledInfoIcon = ({ className, ...props }: StyledInfoIconProps) => (
+  <IconInfoCircle
+    className={clsx(styles.infoIcon, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledValueSpanProps = ComponentProps<'span'> & {
+  isPrimaryColor: boolean;
+};
+const StyledValueSpan = ({
+  className,
+  style,
+  isPrimaryColor,
+  ...props
+}: StyledValueSpanProps) => (
+  <span
+    className={clsx(styles.valueSpan, className)}
+    style={
+      {
+        ...style,
+        '--value-span-1': (({ isPrimaryColor }) =>
+          isPrimaryColor
+            ? themeCssVariables.font.color.primary
+            : themeCssVariables.font.color.secondary)({
+          isPrimaryColor,
+          ...props,
+        } as { isPrimaryColor: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsBillingLabelValueItem = ({
   label,

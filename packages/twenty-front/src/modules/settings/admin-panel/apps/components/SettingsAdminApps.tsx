@@ -12,7 +12,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ReactNode, useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -35,7 +34,7 @@ import {
 } from 'twenty-ui/icon';
 import { Tag } from 'twenty-ui/primitives/data-display';
 import { Button } from 'twenty-ui/primitives/input';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { useDebounce } from 'use-debounce';
 import {
   type ApplicationRegistrationFragmentFragment,
@@ -44,16 +43,7 @@ import {
   SyncMarketplaceCatalogDocument,
 } from '~/generated-admin/graphql';
 
-const StyledTableContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledShowMoreContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAdminApps.module.css';
 
 const TABLE_GRID = '1fr 100px 100px 100px 40px';
 const TABLE_GRID_MOBILE = '3fr 3fr 1fr 1fr 40px';
@@ -285,7 +275,7 @@ export const SettingsAdminApps = () => {
         ) : registrations.length === 0 ? (
           <SettingsEmptyPlaceholder>{t`No apps found`}</SettingsEmptyPlaceholder>
         ) : (
-          <StyledTableContainer>
+          <div className={styles.tableContainer}>
             <Table>
               <TableRow
                 gridAutoColumns={TABLE_GRID}
@@ -307,10 +297,10 @@ export const SettingsAdminApps = () => {
                 ))}
               </TableBody>
             </Table>
-          </StyledTableContainer>
+          </div>
         )}
         {hasMore && (
-          <StyledShowMoreContainer>
+          <div className={styles.showMoreContainer}>
             <Button
               startIcon={<IconDotsVertical />}
               onClick={handleShowMore}
@@ -318,7 +308,7 @@ export const SettingsAdminApps = () => {
               size="sm"
               variant="outline"
             >{t`Show more`}</Button>
-          </StyledShowMoreContainer>
+          </div>
         )}
       </Section.Root>
     </>

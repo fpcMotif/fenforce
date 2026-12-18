@@ -17,7 +17,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { LightIconButton, useToast } from 'twenty-ui/components';
@@ -31,8 +30,10 @@ import {
 import { Button } from 'twenty-ui/primitives/input';
 import { ListItem } from 'twenty-ui/primitives/navigation';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { FeatureFlagKey } from '~/generated-metadata/graphql';
+
+import styles from './SettingsObjectSearchSection.module.css';
 
 type SettingsObjectSearchSectionProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -46,23 +47,6 @@ type SearchFieldEntry = {
   fieldType: string;
   isLabelIdentifier: boolean;
 };
-
-const StyledSearchSectionContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledNameLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-`;
 
 const SEARCH_FIELDS_GRID_TEMPLATE_COLUMNS = 'minmax(0, 1fr) 148px 40px';
 
@@ -183,7 +167,7 @@ export const SettingsObjectSearchSection = ({
   };
 
   return (
-    <StyledSearchSectionContent>
+    <div className={styles.searchSectionContent}>
       {!isReadOnly && (
         <Card.Root rounded>
           <SettingsOptionCardContentSwitch
@@ -226,7 +210,7 @@ export const SettingsObjectSearchSection = ({
                       size={theme.icon.size.md}
                       stroke={theme.icon.stroke.sm}
                     />
-                    <StyledNameLabel>{entry.label}</StyledNameLabel>
+                    <div className={styles.nameLabel}>{entry.label}</div>
                   </TableCell>
                   <TableCell>
                     <SettingsObjectFieldDataType
@@ -253,7 +237,7 @@ export const SettingsObjectSearchSection = ({
         </>
       )}
       {isEditable && (
-        <StyledButtonContainer>
+        <div className={styles.buttonContainer}>
           <Dropdown
             dropdownId={ADD_SEARCH_FIELD_DROPDOWN_ID}
             dropdownPlacement="bottom-end"
@@ -289,8 +273,8 @@ export const SettingsObjectSearchSection = ({
               </LegacyDropdownContent>
             }
           />
-        </StyledButtonContainer>
+        </div>
       )}
-    </StyledSearchSectionContent>
+    </div>
   );
 };

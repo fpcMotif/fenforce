@@ -1,0 +1,8 @@
+.stickyFirstCell {
+  @media (max-width: 768px) {
+    background: var(--t-background-primary);
+    left: 0;
+    position: sticky;
+    z-index: 1;
+  }
+}

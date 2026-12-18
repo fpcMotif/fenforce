@@ -3,12 +3,14 @@ import { useWorkspaceSurface } from '@/ui/layout/hooks/useWorkspaceSurface';
 import { useWorkspaceSurfaceScopedComponentInstanceId } from '@/ui/layout/hooks/useWorkspaceSurfaceScopedComponentInstanceId';
 import { ScrollWrapper } from '@/ui/utilities/scroll/components/ScrollWrapper';
 import { useScrollRestoration } from '@/ui/utilities/scroll/hooks/useScrollRestoration';
-import { styled } from '@linaria/react';
-import { type ReactNode } from 'react';
+import { type ReactNode, type ComponentProps, type CSSProperties } from 'react';
 import { matchPath, useLocation } from 'react-router-dom';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsPageContainer.module.css';
 
 const SETTINGS_CONTENT_MAX_WIDTH = 760;
 const SETTINGS_PATHS_BY_LENGTH = Object.values(SettingsPath).sort(
@@ -22,41 +24,87 @@ const getMatchingSettingsPath = (pathname: string) =>
 
     return isDefined(match);
   });
-
-const StyledSettingsPageContainer = styled.div<{
+const StyledSettingsPageContainer = ({
+  className,
+  style,
+  width,
+  isMobile,
+  isInSidePanel,
+  overflow,
+  ...props
+}: ComponentProps<'div'> & {
   width?: number;
   isMobile?: boolean;
   isInSidePanel?: boolean;
   overflow?: 'auto' | 'visible';
-}>`
-  --settings-page-container-padding-top: ${({ isInSidePanel }) =>
-    isInSidePanel
-      ? themeCssVariables.spacing[4]
-      : themeCssVariables.spacing[6]};
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[8]};
-  margin: 0 auto;
-  max-width: ${SETTINGS_CONTENT_MAX_WIDTH}px;
-  overflow: ${({ overflow = 'auto' }) => overflow};
-  padding: var(--settings-page-container-padding-top)
-    ${({ isInSidePanel }) =>
-      isInSidePanel
-        ? themeCssVariables.spacing[4]
-        : themeCssVariables.spacing[8]}
-    ${themeCssVariables.spacing[8]};
-  padding-bottom: ${themeCssVariables.spacing[20]};
-  width: ${({ width, isMobile }) => {
-    if (isDefined(width)) {
-      return width + 'px';
+}) => (
+  <div
+    className={clsx(styles.settingsPageContainer, className)}
+    style={
+      {
+        ...style,
+        '--settings-page-container-1': (({ isInSidePanel }) =>
+          isInSidePanel
+            ? themeCssVariables.spacing[4]
+            : themeCssVariables.spacing[6])({
+          width,
+          isMobile,
+          isInSidePanel,
+          overflow,
+          ...props,
+        } as {
+          width?: number;
+          isMobile?: boolean;
+          isInSidePanel?: boolean;
+          overflow?: 'auto' | 'visible';
+        }),
+        '--settings-page-container-2': (({ overflow = 'auto' }) => overflow)({
+          width,
+          isMobile,
+          isInSidePanel,
+          overflow,
+          ...props,
+        } as {
+          width?: number;
+          isMobile?: boolean;
+          isInSidePanel?: boolean;
+          overflow?: 'auto' | 'visible';
+        }),
+        '--settings-page-container-3': (({ isInSidePanel }) =>
+          isInSidePanel
+            ? themeCssVariables.spacing[4]
+            : themeCssVariables.spacing[8])({
+          width,
+          isMobile,
+          isInSidePanel,
+          overflow,
+          ...props,
+        } as {
+          width?: number;
+          isMobile?: boolean;
+          isInSidePanel?: boolean;
+          overflow?: 'auto' | 'visible';
+        }),
+        '--settings-page-container-4': (({ width, isMobile }) => {
+          if (isDefined(width)) {
+            return width + 'px';
+          }
+          if (isMobile) {
+            return 'unset';
+          }
+          return '100%';
+        })({ width, isMobile, isInSidePanel, overflow, ...props } as {
+          width?: number;
+          isMobile?: boolean;
+          isInSidePanel?: boolean;
+          overflow?: 'auto' | 'visible';
+        }),
+      } as CSSProperties
     }
-    if (isMobile) {
-      return 'unset';
-    }
-    return '100%';
-  }};
-`;
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsPageContainer = ({
   children,

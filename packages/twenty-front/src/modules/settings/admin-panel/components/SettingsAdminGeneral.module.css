@@ -1,0 +1,8 @@
+.emptyState {
+  color: var(--t-font-color-tertiary);
+  padding: var(--t-spacing-4) 0;
+}
+
+.searchInputContainer {
+  padding-bottom: var(--t-spacing-2);
+}

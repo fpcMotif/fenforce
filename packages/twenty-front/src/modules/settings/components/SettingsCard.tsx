@@ -1,12 +1,13 @@
-import { styled } from '@linaria/react';
-
 import { t } from '@lingui/core/macro';
-import { type ReactNode } from 'react';
+import { clsx } from 'clsx';
+import { type CSSProperties, type ReactNode } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import { IconChevronRight } from 'twenty-ui/icon';
 import { Pill } from 'twenty-ui/primitives/data-display';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsCard.module.css';
 
 type SettingsCardProps = {
   description?: string;
@@ -19,82 +20,6 @@ type SettingsCardProps = {
   className?: string;
   Status?: ReactNode;
 };
-
-const StyledCardWrapper = styled.div<{
-  disabled?: boolean;
-  clickable?: boolean;
-}>`
-  color: ${({ disabled }) =>
-    disabled
-      ? themeCssVariables.font.color.extraLight
-      : themeCssVariables.font.color.tertiary};
-  cursor: ${({ disabled, clickable }) =>
-    disabled ? 'not-allowed' : clickable ? 'pointer' : 'default'};
-  width: 100%;
-
-  > div {
-    color: inherit;
-  }
-`;
-
-const StyledCardContentContainer = styled.div`
-  > div {
-    display: flex;
-    flex-direction: column;
-    gap: ${themeCssVariables.spacing[2]};
-    padding: ${themeCssVariables.spacing[2]} ${themeCssVariables.spacing[2]};
-
-    &:hover {
-      background-color: ${themeCssVariables.background.quaternary};
-      cursor: pointer;
-    }
-  }
-`;
-
-const StyledHeader = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTitle = styled.div<{ disabled?: boolean }>`
-  color: ${({ disabled }) =>
-    disabled
-      ? themeCssVariables.font.color.extraLight
-      : themeCssVariables.font.color.secondary};
-  display: flex;
-  flex: 1 0 auto;
-  font-weight: ${themeCssVariables.font.weight.medium};
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-start;
-`;
-
-const StyledIconChevronRightContainer = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.light};
-  display: flex;
-`;
-
-const StyledDescription = styled.div`
-  line-height: ${themeCssVariables.text.lineHeight.lg};
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-left: ${themeCssVariables.spacing[7]};
-`;
-
-const StyledIconContainer = styled.div<{
-  disabled?: boolean;
-  iconColor?: string;
-}>`
-  align-items: center;
-  color: ${({ disabled, iconColor }) =>
-    disabled
-      ? themeCssVariables.font.color.extraLight
-      : (iconColor ?? 'inherit')};
-  display: flex;
-  height: 24px;
-  justify-content: center;
-  width: 24px;
-`;
 
 export const SettingsCard = ({
   description,
@@ -110,37 +35,50 @@ export const SettingsCard = ({
   const theme = useTheme();
 
   return (
-    <StyledCardWrapper
-      disabled={disabled}
-      clickable={!!onClick}
-      className={className}
+    <div
+      className={clsx(styles.cardWrapper, className)}
+      data-disabled={disabled || undefined}
+      data-clickable={Boolean(onClick) || undefined}
     >
       <Card.Root
         onClick={disabled ? undefined : onClick}
         rounded={true}
         fullWidth
       >
-        <StyledCardContentContainer>
+        <div className={styles.cardContentContainer}>
           <Card.Content>
-            <StyledHeader>
-              <StyledIconContainer disabled={disabled} iconColor={iconColor}>
+            <div className={styles.header}>
+              <div
+                className={styles.iconContainer}
+                data-disabled={disabled || undefined}
+                style={
+                  isDefined(iconColor)
+                    ? ({
+                        '--settings-card-icon-color': iconColor,
+                      } as CSSProperties)
+                    : undefined
+                }
+              >
                 {Icon}
-              </StyledIconContainer>
-              <StyledTitle disabled={disabled}>
+              </div>
+              <div
+                className={styles.title}
+                data-disabled={disabled || undefined}
+              >
                 {title}
                 {soon && <Pill label={t`Soon`} />}
-              </StyledTitle>
+              </div>
               {isDefined(Status) && Status}
-              <StyledIconChevronRightContainer>
+              <span className={styles.iconChevronRightContainer}>
                 <IconChevronRight size={theme.icon.size.sm} />
-              </StyledIconChevronRightContainer>
-            </StyledHeader>
+              </span>
+            </div>
             {description && (
-              <StyledDescription>{description}</StyledDescription>
+              <div className={styles.description}>{description}</div>
             )}
           </Card.Content>
-        </StyledCardContentContainer>
+        </div>
       </Card.Root>
-    </StyledCardWrapper>
+    </div>
   );
 };

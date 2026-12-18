@@ -1,7 +1,27 @@
-import { styled } from '@linaria/react';
+import { clsx } from 'clsx';
+import { type ComponentPropsWithoutRef, type CSSProperties } from 'react';
 
-export const StyledSettingsSelectGroup = styled.div<{ controlWidth: number }>`
-  --settings-select-control-width: ${({ controlWidth }) => controlWidth}px;
-  container-name: settings-select-group;
-  container-type: inline-size;
-`;
+import styles from './StyledSettingsSelectGroup.module.css';
+
+type StyledSettingsSelectGroupProps = ComponentPropsWithoutRef<'div'> & {
+  controlWidth: number;
+};
+
+export const StyledSettingsSelectGroup = ({
+  className,
+  controlWidth,
+  style,
+  ...props
+}: StyledSettingsSelectGroupProps) => (
+  <div
+    className={clsx(styles.selectGroup, className)}
+    style={
+      {
+        ...style,
+        '--settings-select-control-width': `${controlWidth}px`,
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);

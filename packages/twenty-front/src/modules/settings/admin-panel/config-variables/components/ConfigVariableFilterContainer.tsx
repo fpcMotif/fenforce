@@ -1,13 +1,7 @@
 import { type ConfigVariableSourceFilter } from '@/settings/admin-panel/config-variables/types/ConfigVariableSourceFilter';
 import { SortOrFilterChip } from '@/views/components/SortOrFilterChip';
-import { styled } from '@linaria/react';
 
-const StyledChipContainer = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-`;
+import styles from './ConfigVariableFilterContainer.module.css';
 
 type ConfigVariableFilterContainerProps = {
   children: React.ReactNode;
@@ -27,7 +21,7 @@ export const ConfigVariableFilterContainer = ({
     <div>
       {children}
       {activeChips.length > 0 && (
-        <StyledChipContainer>
+        <div className={styles.chipContainer}>
           {activeChips.map((chip) => (
             <SortOrFilterChip
               key={chip.label + chip.source}
@@ -38,7 +32,7 @@ export const ConfigVariableFilterContainer = ({
               type="filter"
             />
           ))}
-        </StyledChipContainer>
+        </div>
       )}
     </div>
   );

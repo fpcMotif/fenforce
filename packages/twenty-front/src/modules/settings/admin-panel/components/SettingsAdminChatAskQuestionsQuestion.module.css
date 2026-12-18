@@ -1,0 +1,68 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+}
+
+.headerRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.multiSelectHint {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-xs);
+}
+
+.questionText {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-0_5);
+}
+
+.optionRow {
+  background: var(--option-row-1);
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-0_5);
+  padding: var(--t-spacing-1) var(--t-spacing-2);
+}
+
+.optionLabelRow {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  gap: var(--t-spacing-1);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  svg {
+    color: var(--t-color-blue);
+    flex-shrink: 0;
+  }
+}
+
+.recommended {
+  color: var(--t-font-color-light);
+  flex-shrink: 0;
+}
+
+.optionDescription {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

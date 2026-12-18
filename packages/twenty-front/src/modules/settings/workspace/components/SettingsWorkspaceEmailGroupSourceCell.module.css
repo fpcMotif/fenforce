@@ -1,0 +1,7 @@
+.nameCell {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  font-weight: var(--t-font-weight-medium);
+  min-width: 0;
+}

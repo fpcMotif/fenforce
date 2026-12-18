@@ -1,0 +1,6 @@
+.amount {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--t-spacing-1);
+  white-space: nowrap;
+}

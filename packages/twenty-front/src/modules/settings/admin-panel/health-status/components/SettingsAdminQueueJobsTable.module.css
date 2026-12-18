@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.controlsContainer {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  justify-content: space-between;
+}
+
+.paginationContainer {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--t-spacing-2);
+}
+
+.jobRowWrapper {
+  display: contents;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: var(--t-spacing-2);
+}

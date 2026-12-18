@@ -5,7 +5,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useEffect, useState } from 'react';
 import Skeleton from 'react-loading-skeleton';
@@ -23,13 +22,7 @@ import {
   GetAgentTurnsDocument,
 } from '~/generated-metadata/graphql';
 
-const StyledTableContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledTableHeaderRowContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAgentLogsTab.module.css';
 
 type SettingsAgentLogsTabProps = {
   agentId: string;
@@ -144,21 +137,21 @@ export const SettingsAgentLogsTab = ({
 
   if (loading) {
     return (
-      <StyledTableContainer>
+      <div className={styles.tableContainer}>
         <Table>
-          <StyledTableHeaderRowContainer>
+          <div className={styles.tableHeaderRowContainer}>
             <TableRow gridTemplateColumns="140px 80px 1fr 40px">
               <TableHeader>{t`Date`}</TableHeader>
               <TableHeader>{t`Score`}</TableHeader>
               <TableHeader>{t`Input`}</TableHeader>
               <TableHeader />
             </TableRow>
-          </StyledTableHeaderRowContainer>
+          </div>
           {Array.from({ length: 3 }).map((_, index) => (
             <Skeleton height={48} borderRadius={4} key={index} />
           ))}
         </Table>
-      </StyledTableContainer>
+      </div>
     );
   }
 
@@ -177,16 +170,16 @@ export const SettingsAgentLogsTab = ({
   }
 
   return (
-    <StyledTableContainer>
+    <div className={styles.tableContainer}>
       <Table>
-        <StyledTableHeaderRowContainer>
+        <div className={styles.tableHeaderRowContainer}>
           <TableRow gridTemplateColumns="140px 80px 1fr 40px">
             <TableHeader>{t`Date`}</TableHeader>
             <TableHeader>{t`Score`}</TableHeader>
             <TableHeader>{t`Input`}</TableHeader>
             <TableHeader />
           </TableRow>
-        </StyledTableHeaderRowContainer>
+        </div>
         {turns.map((turn: any) => {
           const latestEvaluation = getLatestEvaluation(turn.evaluations);
           const userInput = getUserMessageInput(turn.messages);
@@ -249,6 +242,6 @@ export const SettingsAgentLogsTab = ({
           );
         })}
       </Table>
-    </StyledTableContainer>
+    </div>
   );
 };

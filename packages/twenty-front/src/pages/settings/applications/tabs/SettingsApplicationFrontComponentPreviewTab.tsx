@@ -1,51 +1,16 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Suspense, lazy } from 'react';
 import { Section } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { FrontComponentSkeletonLoader } from '@/front-components/components/FrontComponentSkeletonLoader';
+
+import styles from './SettingsApplicationFrontComponentPreviewTab.module.css';
 
 const FrontComponentRenderer = lazy(() =>
   import('@/front-components/components/FrontComponentRenderer').then(
     (module) => ({ default: module.FrontComponentRenderer }),
   ),
 );
-
-const StyledPreviewFrame = styled.div`
-  background: ${themeCssVariables.background.primary};
-  border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  height: 600px;
-  overflow: auto;
-  width: 100%;
-`;
-
-const StyledHeadlessNotice = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-  height: 100%;
-  justify-content: center;
-  padding: ${themeCssVariables.spacing[6]};
-  text-align: center;
-  width: 100%;
-`;
-
-const StyledHeadlessTitle = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
-
-const StyledRendererContainer = styled.div`
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-`;
 
 type SettingsApplicationFrontComponentPreviewTabProps = {
   frontComponentId: string;
@@ -58,23 +23,25 @@ export const SettingsApplicationFrontComponentPreviewTab = ({
 }: SettingsApplicationFrontComponentPreviewTabProps) => {
   return (
     <Section.Root>
-      <StyledPreviewFrame>
+      <div className={styles.previewFrame}>
         {isHeadless ? (
-          <StyledHeadlessNotice>
-            <StyledHeadlessTitle>{t`Headless component`}</StyledHeadlessTitle>
+          <div className={styles.headlessNotice}>
+            <span
+              className={styles.headlessTitle}
+            >{t`Headless component`}</span>
             <span>{t`This component runs without a UI and renders nothing here.`}</span>
-          </StyledHeadlessNotice>
+          </div>
         ) : (
-          <StyledRendererContainer>
+          <div className={styles.rendererContainer}>
             <Suspense fallback={<FrontComponentSkeletonLoader />}>
               <FrontComponentRenderer
                 frontComponentId={frontComponentId}
                 loadingFallback={<FrontComponentSkeletonLoader />}
               />
             </Suspense>
-          </StyledRendererContainer>
+          </div>
         )}
-      </StyledPreviewFrame>
+      </div>
     </Section.Root>
   );
 };

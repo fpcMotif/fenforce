@@ -1,0 +1,113 @@
+.contentContainer {
+  max-width: 694px;
+  width: 100%;
+}
+
+.stickyHeaderContainer {
+  background: var(--t-background-primary);
+  margin-top: calc(var(--t-spacing-6) * -1);
+  padding-top: var(--t-spacing-6);
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.comparisonTable {
+  display: grid;
+  row-gap: var(--t-spacing-2);
+  width: 100%;
+}
+
+.comparisonHeaderGrid {
+  background: var(--t-border-color-medium);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: clip;
+  row-gap: 1px;
+  width: 100%;
+}
+
+.comparisonBodyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: clip;
+  width: 100%;
+}
+
+.headerCell {
+  align-items: flex-start;
+  background: var(--t-background-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-5);
+  justify-content: space-between;
+  min-height: 104px;
+  min-width: 0;
+  overflow: clip;
+  padding: var(--t-spacing-4);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+  min-width: 0;
+  width: 100%;
+}
+
+.planTitle {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  line-height: 1.4;
+  min-height: 20px;
+  width: 100%;
+}
+
+.comparisonTitle {
+  color: var(--t-font-color-secondary);
+  font-weight: var(--t-font-weight-regular);
+}
+
+.planSubtitle {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-regular);
+  line-height: 1.6;
+}
+
+.priceLine {
+  align-items: baseline;
+  color: var(--t-font-color-primary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--t-spacing-1);
+  min-width: 0;
+}
+
+.price {
+  font-size: var(--t-font-size-lg);
+  font-weight: var(--t-font-weight-medium);
+  line-height: 1.2;
+}
+
+.priceSuffix {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  line-height: 1.4;
+}
+
+.actionSlot {
+  min-width: 0;
+
+  > * {
+    max-width: 100%;
+  }
+}

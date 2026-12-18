@@ -6,7 +6,6 @@ import { useSortedArray } from '@/ui/layout/table/hooks/useSortedArray';
 import { isAdvancedModeEnabledState } from '@/ui/navigation/navigation-drawer/states/isAdvancedModeEnabledState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { isDefined } from 'twenty-shared/utils';
@@ -18,7 +17,6 @@ import {
   useToast,
 } from 'twenty-ui/components';
 import { IconArchive, IconSettings } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   ActivateSkillDocument,
   DeleteSkillDocument,
@@ -29,9 +27,7 @@ import { type SettingsSkillTableItem } from '~/pages/settings/ai/types/SettingsS
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 import { SettingsAgentSkillsTable } from './SettingsAgentSkillsTable';
 
-const StyledSearchContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsAgentSkillsTab.module.css';
 
 export const SettingsAgentSkillsTab = () => {
   const { t } = useLingui();
@@ -126,7 +122,7 @@ export const SettingsAgentSkillsTab = () => {
         description={t`Use filter to see existing skills or create your own`}
       />
 
-      <StyledSearchContainer>
+      <div className={styles.searchContainer}>
         <SearchInput
           placeholder={t`Search a skill...`}
           value={searchTerm}
@@ -161,7 +157,7 @@ export const SettingsAgentSkillsTab = () => {
             </DropdownRoot>
           )}
         />
-      </StyledSearchContainer>
+      </div>
       <SettingsAgentSkillsTable
         skills={filteredSkills}
         loading={loading}

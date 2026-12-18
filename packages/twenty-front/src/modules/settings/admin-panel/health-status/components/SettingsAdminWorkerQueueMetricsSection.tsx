@@ -3,18 +3,18 @@ import { NavigationButton } from '@/ui/input/components/NavigationButton';
 import { WidgetSkeletonLoader } from '@/page-layout/widgets/components/WidgetSkeletonLoader';
 import { WORKER_QUEUE_METRICS_SELECT_OPTIONS } from '@/settings/admin-panel/health-status/constants/WorkerQueueMetricsSelectOptions';
 import { Select } from '@/ui/input/components/Select';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { lazy, Suspense, useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconList } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   type AdminPanelWorkerQueueHealth,
   QueueMetricsTimeRange,
 } from '~/generated-admin/graphql';
+
+import styles from './SettingsAdminWorkerQueueMetricsSection.module.css';
 
 const SettingsAdminWorkerMetricsGraph = lazy(() =>
   import('./SettingsAdminWorkerMetricsGraph').then((module) => ({
@@ -26,38 +26,20 @@ type SettingsAdminWorkerQueueMetricsSectionProps = {
   queue: AdminPanelWorkerQueueHealth;
 };
 
-const StyledControlsContainer = styled.div`
-  align-items: flex-start;
-  display: flex;
-  justify-content: space-between;
-`;
-
-const StyledRightControls = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  margin-bottom: ${themeCssVariables.spacing[8]};
-`;
-
 export const SettingsAdminWorkerQueueMetricsSection = ({
   queue,
 }: SettingsAdminWorkerQueueMetricsSectionProps) => {
   const [timeRange, setTimeRange] = useState(QueueMetricsTimeRange.OneHour);
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Section.Root>
-        <StyledControlsContainer>
+        <div className={styles.controlsContainer}>
           <Section.Header
             title={queue.queueName}
             description={t`Queue performance`}
           />
-          <StyledRightControls>
+          <div className={styles.rightControls}>
             <NavigationButton
               startIcon={<IconList />}
               size="sm"
@@ -77,8 +59,8 @@ export const SettingsAdminWorkerQueueMetricsSection = ({
               needIconCheck
               selectSizeVariant="small"
             />
-          </StyledRightControls>
-        </StyledControlsContainer>
+          </div>
+        </div>
       </Section.Root>
       <Suspense fallback={<WidgetSkeletonLoader />}>
         <SettingsAdminWorkerMetricsGraph
@@ -87,6 +69,6 @@ export const SettingsAdminWorkerQueueMetricsSection = ({
           onTimeRangeChange={setTimeRange}
         />
       </Suspense>
-    </StyledContainer>
+    </div>
   );
 };

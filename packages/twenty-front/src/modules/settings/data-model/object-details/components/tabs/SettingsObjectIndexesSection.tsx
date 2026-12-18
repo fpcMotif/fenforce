@@ -10,7 +10,6 @@ import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { Dropdown } from '@/ui/layout/dropdown/components/Dropdown';
 import { LegacyDropdownContent } from '@/ui/layout/dropdown/components/LegacyDropdownContent';
 import { DropdownMenuItemsContainer } from '@/ui/layout/dropdown/components/DropdownMenuItemsContainer';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { type ReactNode, useMemo, useState } from 'react';
@@ -20,27 +19,16 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { SearchInput, SettingsRow, useToast } from 'twenty-ui/components';
 import { IconEyeOff, IconPlus } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { SettingsObjectIndexTable } from '~/pages/settings/data-model/SettingsObjectIndexTable';
 import { type SettingsObjectIndexesTableItem } from '~/pages/settings/data-model/types/SettingsObjectIndexesTableItem';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
+
+import styles from './SettingsObjectIndexesSection.module.css';
 
 type SettingsObjectIndexesSectionProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
   isReadOnly: boolean;
 };
-
-const StyledContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
 
 const DELETE_INDEX_MODAL_ID = 'delete-index-modal';
 const HIDE_SYSTEM_INDEXES_DROPDOWN_ID =
@@ -159,7 +147,7 @@ export const SettingsObjectIndexesSection = ({
   };
 
   return (
-    <StyledContent>
+    <div className={styles.content}>
       <SearchInput
         placeholder={t`Search an index...`}
         value={searchTerm}
@@ -192,7 +180,7 @@ export const SettingsObjectIndexesSection = ({
         onDeleteIndex={handleRequestDelete}
       />
       {!isReadOnly && (
-        <StyledButtonContainer>
+        <div className={styles.buttonContainer}>
           {canCreate ? (
             <NavigationButton
               to={getSettingsPath(SettingsPath.ObjectNewIndex, {
@@ -210,7 +198,7 @@ export const SettingsObjectIndexesSection = ({
               variant="outline"
             >{t`Add Index`}</Button>
           )}
-        </StyledButtonContainer>
+        </div>
       )}
       <ConfirmationDialog
         dialogId={DELETE_INDEX_MODAL_ID}
@@ -221,6 +209,6 @@ export const SettingsObjectIndexesSection = ({
         onClose={() => setPendingDelete(null)}
         loading={isDeleting}
       />
-    </StyledContent>
+    </div>
   );
 };

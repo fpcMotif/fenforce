@@ -6,25 +6,14 @@ import { SettingsSsoOidcForm } from '@/settings/security/components/sso/Settings
 import { SettingsSsoSamlForm } from '@/settings/security/components/sso/SettingsSsoSamlForm';
 import { type SettingSecurityNewSsoIdentityFormValues } from '@/settings/security/types/SsoIdentityProvider';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ReactElement, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Section } from 'twenty-ui/components';
 import { type IconComponent, IconKey } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { IdentityProviderType } from '~/generated-metadata/graphql';
 
-const StyledInputsContainer = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[2]} ${themeCssVariables.spacing[4]};
-  grid-template-areas: 'input-1 input-1';
-  grid-template-columns: 1fr 1fr;
-
-  & :first-of-type {
-    grid-area: input-1;
-  }
-`;
+import styles from './SettingsSsoIdentitiesProvidersForm.module.css';
 
 export const SettingsSsoIdentitiesProvidersForm = () => {
   const { control, watch } =
@@ -86,7 +75,7 @@ export const SettingsSsoIdentitiesProvidersForm = () => {
           title={t`Name`}
           description={t`The name of your connection`}
         />
-        <StyledInputsContainer>
+        <div className={styles.inputsContainer}>
           <Controller
             name="name"
             control={control}
@@ -102,14 +91,14 @@ export const SettingsSsoIdentitiesProvidersForm = () => {
               />
             )}
           />
-        </StyledInputsContainer>
+        </div>
       </Section.Root>
       <Section.Root>
         <Section.Header
           title={t`Type`}
           description={t`Choose between OIDC and SAML protocols`}
         />
-        <StyledInputsContainer>
+        <div className={styles.inputsContainer}>
           <Controller
             name="type"
             control={control}
@@ -123,7 +112,7 @@ export const SettingsSsoIdentitiesProvidersForm = () => {
               />
             )}
           />
-        </StyledInputsContainer>
+        </div>
       </Section.Root>
       {formByType}
     </SettingsPageContainer>

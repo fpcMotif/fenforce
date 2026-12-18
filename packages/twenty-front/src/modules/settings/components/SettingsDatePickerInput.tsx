@@ -1,6 +1,11 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { useId, useRef, useState } from 'react';
+import {
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
 import { Temporal } from 'temporal-polyfill';
 import {
   autoUpdate,
@@ -23,46 +28,65 @@ import { useListenClickOutside } from '@/ui/utilities/pointer-event/hooks/useLis
 import { isDefined } from 'twenty-shared/utils';
 import { IconCalendar } from 'twenty-ui/icon';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDatePickerInput.module.css';
 
 const SETTINGS_DATE_PICKER_CLICK_OUTSIDE_ID = 'settings-date-picker-floating';
-
-const StyledInputContainer = styled.div`
-  position: relative;
-`;
-
-const StyledInput = styled.div<{ hasValue: boolean }>`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  color: ${({ hasValue }) =>
-    hasValue
-      ? themeCssVariables.font.color.primary
-      : themeCssVariables.font.color.light};
-  cursor: pointer;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  height: 32px;
-  padding: 0 ${themeCssVariables.spacing[2]};
-  width: 100%;
-
-  &:hover {
-    border-color: ${themeCssVariables.border.color.strong};
-  }
-`;
-
-const StyledLabel = styled.div`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledIconContainer = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-`;
+type StyledInputContainerProps = ComponentProps<'div'>;
+const StyledInputContainer = ({
+  className,
+  ...props
+}: StyledInputContainerProps) => (
+  <div
+    className={clsx(styles.inputContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledInputProps = ComponentProps<'div'> & { hasValue: boolean };
+const StyledInput = ({
+  className,
+  style,
+  hasValue,
+  ...props
+}: StyledInputProps) => (
+  <div
+    className={clsx(styles.input, className)}
+    style={
+      {
+        ...style,
+        '--input-1': (({ hasValue }) =>
+          hasValue
+            ? themeCssVariables.font.color.primary
+            : themeCssVariables.font.color.light)({ hasValue, ...props } as {
+          hasValue: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLabelProps = ComponentProps<'div'>;
+const StyledLabel = ({ className, ...props }: StyledLabelProps) => (
+  <div
+    className={clsx(styles.label, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledIconContainerProps = ComponentProps<'div'>;
+const StyledIconContainer = ({
+  className,
+  ...props
+}: StyledIconContainerProps) => (
+  <div
+    className={clsx(styles.iconContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export type SettingsDatePickerInputProps = {
   label?: string;

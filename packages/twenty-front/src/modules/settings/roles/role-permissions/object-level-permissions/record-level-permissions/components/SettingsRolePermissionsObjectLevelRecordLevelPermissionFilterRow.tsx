@@ -1,7 +1,3 @@
-/* @license Enterprise */
-
-import { styled } from '@linaria/react';
-
 import { AdvancedFilterSidePanelRecordFilterOperandSelect } from '@/object-record/advanced-filter/side-panel/components/AdvancedFilterSidePanelRecordFilterOperandSelect';
 import { AdvancedFilterRecordFilterOptionsDropdown } from '@/object-record/advanced-filter/components/AdvancedFilterRecordFilterOptionsDropdown';
 import { getAdvancedFilterObjectFilterDropdownComponentInstanceId } from '@/object-record/advanced-filter/utils/getAdvancedFilterObjectFilterDropdownComponentInstanceId';
@@ -11,18 +7,8 @@ import { type RecordFilter } from '@/object-record/record-filter/types/RecordFil
 import { SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelect } from '@/settings/roles/role-permissions/object-level-permissions/record-level-permissions/components/SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelect';
 import { SettingsRolePermissionsObjectLevelRecordLevelPermissionLogicalOperatorCell } from '@/settings/roles/role-permissions/object-level-permissions/record-level-permissions/components/SettingsRolePermissionsObjectLevelRecordLevelPermissionLogicalOperatorCell';
 import { SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput } from '@/settings/roles/role-permissions/object-level-permissions/record-level-permissions/components/SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledFilterRow = styled.div`
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledOperandSelectContainer = styled.div`
-  width: 50px;
-`;
+import styles from './SettingsRolePermissionsObjectLevelRecordLevelPermissionFilterRow.module.css';
 
 type SettingsRolePermissionsObjectLevelRecordLevelPermissionFilterRowProps = {
   recordFilter: RecordFilter;
@@ -44,7 +30,7 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionFilterRow =
           ),
         }}
       >
-        <StyledFilterRow>
+        <div className={styles.filterRow}>
           <SettingsRolePermissionsObjectLevelRecordLevelPermissionLogicalOperatorCell
             index={index}
             recordFilterGroup={recordFilterGroup}
@@ -52,18 +38,18 @@ export const SettingsRolePermissionsObjectLevelRecordLevelPermissionFilterRow =
           <SettingsRolePermissionsObjectLevelRecordLevelPermissionFieldSelect
             recordFilterId={recordFilter.id}
           />
-          <StyledOperandSelectContainer>
+          <div className={styles.operandSelectContainer}>
             <AdvancedFilterSidePanelRecordFilterOperandSelect
               recordFilterId={recordFilter.id}
             />
-          </StyledOperandSelectContainer>
+          </div>
           <SettingsRolePermissionsObjectLevelRecordLevelPermissionValueInput
             recordFilterId={recordFilter.id}
           />
           <AdvancedFilterRecordFilterOptionsDropdown
             recordFilterId={recordFilter.id}
           />
-        </StyledFilterRow>
+        </div>
       </ObjectFilterDropdownComponentInstanceContext.Provider>
     );
   };

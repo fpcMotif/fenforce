@@ -4,14 +4,15 @@ import {
 } from '@/settings/mcp-and-apis/states/playgroundApiKeyState';
 import { PlaygroundSchemas } from '@/settings/mcp-and-apis/types/PlaygroundSchemas';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { explorerPlugin } from '@graphiql/plugin-explorer';
 import '@graphiql/plugin-explorer/style.css';
 import { createGraphiQLFetcher } from '@graphiql/toolkit';
 import { GraphiQL } from 'graphiql';
 import 'graphiql/style.css';
 import { REACT_APP_SERVER_BASE_URL } from '~/config';
-import { useThemeColorScheme, themeCssVariables } from 'twenty-ui/theme';
+import { useThemeColorScheme } from 'twenty-ui/theme';
+
+import styles from './GraphQLPlayground.module.css';
 
 type GraphQLPlaygroundProps = {
   onError(): void;
@@ -22,16 +23,6 @@ export const schemaToPath = {
   [PlaygroundSchemas.CORE]: 'graphql',
   [PlaygroundSchemas.METADATA]: 'metadata',
 };
-
-const StyledGraphiQLContainer = styled.div`
-  height: 100%;
-  width: 100%;
-
-  .graphiql-container {
-    background: ${themeCssVariables.background.primary};
-    border-radius: ${themeCssVariables.border.radius.md};
-  }
-`;
 
 export const GraphQLPlayground = ({
   onError,
@@ -59,7 +50,7 @@ export const GraphQLPlayground = ({
   });
 
   return (
-    <StyledGraphiQLContainer>
+    <div className={styles.graphiQLContainer}>
       <GraphiQL
         forcedTheme={colorScheme}
         plugins={[explorer]}
@@ -68,6 +59,6 @@ export const GraphQLPlayground = ({
           Authorization: `Bearer ${playgroundApiKey.token}`,
         })}
       />
-    </StyledGraphiQLContainer>
+    </div>
   );
 };

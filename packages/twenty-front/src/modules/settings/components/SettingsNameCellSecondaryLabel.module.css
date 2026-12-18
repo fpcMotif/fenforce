@@ -1,0 +1,15 @@
+.settingsNameCellSecondaryLabel {
+  color: var(--t-font-color-light);
+  flex: 0 999 auto;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  min-width: 48px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &::before {
+    content: '·';
+    margin-right: var(--t-spacing-1);
+  }
+}

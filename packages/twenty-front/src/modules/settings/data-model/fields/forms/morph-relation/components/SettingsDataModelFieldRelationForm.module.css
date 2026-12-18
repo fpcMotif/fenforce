@@ -1,0 +1,20 @@
+.selectsContainer {
+  display: grid;
+  gap: var(--t-spacing-4);
+  grid-template-columns: var(--selects-container-1);
+  margin-bottom: var(--t-spacing-4);
+}
+
+.inputsLabel {
+  color: var(--t-font-color-light);
+  display: block;
+  font-size: var(--t-font-size-xs);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin-bottom: var(--t-spacing-1);
+}
+
+.inputsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  width: 100%;
+}

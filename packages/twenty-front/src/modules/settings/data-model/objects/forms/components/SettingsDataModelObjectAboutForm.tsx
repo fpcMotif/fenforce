@@ -9,7 +9,6 @@ import { IconPicker } from '@/ui/input/components/IconPicker';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { TextArea } from '@/ui/input/components/TextArea';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { plural } from 'pluralize';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -18,10 +17,12 @@ import { capitalize, isDefined } from 'twenty-shared/utils';
 import { InlineBanner } from 'twenty-ui/components';
 import { IconInfoCircle, IconLink, IconRefresh } from 'twenty-ui/icon';
 import { Card, Tooltip } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { type StringKeyOf } from 'type-fest';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { computeMetadataNamesFromLabels } from '~/pages/settings/data-model/utils/computeMetadataNamesFromLabels';
+
+import styles from './SettingsDataModelObjectAboutForm.module.css';
 
 type SettingsDataModelObjectAboutFormProps = {
   disableEdition?: boolean;
@@ -29,44 +30,6 @@ type SettingsDataModelObjectAboutFormProps = {
   onNewDirtyField?: () => void;
   conflictingObjectMetadataItem?: EnrichedObjectMetadataItem;
 };
-
-const StyledInputsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledInputContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const StyledAdvancedSettingsSectionInputWrapper = styled.div`
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-  width: 100%;
-`;
-
-const StyledAdvancedSettingsOuterContainer = styled.div`
-  padding-top: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledAdvancedSettingsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  position: relative;
-  width: 100%;
-`;
-
-const StyledLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
 
 const infoCircleElementId = 'info-circle-id';
 
@@ -148,9 +111,9 @@ export const SettingsDataModelObjectAboutForm = ({
 
   return (
     <>
-      <StyledInputsContainer>
-        <StyledInputContainer>
-          <StyledLabel>{t`Icon`}</StyledLabel>
+      <div className={styles.inputsContainer}>
+        <div className={styles.inputContainer}>
+          <span className={styles.label}>{t`Icon`}</span>
           <Controller
             name="icon"
             control={control}
@@ -189,7 +152,7 @@ export const SettingsDataModelObjectAboutForm = ({
               />
             )}
           />
-        </StyledInputContainer>
+        </div>
         <Controller
           key={`object-labelSingular-text-input`}
           name="labelSingular"
@@ -242,7 +205,7 @@ export const SettingsDataModelObjectAboutForm = ({
             />
           )}
         />
-      </StyledInputsContainer>
+      </div>
       <Controller
         name="description"
         control={control}
@@ -259,9 +222,9 @@ export const SettingsDataModelObjectAboutForm = ({
           />
         )}
       />
-      <StyledAdvancedSettingsOuterContainer>
-        <StyledAdvancedSettingsContainer>
-          <StyledAdvancedSettingsSectionInputWrapper>
+      <div className={styles.advancedSettingsOuterContainer}>
+        <div className={styles.advancedSettingsContainer}>
+          <div className={styles.advancedSettingsSectionInputWrapper}>
             {isDefined(conflictingObjectMetadataItem) && (
               <InlineBanner
                 color={'blue'}
@@ -310,7 +273,7 @@ export const SettingsDataModelObjectAboutForm = ({
                   key={`object-${fieldName}-text-input`}
                   dotPosition="top"
                 >
-                  <StyledInputContainer>
+                  <div className={styles.inputContainer}>
                     <Controller
                       name={fieldName}
                       control={control}
@@ -357,7 +320,7 @@ export const SettingsDataModelObjectAboutForm = ({
                         </>
                       )}
                     />
-                  </StyledInputContainer>
+                  </div>
                 </AdvancedSettingsWrapper>
               ),
             )}
@@ -422,9 +385,9 @@ export const SettingsDataModelObjectAboutForm = ({
                 />
               </AdvancedSettingsWrapper>
             )}
-          </StyledAdvancedSettingsSectionInputWrapper>
-        </StyledAdvancedSettingsContainer>
-      </StyledAdvancedSettingsOuterContainer>
+          </div>
+        </div>
+      </div>
     </>
   );
 };

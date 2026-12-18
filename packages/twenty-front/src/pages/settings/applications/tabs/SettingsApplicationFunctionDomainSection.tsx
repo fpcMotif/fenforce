@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 
 import { SettingsPublicDomainsListCard } from '@/settings/domains/components/SettingsPublicDomainsListCard';
@@ -6,14 +5,9 @@ import { useGetLogicFunctionHttpUrl } from '@/settings/logic-functions/hooks/use
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { Section } from 'twenty-ui/components';
 import { IconCopy } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
 
-const StyledContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsApplicationFunctionDomainSection.module.css';
 
 export const SettingsApplicationFunctionDomainSection = ({
   applicationId,
@@ -30,7 +24,7 @@ export const SettingsApplicationFunctionDomainSection = ({
         title={t`App URL`}
         description={t`This app's routes are served from this URL. Add a custom domain to use your own.`}
       />
-      <StyledContent>
+      <div className={styles.content}>
         <SettingsTextInput
           instanceId="application-public-function-domain"
           value={functionsBaseUrl}
@@ -43,7 +37,7 @@ export const SettingsApplicationFunctionDomainSection = ({
           }
         />
         <SettingsPublicDomainsListCard applicationId={applicationId} />
-      </StyledContent>
+      </div>
     </Section.Root>
   );
 };

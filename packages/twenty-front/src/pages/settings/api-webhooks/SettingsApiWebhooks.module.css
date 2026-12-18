@@ -1,0 +1,27 @@
+.buttonContainer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--t-spacing-2);
+
+  @media (max-width: 768px) {
+    padding-top: var(--t-spacing-5);
+  }
+}
+
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-10);
+  padding-top: var(--t-spacing-6);
+}
+
+.tableContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  overflow: visible;
+
+  &[data-mobile] {
+    overflow: hidden;
+  }
+}

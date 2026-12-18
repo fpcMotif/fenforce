@@ -5,37 +5,21 @@ import { Select } from '@/ui/input/components/Select';
 import { TextInput } from '@/ui/input/components/TextInput';
 import { InputLabel } from '@/ui/input/components/internal/InputLabel/InputLabel';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { IconBox, IconUser, useIcons } from 'twenty-ui/icon';
 import { type SelectOption } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { EventLogTable } from '~/generated-metadata/graphql';
 
 import { EventLogDatePickerInput } from './EventLogDatePickerInput';
+
+import styles from './EventLogFilters.module.css';
 
 type EventLogFiltersProps = {
   table: EventLogTable;
   value: EventLogFiltersState;
   onChange: (filters: EventLogFiltersState) => void;
 };
-
-const StyledFiltersGrid = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[3]} ${themeCssVariables.spacing[4]};
-  grid-template-columns: 1fr 1fr;
-`;
-
-const StyledFullWidthField = styled.div`
-  grid-column: 1 / -1;
-`;
-
-const StyledPeriodRow = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[4]};
-  grid-template-columns: 1fr 1fr;
-`;
 
 export const EventLogFilters = ({
   table,
@@ -110,7 +94,7 @@ export const EventLogFilters = ({
   ];
 
   return (
-    <StyledFiltersGrid>
+    <div className={styles.filtersGrid}>
       <TextInput
         label={eventLabel}
         value={value.eventType ?? ''}
@@ -129,9 +113,9 @@ export const EventLogFilters = ({
         withSearchInput
       />
 
-      <StyledFullWidthField>
+      <div className={styles.fullWidthField}>
         <InputLabel>{t`Period`}</InputLabel>
-        <StyledPeriodRow>
+        <div className={styles.periodRow}>
           <EventLogDatePickerInput
             instanceId="event-log-start-date"
             value={value.dateRange?.start}
@@ -144,8 +128,8 @@ export const EventLogFilters = ({
             onChange={handleEndDateChange}
             placeholder={t`End date`}
           />
-        </StyledPeriodRow>
-      </StyledFullWidthField>
+        </div>
+      </div>
 
       {table === EventLogTable.OBJECT_EVENT && (
         <>
@@ -168,6 +152,6 @@ export const EventLogFilters = ({
           />
         </>
       )}
-    </StyledFiltersGrid>
+    </div>
   );
 };

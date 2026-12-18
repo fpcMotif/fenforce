@@ -1,0 +1,20 @@
+.topCardContentContainer {
+  > div {
+    background-color: var(--t-background-transparent-lighter);
+  }
+}
+
+.objectSummaryCardContainer {
+  max-width: 480px;
+
+  > div {
+    border-radius: var(--t-border-radius-md);
+    color: var(--t-font-color-primary);
+  }
+}
+
+.objectSummaryCardContentContainer {
+  > div {
+    padding: var(--t-spacing-2);
+  }
+}

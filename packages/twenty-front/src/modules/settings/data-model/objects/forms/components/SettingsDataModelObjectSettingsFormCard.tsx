@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useMemo } from 'react';
 
 import { type EnrichedObjectMetadataItem } from '@/object-metadata/types/EnrichedObjectMetadataItem';
@@ -9,32 +8,12 @@ import { SettingsDataModelObjectPreview } from '@/settings/data-model/objects/co
 import { SettingsDataModelObjectIdentifiersForm } from '@/settings/data-model/objects/forms/components/SettingsDataModelObjectIdentifiersForm';
 import { Trans } from '@lingui/react/macro';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsDataModelObjectSettingsFormCard.module.css';
 
 type SettingsDataModelObjectSettingsFormCardProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
 };
-
-const StyledTopCardContentContainer = styled.div`
-  > div {
-    background-color: ${themeCssVariables.background.transparent.lighter};
-  }
-`;
-
-const StyledObjectSummaryCardContainer = styled.div`
-  max-width: 480px;
-
-  > div {
-    border-radius: ${themeCssVariables.border.radius.md};
-    color: ${themeCssVariables.font.color.primary};
-  }
-`;
-
-const StyledObjectSummaryCardContentContainer = styled.div`
-  > div {
-    padding: ${themeCssVariables.spacing[2]};
-  }
-`;
 
 export const SettingsDataModelObjectSettingsFormCard = ({
   objectMetadataItem,
@@ -49,7 +28,7 @@ export const SettingsDataModelObjectSettingsFormCard = ({
 
   return (
     <Card.Root fullWidth>
-      <StyledTopCardContentContainer>
+      <div className={styles.topCardContentContainer}>
         <Card.Content divider>
           <SettingsDataModelCardTitle>
             <Trans>Preview</Trans>
@@ -61,20 +40,20 @@ export const SettingsDataModelObjectSettingsFormCard = ({
               withFieldLabel={false}
             />
           ) : (
-            <StyledObjectSummaryCardContainer>
+            <div className={styles.objectSummaryCardContainer}>
               <Card.Root>
-                <StyledObjectSummaryCardContentContainer>
+                <div className={styles.objectSummaryCardContentContainer}>
                   <Card.Content>
                     <SettingsDataModelObjectPreview
                       objectMetadataItems={[objectMetadataItem]}
                     />
                   </Card.Content>
-                </StyledObjectSummaryCardContentContainer>
+                </div>
               </Card.Root>
-            </StyledObjectSummaryCardContainer>
+            </div>
           )}
         </Card.Content>
-      </StyledTopCardContentContainer>
+      </div>
       <Card.Content>
         <SettingsDataModelObjectIdentifiersForm
           objectMetadataItem={objectMetadataItem}

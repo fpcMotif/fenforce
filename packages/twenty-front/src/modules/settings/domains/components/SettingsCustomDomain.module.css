@@ -1,0 +1,10 @@
+.domainFormWrapper {
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.buttonsContainer {
+  align-self: flex-start;
+  display: flex;
+  gap: var(--t-spacing-2);
+}

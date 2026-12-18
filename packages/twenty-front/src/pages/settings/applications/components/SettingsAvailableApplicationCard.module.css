@@ -1,0 +1,24 @@
+.linkContainer {
+  > a {
+    display: flex;
+    height: 100%;
+    text-decoration: none;
+  }
+}
+
+.description {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--t-font-color-secondary);
+  display: -webkit-box;
+
+  a {
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  font-size: var(--t-font-size-sm);
+  line-height: 1.5;
+  overflow: hidden;
+}

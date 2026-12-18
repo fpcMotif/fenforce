@@ -1,0 +1,41 @@
+.cardContentContainer {
+  > div {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--t-background-transparent-lighter);
+    }
+  }
+}
+
+.optionHeader {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-4);
+}
+
+.textContainer {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  color: var(--t-font-color-primary);
+  font-weight: var(--t-font-weight-medium);
+  margin-bottom: var(--t-spacing-2);
+}
+
+.description {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+}
+
+.radioContainer {
+  align-items: center;
+  display: flex;
+  margin-left: auto;
+}
+
+.expandedContent {
+  margin-top: var(--t-spacing-4);
+}

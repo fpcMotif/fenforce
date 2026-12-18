@@ -1,26 +1,18 @@
 import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
 import { AddPaymentMethodForm } from '@/settings/billing/components/AddPaymentMethodForm';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Section } from 'twenty-ui/components';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './AddCreditCardModal.module.css';
 
 type AddCreditCardModalProps = {
   modalInstanceId: string;
   finalRedirectPath?: string;
   onPaymentMethodAdded: () => Promise<void>;
 };
-
-const StyledSectionContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledCancelButtonContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[4]};
-`;
 
 export const AddCreditCardModal = ({
   modalInstanceId,
@@ -53,22 +45,22 @@ export const AddCreditCardModal = ({
           }}
         >
           <Dialog.Title>{t`Add your credit card`}</Dialog.Title>
-          <StyledSectionContainer>
+          <div className={styles.sectionContainer}>
             <Section.Root align="center" color="primary">
               {t`Add your credit card below. Once added, your subscription will start automatically.`}
             </Section.Root>
-          </StyledSectionContainer>
+          </div>
           <AddPaymentMethodForm
             finalRedirectPath={finalRedirectPath}
             onPaymentMethodAdded={handlePaymentMethodAdded}
           />
-          <StyledCancelButtonContainer>
+          <div className={styles.cancelButtonContainer}>
             <Button
               onClick={() => closeDialog(modalInstanceId)}
               fullWidth
               variant="outline"
             >{t`Cancel`}</Button>
-          </StyledCancelButtonContainer>
+          </div>
         </Dialog.Popup>
       )}
     </DialogInstance>

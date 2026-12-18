@@ -1,0 +1,28 @@
+.row {
+  display: grid;
+  gap: var(--t-spacing-4);
+  grid-template-columns: 1fr 1fr;
+}
+
+.tooltipRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+  white-space: nowrap;
+}
+
+.meterRow {
+  display: grid;
+  gap: var(--t-spacing-2);
+  grid-template-columns: 1fr 1fr;
+}
+
+.amountField {
+  flex: 1;
+  min-width: 0;
+}
+
+.ringAnchor {
+  align-items: center;
+  display: flex;
+}

@@ -1,0 +1,50 @@
+.document {
+  background: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-sm);
+  line-height: 1.5;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: var(--t-spacing-6);
+}
+
+.title {
+  font-size: var(--t-font-size-lg);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin: 0;
+}
+
+.lastUpdated {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-xs);
+  margin-bottom: var(--t-spacing-4);
+  margin-top: var(--t-spacing-1);
+}
+
+.heading {
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin-bottom: var(--t-spacing-1);
+  margin-top: var(--t-spacing-4);
+}
+
+.paragraph {
+  color: var(--t-font-color-secondary);
+  margin: var(--t-spacing-2) 0;
+  text-align: justify;
+}
+
+.signatureField {
+  margin: var(--t-spacing-2) 0;
+}
+
+.signatureLabel {
+  font-weight: var(--t-font-weight-medium);
+}
+
+.signatureValue {
+  color: var(--t-font-color-secondary);
+  white-space: pre-wrap;
+}

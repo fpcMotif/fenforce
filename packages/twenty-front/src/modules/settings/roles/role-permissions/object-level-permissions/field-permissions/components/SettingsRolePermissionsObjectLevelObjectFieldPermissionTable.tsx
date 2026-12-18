@@ -16,22 +16,17 @@ import { TableHeaderText } from '@/ui/layout/table/components/TableHeaderText';
 import { sortedFieldByTableFamilyState } from '@/ui/layout/table/states/sortedFieldByTableFamilyState';
 import { useWorkspaceSurfaceScopedComponentInstanceId } from '@/ui/layout/hooks/useWorkspaceSurfaceScopedComponentInstanceId';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { isNonEmptyArray } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { IconSearch } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { sortByProperty } from '~/utils/array/sortByProperty';
+
+import styles from './SettingsRolePermissionsObjectLevelObjectFieldPermissionTable.module.css';
 
 export const SETTINGS_ROLE_PERMISSION_OBJECT_LEVEL_FIELD_PERMISSION_TABLE_ID =
   'settings-role-permissions-object-level-object-field-permission';
-
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
 
 export type SettingsRolePermissionsObjectLevelObjectFieldPermissionTableProps =
   {
@@ -95,7 +90,7 @@ export const SettingsRolePermissionsObjectLevelObjectFieldPermissionTable = ({
         title={t`Fields Permissions`}
         description={t`Ability to interact with this object's fields.`}
       />
-      <StyledSearchInputContainer>
+      <div className={styles.searchInputContainer}>
         <SettingsTextInput
           instanceId="object-field-table-search"
           LeftIcon={IconSearch}
@@ -103,7 +98,7 @@ export const SettingsRolePermissionsObjectLevelObjectFieldPermissionTable = ({
           value={searchTerm}
           onChange={setSearchTerm}
         />
-      </StyledSearchInputContainer>
+      </div>
       <Table>
         <TableRow
           gridTemplateColumns={FIELD_PERMISSION_TABLE_ROW_GRID_TEMPLATE_COLUMNS}

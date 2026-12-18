@@ -1,45 +1,11 @@
-import { styled } from '@linaria/react';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useId } from 'react';
 import { Card } from 'twenty-ui/primitives/surfaces';
 import { type IconComponent } from 'twenty-ui/icon';
 import { Radio } from 'twenty-ui/primitives/input';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledRadioCardContentContainer = styled.label`
-  > div {
-    align-items: center;
-    border: 1px solid ${themeCssVariables.border.color.medium};
-    border-radius: ${themeCssVariables.border.radius.sm};
-    cursor: pointer;
-    display: flex;
-    flex-grow: 1;
-    gap: ${themeCssVariables.spacing[2]};
-    padding: ${themeCssVariables.spacing[2]};
-
-    &:hover {
-      background: ${themeCssVariables.background.transparent.lighter};
-    }
-  }
-`;
-
-const StyledRadioContainer = styled.span`
-  align-items: center;
-  display: flex;
-  margin-left: auto;
-  padding: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledTitle = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
-
-const StyledDescription = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: ${themeCssVariables.text.lineHeight.lg};
-`;
+import styles from './SettingsRadioCard.module.css';
 
 type SettingsRadioCardProps = {
   value: string;
@@ -60,25 +26,29 @@ export const SettingsRadioCard = ({
   const hasDescription = isNonEmptyString(description);
 
   return (
-    <StyledRadioCardContentContainer>
+    <label className={styles.radioCardContentContainer}>
       <Card.Content>
         {Icon && <Icon size={theme.icon.size.xl} color={theme.color.gray10} />}
         <span>
-          {title && <StyledTitle id={titleId}>{title}</StyledTitle>}
+          {title && (
+            <div className={styles.title} id={titleId}>
+              {title}
+            </div>
+          )}
           {hasDescription && (
-            <StyledDescription id={descriptionId}>
+            <div className={styles.description} id={descriptionId}>
               {description}
-            </StyledDescription>
+            </div>
           )}
         </span>
-        <StyledRadioContainer>
+        <span className={styles.radioContainer}>
           <Radio
             value={value}
             aria-labelledby={titleId}
             aria-describedby={hasDescription ? descriptionId : undefined}
           />
-        </StyledRadioContainer>
+        </span>
       </Card.Content>
-    </StyledRadioCardContentContainer>
+    </label>
   );
 };

@@ -8,28 +8,10 @@ import { useRestrictUpdateOnAllFieldsOfObject } from '@/settings/roles/role-perm
 import { OverridableCheckbox } from '@/settings/roles/role-permissions/object-level-permissions/object-form/components/OverridableCheckbox';
 import { settingsDraftRoleFamilyState } from '@/settings/roles/states/settingsDraftRoleFamilyState';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Text } from 'twenty-ui/primitives/typography';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledSectionHeader = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.background.transparent.lighter};
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  display: grid;
-  grid-template-columns: ${FIELD_LEVEL_PERMISSION_TABLE_GRID_TEMPLATE_COLUMNS};
-
-  height: ${themeCssVariables.spacing[6]};
-
-  padding-left: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledCheckboxContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  padding-right: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsRolePermissionsObjectLevelObjectFieldPermissionTableAllHeaderRow.module.css';
 
 export const SettingsRolePermissionsObjectLevelObjectFieldPermissionTableAllHeaderRow =
   ({
@@ -101,39 +83,39 @@ export const SettingsRolePermissionsObjectLevelObjectFieldPermissionTableAllHead
 
     return (
       <>
-        <StyledSectionHeader>
-          <StyledDisplayLabel>{t`All`}</StyledDisplayLabel>
+        <div
+          className={styles.sectionHeader}
+          style={{
+            gridTemplateColumns:
+              FIELD_LEVEL_PERMISSION_TABLE_GRID_TEMPLATE_COLUMNS,
+          }}
+        >
+          <Text className={styles.displayLabel}>{t`All`}</Text>
           <div></div>
           <>
             {shouldShowEmptyTableHeader && <div />}
             {shouldShowSeeTableHeader && (
-              <StyledCheckboxContainer>
+              <div className={styles.checkboxContainer}>
                 <OverridableCheckbox
                   disabled={false}
                   checked={true}
                   onChange={handleReadAllChange}
                   type={hasAnyRestrictionOnRead ? 'override' : 'default'}
                 />
-              </StyledCheckboxContainer>
+              </div>
             )}
             {shouldShowUpdateTableHeader && (
-              <StyledCheckboxContainer>
+              <div className={styles.checkboxContainer}>
                 <OverridableCheckbox
                   disabled={false}
                   checked={true}
                   onChange={handleUpdateAllChange}
                   type={hasAnyRestrictionOnUpdate ? 'override' : 'default'}
                 />
-              </StyledCheckboxContainer>
+              </div>
             )}
           </>
-        </StyledSectionHeader>
+        </div>
       </>
     );
   };
-
-const StyledDisplayLabel = styled(Text)`
-  color: var(--t-font-color-light);
-  font-size: 11px;
-  font-weight: var(--t-font-weight-semi-bold);
-`;

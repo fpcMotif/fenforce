@@ -6,14 +6,11 @@ import { type SettingsRoleObjectPermissionKey } from '@/settings/roles/role-perm
 import { settingsDraftRoleFamilyState } from '@/settings/roles/states/settingsDraftRoleFamilyState';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
 
-const StyledContainer = styled.div`
-  display: flex;
-`;
+import styles from './SettingsRolePermissionsObjectLevelOverrideCell.module.css';
 
 type SettingsRolePermissionsObjectLevelOverrideCellProps = {
   objectMetadataItem: EnrichedObjectMetadataItem;
@@ -76,12 +73,12 @@ export const SettingsRolePermissionsObjectLevelOverrideCell = ({
       side="bottom"
       positionMethod="fixed"
     >
-      <StyledContainer id={containerId}>
+      <div className={styles.container} id={containerId}>
         <PermissionIcon
           permission={objectPermissionKey}
           state={permissionValue === false ? 'revoked' : 'granted'}
         />
-      </StyledContainer>
+      </div>
     </Tooltip>
   );
 };

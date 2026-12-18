@@ -1,0 +1,28 @@
+.mcpEditorHeaderTitle {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.mcpIcon {
+  color: inherit;
+  flex-shrink: 0;
+  height: calc(var(--t-icon-size-md) * 1px);
+  width: calc(var(--t-icon-size-md) * 1px);
+}
+
+.mcpSetupContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-10);
+}
+
+.cardsGrid {
+  display: grid;
+  gap: var(--t-spacing-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}

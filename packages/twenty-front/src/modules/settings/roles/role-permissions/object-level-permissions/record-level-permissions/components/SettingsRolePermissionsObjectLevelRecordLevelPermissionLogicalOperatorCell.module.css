@@ -1,0 +1,14 @@
+.text {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  height: var(--t-spacing-8);
+  padding-left: var(--t-spacing-2);
+}
+
+.container {
+  align-items: start;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  min-width: var(--t-spacing-16);
+}

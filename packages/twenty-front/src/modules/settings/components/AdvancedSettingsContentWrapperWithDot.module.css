@@ -1,0 +1,20 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.dotContainer {
+  align-items: var(--dot-container-1);
+  display: flex;
+  height: 100%;
+  left: calc(-1 * var(--t-spacing-5));
+
+  position: absolute;
+  top: var(--dot-container-2);
+}
+
+.iconPointContainer {
+  align-items: center;
+  display: flex;
+  margin-right: 0;
+}

@@ -7,7 +7,6 @@ import { settingsDraftRoleFamilyState } from '@/settings/roles/states/settingsDr
 import { Table } from '@/ui/layout/table/components/Table';
 import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomFamilyStateValue';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useMemo } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -18,20 +17,7 @@ import { Button } from 'twenty-ui/primitives/input';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
-const StyledCreateObjectOverrideSectionContainer = styled.div`
-  > * {
-    border-top: 1px solid ${themeCssVariables.border.color.light};
-    display: flex;
-    justify-content: flex-end;
-    padding-bottom: ${themeCssVariables.spacing[2]};
-    padding-top: ${themeCssVariables.spacing[2]};
-  }
-`;
-
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsRolePermissionsObjectLevelSection.module.css';
 
 type SettingsRolePermissionsObjectLevelSectionProps = {
   roleId: string;
@@ -114,7 +100,7 @@ export const SettingsRolePermissionsObjectLevelSection = ({
         <SettingsRolePermissionsObjectLevelTableHeader
           showPermissionsLabel={hasObjectPermissions}
         />
-        <StyledTableRows>
+        <div className={styles.tableRows}>
           {hasObjectPermissions ? (
             objectMetadataItemsWithPermissionOverride.map(
               (objectMetadataItem) => (
@@ -132,10 +118,10 @@ export const SettingsRolePermissionsObjectLevelSection = ({
               {t`No permissions have been set for individual objects.`}
             </TableCell>
           )}
-        </StyledTableRows>
+        </div>
       </Table>
       {isEditable && (
-        <StyledCreateObjectOverrideSectionContainer>
+        <div className={styles.createObjectOverrideSectionContainer}>
           <Section.Root>
             <Button
               startIcon={<IconPlus />}
@@ -147,7 +133,7 @@ export const SettingsRolePermissionsObjectLevelSection = ({
               variant="outline"
             >{t`Add rule`}</Button>
           </Section.Root>
-        </StyledCreateObjectOverrideSectionContainer>
+        </div>
       )}
     </Section.Root>
   );

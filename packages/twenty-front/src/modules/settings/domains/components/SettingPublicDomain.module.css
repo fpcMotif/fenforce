@@ -1,0 +1,22 @@
+.buttonGroupContainer {
+  > * > :not(:first-of-type) > button {
+    border-left: none;
+  }
+}
+
+.buttonContainer {
+  align-self: flex-start;
+}
+
+.domainFormWrapper {
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.recordsWrapper {
+  margin-top: var(--t-spacing-2);
+
+  & > :not(:first-of-type) {
+    margin-top: var(--t-spacing-4);
+  }
+}

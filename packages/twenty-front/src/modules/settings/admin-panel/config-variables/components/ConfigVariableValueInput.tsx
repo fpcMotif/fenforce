@@ -2,11 +2,12 @@ import { useLingui } from '@lingui/react/macro';
 
 import { isConfigVariablesInDbEnabledState } from '@/client-config/states/isConfigVariablesInDbEnabledState';
 import { TextInput } from '@/ui/input/components/TextInput';
-import { styled } from '@linaria/react';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { type ConfigVariableValue } from 'twenty-shared/types';
 import { type ConfigVariable } from '~/generated-admin/graphql';
 import { ConfigVariableDatabaseInput } from './ConfigVariableDatabaseInput';
+
+import styles from './ConfigVariableValueInput.module.css';
 
 type ConfigVariableValueInputProps = {
   variable: ConfigVariable;
@@ -14,10 +15,6 @@ type ConfigVariableValueInputProps = {
   onChange: (value: ConfigVariableValue) => void;
   disabled?: boolean;
 };
-
-const StyledValueContainer = styled.div`
-  width: 100%;
-`;
 
 export const ConfigVariableValueInput = ({
   variable,
@@ -31,7 +28,7 @@ export const ConfigVariableValueInput = ({
   );
 
   return (
-    <StyledValueContainer>
+    <div className={styles.valueContainer}>
       {isConfigVariablesInDbEnabled && !variable.isEnvOnly ? (
         <ConfigVariableDatabaseInput
           label={t`Value`}
@@ -51,6 +48,6 @@ export const ConfigVariableValueInput = ({
       ) : (
         <TextInput value={String(value)} disabled label={t`Value`} fullWidth />
       )}
-    </StyledValueContainer>
+    </div>
   );
 };

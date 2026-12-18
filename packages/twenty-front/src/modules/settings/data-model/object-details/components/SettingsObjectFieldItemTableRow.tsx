@@ -17,7 +17,6 @@ import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { UndecoratedLink } from '@/ui/navigation/link/components/UndecoratedLink/UndecoratedLink';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useSetAtomFamilyState } from '@/ui/utilities/state/jotai/hooks/useSetAtomFamilyState';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo } from 'react';
 import { FieldMetadataType, SettingsPath } from 'twenty-shared/types';
@@ -36,6 +35,8 @@ import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { type SettingsObjectDetailTableItem } from '~/pages/settings/data-model/types/SettingsObjectDetailTableItem';
 import { SettingsObjectFieldDataType } from './SettingsObjectFieldDataType';
 
+import styles from './SettingsObjectFieldItemTableRow.module.css';
+
 type SettingsObjectFieldItemTableRowProps = {
   settingsObjectDetailTableItem: SettingsObjectDetailTableItem;
   status: 'active' | 'disabled';
@@ -45,26 +46,6 @@ type SettingsObjectFieldItemTableRowProps = {
 
 export const OBJECT_FIELD_TABLE_ROW_GRID_TEMPLATE_COLUMNS =
   'minmax(0, 1fr) 148px 148px 36px';
-
-const StyledNameContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledNameLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledIconChevronRightContainer = styled.span`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-`;
 
 export const SettingsObjectFieldItemTableRow = ({
   settingsObjectDetailTableItem,
@@ -186,10 +167,10 @@ export const SettingsObjectFieldItemTableRow = ({
               stroke={theme.icon.stroke.sm}
             />
           )}
-          <StyledNameContainer>
-            <StyledNameLabel title={fieldMetadataItem.label}>
+          <div className={styles.nameContainer}>
+            <div className={styles.nameLabel} title={fieldMetadataItem.label}>
               {fieldMetadataItem.label}
-            </StyledNameLabel>
+            </div>
             {!fieldMetadataItem.isActive && (
               <SettingsNameCellSecondaryLabel>
                 {t`Deactivated`}
@@ -205,7 +186,7 @@ export const SettingsObjectFieldItemTableRow = ({
                 </SettingsNameCellSecondaryLabel>
               </Tooltip>
             )}
-          </StyledNameContainer>
+          </div>
         </TableCell>
       </UndecoratedLink>
 
@@ -245,12 +226,12 @@ export const SettingsObjectFieldItemTableRow = ({
         {status === 'active' ? (
           mode === 'view' ? (
             <UndecoratedLink to={linkToNavigate}>
-              <StyledIconChevronRightContainer>
+              <span className={styles.iconChevronRightContainer}>
                 <IconChevronRight
                   size={theme.icon.size.md}
                   stroke={theme.icon.stroke.sm}
                 />
-              </StyledIconChevronRightContainer>
+              </span>
             </UndecoratedLink>
           ) : (
             canToggleField && (

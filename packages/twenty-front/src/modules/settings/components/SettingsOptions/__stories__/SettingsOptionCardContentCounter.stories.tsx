@@ -1,13 +1,10 @@
 import { SettingsOptionCardContentCounter } from '@/settings/components/SettingsOptions/SettingsOptionCardContentCounter';
-import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { IconUsers } from 'twenty-ui/icon';
 import { ComponentDecorator } from 'twenty-ui/testing';
 
-const StyledContainer = styled.div`
-  width: 480px;
-`;
+import styles from './SettingsOptionCardContentCounter.stories.module.css';
 
 const SettingsOptionCardContentCounterWrapper = (
   args: React.ComponentProps<typeof SettingsOptionCardContentCounter>,
@@ -15,7 +12,7 @@ const SettingsOptionCardContentCounterWrapper = (
   const [value, setValue] = useState(args.value);
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <SettingsOptionCardContentCounter
         value={value}
         onChange={setValue}
@@ -27,7 +24,7 @@ const SettingsOptionCardContentCounterWrapper = (
         maxValue={args.maxValue}
         showButtons={args.showButtons}
       />
-    </StyledContainer>
+    </div>
   );
 };
 

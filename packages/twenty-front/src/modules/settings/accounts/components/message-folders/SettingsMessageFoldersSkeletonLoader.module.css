@@ -1,0 +1,20 @@
+.skeletonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-1);
+  padding: var(--t-spacing-2) 0;
+}
+
+.skeletonRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  padding: var(--t-spacing-1);
+}
+
+.skeletonFolderInfo {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: var(--t-spacing-2);
+}

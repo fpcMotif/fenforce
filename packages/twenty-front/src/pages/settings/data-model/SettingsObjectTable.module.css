@@ -1,0 +1,20 @@
+.iconChevronRightContainer {
+  color: var(--t-font-color-tertiary);
+}
+
+.searchInputContainer {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.scrollWrapper {
+  @media (max-width: 768px) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.scrollableContent {
+  @media (max-width: 768px) {
+    min-width: 520px;
+  }
+}

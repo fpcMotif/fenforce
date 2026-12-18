@@ -1,0 +1,5 @@
+.relationImage {
+  margin: auto;
+  transform: var(--relation-image-1);
+  width: 54px;
+}

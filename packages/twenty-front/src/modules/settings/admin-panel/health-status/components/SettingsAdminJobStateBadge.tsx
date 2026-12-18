@@ -1,8 +1,8 @@
-import { styled } from '@linaria/react';
 import { plural } from '@lingui/core/macro';
 import { Tag, type TagColor } from 'twenty-ui/primitives/data-display';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { JobState } from '~/generated-admin/graphql';
+
+import styles from './SettingsAdminJobStateBadge.module.css';
 
 type SettingsAdminJobStateBadgeProps = {
   state: JobState;
@@ -19,12 +19,6 @@ const JOB_STATE_COLORS: Record<JobState, TagColor> = {
   [JobState.WAITING_CHILDREN]: 'gray',
 };
 
-const StyledContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
 export const SettingsAdminJobStateBadge = ({
   state,
   attemptsMade = 1,
@@ -33,7 +27,7 @@ export const SettingsAdminJobStateBadge = ({
   const showAttempts = attemptsMade > 1;
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Tag color={color}>{state}</Tag>
       {showAttempts && (
         <Tag color="red" weight="medium" preventShrink>
@@ -43,6 +37,6 @@ export const SettingsAdminJobStateBadge = ({
           })}
         </Tag>
       )}
-    </StyledContainer>
+    </div>
   );
 };

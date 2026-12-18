@@ -1,7 +1,8 @@
-import { styled } from '@linaria/react';
 import { Fragment } from 'react';
 import { type IconComponent } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsStatsGrid.module.css';
 
 export type SettingsStatRow = {
   Icon: IconComponent;
@@ -13,69 +14,25 @@ type SettingsStatsGridProps = {
   columns: SettingsStatRow[][];
 };
 
-const StyledContainer = styled.div`
-  background: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-  padding: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledColumn = styled.div`
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledDivider = styled.div`
-  align-self: stretch;
-  background: ${themeCssVariables.border.color.light};
-  width: 1px;
-`;
-
-const StyledRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  height: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledLabel = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  flex: 1 1 0;
-  font-size: ${themeCssVariables.font.size.sm};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledValue = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  padding: 0 ${themeCssVariables.spacing[1]};
-`;
-
 type StatRowProps = SettingsStatRow;
 
 const StatRow = ({ Icon, label, value }: StatRowProps) => {
   const theme = useTheme();
   return (
-    <StyledRow>
+    <div className={styles.row}>
       <Icon size={theme.icon.size.md} color={theme.font.color.tertiary} />
-      <StyledLabel>{label}</StyledLabel>
-      <StyledValue>{value}</StyledValue>
-    </StyledRow>
+      <div className={styles.label}>{label}</div>
+      <div className={styles.value}>{value}</div>
+    </div>
   );
 };
 
 export const SettingsStatsGrid = ({ columns }: SettingsStatsGridProps) => (
-  <StyledContainer>
+  <div className={styles.container}>
     {columns.map((column, index) => (
       <Fragment key={index}>
-        {index > 0 && <StyledDivider />}
-        <StyledColumn>
+        {index > 0 && <div className={styles.divider} />}
+        <div className={styles.column}>
           {column.map((stat) => (
             <StatRow
               key={stat.label}
@@ -84,8 +41,8 @@ export const SettingsStatsGrid = ({ columns }: SettingsStatsGridProps) => (
               value={stat.value}
             />
           ))}
-        </StyledColumn>
+        </div>
       </Fragment>
     ))}
-  </StyledContainer>
+  </div>
 );

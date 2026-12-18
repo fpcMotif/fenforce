@@ -1,6 +1,5 @@
 import { ToastOnQueryErrorEffect } from '@/apollo/components/ToastOnQueryErrorEffect';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyArray, isNonEmptyString } from '@sniptt/guards';
 
@@ -11,7 +10,6 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { Section, useToast } from 'twenty-ui/components';
 import { IconDeviceDesktop, IconLogout } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   CurrentUserSessionsDocument,
   type CurrentUserSessionsQuery,
@@ -20,20 +18,10 @@ import {
 import { dateLocaleState } from '~/localization/states/dateLocaleState';
 import { beautifyPastDateRelativeToNow } from '~/utils/date-utils';
 
+import styles from './SettingsProfileDevicesSection.module.css';
+
 type UserSessionListItem =
   CurrentUserSessionsQuery['currentUserSessions'][number];
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-// A flex row so the button keeps its natural width while the card above it
-// stretches to the section.
-const StyledButtonContainer = styled.div`
-  display: flex;
-`;
 
 export const SettingsProfileDevicesSection = () => {
   const { t } = useLingui();
@@ -103,7 +91,7 @@ export const SettingsProfileDevicesSection = () => {
             title={t`Devices`}
             description={t`Devices with an active session on your account`}
           />
-          <StyledContainer>
+          <div className={styles.container}>
             <SettingsListCard
               items={sessions}
               isLoading={loading}
@@ -113,7 +101,7 @@ export const SettingsProfileDevicesSection = () => {
               RowRightComponent={SettingsDeviceSessionRowRightComponent}
             />
             {hasOtherSessions && (
-              <StyledButtonContainer>
+              <div className={styles.buttonContainer}>
                 <Button
                   startIcon={<IconLogout />}
                   size="sm"
@@ -121,9 +109,9 @@ export const SettingsProfileDevicesSection = () => {
                 >
                   {t`Log out all other devices`}
                 </Button>
-              </StyledButtonContainer>
+              </div>
             )}
-          </StyledContainer>
+          </div>
         </Section.Root>
       )}
     </>

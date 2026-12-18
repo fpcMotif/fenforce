@@ -1,5 +1,4 @@
 import { ListItem } from 'twenty-ui/primitives/navigation';
-import { styled } from '@linaria/react';
 import { type DraggableListDropResult } from '@/ui/layout/draggable-list/types/DraggableListDropResult';
 import { Controller, useFormContext } from 'react-hook-form';
 import { z } from 'zod';
@@ -31,7 +30,12 @@ import { useCloseDropdown } from '@/ui/layout/dropdown/hooks/useCloseDropdown';
 import { isAdvancedModeEnabledState } from '@/ui/navigation/navigation-drawer/states/isAdvancedModeEnabledState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { t } from '@lingui/core/macro';
-import { useEffect, useState } from 'react';
+import {
+  useEffect,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { isDefined } from 'twenty-shared/utils';
 import { LightButton, LightIconButton } from 'twenty-ui/components';
@@ -46,6 +50,9 @@ import {
 import { Card } from 'twenty-ui/primitives/surfaces';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { SettingsDataModelFieldSelectFormOptionRow } from './SettingsDataModelFieldSelectFormOptionRow';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDataModelFieldSelectForm.module.css';
 
 export const settingsDataModelFieldSelectFormSchema = z.object({
   defaultValue: selectFieldDefaultValueSchema(),
@@ -67,100 +74,154 @@ type SettingsDataModelFieldSelectFormProps = {
   existingFieldMetadataId: string;
   disabled?: boolean;
 };
-
-const StyledContainerWrapper = styled.div`
-  > div {
-    padding-bottom: 14px;
-  }
-`;
-
-const StyledOptionsLabel = styled.div<{
+type StyledContainerWrapperProps = ComponentProps<'div'>;
+const StyledContainerWrapper = ({
+  className,
+  ...props
+}: StyledContainerWrapperProps) => (
+  <div
+    className={clsx(styles.containerWrapper, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOptionsLabelProps = ComponentProps<'div'> & {
   isAdvancedModeEnabled: boolean;
   isBulkInputMode: boolean;
-}>`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing['1.5']};
-  margin-left: ${({ isAdvancedModeEnabled, isBulkInputMode }) =>
-    isAdvancedModeEnabled && !isBulkInputMode
-      ? themeCssVariables.spacing[10]
-      : themeCssVariables.spacing[0]};
-  margin-top: ${themeCssVariables.spacing[1]};
-  width: 100%;
-`;
-
-const StyledApiKeyContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledApiKey = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing['1.5']};
-  margin-top: ${themeCssVariables.spacing[1]};
-  white-space: nowrap;
-
-  width: 100%;
-`;
-
-const StyledLabelContainer = styled.div`
-  align-items: center;
-  display: flex;
-  width: 100%;
-`;
-
-const StyledIconContainer = styled.div`
-  align-items: center;
-  border-right: 1px solid ${themeCssVariables.color.yellow};
-  display: flex;
-
-  margin-bottom: ${themeCssVariables.spacing['1.5']};
-  margin-top: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledIconPointContainer = styled.span`
-  align-items: center;
-  display: flex;
-  margin-right: ${themeCssVariables.spacing['0.5']};
-`;
-
-const StyledFooterContainer = styled.div`
-  > div {
-    background-color: ${themeCssVariables.background.secondary};
-    padding: ${themeCssVariables.spacing[1]};
-  }
-`;
-
-const StyledButtonContainer = styled.div`
-  > button {
-    justify-content: center;
-    width: 100%;
-  }
-`;
-
-const StyledOptionsHeaderContainer = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: ${themeCssVariables.spacing['1.5']};
-  margin-top: ${themeCssVariables.spacing[1]};
-  width: 100%;
-`;
-
-const StyledTextAreaContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledHelpText = styled.div`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[1]};
-`;
+};
+const StyledOptionsLabel = ({
+  className,
+  style,
+  isAdvancedModeEnabled,
+  isBulkInputMode,
+  ...props
+}: StyledOptionsLabelProps) => (
+  <div
+    className={clsx(styles.optionsLabel, className)}
+    style={
+      {
+        ...style,
+        '--options-label-1': (({ isAdvancedModeEnabled, isBulkInputMode }) =>
+          isAdvancedModeEnabled && !isBulkInputMode
+            ? themeCssVariables.spacing[10]
+            : themeCssVariables.spacing[0])({
+          isAdvancedModeEnabled,
+          isBulkInputMode,
+          ...props,
+        } as {
+          isAdvancedModeEnabled: boolean;
+          isBulkInputMode: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledApiKeyContainerProps = ComponentProps<'div'>;
+const StyledApiKeyContainer = ({
+  className,
+  ...props
+}: StyledApiKeyContainerProps) => (
+  <div
+    className={clsx(styles.apiKeyContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledApiKeyProps = ComponentProps<'span'>;
+const StyledApiKey = ({ className, ...props }: StyledApiKeyProps) => (
+  <span
+    className={clsx(styles.apiKey, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLabelContainerProps = ComponentProps<'div'>;
+const StyledLabelContainer = ({
+  className,
+  ...props
+}: StyledLabelContainerProps) => (
+  <div
+    className={clsx(styles.labelContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledIconContainerProps = ComponentProps<'div'>;
+const StyledIconContainer = ({
+  className,
+  ...props
+}: StyledIconContainerProps) => (
+  <div
+    className={clsx(styles.iconContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledIconPointContainerProps = ComponentProps<'span'>;
+const StyledIconPointContainer = ({
+  className,
+  ...props
+}: StyledIconPointContainerProps) => (
+  <span
+    className={clsx(styles.iconPointContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledFooterContainerProps = ComponentProps<'div'>;
+const StyledFooterContainer = ({
+  className,
+  ...props
+}: StyledFooterContainerProps) => (
+  <div
+    className={clsx(styles.footerContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledButtonContainerProps = ComponentProps<'div'>;
+const StyledButtonContainer = ({
+  className,
+  ...props
+}: StyledButtonContainerProps) => (
+  <div
+    className={clsx(styles.buttonContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOptionsHeaderContainerProps = ComponentProps<'div'>;
+const StyledOptionsHeaderContainer = ({
+  className,
+  ...props
+}: StyledOptionsHeaderContainerProps) => (
+  <div
+    className={clsx(styles.optionsHeaderContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTextAreaContainerProps = ComponentProps<'div'>;
+const StyledTextAreaContainer = ({
+  className,
+  ...props
+}: StyledTextAreaContainerProps) => (
+  <div
+    className={clsx(styles.textAreaContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledHelpTextProps = ComponentProps<'div'>;
+const StyledHelpText = ({ className, ...props }: StyledHelpTextProps) => (
+  <div
+    className={clsx(styles.helpText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsDataModelFieldSelectForm = ({
   existingFieldMetadataId,

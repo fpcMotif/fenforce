@@ -4,30 +4,17 @@ import { SettingsAdminWorkspacesStatusSummaryCard } from '@/settings/admin-panel
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { plural, t } from '@lingui/core/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   GetInstanceAndAllWorkspacesUpgradeStatusDocument,
   RefreshUpgradeStatusDocument,
 } from '~/generated-admin/graphql';
 
-const StyledRefreshButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledAccordionCardsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
+import styles from './SettingsAdminWorkspacesStatus.module.css';
 
 export const SettingsAdminWorkspacesStatus = () => {
   const apolloAdminClient = useApolloAdminClient();
@@ -96,20 +83,20 @@ export const SettingsAdminWorkspacesStatus = () => {
             failedCount={failedCount}
             computedAt={upgradeStatus?.computedAt}
           />
-          <StyledRefreshButtonContainer>
+          <div className={styles.refreshButtonContainer}>
             <Button
               onClick={handleRefreshUpgradeStatus}
               disabled={isRefreshingUpgradeStatus || isLoadingUpgradeStatus}
               variant="outline"
             >{t`Refresh status`}</Button>
-          </StyledRefreshButtonContainer>
+          </div>
         </Section.Root>
         <Section.Root>
           <Section.Header
             title={t`Detail per workspace`}
             description={t`Workspace lists by upgrade status`}
           />
-          <StyledAccordionCardsContainer>
+          <div className={styles.accordionCardsContainer}>
             <SettingsAdminWorkspacesByHealthAccordion
               filledLabel={plural(behindCount, {
                 one: '# workspace behind',
@@ -127,7 +114,7 @@ export const SettingsAdminWorkspacesStatus = () => {
               emptyLabel={t`No workspace failed`}
               workspaces={upgradeStatus?.workspacesFailed ?? []}
             />
-          </StyledAccordionCardsContainer>
+          </div>
         </Section.Root>
       </SettingsPageContainer>
     </SettingsPageLayout>

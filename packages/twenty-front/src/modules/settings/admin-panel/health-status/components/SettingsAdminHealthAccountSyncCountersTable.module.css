@@ -1,0 +1,6 @@
+.settingsTableCardContainer {
+  > * {
+    padding-left: var(--t-spacing-2);
+    padding-right: var(--t-spacing-2);
+  }
+}

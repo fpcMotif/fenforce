@@ -6,7 +6,6 @@ import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLay
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { UserContext } from '@/users/contexts/UserContext';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useContext } from 'react';
@@ -21,7 +20,6 @@ import {
 } from 'twenty-ui/icon';
 import { Status } from 'twenty-ui/primitives/data-display';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   GetInstanceAndAllWorkspacesUpgradeStatusDocument,
   RefreshUpgradeStatusDocument,
@@ -29,16 +27,7 @@ import {
 import { dateLocaleState } from '~/localization/states/dateLocaleState';
 import { formatDateTimeString } from '~/utils/string/formatDateTimeString';
 
-const StyledRefreshButtonContainer = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledCommandValue = styled.span`
-  word-break: break-word;
-`;
+import styles from './SettingsAdminInstanceStatus.module.css';
 
 export const SettingsAdminInstanceStatus = () => {
   const apolloAdminClient = useApolloAdminClient();
@@ -130,11 +119,11 @@ export const SettingsAdminInstanceStatus = () => {
                 Icon: IconCalendar,
                 label: t`Last command`,
                 value: (
-                  <StyledCommandValue>
+                  <span className={styles.commandValue}>
                     {instanceLatestCommand?.name
                       ? formatUpgradeCommandName(instanceLatestCommand.name)
                       : t`None`}
-                  </StyledCommandValue>
+                  </span>
                 ),
               },
               {
@@ -165,13 +154,13 @@ export const SettingsAdminInstanceStatus = () => {
             ]}
             gridAutoColumns="3fr 4fr"
           />
-          <StyledRefreshButtonContainer>
+          <div className={styles.refreshButtonContainer}>
             <Button
               onClick={handleRefreshUpgradeStatus}
               disabled={isRefreshingUpgradeStatus || isLoadingUpgradeStatus}
               variant="outline"
             >{t`Refresh status`}</Button>
-          </StyledRefreshButtonContainer>
+          </div>
         </Section.Root>
       </SettingsPageContainer>
     </SettingsPageLayout>

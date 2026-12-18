@@ -1,5 +1,4 @@
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 
 import {
@@ -10,7 +9,6 @@ import {
 import { Section } from 'twenty-ui/components';
 import { IconBriefcase, IconUsers } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { type MessageChannel } from '@/accounts/types/MessageChannel';
 import { SettingsAccountsMessageAutoCreationCard } from '@/settings/accounts/components/SettingsAccountsMessageAutoCreationCard';
@@ -19,6 +17,8 @@ import { SettingsAccountsMessageVisibilityCard } from '@/settings/accounts/compo
 import { UPDATE_MESSAGE_CHANNEL } from '@/settings/accounts/graphql/mutations/updateMessageChannel';
 import { SettingsOptionCardContentSwitch } from '@/settings/components/SettingsOptions/SettingsOptionCardContentSwitch';
 import { type MessageChannelVisibility } from '~/generated/graphql';
+
+import styles from './SettingsAccountsMessageChannelDetails.module.css';
 
 type SettingsAccountsMessageChannelDetailsProps = {
   messageChannel: Pick<
@@ -41,12 +41,6 @@ type MessageChannelUpdateInput = Partial<{
   excludeNonProfessionalEmails: boolean;
   messageFolderImportPolicy: MessageFolderImportPolicy;
 }>;
-
-const StyledDetailsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[6]};
-`;
 
 export const SettingsAccountsMessageChannelDetails = ({
   messageChannel,
@@ -89,7 +83,7 @@ export const SettingsAccountsMessageChannelDetails = ({
   const isGroupMailbox = messageChannel.type === MessageChannelType.EMAIL_GROUP;
 
   return (
-    <StyledDetailsContainer>
+    <div className={styles.detailsContainer}>
       {supportsFolderImportPolicy && (
         <Section.Root>
           <Section.Header
@@ -155,6 +149,6 @@ export const SettingsAccountsMessageChannelDetails = ({
           />
         </Card.Root>
       </Section.Root>
-    </StyledDetailsContainer>
+    </div>
   );
 };

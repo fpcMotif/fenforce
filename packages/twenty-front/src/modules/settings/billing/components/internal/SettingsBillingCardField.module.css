@@ -1,0 +1,53 @@
+.billingFieldRow {
+  align-items: center;
+  display: grid;
+  gap: var(--t-spacing-1);
+  grid-template-columns: 92px minmax(0, 1fr);
+  min-height: 24px;
+}
+
+.billingFieldLabel {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-2);
+  min-width: 0;
+}
+
+.billingFieldValue {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  min-width: 0;
+}
+
+.scheduledChangeItem {
+  align-items: center;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--t-spacing-1);
+  grid-template-columns: 92px minmax(0, 1fr);
+  min-height: 24px;
+  min-width: 0;
+
+  & + & {
+    border-left: 1px solid var(--t-background-transparent-light);
+    padding-left: var(--t-spacing-6);
+  }
+
+  @media (max-width: 640px) {
+    & + & {
+      border-left: 0;
+      border-top: 1px solid var(--t-background-transparent-light);
+      padding-left: 0;
+      padding-top: var(--t-spacing-3);
+    }
+
+    &:not(:last-child) {
+      padding-bottom: var(--t-spacing-3);
+    }
+  }
+}

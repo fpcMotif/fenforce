@@ -1,20 +1,15 @@
-import { styled } from '@linaria/react';
 import { Suspense, lazy } from 'react';
 
 import { FrontComponentSkeletonLoader } from '@/front-components/components/FrontComponentSkeletonLoader';
 import { Section } from 'twenty-ui/components';
+
+import styles from './SettingsApplicationCustomSettingsSection.module.css';
 
 const FrontComponentRenderer = lazy(() =>
   import('@/front-components/components/FrontComponentRenderer').then(
     (module) => ({ default: module.FrontComponentRenderer }),
   ),
 );
-
-const StyledRendererContainer = styled.div`
-  display: flex;
-  min-height: 400px;
-  width: 100%;
-`;
 
 type SettingsApplicationCustomSettingsSectionProps = {
   frontComponentId: string;
@@ -25,14 +20,14 @@ export const SettingsApplicationCustomSettingsSection = ({
 }: SettingsApplicationCustomSettingsSectionProps) => {
   return (
     <Section.Root>
-      <StyledRendererContainer>
+      <div className={styles.rendererContainer}>
         <Suspense fallback={<FrontComponentSkeletonLoader />}>
           <FrontComponentRenderer
             frontComponentId={frontComponentId}
             loadingFallback={<FrontComponentSkeletonLoader />}
           />
         </Suspense>
-      </StyledRendererContainer>
+      </div>
     </Section.Root>
   );
 };

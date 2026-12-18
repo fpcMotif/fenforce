@@ -6,7 +6,6 @@ import { useStripePromise } from '@/settings/billing/hooks/useStripePromise';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import {
   Elements,
@@ -19,8 +18,9 @@ import { useLocation } from 'react-router-dom';
 import { isDefined } from 'twenty-shared/utils';
 import { Info, useToast } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { CreateBillingPaymentMethodSetupIntentDocument } from '~/generated-metadata/graphql';
+
+import styles from './AddPaymentMethodForm.module.css';
 
 type AddPaymentMethodFormContentProps = {
   finalRedirectPath?: string;
@@ -29,13 +29,6 @@ type AddPaymentMethodFormContentProps = {
 };
 
 type AddPaymentMethodFormProps = AddPaymentMethodFormContentProps;
-
-const StyledFormContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-  width: 100%;
-`;
 
 const AddPaymentMethodFormContent = ({
   finalRedirectPath,
@@ -139,7 +132,7 @@ const AddPaymentMethodFormContent = ({
   };
 
   return (
-    <StyledFormContainer>
+    <div className={styles.formContainer}>
       <PaymentElement
         options={{
           defaultValues: isDefined(customerEmail)
@@ -155,7 +148,7 @@ const AddPaymentMethodFormContent = ({
         variant="outline"
         color="accent"
       >{t`Add credit card`}</Button>
-    </StyledFormContainer>
+    </div>
   );
 };
 
@@ -169,12 +162,12 @@ export const AddPaymentMethodForm = ({
 
   if (!isDefined(stripePromise)) {
     return (
-      <StyledFormContainer>
+      <div className={styles.formContainer}>
         <Info
           accent="danger"
           text={t`Card payment is currently unavailable. Please verify your Stripe configuration or contact your workspace admin.`}
         />
-      </StyledFormContainer>
+      </div>
     );
   }
 

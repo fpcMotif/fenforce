@@ -1,7 +1,6 @@
 import { NavigationButton } from '@/ui/input/components/NavigationButton';
 
 import { SettingsEmptyPlaceholder } from '@/settings/components/SettingsEmptyPlaceholder';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ComponentType } from 'react';
 import { isDefined } from 'twenty-shared/utils';
@@ -25,6 +24,8 @@ import {
 } from 'twenty-ui/icon';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsToolParameterTable.module.css';
 
 type SchemaProperty = {
   type?: string;
@@ -51,27 +52,6 @@ const TYPE_ICON_MAP: Record<string, ComponentType<{ size?: number }>> = {
   array: IllustrationIconArray,
   object: IllustrationIconJson,
 };
-
-const StyledTableHeaderRow = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledFieldsContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledFooter = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  padding: ${themeCssVariables.spacing[2]} 0;
-`;
-
-const StyledInfoIconContainer = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: center;
-`;
 
 const getDisplayType = (property: SchemaProperty): string => {
   if (property.format) {
@@ -108,15 +88,15 @@ export const SettingsToolParameterTable = ({
     <Table>
       {entries.length > 0 && (
         <>
-          <StyledTableHeaderRow>
+          <div className={styles.tableHeaderRow}>
             <TableRow gridTemplateColumns={PARAMETER_TABLE_GRID}>
               <TableHeader>{t`Name`}</TableHeader>
               <TableHeader>{t`Type`}</TableHeader>
               <TableHeader>{t`Required`}</TableHeader>
               <TableHeader />
             </TableRow>
-          </StyledTableHeaderRow>
-          <StyledFieldsContainer>
+          </div>
+          <div className={styles.fieldsContainer}>
             {entries.map(([paramName, property], index) => {
               const infoIconId = `param-info-${index}`;
               const displayType = getDisplayType(property);
@@ -146,7 +126,7 @@ export const SettingsToolParameterTable = ({
                   </TableCell>
                   <TableCell>
                     {property.description && (
-                      <StyledInfoIconContainer>
+                      <div className={styles.infoIconContainer}>
                         <Tooltip
                           content={property.description}
                           sideOffset={5}
@@ -161,24 +141,24 @@ export const SettingsToolParameterTable = ({
                             style={{ outline: 'none', cursor: 'pointer' }}
                           />
                         </Tooltip>
-                      </StyledInfoIconContainer>
+                      </div>
                     )}
                   </TableCell>
                 </TableRow>
               );
             })}
-          </StyledFieldsContainer>
+          </div>
         </>
       )}
       {functionLink && (
-        <StyledFooter>
+        <div className={styles.footer}>
           <NavigationButton
             to={functionLink}
             startIcon={<IconArrowUpRight />}
             size="sm"
             variant="outline"
           >{t`See function`}</NavigationButton>
-        </StyledFooter>
+        </div>
       )}
     </Table>
   );

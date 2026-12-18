@@ -4,7 +4,6 @@ import { buildHttpPayload } from '@/settings/logic-functions/utils/getTriggerSam
 import { Select } from '@/ui/input/components/Select';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { GenericDropdownContentWidth } from '@/ui/layout/dropdown/constants/GenericDropdownContentWidth';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { type HttpRouteTriggerSettings } from 'twenty-shared/application';
 import { HTTPMethod } from 'twenty-shared/types';
@@ -19,9 +18,10 @@ import {
   type IconComponent,
 } from 'twenty-ui/icon';
 import { Switch } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useGetLogicFunctionHttpUrl } from '@/settings/logic-functions/hooks/useGetLogicFunctionHttpUrl';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
+
+import styles from './SettingsLogicFunctionHttpTriggerSection.module.css';
 
 const HTTP_METHOD_OPTIONS: Array<{
   label: string;
@@ -40,23 +40,6 @@ const DEFAULT_HTTP_SETTINGS: HttpRouteTriggerSettings = {
   httpMethod: HTTPMethod.POST,
   isAuthRequired: false,
 };
-
-const StyledFields = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledAuthRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledAuthLabel = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-`;
 
 type SettingsLogicFunctionHttpTriggerSectionProps = {
   value: HttpRouteTriggerSettings | null;
@@ -96,7 +79,7 @@ export const SettingsLogicFunctionHttpTriggerSection = ({
       readonly={readonly}
     >
       {isDefined(value) && (
-        <StyledFields>
+        <div className={styles.fields}>
           <Select
             dropdownId="logic-function-http-trigger-method"
             label={t`Method`}
@@ -129,7 +112,7 @@ export const SettingsLogicFunctionHttpTriggerSection = ({
               copyToClipboard(fullUrl, t`URL copied to clipboard`)
             }
           />
-          <StyledAuthRow>
+          <div className={styles.authRow}>
             <Switch
               aria-label={t`Require authentication`}
               checked={value.isAuthRequired}
@@ -139,8 +122,10 @@ export const SettingsLogicFunctionHttpTriggerSection = ({
               disabled={readonly}
               size="sm"
             />
-            <StyledAuthLabel>{t`Require authentication`}</StyledAuthLabel>
-          </StyledAuthRow>
+            <span
+              className={styles.authLabel}
+            >{t`Require authentication`}</span>
+          </div>
           <SettingsLogicFunctionTriggerPayloadFormat
             payload={buildHttpPayload(value)}
             hint={
@@ -149,7 +134,7 @@ export const SettingsLogicFunctionHttpTriggerSection = ({
                 : t`Your handler receives this object. The body holds the parsed JSON sent by the client.`
             }
           />
-        </StyledFields>
+        </div>
       )}
     </SettingsLogicFunctionTriggerSection>
   );

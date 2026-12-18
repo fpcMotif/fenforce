@@ -1,28 +1,8 @@
 import { SKELETON_LOADER_HEIGHT_SIZES } from '@/activities/components/SkeletonLoader';
-import { styled } from '@linaria/react';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledSkeletonContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-  padding: ${themeCssVariables.spacing[2]} 0;
-`;
-
-const StyledSkeletonRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  padding: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledSkeletonFolderInfo = styled.div`
-  align-items: center;
-  display: flex;
-  flex: 1;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsMessageFoldersSkeletonLoader.module.css';
 
 const SKELETON_ROWS = [
   { width: 160 },
@@ -41,10 +21,10 @@ export const SettingsMessageFoldersSkeletonLoader = () => {
       highlightColor={theme.background.transparent.lighter}
       borderRadius={4}
     >
-      <StyledSkeletonContainer>
+      <div className={styles.skeletonContainer}>
         {SKELETON_ROWS.map((row, index) => (
-          <StyledSkeletonRow key={index}>
-            <StyledSkeletonFolderInfo>
+          <div className={styles.skeletonRow} key={index}>
+            <div className={styles.skeletonFolderInfo}>
               <Skeleton
                 width={20}
                 height={SKELETON_LOADER_HEIGHT_SIZES.standard.s}
@@ -53,14 +33,14 @@ export const SettingsMessageFoldersSkeletonLoader = () => {
                 width={row.width}
                 height={SKELETON_LOADER_HEIGHT_SIZES.standard.s}
               />
-            </StyledSkeletonFolderInfo>
+            </div>
             <Skeleton
               width={16}
               height={SKELETON_LOADER_HEIGHT_SIZES.standard.s}
             />
-          </StyledSkeletonRow>
+          </div>
         ))}
-      </StyledSkeletonContainer>
+      </div>
     </SkeletonTheme>
   );
 };

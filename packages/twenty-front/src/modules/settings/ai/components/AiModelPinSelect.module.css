@@ -1,0 +1,6 @@
+.row {
+  align-items: flex-end;
+  display: grid;
+  gap: var(--t-spacing-2);
+  grid-template-columns: var(--row-1);
+}

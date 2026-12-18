@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { type z } from 'zod';
 
@@ -18,8 +17,10 @@ import { FieldMetadataType } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 import { IconInfoCircle, IconRefresh } from 'twenty-ui/icon';
 import { Card, Tooltip } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { computeMetadataNameFromLabel } from '~/pages/settings/data-model/utils/computeMetadataNameFromLabel';
+
+import styles from './SettingsDataModelFieldIconLabelForm.module.css';
 
 export const settingsDataModelFieldIconLabelFormSchema = (
   existingOtherLabels: string[] = [],
@@ -42,32 +43,6 @@ export const settingsDataModelFieldIconLabelFormSchema = (
 type SettingsDataModelFieldIconLabelFormValues = z.infer<
   ReturnType<typeof settingsDataModelFieldIconLabelFormSchema>
 >;
-
-const StyledInputsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-  width: 100%;
-`;
-
-const StyledAdvancedSettingsSectionInputWrapper = styled.div`
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-  width: 100%;
-`;
-
-const StyledAdvancedSettingsOuterContainer = styled.div`
-  padding-top: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledAdvancedSettingsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  position: relative;
-  width: 100%;
-`;
 
 type SettingsDataModelFieldIconLabelFormProps = {
   fieldMetadataItem?: FieldMetadataItem;
@@ -140,7 +115,7 @@ export const SettingsDataModelFieldIconLabelForm = ({
 
   return (
     <>
-      <StyledInputsContainer>
+      <div className={styles.inputsContainer}>
         <Controller
           name="icon"
           control={control}
@@ -180,13 +155,13 @@ export const SettingsDataModelFieldIconLabelForm = ({
             />
           )}
         />
-      </StyledInputsContainer>
+      </div>
       {canToggleSyncLabelWithName && (
         <AdvancedSettingsWrapper hideDot>
-          <StyledAdvancedSettingsOuterContainer>
-            <StyledAdvancedSettingsContainer>
-              <StyledAdvancedSettingsSectionInputWrapper>
-                <StyledInputsContainer>
+          <div className={styles.advancedSettingsOuterContainer}>
+            <div className={styles.advancedSettingsContainer}>
+              <div className={styles.advancedSettingsSectionInputWrapper}>
+                <div className={styles.inputsContainer}>
                   <Controller
                     name="name"
                     control={control}
@@ -225,7 +200,7 @@ export const SettingsDataModelFieldIconLabelForm = ({
                       />
                     )}
                   />
-                </StyledInputsContainer>
+                </div>
                 <Controller
                   name="isLabelSyncedWithName"
                   control={control}
@@ -265,9 +240,9 @@ export const SettingsDataModelFieldIconLabelForm = ({
                     </AdvancedSettingsContentWrapperWithDot>
                   )}
                 />
-              </StyledAdvancedSettingsSectionInputWrapper>
-            </StyledAdvancedSettingsContainer>
-          </StyledAdvancedSettingsOuterContainer>
+              </div>
+            </div>
+          </div>
         </AdvancedSettingsWrapper>
       )}
     </>

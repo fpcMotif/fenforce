@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
@@ -21,16 +20,12 @@ import {
 import coverDark from '~/pages/settings/communications/assets/cover-dark.png';
 import coverLight from '~/pages/settings/communications/assets/cover-light.png';
 import { SettingsCard } from '@/settings/components/SettingsCard';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
-const COMMUNICATIONS_TABS_INSTANCE_ID = 'settings-communications-tabs';
+import styles from './SettingsWorkspaceCommunications.module.css';
 
-const StyledCardsColumn = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+const COMMUNICATIONS_TABS_INSTANCE_ID = 'settings-communications-tabs';
 
 export const SettingsWorkspaceCommunications = () => {
   const theme = useTheme();
@@ -95,7 +90,7 @@ export const SettingsWorkspaceCommunications = () => {
               title={t`Unsubscribe`}
               description={t`Manage unsubscribers, opt-out topics, and the page recipients see`}
             />
-            <StyledCardsColumn>
+            <div className={styles.cardsColumn}>
               <SettingsCard
                 Icon={
                   <IconMailX
@@ -106,7 +101,7 @@ export const SettingsWorkspaceCommunications = () => {
                 title={t`Manage unsubscribe`}
                 onClick={() => navigateSettings(SettingsPath.Unsubscribe)}
               />
-            </StyledCardsColumn>
+            </div>
           </Section.Root>
         )}
         <SettingsWorkspaceEmailSyncSection />

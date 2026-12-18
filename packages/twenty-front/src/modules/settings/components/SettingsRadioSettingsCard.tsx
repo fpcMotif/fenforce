@@ -1,11 +1,11 @@
-import { styled } from '@linaria/react';
 import { type MessageDescriptor } from '@lingui/core';
 import { useLingui } from '@lingui/react/macro';
 import { type ReactNode, useId } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import { Radio, RadioGroup } from 'twenty-ui/primitives/input';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsRadioSettingsCard.module.css';
 
 type SettingsRadioSettingsCardProps<Option extends { value: string }> = {
   name: string;
@@ -13,48 +13,6 @@ type SettingsRadioSettingsCardProps<Option extends { value: string }> = {
   options: Option[];
   value: Option['value'];
 };
-
-const StyledCardContentContainer = styled.div`
-  > div {
-    cursor: pointer;
-
-    &:hover {
-      background: ${themeCssVariables.background.transparent.lighter};
-    }
-  }
-`;
-
-const StyledOptionHeader = styled.label`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledTextContainer = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
-
-const StyledTitle = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledDescription = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
-
-const StyledRadioContainer = styled.span`
-  align-items: center;
-  display: flex;
-  margin-left: auto;
-`;
-
-const StyledExpandedContent = styled.div`
-  margin-top: ${themeCssVariables.spacing[4]};
-`;
 
 export const SettingsRadioSettingsCard = <
   Option extends {
@@ -92,33 +50,39 @@ export const SettingsRadioSettingsCard = <
           const isSelected = value === option.value;
 
           return (
-            <StyledCardContentContainer key={option.value}>
+            <div className={styles.cardContentContainer} key={option.value}>
               <Card.Content divider={index < options.length - 1}>
-                <StyledOptionHeader>
+                <label className={styles.optionHeader}>
                   {option.cardMedia}
-                  <StyledTextContainer>
-                    <StyledTitle id={`${groupId}-${index}-title`}>
+                  <div className={styles.textContainer}>
+                    <div
+                      className={styles.title}
+                      id={`${groupId}-${index}-title`}
+                    >
                       {i18n._(option.title)}
-                    </StyledTitle>
-                    <StyledDescription id={`${groupId}-${index}-description`}>
+                    </div>
+                    <div
+                      className={styles.description}
+                      id={`${groupId}-${index}-description`}
+                    >
                       {i18n._(option.description)}
-                    </StyledDescription>
-                  </StyledTextContainer>
-                  <StyledRadioContainer>
+                    </div>
+                  </div>
+                  <span className={styles.radioContainer}>
                     <Radio
                       aria-labelledby={`${groupId}-${index}-title`}
                       aria-describedby={`${groupId}-${index}-description`}
                       value={option.value}
                     />
-                  </StyledRadioContainer>
-                </StyledOptionHeader>
+                  </span>
+                </label>
                 {isDefined(option.cardContentExpanded) && isSelected && (
-                  <StyledExpandedContent>
+                  <div className={styles.expandedContent}>
                     {option.cardContentExpanded}
-                  </StyledExpandedContent>
+                  </div>
                 )}
               </Card.Content>
-            </StyledCardContentContainer>
+            </div>
           );
         })}
       </Card.Root>

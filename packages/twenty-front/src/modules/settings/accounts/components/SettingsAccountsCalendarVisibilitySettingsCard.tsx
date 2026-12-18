@@ -1,21 +1,14 @@
-import { styled } from '@linaria/react';
-
 import { SettingsAccountsVisibilityIcon } from '@/settings/accounts/components/SettingsAccountsVisibilityIcon';
 import { SettingsRadioSettingsCard } from '@/settings/components/SettingsRadioSettingsCard';
 import { msg } from '@lingui/core/macro';
 import { CalendarChannelVisibility } from '~/generated/graphql';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsAccountsCalendarVisibilitySettingsCard.module.css';
 
 type SettingsAccountsEventVisibilitySettingsCardProps = {
   onChange: (nextValue: CalendarChannelVisibility) => void;
   value?: CalendarChannelVisibility;
 };
-
-const StyledCardMediaContainer = styled.div`
-  > * {
-    height: ${themeCssVariables.spacing[8]};
-  }
-`;
 
 const eventSettingsVisibilityOptions = [
   {
@@ -23,9 +16,9 @@ const eventSettingsVisibilityOptions = [
     description: msg`The whole event details will be shared with your team.`,
     value: CalendarChannelVisibility.SHARE_EVERYTHING,
     cardMedia: (
-      <StyledCardMediaContainer>
+      <div className={styles.cardMediaContainer}>
         <SettingsAccountsVisibilityIcon subject="active" body="active" />
-      </StyledCardMediaContainer>
+      </div>
     ),
   },
   {
@@ -33,9 +26,9 @@ const eventSettingsVisibilityOptions = [
     description: msg`Only date & participants will be shared with your team.`,
     value: CalendarChannelVisibility.METADATA,
     cardMedia: (
-      <StyledCardMediaContainer>
+      <div className={styles.cardMediaContainer}>
         <SettingsAccountsVisibilityIcon subject="active" body="inactive" />
-      </StyledCardMediaContainer>
+      </div>
     ),
   },
 ];

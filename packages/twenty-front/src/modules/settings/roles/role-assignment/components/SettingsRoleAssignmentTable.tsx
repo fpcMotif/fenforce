@@ -8,7 +8,6 @@ import { useAtomFamilyStateValue } from '@/ui/utilities/state/jotai/hooks/useAto
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useMemo, useState } from 'react';
 
@@ -19,25 +18,7 @@ import { normalizeSearchText } from '~/utils/normalizeSearchText';
 import { type PartialWorkspaceMember } from '@/settings/roles/types/RoleWithPartialMembers';
 import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledTable = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
-
-const StyledTableRows = styled.div`
-  gap: ${themeCssVariables.spacing['0.5']};
-  padding-block: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSearchContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSearchInputContainer = styled.div`
-  > * input {
-    background: ${themeCssVariables.background.transparent.lighter};
-    border: 1px solid ${themeCssVariables.border.color.medium};
-  }
-`;
+import styles from './SettingsRoleAssignmentTable.module.css';
 
 type RoleTargetType = 'member' | 'agent' | 'apiKey';
 
@@ -144,8 +125,8 @@ export const SettingsRoleAssignmentTable = <T extends RoleTargetType>({
         title={t`Assigned ${roleTargetDisplayName}`}
         description={t`This role is assigned to these ${roleTargetDisplayName}.`}
       />
-      <StyledSearchContainer>
-        <StyledSearchInputContainer>
+      <div className={styles.searchContainer}>
+        <div className={styles.searchInputContainer}>
           <SettingsTextInput
             instanceId={`role-assignment-${roleTargetType}-search`}
             value={searchFilter}
@@ -155,15 +136,15 @@ export const SettingsRoleAssignmentTable = <T extends RoleTargetType>({
             LeftIcon={IconSearch}
             sizeVariant="lg"
           />
-        </StyledSearchInputContainer>
-      </StyledSearchContainer>
-      <StyledTable>
+        </div>
+      </div>
+      <div className={styles.table}>
         <TableRow gridAutoColumns="2fr 4fr">
           {tableConfig[roleTargetType].columns.map((column) => (
             <TableHeader key={column}>{column}</TableHeader>
           ))}
         </TableRow>
-        <StyledTableRows>
+        <div className={styles.tableRows}>
           {filteredRoleTargets.map((roleTarget) => (
             <SettingsRoleAssignmentTableRow
               key={roleTarget.id}
@@ -176,8 +157,8 @@ export const SettingsRoleAssignmentTable = <T extends RoleTargetType>({
               {tableConfig[roleTargetType].emptyStateText}
             </TableCell>
           )}
-        </StyledTableRows>
-      </StyledTable>
+        </div>
+      </div>
     </>
   );
 };

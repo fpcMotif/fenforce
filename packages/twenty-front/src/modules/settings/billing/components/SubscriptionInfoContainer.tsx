@@ -1,16 +1,17 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps } from 'react';
+import { clsx } from 'clsx';
 
-const StyledSubscriptionInfoContainer = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  padding: ${themeCssVariables.spacing[3]};
-  width: 100%;
-`;
+import styles from './SubscriptionInfoContainer.module.css';
+type StyledSubscriptionInfoContainerProps = ComponentProps<'div'>;
+const StyledSubscriptionInfoContainer = ({
+  className,
+  ...props
+}: StyledSubscriptionInfoContainerProps) => (
+  <div
+    className={clsx(styles.subscriptionInfoContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export { StyledSubscriptionInfoContainer as SubscriptionInfoContainer };

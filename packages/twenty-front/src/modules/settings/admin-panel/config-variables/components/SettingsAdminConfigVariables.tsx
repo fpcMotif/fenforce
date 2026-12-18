@@ -7,7 +7,6 @@ import { CONFIG_VARIABLE_SOURCE_OPTIONS } from '@/settings/admin-panel/config-va
 import { configVariableGroupFilterState } from '@/settings/admin-panel/config-variables/states/configVariableGroupFilterState';
 import { configVariableSourceFilterState } from '@/settings/admin-panel/config-variables/states/configVariableSourceFilterState';
 import { showHiddenGroupVariablesState } from '@/settings/admin-panel/config-variables/states/showHiddenGroupVariablesState';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
@@ -20,15 +19,7 @@ import { ConfigVariableSearchInput } from './ConfigVariableSearchInput';
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { Section } from 'twenty-ui/components';
 
-const StyledControlsContainer = styled.div`
-  display: flex;
-  gap: 8px;
-  justify-content: space-between;
-`;
-
-const StyledTableContainer = styled.div`
-  margin-bottom: 24px;
-`;
+import styles from './SettingsAdminConfigVariables.module.css';
 
 export const SettingsAdminConfigVariables = () => {
   const apolloAdminClient = useApolloAdminClient();
@@ -168,7 +159,7 @@ export const SettingsAdminConfigVariables = () => {
         <Section.Header title={t`Config Variables`} />
 
         <ConfigVariableFilterContainer activeChips={activeChips}>
-          <StyledControlsContainer>
+          <div className={styles.controlsContainer}>
             <ConfigVariableSearchInput value={search} onChange={setSearch} />
             <ConfigVariableFilterDropdown
               sourceFilter={configVariableSourceFilter}
@@ -179,28 +170,28 @@ export const SettingsAdminConfigVariables = () => {
               onGroupFilterChange={setConfigVariableGroupFilter}
               onShowHiddenChange={setShowHiddenGroupVariables}
             />
-          </StyledControlsContainer>
+          </div>
         </ConfigVariableFilterContainer>
       </Section.Root>
       {groupedVariables.size === 0 && (
-        <StyledTableContainer>
+        <div className={styles.tableContainer}>
           <Section.Root>
             <Section.Header
               title={t`No variables found`}
               description={t`No config variables match your current filters. Try adjusting your filters or search criteria.`}
             />
           </Section.Root>
-        </StyledTableContainer>
+        </div>
       )}
       {[...groupedVariables.entries()].map(([groupName, groupData]) => (
-        <StyledTableContainer key={groupName}>
+        <div className={styles.tableContainer} key={groupName}>
           <Section.Header
             title={groupName}
             description={groupData.description}
           />
 
           <SettingsAdminConfigVariablesTable variables={groupData.variables} />
-        </StyledTableContainer>
+        </div>
       ))}
     </>
   );

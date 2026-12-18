@@ -1,0 +1,7 @@
+.sectionContainer {
+  margin-bottom: var(--t-spacing-6);
+}
+
+.cancelButtonContainer {
+  margin-top: var(--t-spacing-4);
+}

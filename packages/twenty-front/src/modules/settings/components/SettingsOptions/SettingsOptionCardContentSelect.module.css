@@ -1,0 +1,23 @@
+.selectContainer {
+  flex-shrink: 0;
+  justify-content: flex-end;
+  margin-left: auto;
+  max-width: var(--settings-select-control-width, 120px);
+  width: var(--settings-select-control-width, auto);
+
+  @container settings-select-group (max-width: 520px) {
+    max-width: 100%;
+  }
+}
+
+.selectRow {
+  @container settings-select-group (max-width: 520px) {
+    flex-wrap: wrap;
+  }
+}
+
+.selectText {
+  @container settings-select-group (max-width: 520px) {
+    flex-basis: calc(100% - var(--t-spacing-8) - var(--t-spacing-3));
+  }
+}

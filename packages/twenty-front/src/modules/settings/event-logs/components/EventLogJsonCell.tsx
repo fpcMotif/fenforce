@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useRef, useState } from 'react';
 
@@ -6,21 +5,14 @@ import { JsonDisplay } from '@/ui/field/display/components/JsonDisplay/JsonDispl
 import { ExpandedFieldDisplay } from '@/ui/layout/expandable-list/components/ExpandedFieldDisplay';
 import { isDefined } from 'twenty-shared/utils';
 import { JsonTree } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type JsonValue } from 'type-fest';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
+
+import styles from './EventLogJsonCell.module.css';
 
 type EventLogJsonCellProps = {
   value: Record<string, unknown> | null | undefined;
 };
-
-const StyledJsonContainer = styled.div`
-  cursor: pointer;
-`;
-
-const StyledEmptyCell = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
 
 export const EventLogJsonCell = ({ value }: EventLogJsonCellProps) => {
   const { copyToClipboard } = useCopyToClipboard();
@@ -28,7 +20,7 @@ export const EventLogJsonCell = ({ value }: EventLogJsonCellProps) => {
   const anchorRef = useRef<HTMLDivElement>(null);
 
   if (!isDefined(value) || Object.keys(value).length === 0) {
-    return <StyledEmptyCell>-</StyledEmptyCell>;
+    return <span className={styles.emptyCell}>-</span>;
   }
 
   const handleClick = () => {
@@ -41,9 +33,13 @@ export const EventLogJsonCell = ({ value }: EventLogJsonCellProps) => {
 
   return (
     <>
-      <StyledJsonContainer ref={anchorRef} onClick={handleClick}>
+      <div
+        className={styles.jsonContainer}
+        ref={anchorRef}
+        onClick={handleClick}
+      >
         <JsonDisplay text={JSON.stringify(value)} />
-      </StyledJsonContainer>
+      </div>
       {isExpanded && (
         <ExpandedFieldDisplay
           anchorElement={anchorRef.current ?? undefined}

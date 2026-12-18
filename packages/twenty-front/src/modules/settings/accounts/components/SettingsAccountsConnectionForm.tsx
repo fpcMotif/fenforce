@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { type Control, Controller } from 'react-hook-form';
@@ -13,54 +12,8 @@ import {
 } from '@/settings/accounts/hooks/useImapSmtpCaldavConnectionForm';
 import { type AccountType } from 'twenty-shared/constants';
 import { Section } from 'twenty-ui/components';
-import { MOBILE_VIEWPORT, themeCssVariables } from 'twenty-ui/theme';
 
-const StyledFormContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledConnectionSection = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSectionHeader = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSectionTitle = styled.h3`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin: 0;
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledSectionDescription = styled.p`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin: 0;
-`;
-
-const StyledFieldRow = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    flex-direction: column;
-  }
-`;
-
-const StyledFieldGroup = styled.div`
-  flex: 1;
-
-  & > * {
-    width: 100%;
-  }
-`;
+import styles from './SettingsAccountsConnectionForm.module.css';
 
 type SettingsAccountsConnectionFormProps = {
   control: Control<ConnectionFormData, unknown, ConnectionFormOutput>;
@@ -98,7 +51,7 @@ export const SettingsAccountsConnectionForm = ({
   return (
     <Section.Root>
       <Section.Header title={t`Mail Account`} description={getDescription()} />
-      <StyledFormContainer>
+      <div className={styles.formContainer}>
         <Controller
           name="name"
           control={control}
@@ -130,14 +83,14 @@ export const SettingsAccountsConnectionForm = ({
           )}
         />
 
-        <StyledConnectionSection>
-          <StyledSectionHeader>
-            <StyledSectionTitle>{t`IMAP Configuration`}</StyledSectionTitle>
-            <StyledSectionDescription>
+        <div className={styles.connectionSection}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>{t`IMAP Configuration`}</h3>
+            <p className={styles.sectionDescription}>
               {t`Configure IMAP settings to receive and sync your emails.`}{' '}
               {t`Leave blank if you don't need to import emails.`}
-            </StyledSectionDescription>
-          </StyledSectionHeader>
+            </p>
+          </div>
 
           <Controller
             name="IMAP.host"
@@ -184,8 +137,8 @@ export const SettingsAccountsConnectionForm = ({
             }
           />
 
-          <StyledFieldRow>
-            <StyledFieldGroup>
+          <div className={styles.fieldRow}>
+            <div className={styles.fieldGroup}>
               <Controller
                 name="IMAP.port"
                 control={control}
@@ -203,9 +156,9 @@ export const SettingsAccountsConnectionForm = ({
                   />
                 )}
               />
-            </StyledFieldGroup>
+            </div>
 
-            <StyledFieldGroup>
+            <div className={styles.fieldGroup}>
               <Controller
                 name="IMAP.connectionSecurity"
                 control={control}
@@ -223,18 +176,18 @@ export const SettingsAccountsConnectionForm = ({
                   />
                 )}
               />
-            </StyledFieldGroup>
-          </StyledFieldRow>
-        </StyledConnectionSection>
+            </div>
+          </div>
+        </div>
 
-        <StyledConnectionSection>
-          <StyledSectionHeader>
-            <StyledSectionTitle>{t`SMTP Configuration`}</StyledSectionTitle>
-            <StyledSectionDescription>
+        <div className={styles.connectionSection}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>{t`SMTP Configuration`}</h3>
+            <p className={styles.sectionDescription}>
               {t`Configure SMTP settings to send emails from your account.`}{' '}
               {t`Leave blank if you don't need to send emails.`}
-            </StyledSectionDescription>
-          </StyledSectionHeader>
+            </p>
+          </div>
 
           <Controller
             name="SMTP.host"
@@ -280,8 +233,8 @@ export const SettingsAccountsConnectionForm = ({
             }
           />
 
-          <StyledFieldRow>
-            <StyledFieldGroup>
+          <div className={styles.fieldRow}>
+            <div className={styles.fieldGroup}>
               <Controller
                 name="SMTP.port"
                 control={control}
@@ -299,9 +252,9 @@ export const SettingsAccountsConnectionForm = ({
                   />
                 )}
               />
-            </StyledFieldGroup>
+            </div>
 
-            <StyledFieldGroup>
+            <div className={styles.fieldGroup}>
               <Controller
                 name="SMTP.connectionSecurity"
                 control={control}
@@ -319,18 +272,18 @@ export const SettingsAccountsConnectionForm = ({
                   />
                 )}
               />
-            </StyledFieldGroup>
-          </StyledFieldRow>
-        </StyledConnectionSection>
+            </div>
+          </div>
+        </div>
 
-        <StyledConnectionSection>
-          <StyledSectionHeader>
-            <StyledSectionTitle>{t`CalDAV Configuration`}</StyledSectionTitle>
-            <StyledSectionDescription>
+        <div className={styles.connectionSection}>
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>{t`CalDAV Configuration`}</h3>
+            <p className={styles.sectionDescription}>
               {t`Configure CalDAV settings to sync your calendar events.`}{' '}
               {t`Leave blank if you don't need calendar sync.`}
-            </StyledSectionDescription>
-          </StyledSectionHeader>
+            </p>
+          </div>
 
           <Controller
             name="CALDAV.host"
@@ -375,8 +328,8 @@ export const SettingsAccountsConnectionForm = ({
               }))
             }
           />
-        </StyledConnectionSection>
-      </StyledFormContainer>
+        </div>
+      </div>
     </Section.Root>
   );
 };

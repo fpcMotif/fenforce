@@ -1,0 +1,20 @@
+.tableHeaderRow {
+  margin-bottom: var(--t-spacing-2);
+}
+
+.fieldsContainer {
+  border-bottom: 1px solid var(--t-border-color-light);
+  padding-bottom: var(--t-spacing-2);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--t-spacing-2) 0;
+}
+
+.infoIconContainer {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}

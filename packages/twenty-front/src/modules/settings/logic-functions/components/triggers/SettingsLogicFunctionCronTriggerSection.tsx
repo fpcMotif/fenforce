@@ -1,21 +1,15 @@
 import { SettingsLogicFunctionTriggerPayloadFormat } from '@/settings/logic-functions/components/triggers/SettingsLogicFunctionTriggerPayloadFormat';
 import { SettingsLogicFunctionTriggerSection } from '@/settings/logic-functions/components/triggers/SettingsLogicFunctionTriggerSection';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { type CronTriggerSettings } from 'twenty-shared/application';
 import { isDefined } from 'twenty-shared/utils';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsLogicFunctionCronTriggerSection.module.css';
 
 const DEFAULT_CRON_SETTINGS: CronTriggerSettings = {
   pattern: '0 */1 * * *',
 };
-
-const StyledHint = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
 
 type SettingsLogicFunctionCronTriggerSectionProps = {
   value: CronTriggerSettings | null;
@@ -53,9 +47,9 @@ export const SettingsLogicFunctionCronTriggerSection = ({
             readOnly={readonly}
             fullWidth
           />
-          <StyledHint>
+          <div className={styles.hint}>
             {t`Format: [Minute] [Hour] [Day of Month] [Month] [Day of Week]`}
-          </StyledHint>
+          </div>
           <SettingsLogicFunctionTriggerPayloadFormat
             payload={{}}
             hint={t`Cron triggers pass no payload — the handler is called with an empty object.`}

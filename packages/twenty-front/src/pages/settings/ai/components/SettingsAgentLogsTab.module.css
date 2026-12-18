@@ -1,0 +1,7 @@
+.tableContainer {
+  margin-top: var(--t-spacing-3);
+}
+
+.tableHeaderRowContainer {
+  margin-bottom: var(--t-spacing-2);
+}

@@ -1,15 +1,8 @@
-import { styled } from '@linaria/react';
 import { IconCoins } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsBillingLimitAmount.module.css';
 
 const CREDITS_UNIT_ICON_SIZE = 12;
-
-const StyledAmount = styled.span`
-  align-items: center;
-  display: inline-flex;
-  gap: ${themeCssVariables.spacing[1]};
-  white-space: nowrap;
-`;
 
 type SettingsBillingLimitAmountProps = {
   text: string;
@@ -20,8 +13,8 @@ export const SettingsBillingLimitAmount = ({
   text,
   isCreditsMeter,
 }: SettingsBillingLimitAmountProps) => (
-  <StyledAmount>
+  <span className={styles.amount}>
     {text}
     {isCreditsMeter && <IconCoins size={CREDITS_UNIT_ICON_SIZE} />}
-  </StyledAmount>
+  </span>
 );

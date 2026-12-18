@@ -1,12 +1,10 @@
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
 import { Section, useToast } from 'twenty-ui/components';
 import { IconArchive, IconArchiveOff, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDialog';
@@ -19,10 +17,7 @@ import {
 } from '~/generated-metadata/graphql';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 
-const StyledDangerButtonsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsSkillDangerZone.module.css';
 
 const DELETE_SKILL_MODAL_ID = 'delete-skill-modal';
 
@@ -76,7 +71,7 @@ export const SettingsSkillDangerZone = ({
         title={t`Danger zone`}
         description={t`Deactivate or delete this skill`}
       />
-      <StyledDangerButtonsContainer>
+      <div className={styles.dangerButtonsContainer}>
         <Button
           startIcon={skill.isActive ? <IconArchive /> : <IconArchiveOff />}
           size="sm"
@@ -93,7 +88,7 @@ export const SettingsSkillDangerZone = ({
             color="danger"
           >{t`Delete`}</Button>
         )}
-      </StyledDangerButtonsContainer>
+      </div>
       <ConfirmationDialog
         dialogId={DELETE_SKILL_MODAL_ID}
         title={t`Delete Skill`}

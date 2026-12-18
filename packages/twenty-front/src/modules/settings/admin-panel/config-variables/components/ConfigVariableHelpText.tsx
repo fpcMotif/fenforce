@@ -1,16 +1,30 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 
 import { isConfigVariablesInDbEnabledState } from '@/client-config/states/isConfigVariablesInDbEnabledState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { ConfigSource, type ConfigVariable } from '~/generated-admin/graphql';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledHelpText = styled.div<{ color?: string }>`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: 1.5;
-`;
+import styles from './ConfigVariableHelpText.module.css';
+type StyledHelpTextProps = ComponentProps<'div'> & { color?: string };
+const StyledHelpText = ({
+  className,
+  style,
+  color: _color,
+  ...props
+}: StyledHelpTextProps) => (
+  <div
+    className={clsx(styles.helpText, className)}
+    style={
+      {
+        ...style,
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type ConfigVariableHelpTextProps = {
   variable: ConfigVariable;

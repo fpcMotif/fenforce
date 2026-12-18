@@ -3,15 +3,9 @@
 import { SettingsSecuritySsoRowDropdownMenu } from '@/settings/security/components/sso/SettingsSecuritySsoRowDropdownMenu';
 import { type SsoIdentityProvider } from '@/settings/security/types/SsoIdentityProvider';
 import { getColorBySsoIdentityProviderStatus } from '@/settings/security/utils/getColorBySsoIdentityProviderStatus';
-import { styled } from '@linaria/react';
 import { Status } from 'twenty-ui/primitives/data-display';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledRowRightContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsSsoIdentityProviderRowRightContainer.module.css';
 
 export const SettingsSsoIdentityProviderRowRightContainer = ({
   ssoIdp,
@@ -19,7 +13,7 @@ export const SettingsSsoIdentityProviderRowRightContainer = ({
   ssoIdp: Omit<SsoIdentityProvider, '__typename'>;
 }) => {
   return (
-    <StyledRowRightContainer>
+    <div className={styles.rowRightContainer}>
       <Status
         color={getColorBySsoIdentityProviderStatus[ssoIdp.status]}
         weight="medium"
@@ -27,6 +21,6 @@ export const SettingsSsoIdentityProviderRowRightContainer = ({
         {ssoIdp.status}
       </Status>
       <SettingsSecuritySsoRowDropdownMenu ssoIdp={ssoIdp} />
-    </StyledRowRightContainer>
+    </div>
   );
 };

@@ -1,0 +1,19 @@
+.iconWrapper {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.nameCell {
+  color: var(--t-font-color-primary);
+  flex: 1;
+  min-width: 0;
+}
+
+.nameContainer {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  overflow: hidden;
+  width: 100%;
+}

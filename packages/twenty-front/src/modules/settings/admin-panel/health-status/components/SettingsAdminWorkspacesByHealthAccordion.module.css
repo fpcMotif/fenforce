@@ -1,0 +1,50 @@
+.accordionHeaderButton {
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: var(--t-font-color-primary);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  justify-content: space-between;
+  padding: var(--t-spacing-3) var(--t-spacing-4);
+  text-align: left;
+  width: 100%;
+}
+
+.accordionHeaderButtonDisabled {
+  cursor: default;
+}
+
+.accordionContent {
+  border-top: 1px solid var(--t-border-color-medium);
+  padding: var(--t-spacing-3) var(--t-spacing-4);
+}
+
+.workspaceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.workspaceListItem {
+  border-bottom: 1px solid var(--t-border-color-light);
+  font-size: var(--t-font-size-sm);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.workspaceLink {
+  color: var(--t-font-color-secondary);
+  display: block;
+  padding: var(--t-spacing-2) 0;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--t-font-color-primary);
+    text-decoration: underline;
+  }
+}

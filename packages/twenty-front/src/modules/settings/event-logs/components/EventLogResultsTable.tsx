@@ -1,7 +1,12 @@
 import { SettingsEmptyPlaceholder } from '@/settings/components/SettingsEmptyPlaceholder';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useCallback, useEffect, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
 import { useInView } from 'react-intersection-observer';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 
@@ -22,6 +27,9 @@ import {
   type ColumnConfig,
   getColumnsForEventLogTable,
 } from '@/settings/event-logs/utils/getColumnsForEventLogTable';
+import { clsx } from 'clsx';
+
+import styles from './EventLogResultsTable.module.css';
 
 type EventLogResultsTableProps = {
   records: EventLogRecord[];
@@ -30,47 +38,94 @@ type EventLogResultsTableProps = {
   onLoadMore: () => void;
   selectedTable: EventLogTable;
 };
-
-const StyledScrollWrapperContainer = styled.div`
-  height: 100%;
-  overflow: hidden;
-`;
-
-const StyledTableContainer = styled.div`
-  > div {
-    min-width: 100%;
-  }
-`;
-
-const StyledResizableHeaderContainer = styled.div<{ isResizing?: boolean }>`
-  position: relative;
-  user-select: ${({ isResizing }) => (isResizing ? 'none' : 'auto')};
-`;
-
-const StyledResizeHandle = styled.div<{ isResizing: boolean }>`
-  background: ${({ isResizing }) =>
-    isResizing ? themeCssVariables.color.blue : 'transparent'};
-  bottom: 0;
-  cursor: col-resize;
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 4px;
-
-  &:hover {
-    background: ${themeCssVariables.color.blue};
-  }
-`;
-
-const StyledLoadingMore = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  padding: ${themeCssVariables.spacing[4]};
-  text-align: center;
-`;
-
-const StyledIntersectionObserver = styled.div`
-  height: 1px;
-`;
+type StyledScrollWrapperContainerProps = ComponentProps<'div'>;
+const StyledScrollWrapperContainer = ({
+  className,
+  ...props
+}: StyledScrollWrapperContainerProps) => (
+  <div
+    className={clsx(styles.scrollWrapperContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledTableContainerProps = ComponentProps<'div'>;
+const StyledTableContainer = ({
+  className,
+  ...props
+}: StyledTableContainerProps) => (
+  <div
+    className={clsx(styles.tableContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledResizableHeaderContainerProps = ComponentProps<'div'> & {
+  isResizing?: boolean;
+};
+const StyledResizableHeaderContainer = ({
+  className,
+  style,
+  isResizing,
+  ...props
+}: StyledResizableHeaderContainerProps) => (
+  <div
+    className={clsx(styles.resizableHeaderContainer, className)}
+    style={
+      {
+        ...style,
+        '--resizable-header-container-1': (({ isResizing }) =>
+          isResizing ? 'none' : 'auto')({ isResizing, ...props } as {
+          isResizing?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledResizeHandleProps = ComponentProps<'div'> & { isResizing: boolean };
+const StyledResizeHandle = ({
+  className,
+  style,
+  isResizing,
+  ...props
+}: StyledResizeHandleProps) => (
+  <div
+    className={clsx(styles.resizeHandle, className)}
+    style={
+      {
+        ...style,
+        '--resize-handle-1': (({ isResizing }) =>
+          isResizing ? themeCssVariables.color.blue : 'transparent')({
+          isResizing,
+          ...props,
+        } as { isResizing: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLoadingMoreProps = ComponentProps<'div'>;
+const StyledLoadingMore = ({ className, ...props }: StyledLoadingMoreProps) => (
+  <div
+    className={clsx(styles.loadingMore, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledIntersectionObserverProps = ComponentProps<'div'>;
+const StyledIntersectionObserver = ({
+  className,
+  ...props
+}: StyledIntersectionObserverProps) => (
+  <div
+    className={clsx(styles.intersectionObserver, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 const EVENT_LOG_SCROLL_WRAPPER_INSTANCE_ID = 'event-log-results-table';
 

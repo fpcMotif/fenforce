@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 
 import { useUnsubscribeTopics } from '@/activities/emails/hooks/useUnsubscribeTopics';
@@ -6,51 +5,9 @@ import { Section } from 'twenty-ui/components';
 import { Button, Checkbox } from 'twenty-ui/primitives/input';
 import { HorizontalSeparator } from 'twenty-ui/primitives/layout';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { UnsubscribeTopicVisibility } from '~/generated-metadata/graphql';
 
-const StyledViewport = styled.div`
-  align-items: center;
-  background: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  justify-content: center;
-  padding: ${themeCssVariables.spacing[10]} ${themeCssVariables.spacing[6]};
-`;
-
-const StyledCard = styled(Card.Root)`
-  --card-background-color: ${themeCssVariables.background.primary};
-
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[5]};
-  max-width: 420px;
-  padding: ${themeCssVariables.spacing[8]};
-  width: 100%;
-`;
-
-const StyledHeader = styled.div`
-  text-align: center;
-
-  h2 {
-    font-size: 20px;
-  }
-`;
-
-const StyledTopics = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledTopicRow = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  gap: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsUnsubscribePreview.module.css';
 
 export const SettingsUnsubscribePreview = () => {
   const { t } = useLingui();
@@ -72,10 +29,10 @@ export const SettingsUnsubscribePreview = () => {
             : t`Recipients can only unsubscribe from everything. Add a public topic to let them choose what they keep receiving.`
         }
       />
-      <StyledViewport>
+      <div className={styles.viewport}>
         {!loading && (
-          <StyledCard rounded>
-            <StyledHeader>
+          <Card.Root className={styles.card} rounded>
+            <div className={styles.header}>
               <Section.Header
                 title={t`Do you want to unsubscribe?`}
                 description={
@@ -84,21 +41,21 @@ export const SettingsUnsubscribePreview = () => {
                     : t`You will stop receiving these emails.`
                 }
               />
-            </StyledHeader>
+            </div>
             {hasPublicTopics ? (
               <>
-                <StyledTopics>
+                <div className={styles.topics}>
                   {publicTopics.map((topic) => (
-                    <StyledTopicRow key={topic.id}>
+                    <div className={styles.topicRow} key={topic.id}>
                       <Checkbox
                         checked
                         onCheckedChange={() => {}}
                         aria-label={topic.name ?? t`Untitled topic`}
                       />
                       {topic.name ?? t`Untitled topic`}
-                    </StyledTopicRow>
+                    </div>
                   ))}
-                </StyledTopics>
+                </div>
                 <Button
                   fullWidth
                   variant="solid"
@@ -117,9 +74,9 @@ export const SettingsUnsubscribePreview = () => {
                 color="accent"
               >{t`Unsubscribe`}</Button>
             )}
-          </StyledCard>
+          </Card.Root>
         )}
-      </StyledViewport>
+      </div>
     </Section.Root>
   );
 };

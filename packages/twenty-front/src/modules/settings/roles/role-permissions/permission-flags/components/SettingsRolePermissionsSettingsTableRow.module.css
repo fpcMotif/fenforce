@@ -1,0 +1,13 @@
+.name {
+  color: var(--t-font-color-primary);
+}
+
+.description {
+  color: var(--t-font-color-secondary);
+}
+
+.iconContainer {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,8 @@
+.value {
+  color: var(--value-1);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}

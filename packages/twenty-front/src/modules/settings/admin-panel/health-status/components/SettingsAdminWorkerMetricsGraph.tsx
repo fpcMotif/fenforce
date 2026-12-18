@@ -3,40 +3,16 @@ import { useApolloAdminClient } from '@/settings/admin-panel/apollo/hooks/useApo
 import { SettingsAdminWorkerMetricsTooltip } from '@/settings/admin-panel/health-status/components/SettingsAdminWorkerMetricsTooltip';
 import { SettingsTableCard } from '@/settings/components/SettingsTableCard';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { ResponsiveLine } from '@nivo/line';
 import { isDefined } from 'twenty-shared/utils';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import {
   GetQueueMetricsDocument,
   QueueMetricsTimeRange,
 } from '~/generated-admin/graphql';
 
-const StyledGraphContainer = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  height: 240px;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-  padding-top: 10px;
-  width: 100%;
-`;
-
-const StyledNoDataMessage = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.light};
-  display: flex;
-  height: 100%;
-  justify-content: center;
-`;
-
-const StyledSettingsTableCardContainer = styled.div`
-  > * {
-    padding-left: ${themeCssVariables.spacing[2]};
-    padding-right: ${themeCssVariables.spacing[2]};
-  }
-`;
+import styles from './SettingsAdminWorkerMetricsGraph.module.css';
 
 type SettingsAdminWorkerMetricsGraphProps = {
   queueName: string;
@@ -106,9 +82,11 @@ export const SettingsAdminWorkerMetricsGraph = ({
     <>
       <ToastOnQueryErrorEffect error={error} />
 
-      <StyledGraphContainer>
+      <div className={styles.graphContainer}>
         {loading ? (
-          <StyledNoDataMessage>{t`Loading metrics data...`}</StyledNoDataMessage>
+          <div
+            className={styles.noDataMessage}
+          >{t`Loading metrics data...`}</div>
         ) : hasData ? (
           <ResponsiveLine
             data={metricsData}
@@ -197,11 +175,13 @@ export const SettingsAdminWorkerMetricsGraph = ({
             ]}
           />
         ) : (
-          <StyledNoDataMessage>{t`No metrics data available`}</StyledNoDataMessage>
+          <div
+            className={styles.noDataMessage}
+          >{t`No metrics data available`}</div>
         )}
-      </StyledGraphContainer>
+      </div>
       {isDefined(metricsDetails) && (
-        <StyledSettingsTableCardContainer>
+        <div className={styles.settingsTableCardContainer}>
           <SettingsTableCard
             rounded
             items={Object.entries(metricsDetails)
@@ -219,7 +199,7 @@ export const SettingsAdminWorkerMetricsGraph = ({
             labelAlign="left"
             valueAlign="right"
           />
-        </StyledSettingsTableCardContainer>
+        </div>
       )}
     </>
   );

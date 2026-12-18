@@ -1,37 +1,65 @@
 import { AnimatedRotate } from '@/settings/roles/role-permissions/object-level-permissions/object-form/components/internal/AnimatedRotate/AnimatedRotate';
-import { styled } from '@linaria/react';
 import { IconReload, IconX } from 'twenty-ui/icon';
 import { Checkbox } from 'twenty-ui/primitives/input';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './OverridableCheckbox.module.css';
 
 export type OverridableCheckboxType = 'default' | 'override' | 'no_cta';
-
-const StyledOverridableCheckboxContainer = styled.div`
-  align-items: center;
-  display: inline-flex;
-  justify-content: flex-start;
-  width: calc(${themeCssVariables.icon.size.xl} * 2 * 1px);
-`;
-
-const StyledOverridableCheckboxContainerItem = styled.div`
-  align-items: center;
-  display: flex;
-  height: calc(${themeCssVariables.icon.size.xl} * 1px);
-  justify-content: center;
-  width: calc(${themeCssVariables.icon.size.xl} * 1px);
-`;
-
-const StyledIconWrapper = styled.div<{
+type StyledOverridableCheckboxContainerProps = ComponentProps<'div'>;
+const StyledOverridableCheckboxContainer = ({
+  className,
+  ...props
+}: StyledOverridableCheckboxContainerProps) => (
+  <div
+    className={clsx(styles.overridableCheckboxContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOverridableCheckboxContainerItemProps = ComponentProps<'div'>;
+const StyledOverridableCheckboxContainerItem = ({
+  className,
+  ...props
+}: StyledOverridableCheckboxContainerItemProps) => (
+  <div
+    className={clsx(styles.overridableCheckboxContainerItem, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledIconWrapperProps = ComponentProps<'div'> & {
   isDisabled?: boolean;
-}>`
-  align-items: center;
-  cursor: ${({ isDisabled }) => (isDisabled ? 'not-allowed' : 'pointer')};
-  display: flex;
-  height: 100%;
-  justify-content: center;
-  opacity: ${({ isDisabled }) => (isDisabled ? 0.5 : 1)};
-  width: 100%;
-`;
+};
+const StyledIconWrapper = ({
+  className,
+  style,
+  isDisabled,
+  ...props
+}: StyledIconWrapperProps) => (
+  <div
+    className={clsx(styles.iconWrapper, className)}
+    style={
+      {
+        ...style,
+        '--icon-wrapper-1': (({ isDisabled }) =>
+          isDisabled ? 'not-allowed' : 'pointer')({ isDisabled, ...props } as {
+          isDisabled?: boolean;
+        }),
+        '--icon-wrapper-2': (({ isDisabled }) => (isDisabled ? 0.5 : 1))({
+          isDisabled,
+          ...props,
+        } as {
+          isDisabled?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export type OverridableCheckboxProps = {
   type?: OverridableCheckboxType;

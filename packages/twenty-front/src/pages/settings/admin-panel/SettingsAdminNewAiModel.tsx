@@ -11,7 +11,6 @@ import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLay
 import { Select } from '@/ui/input/components/Select';
 import { TextInput } from '@/ui/input/components/TextInput';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
@@ -22,14 +21,9 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Info, Section, useToast } from 'twenty-ui/components';
 import { IconPlus } from 'twenty-ui/icon';
 import { Checkbox, Switch } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { OrganizationAdornment } from '~/pages/settings/enterprise/components/OrganizationAdornment';
 
-const StyledComboInputContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsAdminNewAiModel.module.css';
 
 const MODALITY_OPTIONS = [
   { value: 'image', label: t`Image` },
@@ -37,19 +31,6 @@ const MODALITY_OPTIONS = [
   { value: 'audio', label: t`Audio` },
   { value: 'video', label: t`Video` },
 ];
-
-const StyledCheckboxRow = styled.div`
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  padding: ${themeCssVariables.spacing[1]} 0;
-`;
-
-const StyledModalitiesContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
 
 type ModelSuggestion = {
   modelId: string;
@@ -437,7 +418,7 @@ export const SettingsAdminNewAiModel = () => {
               title={t`Pricing`}
               description={t`Cost per million tokens (USD)`}
             />
-            <StyledComboInputContainer>
+            <div className={styles.comboInputContainer}>
               <Controller
                 name="inputCostPerMillionTokens"
                 control={form.control}
@@ -464,7 +445,7 @@ export const SettingsAdminNewAiModel = () => {
                   />
                 )}
               />
-            </StyledComboInputContainer>
+            </div>
           </Section.Root>
 
           <Section.Root>
@@ -472,7 +453,7 @@ export const SettingsAdminNewAiModel = () => {
               title={t`Cache pricing`}
               description={t`Cost per million tokens for cached input (USD)`}
             />
-            <StyledComboInputContainer>
+            <div className={styles.comboInputContainer}>
               <Controller
                 name="cachedInputCostPerMillionTokens"
                 control={form.control}
@@ -499,7 +480,7 @@ export const SettingsAdminNewAiModel = () => {
                   />
                 )}
               />
-            </StyledComboInputContainer>
+            </div>
           </Section.Root>
 
           <Section.Root>
@@ -507,7 +488,7 @@ export const SettingsAdminNewAiModel = () => {
               title={t`Limits`}
               description={t`Token limits for context and output`}
             />
-            <StyledComboInputContainer>
+            <div className={styles.comboInputContainer}>
               <Controller
                 name="contextWindowTokens"
                 control={form.control}
@@ -542,7 +523,7 @@ export const SettingsAdminNewAiModel = () => {
                   />
                 )}
               />
-            </StyledComboInputContainer>
+            </div>
           </Section.Root>
 
           <Section.Root>
@@ -554,12 +535,13 @@ export const SettingsAdminNewAiModel = () => {
               name="modalities"
               control={form.control}
               render={({ field: { onChange, value } }) => (
-                <StyledModalitiesContainer>
+                <div className={styles.modalitiesContainer}>
                   {MODALITY_OPTIONS.map((option) => {
                     const isChecked = value.includes(option.value);
 
                     return (
-                      <StyledCheckboxRow
+                      <div
+                        className={styles.checkboxRow}
                         key={option.value}
                         onClick={() => {
                           const updated = isChecked
@@ -586,10 +568,10 @@ export const SettingsAdminNewAiModel = () => {
                           onClick={(event) => event.stopPropagation()}
                         />
                         <span>{option.label}</span>
-                      </StyledCheckboxRow>
+                      </div>
                     );
                   })}
-                </StyledModalitiesContainer>
+                </div>
               )}
             />
           </Section.Root>

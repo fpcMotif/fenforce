@@ -1,40 +1,13 @@
-import { styled } from '@linaria/react';
 import { type ComponentType } from 'react';
 
 import { SettingsListSkeletonCard } from '@/settings/components/SettingsListSkeletonCard';
 
 import { type IconComponent, IconPlus } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { SettingsListItemCardContent } from './SettingsListItemCardContent';
 
-const StyledFooterContainer = styled.div`
-  > div {
-    align-items: center;
-    display: flex;
-    padding: ${themeCssVariables.spacing[1]};
-  }
-`;
-
-const StyledButton = styled.button`
-  align-items: center;
-  background: ${themeCssVariables.background.primary};
-  border: none;
-  border-radius: ${themeCssVariables.border.radius.sm};
-  color: ${themeCssVariables.font.color.secondary};
-  cursor: pointer;
-  display: flex;
-  flex: 1 0 0;
-  gap: ${themeCssVariables.spacing[2]};
-  height: ${themeCssVariables.spacing[8]};
-  padding: 0 ${themeCssVariables.spacing[1]};
-  padding-left: ${themeCssVariables.spacing[2]};
-  width: 100%;
-
-  &:hover {
-    background: ${themeCssVariables.background.transparent.light};
-  }
-`;
+import styles from './SettingsListCard.module.css';
 
 type SettingsListCardProps<ListItem extends { id: string }> = {
   items: ListItem[];
@@ -93,14 +66,14 @@ export const SettingsListCard = <
         />
       ))}
       {hasFooter && (
-        <StyledFooterContainer>
+        <div className={styles.footerContainer}>
           <Card.Footer divider={!!items.length}>
-            <StyledButton onClick={onFooterButtonClick}>
+            <button className={styles.button} onClick={onFooterButtonClick}>
               <IconPlus size={theme.icon.size.md} />
               {footerButtonLabel}
-            </StyledButton>
+            </button>
           </Card.Footer>
-        </StyledFooterContainer>
+        </div>
       )}
     </Card.Root>
   );

@@ -1,0 +1,10 @@
+.inputsContainer {
+  display: grid;
+  gap: var(--t-spacing-2) var(--t-spacing-4);
+  grid-template-areas: 'input-1 input-1';
+  grid-template-columns: 1fr 1fr;
+
+  & :first-of-type {
+    grid-area: input-1;
+  }
+}

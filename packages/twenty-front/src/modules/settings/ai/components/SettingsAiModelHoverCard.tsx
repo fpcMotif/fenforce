@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Chip } from 'twenty-ui/primitives/data-display';
 import {
@@ -19,24 +18,7 @@ import { SettingsTableCard } from '@/settings/components/SettingsTableCard';
 import { isDefined } from 'twenty-shared/utils';
 import { formatNumber } from '~/utils/format/formatNumber';
 
-const StyledHoverCardWrapper = styled.div`
-  border-radius: ${themeCssVariables.border.radius.md};
-  box-shadow: ${themeCssVariables.boxShadow.strong};
-  overflow: hidden;
-  width: 320px;
-`;
-
-const StyledChipContainer = styled.div`
-  max-width: 100%;
-  overflow: hidden;
-`;
-
-const StyledValueText = styled.span`
-  display: inline-block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
+import styles from './SettingsAiModelHoverCard.module.css';
 
 const formatCost = (
   inputCost?: number | null,
@@ -82,7 +64,7 @@ export const SettingsAiModelHoverCard = ({
       Icon: IconTag,
       label: t`Name`,
       value: (
-        <StyledChipContainer>
+        <div className={styles.chipContainer}>
           <Chip
             size="sm"
             color="primary"
@@ -97,13 +79,13 @@ export const SettingsAiModelHoverCard = ({
           >
             {model.label}
           </Chip>
-        </StyledChipContainer>
+        </div>
       ),
     },
     {
       Icon: IconBuildingSkyscraper,
       label: t`Provider`,
-      value: <StyledValueText>{providerLabel}</StyledValueText>,
+      value: <span className={styles.valueText}>{providerLabel}</span>,
     },
     ...(isDefined(model.inputCostPerMillionTokens) ||
     isDefined(model.outputCostPerMillionTokens)
@@ -112,12 +94,12 @@ export const SettingsAiModelHoverCard = ({
             Icon: IconUsers,
             label: t`Cost per 1M tokens`,
             value: (
-              <StyledValueText>
+              <span className={styles.valueText}>
                 {formatCost(
                   model.inputCostPerMillionTokens,
                   model.outputCostPerMillionTokens,
                 )}
-              </StyledValueText>
+              </span>
             ),
           },
         ]
@@ -128,12 +110,12 @@ export const SettingsAiModelHoverCard = ({
             Icon: IconWindow,
             label: t`Context`,
             value: (
-              <StyledValueText>
+              <span className={styles.valueText}>
                 {`${formatNumber(model.contextWindowTokens, {
                   abbreviate: true,
                   decimals: 1,
                 })} tokens`}
-              </StyledValueText>
+              </span>
             ),
           },
         ]
@@ -144,12 +126,12 @@ export const SettingsAiModelHoverCard = ({
             Icon: IconBolt,
             label: t`Max output`,
             value: (
-              <StyledValueText>
+              <span className={styles.valueText}>
                 {`${formatNumber(model.maxOutputTokens, {
                   abbreviate: true,
                   decimals: 1,
                 })} tokens`}
-              </StyledValueText>
+              </span>
             ),
           },
         ]
@@ -160,9 +142,9 @@ export const SettingsAiModelHoverCard = ({
             Icon: IconFlag,
             label: t`Data residency`,
             value: (
-              <StyledValueText>
+              <span className={styles.valueText}>
                 {getDataResidencyDisplay(model.dataResidency)}
-              </StyledValueText>
+              </span>
             ),
           },
         ]
@@ -170,12 +152,12 @@ export const SettingsAiModelHoverCard = ({
   ];
 
   return (
-    <StyledHoverCardWrapper>
+    <div className={styles.hoverCardWrapper}>
       <SettingsTableCard
         rounded
         items={items}
         gridAutoColumns={`${themeCssVariables.spacing[30]} 1fr`}
       />
-    </StyledHoverCardWrapper>
+    </div>
   );
 };

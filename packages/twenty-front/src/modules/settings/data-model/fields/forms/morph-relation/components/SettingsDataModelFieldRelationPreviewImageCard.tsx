@@ -1,22 +1,41 @@
-import { styled } from '@linaria/react';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledRelationImage = styled.img<{
+import styles from './SettingsDataModelFieldRelationPreviewImageCard.module.css';
+const StyledRelationImage = ({
+  className,
+  style,
+  flip,
+  isMobile,
+  ...props
+}: ComponentProps<'img'> & {
   flip?: boolean;
   isMobile: boolean;
-}>`
-  margin: auto;
-  transform: ${({ flip, isMobile }) => {
-    let transform = '';
-    if (isMobile) {
-      transform += 'rotate(90deg) ';
+}) => (
+  <img
+    className={clsx(styles.relationImage, className)}
+    style={
+      {
+        ...style,
+        '--relation-image-1': (({ flip, isMobile }) => {
+          let transform = '';
+          if (isMobile) {
+            transform += 'rotate(90deg) ';
+          }
+          if (flip === true) {
+            transform += 'scaleX(-1)';
+          }
+          return transform.trim();
+        })({ flip, isMobile, ...props } as {
+          flip?: boolean;
+          isMobile: boolean;
+        }),
+      } as CSSProperties
     }
-    if (flip === true) {
-      transform += 'scaleX(-1)';
-    }
-    return transform.trim();
-  }};
-  width: 54px;
-`;
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsDataModelRelationPreviewImage = ({
   isMobile,

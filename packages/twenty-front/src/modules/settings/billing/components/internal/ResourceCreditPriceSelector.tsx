@@ -9,7 +9,6 @@ import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDi
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useMemo, useState } from 'react';
 import { isDefined } from 'twenty-shared/utils';
@@ -21,22 +20,15 @@ import {
   IconCreditCard,
 } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   SetResourceCreditSubscriptionPriceDocument,
   SubscriptionInterval,
   type BillingPriceLicensed,
 } from '~/generated-metadata/graphql';
 
-const PREDEFINED_RESOURCE_CREDIT_PACKAGE_MULTIPLIERS = [2, 4];
+import styles from './ResourceCreditPriceSelector.module.css';
 
-const StyledActionContainer = styled.div`
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: flex-end;
-`;
+const PREDEFINED_RESOURCE_CREDIT_PACKAGE_MULTIPLIERS = [2, 4];
 
 export const ResourceCreditPriceSelector = ({
   resourceCreditPrices,
@@ -354,7 +346,7 @@ export const ResourceCreditPriceSelector = ({
 
   return (
     <>
-      <StyledActionContainer>
+      <div className={styles.actionContainer}>
         {canCancelCreditPackSwitch && (
           <Button
             startIcon={<IconCircleX />}
@@ -411,7 +403,7 @@ export const ResourceCreditPriceSelector = ({
                 : t`Manage`}
           </Button>
         )}
-      </StyledActionContainer>
+      </div>
       <ResourceCreditPackagePickerModal
         currentCreditAmountDisplay={currentCreditAmountDisplay}
         currentCreditPriceDisplay={currentCreditPriceDisplay}

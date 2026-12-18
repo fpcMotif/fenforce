@@ -1,0 +1,16 @@
+.tableContainer {
+  border-bottom: 1px solid var(--t-border-color-light);
+  margin-top: var(--t-spacing-3);
+}
+
+.actionCell {
+  justify-content: flex-end;
+  padding-right: 0;
+}
+
+.empty {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-md);
+  padding: var(--t-spacing-3);
+  text-align: center;
+}

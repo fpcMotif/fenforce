@@ -4,17 +4,11 @@ import { SettingsOptionCardContentSwitch } from '@/settings/components/SettingsO
 import { IconArrowBarToDown, IconPinned, IconShield } from 'twenty-ui/icon';
 import { type ApplicationRegistration } from '~/generated-metadata/graphql';
 import { UpdateAdminApplicationRegistrationDocument } from '~/generated-admin/graphql';
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { useMutation } from '@apollo/client/react';
 import { useLingui } from '@lingui/react/macro';
 import { useApolloAdminClient } from '@/settings/admin-panel/apollo/hooks/useApolloAdminClient';
 
-const StyledSwitchContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
+import styles from './SettingsAdminApplicationRegistrationGeneralSwitches.module.css';
 
 export const SettingsAdminApplicationRegistrationGeneralSwitches = ({
   registration,
@@ -32,7 +26,7 @@ export const SettingsAdminApplicationRegistrationGeneralSwitches = ({
   return (
     <Section.Root>
       <Section.Header title={t`Installation`} />
-      <StyledSwitchContainer>
+      <div className={styles.switchContainer}>
         <Card.Root rounded fullWidth>
           <SettingsOptionCardContentSwitch
             Icon={IconArrowBarToDown}
@@ -87,7 +81,7 @@ export const SettingsAdminApplicationRegistrationGeneralSwitches = ({
             }
           />
         </Card.Root>
-      </StyledSwitchContainer>
+      </div>
     </Section.Root>
   );
 };

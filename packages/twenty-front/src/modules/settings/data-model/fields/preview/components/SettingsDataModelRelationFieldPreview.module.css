@@ -1,0 +1,23 @@
+.fieldPreview {
+  align-items: center;
+  background-color: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  display: flex;
+  gap: var(--t-spacing-2);
+  height: fit-content;
+  line-height: 24px;
+  margin-top: var(--t-spacing-2);
+  overflow: hidden;
+  padding: 0 var(--field-preview-1);
+  padding-bottom: var(--t-spacing-2);
+  padding-top: var(--t-spacing-2);
+  white-space: nowrap;
+}
+
+.fieldLabel {
+  align-items: center;
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  gap: var(--t-spacing-1);
+}

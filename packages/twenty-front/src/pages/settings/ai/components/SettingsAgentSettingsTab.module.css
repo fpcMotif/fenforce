@@ -1,0 +1,21 @@
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+}
+
+.iconNameRow {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+
+.nameContainer {
+  flex: 1;
+}
+
+.errorMessage {
+  color: var(--t-color-red);
+  font-size: var(--t-font-size-sm);
+  margin-top: var(--t-spacing-1);
+}

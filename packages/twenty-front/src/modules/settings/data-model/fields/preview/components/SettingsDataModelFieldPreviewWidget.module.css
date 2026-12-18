@@ -1,0 +1,12 @@
+.cardContainer {
+  > div {
+    border-radius: var(--t-border-radius-md);
+    color: var(--t-font-color-primary);
+  }
+}
+
+.cardContentContainer {
+  > div {
+    padding: var(--t-spacing-2);
+  }
+}

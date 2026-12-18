@@ -3,39 +3,14 @@ import { type RoleWithPartialMembers } from '@/settings/roles/types/RoleWithPart
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { t } from '@lingui/core/macro';
-import { styled } from '@linaria/react';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { IconChevronRight, IconLock, useIcons } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { WorkspaceMemberAvatarStack } from '@/workspace-member/components/WorkspaceMemberAvatarStack';
 
-const StyledNameCell = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledAssignedToCell = styled.div`
-  display: flex;
-  justify-content: flex-end;
-`;
-
-const StyledIconLockContainer = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: flex-end;
-`;
-
-const StyledTableRowContainer = styled.div`
-  > * {
-    &:hover {
-      background: ${themeCssVariables.background.transparent.light};
-      cursor: pointer;
-    }
-  }
-`;
+import styles from './SettingsRolesTableRow.module.css';
 
 type SettingsRolesTableRowProps = {
   role: RoleWithPartialMembers;
@@ -60,7 +35,7 @@ export const SettingsRolesTableRow = ({ role }: SettingsRolesTableRowProps) => {
   );
 
   return (
-    <StyledTableRowContainer>
+    <div className={styles.tableRowContainer}>
       <TableRow
         key={role.id}
         gridAutoColumns="332px 5fr 1fr"
@@ -68,34 +43,34 @@ export const SettingsRolesTableRow = ({ role }: SettingsRolesTableRowProps) => {
         to={getSettingsPath(SettingsPath.RoleDetail, { roleId: role.id })}
       >
         <TableCell>
-          <StyledNameCell>
+          <div className={styles.nameCell}>
             <Icon size={theme.icon.size.md} stroke={theme.icon.stroke.sm} />
             {role.label}
             {!role.isEditable && (
-              <StyledIconLockContainer>
+              <div className={styles.iconLockContainer}>
                 <IconLock
                   color={theme.font.color.light}
                   stroke={theme.icon.stroke.sm}
                   size={theme.icon.size.sm}
                 />
-              </StyledIconLockContainer>
+              </div>
             )}
-          </StyledNameCell>
+          </div>
         </TableCell>
         <TableCell align="right">
-          <StyledAssignedToCell>
+          <div className={styles.assignedToCell}>
             <WorkspaceMemberAvatarStack
               defaultAvatarName={t`Workspace member`}
               maxVisible={MAX_VISIBLE_ROLE_MEMBER_AVATARS}
               totalWorkspaceMembersCount={role.workspaceMembers.length}
               workspaceMembers={enrichedWorkspaceMembers}
             />
-          </StyledAssignedToCell>
+          </div>
         </TableCell>
         <TableCell align="right" color={theme.font.color.tertiary}>
           <IconChevronRight size={theme.icon.size.md} />
         </TableCell>
       </TableRow>
-    </StyledTableRowContainer>
+    </div>
   );
 };

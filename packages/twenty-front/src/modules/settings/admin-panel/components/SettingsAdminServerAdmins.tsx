@@ -6,7 +6,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useQuery } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
@@ -16,12 +15,9 @@ import { IconChevronRight } from 'twenty-ui/icon';
 import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { GetServerAdminsDocument } from '~/generated-admin/graphql';
 
-const SERVER_ADMINS_GRID_TEMPLATE_COLUMNS = '1fr 2fr 1fr 36px';
+import styles from './SettingsAdminServerAdmins.module.css';
 
-const StyledEmptyState = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  padding: ${themeCssVariables.spacing[4]} 0;
-`;
+const SERVER_ADMINS_GRID_TEMPLATE_COLUMNS = '1fr 2fr 1fr 36px';
 
 export const SettingsAdminServerAdmins = () => {
   const theme = useTheme();
@@ -42,9 +38,13 @@ export const SettingsAdminServerAdmins = () => {
       {loading ? (
         <SettingsSectionSkeletonLoader />
       ) : error ? (
-        <StyledEmptyState>{t`Failed to load server administrators.`}</StyledEmptyState>
+        <div
+          className={styles.emptyState}
+        >{t`Failed to load server administrators.`}</div>
       ) : serverAdmins.length === 0 ? (
-        <StyledEmptyState>{t`No server administrators found.`}</StyledEmptyState>
+        <div
+          className={styles.emptyState}
+        >{t`No server administrators found.`}</div>
       ) : (
         <Table>
           <TableRow gridTemplateColumns={SERVER_ADMINS_GRID_TEMPLATE_COLUMNS}>

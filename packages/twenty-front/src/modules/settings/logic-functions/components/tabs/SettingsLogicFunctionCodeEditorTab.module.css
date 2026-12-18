@@ -1,0 +1,5 @@
+.tabListContainer {
+  > * {
+    border-bottom: none;
+  }
+}

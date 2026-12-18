@@ -1,5 +1,4 @@
 import { t } from '@lingui/core/macro';
-import { styled } from '@linaria/react';
 
 import { isNonEmptyString } from '@sniptt/guards';
 import { type AskQuestionAnswer, type AskQuestionItem } from 'twenty-shared/ai';
@@ -9,83 +8,115 @@ import { IconCheck } from 'twenty-ui/icon';
 import { themeCssVariables } from 'twenty-ui/theme';
 
 import { TextWithChatReferences } from '@/ai/components/TextWithChatReferences';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsAdminChatAskQuestionsQuestion.module.css';
 
 type SettingsAdminChatAskQuestionsQuestionProps = {
   question: AskQuestionItem;
   answer: AskQuestionAnswer | undefined;
 };
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledHeaderRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledMultiSelectHint = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.xs};
-`;
-
-const StyledQuestionText = styled.p`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  line-height: 1.4;
-  margin: 0;
-  overflow-wrap: anywhere;
-`;
-
-const StyledOptionsList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing['0.5']};
-`;
-
-const StyledOptionRow = styled.div<{ isSelected: boolean }>`
-  background: ${({ isSelected }) =>
-    isSelected
-      ? themeCssVariables.background.transparent.light
-      : 'transparent'};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing['0.5']};
-  padding: ${themeCssVariables.spacing[1]} ${themeCssVariables.spacing[2]};
-`;
-
-const StyledOptionLabelRow = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  gap: ${themeCssVariables.spacing[1]};
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-
-  svg {
-    color: ${themeCssVariables.color.blue};
-    flex-shrink: 0;
-  }
-`;
-
-const StyledRecommended = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  flex-shrink: 0;
-`;
-
-const StyledOptionDescription = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-`;
+type StyledContainerProps = ComponentProps<'div'>;
+const StyledContainer = ({ className, ...props }: StyledContainerProps) => (
+  <div
+    className={clsx(styles.container, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledHeaderRowProps = ComponentProps<'div'>;
+const StyledHeaderRow = ({ className, ...props }: StyledHeaderRowProps) => (
+  <div
+    className={clsx(styles.headerRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledMultiSelectHintProps = ComponentProps<'span'>;
+const StyledMultiSelectHint = ({
+  className,
+  ...props
+}: StyledMultiSelectHintProps) => (
+  <span
+    className={clsx(styles.multiSelectHint, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledQuestionTextProps = ComponentProps<'p'>;
+const StyledQuestionText = ({
+  className,
+  ...props
+}: StyledQuestionTextProps) => (
+  <p
+    className={clsx(styles.questionText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOptionsListProps = ComponentProps<'div'>;
+const StyledOptionsList = ({ className, ...props }: StyledOptionsListProps) => (
+  <div
+    className={clsx(styles.optionsList, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOptionRowProps = ComponentProps<'div'> & { isSelected: boolean };
+const StyledOptionRow = ({
+  className,
+  style,
+  isSelected,
+  ...props
+}: StyledOptionRowProps) => (
+  <div
+    className={clsx(styles.optionRow, className)}
+    style={
+      {
+        ...style,
+        '--option-row-1': (({ isSelected }) =>
+          isSelected
+            ? themeCssVariables.background.transparent.light
+            : 'transparent')({ isSelected, ...props } as {
+          isSelected: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOptionLabelRowProps = ComponentProps<'div'>;
+const StyledOptionLabelRow = ({
+  className,
+  ...props
+}: StyledOptionLabelRowProps) => (
+  <div
+    className={clsx(styles.optionLabelRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledRecommendedProps = ComponentProps<'span'>;
+const StyledRecommended = ({ className, ...props }: StyledRecommendedProps) => (
+  <span
+    className={clsx(styles.recommended, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledOptionDescriptionProps = ComponentProps<'span'>;
+const StyledOptionDescription = ({
+  className,
+  ...props
+}: StyledOptionDescriptionProps) => (
+  <span
+    className={clsx(styles.optionDescription, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsAdminChatAskQuestionsQuestion = ({
   question,

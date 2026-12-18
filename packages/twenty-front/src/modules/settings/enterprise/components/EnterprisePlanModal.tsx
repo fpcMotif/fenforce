@@ -5,18 +5,14 @@ import { ENTERPRISE_CHECKOUT_SESSION } from '@/settings/enterprise/graphql/queri
 import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useApolloClient } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { CardPicker, MainButton, useToast } from 'twenty-ui/components';
 import { Loader } from 'twenty-ui/primitives/feedback';
 import { RadioGroup } from 'twenty-ui/primitives/input';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledCheckoutButton = styled(MainButton)`
-  width: 200px;
-`;
+import styles from './EnterprisePlanModal.module.css';
 
 export const ENTERPRISE_PLAN_MODAL_ID = 'enterprise-plan-modal';
 
@@ -24,72 +20,6 @@ type BillingInterval = 'monthly' | 'yearly';
 
 const MONTHLY_PRICE = 25;
 const YEARLY_PRICE = 19;
-
-const StyledSubscriptionContainer = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  flex-direction: column;
-  margin: ${themeCssVariables.spacing[8]} 0 ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledPriceContainer = styled.div`
-  align-items: center;
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  display: flex;
-  flex-direction: column;
-  margin: ${themeCssVariables.spacing[4]} ${themeCssVariables.spacing[3]} 0
-    ${themeCssVariables.spacing[4]};
-  padding-bottom: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledPrice = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.xxl};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledPriceUnit = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-`;
-
-const StyledBenefitsContainer = styled.div`
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: ${themeCssVariables.spacing[4]} ${themeCssVariables.spacing[3]};
-  width: 100%;
-`;
-
-const StyledIntervalContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[8]};
-  width: 100%;
-`;
-
-const StyledIntervalCardContent = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const StyledIntervalTitle = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.md};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledIntervalSubtitle = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.md};
-`;
 
 export const EnterprisePlanModal = () => {
   const { t } = useLingui();
@@ -164,45 +94,50 @@ export const EnterprisePlanModal = () => {
             <Title noMarginTop>{t`Get Organization`}</Title>
             <SubTitle>{t`Enjoy a 30-day free trial`}</SubTitle>
 
-            <StyledSubscriptionContainer>
-              <StyledPriceContainer>
-                <StyledPrice>{`$${price}`}</StyledPrice>
-                <StyledPriceUnit>{priceUnit}</StyledPriceUnit>
-              </StyledPriceContainer>
-              <StyledBenefitsContainer>
+            <div className={styles.subscriptionContainer}>
+              <div className={styles.priceContainer}>
+                <span className={styles.price}>{`$${price}`}</span>
+                <span className={styles.priceUnit}>{priceUnit}</span>
+              </div>
+              <div className={styles.benefitsContainer}>
                 {benefits.map((benefit) => (
                   <SubscriptionBenefit key={benefit}>
                     {benefit}
                   </SubscriptionBenefit>
                 ))}
-              </StyledBenefitsContainer>
-            </StyledSubscriptionContainer>
+              </div>
+            </div>
 
             <RadioGroup
-              render={<StyledIntervalContainer />}
+              render={<div className={styles.intervalContainer} />}
               aria-label={t`Billing interval`}
               value={selectedInterval}
               onValueChange={setSelectedInterval}
             >
               <CardPicker value="monthly">
-                <StyledIntervalCardContent>
-                  <StyledIntervalTitle>{t`Monthly`}</StyledIntervalTitle>
-                  <StyledIntervalSubtitle>{`$${MONTHLY_PRICE} / ${t`seat / month`}`}</StyledIntervalSubtitle>
-                </StyledIntervalCardContent>
+                <div className={styles.intervalCardContent}>
+                  <div className={styles.intervalTitle}>{t`Monthly`}</div>
+                  <div
+                    className={styles.intervalSubtitle}
+                  >{`$${MONTHLY_PRICE} / ${t`seat / month`}`}</div>
+                </div>
               </CardPicker>
               <CardPicker value="yearly">
-                <StyledIntervalCardContent>
-                  <StyledIntervalTitle>{t`Yearly`}</StyledIntervalTitle>
-                  <StyledIntervalSubtitle>{`$${YEARLY_PRICE} / ${t`seat / month`}`}</StyledIntervalSubtitle>
-                </StyledIntervalCardContent>
+                <div className={styles.intervalCardContent}>
+                  <div className={styles.intervalTitle}>{t`Yearly`}</div>
+                  <div
+                    className={styles.intervalSubtitle}
+                  >{`$${YEARLY_PRICE} / ${t`seat / month`}`}</div>
+                </div>
               </CardPicker>
             </RadioGroup>
 
-            <StyledCheckoutButton
+            <MainButton
+              className={styles.checkoutButton}
               onClick={handleContinue}
               startIcon={isLoading && <Loader />}
               disabled={isLoading}
-            >{t`Continue`}</StyledCheckoutButton>
+            >{t`Continue`}</MainButton>
           </Dialog.Body>
         </Dialog.Popup>
       )}

@@ -10,17 +10,18 @@ import {
 } from '@/settings/billing/types/SettingsBillingPlanComparison';
 import { useNumberFormat } from '@/localization/hooks/useNumberFormat';
 import { useLingui } from '@lingui/react/macro';
-import { styled } from '@linaria/react';
+import clsx from 'clsx';
 import {
   Button,
   SegmentedControl,
   type SegmentedControlOption,
 } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   BillingPlanKey,
   SubscriptionInterval,
 } from '~/generated-metadata/graphql';
+
+import styles from './SettingsBillingPlanComparisonTable.module.css';
 
 type SettingsBillingPlanComparisonTableProps = {
   billingInterval: SettingsBillingPlanInterval;
@@ -30,122 +31,6 @@ type SettingsBillingPlanComparisonTableProps = {
   planActions: Record<BillingPlanKey, SettingsBillingPlanAction>;
   planPrices: SettingsBillingPlanPrices;
 };
-
-const STICKY_HEADER_TOP_OFFSET = themeCssVariables.spacing[6];
-
-const StyledContentContainer = styled.div`
-  max-width: 694px;
-  width: 100%;
-`;
-
-const StyledStickyHeaderContainer = styled.div`
-  background: ${themeCssVariables.background.primary};
-  margin-top: calc(${STICKY_HEADER_TOP_OFFSET} * -1);
-  padding-top: ${STICKY_HEADER_TOP_OFFSET};
-  position: sticky;
-  top: 0;
-  width: 100%;
-  z-index: 2;
-`;
-
-const StyledComparisonTable = styled.div`
-  display: grid;
-  row-gap: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledComparisonHeaderGrid = styled.div`
-  background: ${themeCssVariables.border.color.medium};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow: clip;
-  row-gap: 1px;
-  width: 100%;
-`;
-
-const StyledComparisonBodyGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow: clip;
-  width: 100%;
-`;
-
-const StyledHeaderCell = styled.div`
-  align-items: flex-start;
-  background: ${themeCssVariables.background.secondary};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[5]};
-  justify-content: space-between;
-  min-height: 104px;
-  min-width: 0;
-  overflow: clip;
-  padding: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledHeaderText = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  min-width: 0;
-  width: 100%;
-`;
-
-const StyledPlanTitle = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  line-height: 1.4;
-  min-height: 20px;
-  width: 100%;
-`;
-
-const StyledComparisonTitle = styled(StyledPlanTitle)`
-  color: ${themeCssVariables.font.color.secondary};
-  font-weight: ${themeCssVariables.font.weight.regular};
-`;
-
-const StyledPlanSubtitle = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  line-height: 1.6;
-`;
-
-const StyledPriceLine = styled.div`
-  align-items: baseline;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledPrice = styled.span`
-  font-size: ${themeCssVariables.font.size.lg};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  line-height: 1.2;
-`;
-
-const StyledPriceSuffix = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  line-height: 1.4;
-`;
-
-const StyledActionSlot = styled.div`
-  min-width: 0;
-
-  > * {
-    max-width: 100%;
-  }
-`;
 
 export const SettingsBillingPlanComparisonTable = ({
   billingInterval,
@@ -171,19 +56,21 @@ export const SettingsBillingPlanComparisonTable = ({
   ] satisfies SegmentedControlOption<SettingsBillingPlanInterval>[];
 
   return (
-    <StyledContentContainer>
-      <StyledComparisonTable>
-        <StyledStickyHeaderContainer>
-          <StyledComparisonHeaderGrid>
-            <StyledHeaderCell>
-              <StyledHeaderText>
-                <StyledComparisonTitle>{t`Compare plans`}</StyledComparisonTitle>
-                <StyledPlanSubtitle>
+    <div className={styles.contentContainer}>
+      <div className={styles.comparisonTable}>
+        <div className={styles.stickyHeaderContainer}>
+          <div className={styles.comparisonHeaderGrid}>
+            <div className={styles.headerCell}>
+              <div className={styles.headerText}>
+                <div className={clsx(styles.planTitle, styles.comparisonTitle)}>
+                  {t`Compare plans`}
+                </div>
+                <div className={styles.planSubtitle}>
                   {billingInterval === SubscriptionInterval.Year
                     ? t`Save 25% when billed annually`
                     : t`Billed monthly`}
-                </StyledPlanSubtitle>
-              </StyledHeaderText>
+                </div>
+              </div>
               <SegmentedControl
                 aria-label={t`Billing period`}
                 itemWidth="content"
@@ -191,32 +78,34 @@ export const SettingsBillingPlanComparisonTable = ({
                 options={billingIntervalOptions}
                 value={billingInterval}
               />
-            </StyledHeaderCell>
+            </div>
 
             {SETTINGS_BILLING_COMPARED_PLAN_KEYS.map((planKey) => {
               const action = planActions[planKey];
               const price = planPrices[planKey][billingInterval];
 
               return (
-                <StyledHeaderCell key={planKey}>
-                  <StyledHeaderText>
-                    <StyledPlanTitle>
+                <div className={styles.headerCell} key={planKey}>
+                  <div className={styles.headerText}>
+                    <div className={styles.planTitle}>
                       {planKey === BillingPlanKey.PRO
                         ? t`Pro plan`
                         : t`Organization`}
-                    </StyledPlanTitle>
-                    <StyledPriceLine>
-                      <StyledPrice>
+                    </div>
+                    <div className={styles.priceLine}>
+                      <span className={styles.price}>
                         $
                         <AnimatedFormattedNumber
                           value={price}
                           formatValue={formatAnimatedPrice}
                         />
-                      </StyledPrice>
-                      <StyledPriceSuffix>{t`/user per month`}</StyledPriceSuffix>
-                    </StyledPriceLine>
-                  </StyledHeaderText>
-                  <StyledActionSlot>
+                      </span>
+                      <span className={styles.priceSuffix}>
+                        {t`/user per month`}
+                      </span>
+                    </div>
+                  </div>
+                  <div className={styles.actionSlot}>
                     <Button
                       startIcon={
                         isDefined(action.Icon) ? <action.Icon /> : undefined
@@ -230,14 +119,14 @@ export const SettingsBillingPlanComparisonTable = ({
                     >
                       {action.title}
                     </Button>
-                  </StyledActionSlot>
-                </StyledHeaderCell>
+                  </div>
+                </div>
               );
             })}
-          </StyledComparisonHeaderGrid>
-        </StyledStickyHeaderContainer>
+          </div>
+        </div>
 
-        <StyledComparisonBodyGrid>
+        <div className={styles.comparisonBodyGrid}>
           {SETTINGS_BILLING_PLAN_COMPARISON_ROWS.map((row, rowIndex) => (
             <SettingsBillingPlanComparisonTableRow
               key={`row-${rowIndex}`}
@@ -245,8 +134,8 @@ export const SettingsBillingPlanComparisonTable = ({
               row={row}
             />
           ))}
-        </StyledComparisonBodyGrid>
-      </StyledComparisonTable>
-    </StyledContentContainer>
+        </div>
+      </div>
+    </div>
   );
 };

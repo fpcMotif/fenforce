@@ -1,10 +1,9 @@
 import { AnimatedFormattedNumber } from '@/settings/billing/components/internal/AnimatedFormattedNumber';
 import { BILLING_MODAL_IDS } from '@/settings/billing/constants/BillingModalIds';
 import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { AnimatePresence, motion } from 'framer-motion';
-import { type ElementType, type ReactNode } from 'react';
+import { type ElementType, type ReactNode, type ComponentProps } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
@@ -17,164 +16,225 @@ import {
 import { Button, Slider } from 'twenty-ui/primitives/input';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+
+import styles from './ResourceCreditPackagePickerModal.module.css';
 
 const PACKAGE_SUMMARY_ROW_HEIGHT = 24;
 const PACKAGE_SUMMARY_ROW_GAP = 4;
-
-const StyledCenteredTitle = styled.div`
-  text-align: center;
-
-  h2 {
-    margin-bottom: ${themeCssVariables.spacing[6]};
-  }
-`;
-
-const StyledSectionContainer = styled.div`
-  font-size: ${themeCssVariables.font.size.md};
-  line-height: 1.4;
-  margin-bottom: ${themeCssVariables.spacing[6]};
-  text-box-edge: cap alphabetic;
-  text-box-trim: trim-both;
-`;
-
-const StyledPackageCard = styled.div`
-  background-color: ${themeCssVariables.background.secondary};
-  border: 1px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-  padding: 11px;
-`;
-
-const StyledPackageHeader = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledPackageHeaderRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  height: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledPackageHeaderTitle = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-`;
-
-const StyledPackageCreditAmount = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  white-space: nowrap;
-`;
-
-const StyledPackagePrice = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  flex: 1 1 auto;
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.regular};
-  text-align: right;
-  white-space: nowrap;
-`;
-
-const StyledPackageDetails = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledPackageDivider = styled.div`
-  background-color: ${themeCssVariables.border.color.medium};
-  height: 1px;
-  width: 100%;
-`;
-
-const StyledPackageSummaryRows = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const StyledPackageSummaryRow = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  height: ${themeCssVariables.spacing[6]};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-  min-width: 0;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-`;
+type StyledCenteredTitleProps = ComponentProps<'div'>;
+const StyledCenteredTitle = ({
+  className,
+  ...props
+}: StyledCenteredTitleProps) => (
+  <div
+    className={clsx(styles.centeredTitle, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSectionContainerProps = ComponentProps<'div'>;
+const StyledSectionContainer = ({
+  className,
+  ...props
+}: StyledSectionContainerProps) => (
+  <div
+    className={clsx(styles.sectionContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageCardProps = ComponentProps<'div'>;
+const StyledPackageCard = ({ className, ...props }: StyledPackageCardProps) => (
+  <div
+    className={clsx(styles.packageCard, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageHeaderProps = ComponentProps<'div'>;
+const StyledPackageHeader = ({
+  className,
+  ...props
+}: StyledPackageHeaderProps) => (
+  <div
+    className={clsx(styles.packageHeader, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageHeaderRowProps = ComponentProps<'div'>;
+const StyledPackageHeaderRow = ({
+  className,
+  ...props
+}: StyledPackageHeaderRowProps) => (
+  <div
+    className={clsx(styles.packageHeaderRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageHeaderTitleProps = ComponentProps<'div'>;
+const StyledPackageHeaderTitle = ({
+  className,
+  ...props
+}: StyledPackageHeaderTitleProps) => (
+  <div
+    className={clsx(styles.packageHeaderTitle, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageCreditAmountProps = ComponentProps<'span'>;
+const StyledPackageCreditAmount = ({
+  className,
+  ...props
+}: StyledPackageCreditAmountProps) => (
+  <span
+    className={clsx(styles.packageCreditAmount, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackagePriceProps = ComponentProps<'span'>;
+const StyledPackagePrice = ({
+  className,
+  ...props
+}: StyledPackagePriceProps) => (
+  <span
+    className={clsx(styles.packagePrice, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageDetailsProps = ComponentProps<'div'>;
+const StyledPackageDetails = ({
+  className,
+  ...props
+}: StyledPackageDetailsProps) => (
+  <div
+    className={clsx(styles.packageDetails, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageDividerProps = ComponentProps<'div'>;
+const StyledPackageDivider = ({
+  className,
+  ...props
+}: StyledPackageDividerProps) => (
+  <div
+    className={clsx(styles.packageDivider, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageSummaryRowsProps = ComponentProps<'div'>;
+const StyledPackageSummaryRows = ({
+  className,
+  ...props
+}: StyledPackageSummaryRowsProps) => (
+  <div
+    className={clsx(styles.packageSummaryRows, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageSummaryRowProps = ComponentProps<'div'>;
+const StyledPackageSummaryRow = ({
+  className,
+  ...props
+}: StyledPackageSummaryRowProps) => (
+  <div
+    className={clsx(styles.packageSummaryRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 const StyledAnimatedPackageSummaryRow = motion.create(StyledPackageSummaryRow);
-
-const StyledPackageSummaryLabel = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.tertiary};
-  display: flex;
-  flex: 0 0 116px;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[1]};
-  min-height: ${themeCssVariables.spacing[6]};
-  min-width: 0;
-`;
-
-const StyledPackageSummaryLabelText = styled.div`
-  flex: 0 0 96px;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledPackageSummaryValue = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.primary};
-  display: flex;
-  flex: 1 1 auto;
-  font-size: ${themeCssVariables.font.size.md};
-  min-height: ${themeCssVariables.spacing[6]};
-  min-width: 0;
-  overflow: hidden;
-  padding: 0 ${themeCssVariables.spacing[1]};
-  white-space: nowrap;
-`;
-
-const StyledMutedText = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  margin-left: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledAmountWithUnit = styled.span`
-  align-items: center;
-  display: inline-flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledCurrentValueText = styled.span`
-  text-decoration-line: none;
-
-  &[data-strikethrough='true'] {
-    text-decoration-line: line-through;
-  }
-`;
-
-const StyledModalActions = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledActionSlot = styled.div`
-  flex: 1;
-`;
+type StyledPackageSummaryLabelProps = ComponentProps<'div'>;
+const StyledPackageSummaryLabel = ({
+  className,
+  ...props
+}: StyledPackageSummaryLabelProps) => (
+  <div
+    className={clsx(styles.packageSummaryLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageSummaryLabelTextProps = ComponentProps<'div'>;
+const StyledPackageSummaryLabelText = ({
+  className,
+  ...props
+}: StyledPackageSummaryLabelTextProps) => (
+  <div
+    className={clsx(styles.packageSummaryLabelText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPackageSummaryValueProps = ComponentProps<'div'>;
+const StyledPackageSummaryValue = ({
+  className,
+  ...props
+}: StyledPackageSummaryValueProps) => (
+  <div
+    className={clsx(styles.packageSummaryValue, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledMutedTextProps = ComponentProps<'span'>;
+const StyledMutedText = ({ className, ...props }: StyledMutedTextProps) => (
+  <span
+    className={clsx(styles.mutedText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledAmountWithUnitProps = ComponentProps<'span'>;
+const StyledAmountWithUnit = ({
+  className,
+  ...props
+}: StyledAmountWithUnitProps) => (
+  <span
+    className={clsx(styles.amountWithUnit, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCurrentValueTextProps = ComponentProps<'span'>;
+const StyledCurrentValueText = ({
+  className,
+  ...props
+}: StyledCurrentValueTextProps) => (
+  <span
+    className={clsx(styles.currentValueText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledModalActionsProps = ComponentProps<'div'>;
+const StyledModalActions = ({
+  className,
+  ...props
+}: StyledModalActionsProps) => (
+  <div
+    className={clsx(styles.modalActions, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledActionSlotProps = ComponentProps<'div'>;
+const StyledActionSlot = ({ className, ...props }: StyledActionSlotProps) => (
+  <div
+    className={clsx(styles.actionSlot, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 const PackageSummaryLabelText = ({ label }: { label: string }) => (
   <StyledPackageSummaryLabelText>

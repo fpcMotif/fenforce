@@ -1,0 +1,19 @@
+.secondaryBar {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  min-height: var(--t-spacing-10);
+  padding: 0 var(--t-spacing-3);
+  position: relative;
+  width: 100%;
+
+  &::after {
+    background-color: var(--t-border-color-light);
+    bottom: 0;
+    content: '';
+    height: 1px;
+    left: 0;
+    position: absolute;
+    right: 0;
+  }
+}

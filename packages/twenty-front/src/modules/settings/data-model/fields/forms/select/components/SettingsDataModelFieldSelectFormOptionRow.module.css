@@ -1,0 +1,37 @@
+.row {
+  align-items: center;
+  display: flex;
+  min-height: var(--t-spacing-6);
+  padding: var(--t-spacing-1_5) 0;
+}
+
+.colorSampleContainer {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  margin-bottom: var(--t-spacing-1);
+  margin-left: 14px;
+  margin-right: 14px;
+  margin-top: var(--t-spacing-1);
+}
+
+.optionInputContainer {
+  flex-grow: 1;
+  width: 100%;
+
+  & input {
+    height: var(--t-spacing-6);
+  }
+}
+
+.iconGripVerticalContainer {
+  align-items: center;
+  display: flex;
+  margin-right: 3px;
+}
+
+.lightIconButtonContainer {
+  align-items: center;
+  display: flex;
+  margin-left: var(--t-spacing-2);
+}

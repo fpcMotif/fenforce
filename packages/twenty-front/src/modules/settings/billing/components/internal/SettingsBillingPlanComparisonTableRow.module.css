@@ -1,0 +1,41 @@
+.featureCell {
+  align-items: center;
+  background: var(--t-background-primary);
+  border-top: var(--feature-cell-1);
+  box-sizing: border-box;
+  color: var(--feature-cell-2);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  line-height: 1.4;
+  min-height: 40px;
+  min-width: 0;
+  padding: 0 var(--t-spacing-4);
+}
+
+.categoryCell {
+  align-items: center;
+  background: var(--t-background-secondary);
+  border-top: var(--category-cell-1);
+  box-sizing: border-box;
+  color: var(--t-font-color-primary);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  grid-column: 1 / -1;
+  line-height: 1.4;
+  min-height: 40px;
+  padding: 0 var(--t-spacing-4);
+}
+
+.cellText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.comparisonCellIcon {
+  color: var(--comparison-cell-icon-1);
+  display: flex;
+}

@@ -1,0 +1,87 @@
+.containerWrapper {
+  > div {
+    padding-bottom: 14px;
+  }
+}
+
+.optionsLabel {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-xs);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin-bottom: var(--t-spacing-1_5);
+  margin-left: var(--options-label-1);
+  margin-top: var(--t-spacing-1);
+  width: 100%;
+}
+
+.apiKeyContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  width: 100%;
+}
+
+.apiKey {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-xs);
+  font-weight: var(--t-font-weight-semi-bold);
+  margin-bottom: var(--t-spacing-1_5);
+  margin-top: var(--t-spacing-1);
+  white-space: nowrap;
+
+  width: 100%;
+}
+
+.labelContainer {
+  align-items: center;
+  display: flex;
+  width: 100%;
+}
+
+.iconContainer {
+  align-items: center;
+  border-right: 1px solid var(--t-color-yellow);
+  display: flex;
+
+  margin-bottom: var(--t-spacing-1_5);
+  margin-top: var(--t-spacing-1);
+}
+
+.iconPointContainer {
+  align-items: center;
+  display: flex;
+  margin-right: var(--t-spacing-0_5);
+}
+
+.footerContainer {
+  > div {
+    background-color: var(--t-background-secondary);
+    padding: var(--t-spacing-1);
+  }
+}
+
+.buttonContainer {
+  > button {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+.optionsHeaderContainer {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--t-spacing-1_5);
+  margin-top: var(--t-spacing-1);
+  width: 100%;
+}
+
+.textAreaContainer {
+  margin-bottom: var(--t-spacing-2);
+}
+
+.helpText {
+  color: var(--t-font-color-light);
+  font-size: var(--t-font-size-xs);
+  margin-bottom: var(--t-spacing-2);
+  margin-top: var(--t-spacing-1);
+}

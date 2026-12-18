@@ -1,0 +1,79 @@
+.node {
+  background-color: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  box-shadow: var(--t-box-shadow-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  padding: var(--t-spacing-2);
+  width: 220px;
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.objectName {
+  border: 0;
+  border-radius: var(--t-border-radius-sm) var(--t-border-radius-sm) 0 0;
+  display: flex;
+  font-weight: var(--t-font-weight-medium);
+  gap: var(--t-spacing-1);
+  position: relative;
+  text-align: center;
+}
+
+.innerCard {
+  background-color: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-light);
+  border-radius: var(--t-border-radius-sm);
+  color: var(--t-font-color-tertiary);
+  display: flex;
+  flex-flow: column nowrap;
+  gap: var(--t-spacing-0_5);
+  padding: var(--t-spacing-2) 0 var(--t-spacing-2) 0;
+}
+
+.cardRow {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+  height: 24px;
+}
+
+.cardRowOther {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: var(--t-spacing-2);
+  height: 24px;
+  padding: 0 var(--t-spacing-2);
+
+  &:hover {
+    background-color: var(--t-background-tertiary);
+  }
+}
+
+.cardRowText {
+}
+
+.objectInstanceCount {
+  color: var(--t-font-color-tertiary);
+}
+
+.objectLinkContainer {
+  > a {
+    align-items: center;
+    color: var(--t-font-color-primary);
+    display: flex;
+    gap: var(--t-spacing-1);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--t-font-color-secondary);
+    }
+  }
+}

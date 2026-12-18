@@ -1,0 +1,59 @@
+.slot {
+  align-items: center;
+  background-color: var(--t-background-transparent-lighter);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-sm);
+  display: flex;
+  font-size: var(--t-font-size-md);
+  height: 32px;
+  justify-content: center;
+  outline: 0;
+  outline-color: var(--slot-1);
+  outline-color: var(--t-border-color-medium);
+
+  .group:hover &,
+  .group:focus-within & {
+    border-color: var(--t-border-color-medium);
+  }
+
+  outline-style: var(--slot-2);
+  outline-width: var(--slot-3);
+
+  position: relative;
+  transition: all 0.3s;
+  width: 24px;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.caretContainer {
+  align-items: center;
+  animation: caret-blink 1s steps(2, start) infinite;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+}
+
+.placeholderChar {
+  opacity: 0.2;
+}
+
+.inputChar {
+  opacity: 1;
+}
+
+.caret {
+  background-color: var(--t-font-color-primary);
+  height: 20px;
+  width: 1px;
+}

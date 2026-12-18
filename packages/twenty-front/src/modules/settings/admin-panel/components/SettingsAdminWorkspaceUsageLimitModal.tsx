@@ -1,12 +1,10 @@
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { isDefined, isNonEmptyString } from 'twenty-shared/utils';
 import { Section, useToast } from 'twenty-ui/components';
 import { Button } from 'twenty-ui/primitives/input';
 import { Dialog } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 import { useApolloAdminClient } from '@/settings/admin-panel/apollo/hooks/useApolloAdminClient';
@@ -24,31 +22,13 @@ import { DialogInstance } from '@/ui/layout/dialog/components/DialogInstance';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { type DeleteWorkspaceUsageLimitMutation } from '~/generated-admin/graphql';
 
+import styles from './SettingsAdminWorkspaceUsageLimitModal.module.css';
+
 type SettingsAdminWorkspaceUsageLimitModalProps = {
   dialogId: string;
   workspaceId: string;
   row: AdminUsageLimitRow;
 };
-
-const StyledSectionContainer = styled.div`
-  margin-bottom: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledFields = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledActions = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[6]};
-`;
-
-const StyledActionSlot = styled.div`
-  flex: 1;
-`;
 
 const parsePositiveInteger = (value: string): number | null => {
   const parsed = Number(value);
@@ -209,13 +189,13 @@ export const SettingsAdminWorkspaceUsageLimitModal = ({
           }}
         >
           <Dialog.Title>{t`Set limit for this workspace`}</Dialog.Title>
-          <StyledSectionContainer>
+          <div className={styles.sectionContainer}>
             <Section.Root align="center" color="primary">
               {t`${scopeLabel} — the instance default is ${defaultText}. Saving applies to this workspace only.`}
             </Section.Root>
-          </StyledSectionContainer>
+          </div>
 
-          <StyledFields>
+          <div className={styles.fields}>
             <SettingsTextInput
               instanceId={`${dialogId}-limit-value`}
               label={isDefined(meterLabel) ? t(meterLabel) : t`Limit`}
@@ -240,11 +220,11 @@ export const SettingsAdminWorkspaceUsageLimitModal = ({
                 fullWidth
               />
             )}
-          </StyledFields>
+          </div>
 
-          <StyledActions>
+          <div className={styles.actions}>
             {row.isOverridden && (
-              <StyledActionSlot>
+              <div className={styles.actionSlot}>
                 <Button
                   onClick={handleReset}
                   fullWidth
@@ -252,16 +232,16 @@ export const SettingsAdminWorkspaceUsageLimitModal = ({
                   variant="outline"
                   color="danger"
                 >{t`Reset`}</Button>
-              </StyledActionSlot>
+              </div>
             )}
-            <StyledActionSlot>
+            <div className={styles.actionSlot}>
               <Button
                 onClick={handleClose}
                 fullWidth
                 variant="outline"
               >{t`Cancel`}</Button>
-            </StyledActionSlot>
-            <StyledActionSlot>
+            </div>
+            <div className={styles.actionSlot}>
               <Button
                 onClick={handleSubmit}
                 fullWidth
@@ -269,8 +249,8 @@ export const SettingsAdminWorkspaceUsageLimitModal = ({
                 variant="solid"
                 color="accent"
               >{t`Save`}</Button>
-            </StyledActionSlot>
-          </StyledActions>
+            </div>
+          </div>
         </Dialog.Popup>
       )}
     </DialogInstance>

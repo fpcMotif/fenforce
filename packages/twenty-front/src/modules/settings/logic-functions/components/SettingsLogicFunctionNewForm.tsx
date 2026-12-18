@@ -2,18 +2,12 @@ import { type LogicFunctionFormValues } from '@/logic-functions/hooks/useLogicFu
 import { SettingsOptionCardContentCounter } from '@/settings/components/SettingsOptions/SettingsOptionCardContentCounter';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { TextArea } from '@/ui/input/components/TextArea';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
 import { IconClockHour8 } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledInputsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsLogicFunctionNewForm.module.css';
 
 export const SettingsLogicFunctionNewForm = ({
   formValues,
@@ -35,7 +29,7 @@ export const SettingsLogicFunctionNewForm = ({
         title={t`About`}
         description={t`Name and describe your function`}
       />
-      <StyledInputsContainer>
+      <div className={styles.inputsContainer}>
         <SettingsTextInput
           instanceId={nameTextInputId}
           placeholder={t`Name`}
@@ -66,7 +60,7 @@ export const SettingsLogicFunctionNewForm = ({
             disabled={readonly}
           />
         </Card.Root>
-      </StyledInputsContainer>
+      </div>
     </Section.Root>
   );
 };

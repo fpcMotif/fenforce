@@ -24,6 +24,10 @@ const checks = [
     'architecture',
     ['bun', 'tools/migration/check-architecture-debt.mjs', '--self-test'],
   ],
+  [
+    'style-debt',
+    ['bun', 'tools/migration/check-style-debt.mjs', '--self-test'],
+  ],
   ['catalog', ['bun', 'docs/migration/check-map.mjs', '--self-test']],
   ['convex', ['bun', 'run', '--cwd', 'deployments/convex', 'check']],
   [

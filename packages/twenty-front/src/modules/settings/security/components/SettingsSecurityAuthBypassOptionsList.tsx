@@ -6,23 +6,17 @@ import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 
 import { useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { capitalize } from 'twenty-shared/utils';
 import { useToast } from 'twenty-ui/components';
 import { IconGoogle, IconMicrosoft, IconPassword } from 'twenty-ui/icon';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 import {
   type AuthProviders,
   UpdateWorkspaceDocument,
 } from '~/generated-metadata/graphql';
 
-const StyledSettingsSecurityOptionsList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsSecurityAuthBypassOptionsList.module.css';
 
 export const SettingsSecurityAuthBypassOptionsList = () => {
   const { t } = useLingui();
@@ -81,7 +75,7 @@ export const SettingsSecurityAuthBypassOptionsList = () => {
   }
 
   return (
-    <StyledSettingsSecurityOptionsList>
+    <div className={styles.settingsSecurityOptionsList}>
       <Card.Root rounded>
         {authProviders.google === true && (
           <SettingsOptionCardContentSwitch
@@ -116,6 +110,6 @@ export const SettingsSecurityAuthBypassOptionsList = () => {
           />
         )}
       </Card.Root>
-    </StyledSettingsSecurityOptionsList>
+    </div>
   );
 };

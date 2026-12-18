@@ -1,42 +1,53 @@
-import { styled } from '@linaria/react';
 import { IconArrowDown, IconArrowUp } from 'twenty-ui/icon';
 
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsAccountsMessageAutoCreationIcon.module.css';
 
 type SettingsAccountsMessageAutoCreationIconProps = {
   className?: string;
   isSentActive?: boolean;
   isReceivedActive?: boolean;
 };
-
-const StyledIconContainer = styled.div`
-  align-items: stretch;
-  border: 2px solid ${themeCssVariables.border.color.medium};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  color: ${themeCssVariables.font.color.light};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing['0.5']};
-  height: 40px;
-  justify-content: center;
-  padding: ${themeCssVariables.spacing['0.5']};
-  width: 32px;
-`;
-
-const StyledDirectionSkeleton = styled.div<{ isActive?: boolean }>`
-  align-items: center;
-  background-color: ${({ isActive }) =>
-    isActive
-      ? themeCssVariables.accent.accent7
-      : themeCssVariables.border.color.medium};
-  border-radius: 1px;
-  color: ${themeCssVariables.font.color.inverted};
-  display: flex;
-  flex: 1 0 0;
-  justify-content: center;
-  min-height: 0;
-`;
+type StyledIconContainerProps = ComponentProps<'div'>;
+const StyledIconContainer = ({
+  className,
+  ...props
+}: StyledIconContainerProps) => (
+  <div
+    className={clsx(styles.iconContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledDirectionSkeletonProps = ComponentProps<'div'> & {
+  isActive?: boolean;
+};
+const StyledDirectionSkeleton = ({
+  className,
+  style,
+  isActive,
+  ...props
+}: StyledDirectionSkeletonProps) => (
+  <div
+    className={clsx(styles.directionSkeleton, className)}
+    style={
+      {
+        ...style,
+        '--direction-skeleton-1': (({ isActive }) =>
+          isActive
+            ? themeCssVariables.accent.accent7
+            : themeCssVariables.border.color.medium)({ isActive, ...props } as {
+          isActive?: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsAccountsMessageAutoCreationIcon = ({
   className,

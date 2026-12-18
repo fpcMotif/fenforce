@@ -1,0 +1,25 @@
+.nameCell {
+  color: var(--t-font-color-primary);
+  display: flex;
+  gap: var(--t-spacing-1);
+}
+
+.assignedToCell {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.iconLockContainer {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tableRowContainer {
+  > * {
+    &:hover {
+      background: var(--t-background-transparent-light);
+      cursor: pointer;
+    }
+  }
+}

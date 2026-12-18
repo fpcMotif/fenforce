@@ -7,11 +7,13 @@ import {
   StyledSettingsCardTitle,
 } from '@/settings/components/SettingsOptions/SettingsCardContentBase';
 import { SettingsOptionIconCustomizer } from '@/settings/components/SettingsOptions/SettingsOptionIconCustomizer';
-import { styled } from '@linaria/react';
 import { isDefined } from 'twenty-shared/utils';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
 import { type IconComponent } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsOptionCardContentSelect.module.css';
 
 type SettingsOptionCardContentSelectProps = {
   Icon?: IconComponent;
@@ -22,32 +24,35 @@ type SettingsOptionCardContentSelectProps = {
   disabled?: boolean;
   children?: React.ReactNode;
 };
-
-const StyledSelectContainer = styled.div`
-  flex-shrink: 0;
-  justify-content: flex-end;
-  margin-left: auto;
-  max-width: var(--settings-select-control-width, 120px);
-  width: var(--settings-select-control-width, auto);
-
-  @container settings-select-group (max-width: 520px) {
-    max-width: 100%;
-  }
-`;
-
-const StyledSelectRow = styled(StyledSettingsCardContent)`
-  @container settings-select-group (max-width: 520px) {
-    flex-wrap: wrap;
-  }
-`;
-
-const StyledSelectText = styled(StyledSettingsCardTextContainer)`
-  @container settings-select-group (max-width: 520px) {
-    flex-basis: calc(
-      100% - ${themeCssVariables.spacing[8]} - ${themeCssVariables.spacing[3]}
-    );
-  }
-`;
+type StyledSelectContainerProps = ComponentProps<'div'>;
+const StyledSelectContainer = ({
+  className,
+  ...props
+}: StyledSelectContainerProps) => (
+  <div
+    className={clsx(styles.selectContainer, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSelectRowProps = ComponentProps<typeof StyledSettingsCardContent>;
+const StyledSelectRow = ({ className, ...props }: StyledSelectRowProps) => (
+  <StyledSettingsCardContent
+    className={clsx(styles.selectRow, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledSelectTextProps = ComponentProps<
+  typeof StyledSettingsCardTextContainer
+>;
+const StyledSelectText = ({ className, ...props }: StyledSelectTextProps) => (
+  <StyledSettingsCardTextContainer
+    className={clsx(styles.selectText, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsOptionCardContentSelect = ({
   Icon,

@@ -1,0 +1,31 @@
+.tableContainer {
+  margin-top: var(--t-spacing-3);
+}
+
+.tableHeaderRowContainer {
+  margin-bottom: var(--t-spacing-2);
+}
+
+.messagesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+}
+
+.messageBubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-1);
+}
+
+.messageRole {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+  text-transform: uppercase;
+}
+
+.messageContent {
+  color: var(--t-font-color-primary);
+  max-width: 100%;
+}

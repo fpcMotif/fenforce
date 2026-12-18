@@ -1,14 +1,29 @@
-import { styled } from '@linaria/react';
-
 import { useThemeColorScheme } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledLogoImage = styled.img<{ isInverted: boolean }>`
-  display: block;
-  filter: ${({ isInverted }) => (isInverted ? 'invert(1)' : 'none')};
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-`;
+import styles from './McpClientLogo.module.css';
+const StyledLogoImage = ({
+  className,
+  style,
+  isInverted,
+  ...props
+}: ComponentProps<'img'> & { isInverted: boolean }) => (
+  <img
+    className={clsx(styles.logoImage, className)}
+    style={
+      {
+        ...style,
+        '--logo-image-1': (({ isInverted }) =>
+          isInverted ? 'invert(1)' : 'none')({ isInverted, ...props } as {
+          isInverted: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type McpClientLogoProps = {
   invertInDarkMode?: boolean;

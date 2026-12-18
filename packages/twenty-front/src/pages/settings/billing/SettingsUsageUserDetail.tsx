@@ -7,7 +7,6 @@ import { UsageSectionSkeleton } from '@/settings/usage/components/UsageSectionSk
 import { useUsageAnalyticsData } from '@/settings/usage/hooks/useUsageAnalyticsData';
 import { useUsageValueFormatter } from '@/settings/usage/hooks/useUsageValueFormatter';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
@@ -16,30 +15,9 @@ import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { Avatar } from 'twenty-ui/primitives/data-display';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
-const StyledUserHeader = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledUserInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const StyledUserName = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.lg};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-`;
-
-const StyledUserCredits = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
+import styles from './SettingsUsageUserDetail.module.css';
 
 export const SettingsUsageUserDetail = () => {
   const { t: tLingui } = useLingui();
@@ -95,13 +73,13 @@ export const SettingsUsageUserDetail = () => {
             highlightColor={theme.background.transparent.lighter}
             borderRadius={4}
           >
-            <StyledUserHeader>
+            <div className={styles.userHeader}>
               <Skeleton width={40} height={40} borderRadius={8} />
-              <StyledUserInfo>
+              <div className={styles.userInfo}>
                 <Skeleton width={160} height={16} />
                 <Skeleton width={100} height={13} />
-              </StyledUserInfo>
-            </StyledUserHeader>
+              </div>
+            </div>
             <UsageSectionSkeleton />
             <UsageSectionSkeleton />
           </SkeletonTheme>
@@ -113,20 +91,20 @@ export const SettingsUsageUserDetail = () => {
   return (
     <SettingsPageLayout title={tLingui`User Usage`} links={breadcrumbLinks}>
       <SettingsPageContainer>
-        <StyledUserHeader>
+        <div className={styles.userHeader}>
           <Avatar
             shape="circle"
             size="xl"
             name={displayName}
             colorSeed={userWorkspaceId}
           />
-          <StyledUserInfo>
-            <StyledUserName>{displayName}</StyledUserName>
-            <StyledUserCredits>
+          <div className={styles.userInfo}>
+            <span className={styles.userName}>{displayName}</span>
+            <span className={styles.userCredits}>
               {t`${formatUsageValue(totalCredits)} used`}
-            </StyledUserCredits>
-          </StyledUserInfo>
-        </StyledUserHeader>
+            </span>
+          </div>
+        </div>
 
         {!hasAnyData && (
           <Section.Root>

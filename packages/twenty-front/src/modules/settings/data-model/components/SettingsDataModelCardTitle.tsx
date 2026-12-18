@@ -1,12 +1,14 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps } from 'react';
+import { clsx } from 'clsx';
 
-const StyledTitle = styled.h3`
-  color: ${themeCssVariables.font.color.extraLight};
-  font-size: ${themeCssVariables.font.size.sm};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  margin: 0;
-  margin-bottom: ${themeCssVariables.spacing[4]};
-`;
+import styles from './SettingsDataModelCardTitle.module.css';
+type StyledTitleProps = ComponentProps<'h3'>;
+const StyledTitle = ({ className, ...props }: StyledTitleProps) => (
+  <h3
+    className={clsx(styles.title, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export { StyledTitle as SettingsDataModelCardTitle };

@@ -14,7 +14,6 @@ import { TableBody } from '@/ui/layout/table/components/TableBody';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { plural, t } from '@lingui/core/macro';
 import { useState } from 'react';
 import { IconRefresh, IconTrash } from 'twenty-ui/icon';
@@ -28,6 +27,8 @@ import {
 } from '~/generated-admin/graphql';
 import { beautifyPastDateRelativeToNow } from '~/utils/date-utils';
 
+import styles from './SettingsAdminQueueJobsTable.module.css';
+
 type SettingsAdminQueueJobsTableProps = {
   queueName: string;
   onRetentionConfigLoaded?: (config: {
@@ -37,35 +38,6 @@ type SettingsAdminQueueJobsTableProps = {
     failedMaxCount: number;
   }) => void;
 };
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledControlsContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  justify-content: space-between;
-`;
-
-const StyledPaginationContainer = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  padding: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledJobRowWrapper = styled.div`
-  display: contents;
-`;
-
-const StyledButtonGroup = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
 
 const RETRY_MODAL_ID = 'retry-jobs-modal';
 const DELETE_MODAL_ID = 'delete-jobs-modal';
@@ -212,8 +184,8 @@ export const SettingsAdminQueueJobsTable = ({
   };
 
   return (
-    <StyledContainer>
-      <StyledControlsContainer>
+    <div className={styles.container}>
+      <div className={styles.controlsContainer}>
         <Select
           dropdownId="job-state-filter"
           value={stateFilter}
@@ -225,7 +197,7 @@ export const SettingsAdminQueueJobsTable = ({
           }}
           selectSizeVariant="small"
         />
-        <StyledButtonGroup>
+        <div className={styles.buttonGroup}>
           {selectedCount > 0 && (
             <Button
               startIcon={<IconTrash />}
@@ -264,8 +236,8 @@ export const SettingsAdminQueueJobsTable = ({
               variant="outline"
             >{t`Retry All Failed`}</Button>
           )}
-        </StyledButtonGroup>
-      </StyledControlsContainer>
+        </div>
+      </div>
 
       {loading && jobs.length === 0 ? (
         <SettingsEmptyPlaceholder>{t`Loading jobs...`}</SettingsEmptyPlaceholder>
@@ -298,7 +270,7 @@ export const SettingsAdminQueueJobsTable = ({
                 const isSelected = selectedJobIds.has(job.id);
 
                 return (
-                  <StyledJobRowWrapper key={job.id}>
+                  <div className={styles.jobRowWrapper} key={job.id}>
                     <TableRow
                       gridTemplateColumns={JOB_TABLE_GRID_COLUMNS}
                       onClick={() => handleRowClick(job.id)}
@@ -361,13 +333,13 @@ export const SettingsAdminQueueJobsTable = ({
                       job={job}
                       isExpanded={isExpanded}
                     />
-                  </StyledJobRowWrapper>
+                  </div>
                 );
               })}
             </TableBody>
           </Table>
 
-          <StyledPaginationContainer>
+          <div className={styles.paginationContainer}>
             <Button
               onClick={() => setPage((p) => Math.max(0, p - 1))}
               disabled={page === 0 || loading}
@@ -384,7 +356,7 @@ export const SettingsAdminQueueJobsTable = ({
               size="sm"
               variant="outline"
             >{t`Next`}</Button>
-          </StyledPaginationContainer>
+          </div>
         </>
       )}
 
@@ -398,6 +370,6 @@ export const SettingsAdminQueueJobsTable = ({
         jobCount={selectedCount}
         onConfirm={confirmDeleteSelected}
       />
-    </StyledContainer>
+    </div>
   );
 };

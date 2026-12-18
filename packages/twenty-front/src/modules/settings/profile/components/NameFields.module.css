@@ -1,0 +1,5 @@
+.comboInputContainer {
+  display: flex;
+  flex-direction: row;
+  gap: var(--t-spacing-4);
+}

@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 
@@ -35,57 +34,7 @@ import {
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { isGraphqlErrorOfType } from '~/utils/is-graphql-error-of-type.util';
 
-const StyledRoot = styled.div`
-  box-sizing: border-box;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[6]};
-  margin: 0 auto;
-  max-width: 760px;
-  min-height: 0;
-  padding: ${themeCssVariables.spacing[6]} ${themeCssVariables.spacing[8]}
-    ${themeCssVariables.spacing[8]};
-  width: 100%;
-`;
-
-const StyledCardContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-  padding: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledSelectorRow = styled.div`
-  align-items: flex-end;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledSelectorGrow = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
-
-const StyledResults = styled.div`
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[2]};
-  min-height: 0;
-`;
-
-const StyledRecordCount = styled.span`
-  align-self: flex-end;
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.sm};
-`;
-
-const StyledTableWrapper = styled.div`
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-`;
+import styles from './SettingsLogs.module.css';
 
 const RECORDS_PER_PAGE = 100;
 
@@ -215,9 +164,11 @@ export const SettingsLogs = () => {
     }
 
     return (
-      <StyledResults>
-        <StyledRecordCount>{t`${formatNumber(displayedRecords.length)} of ${formatNumber(totalCount + liveRecords.length)}`}</StyledRecordCount>
-        <StyledTableWrapper>
+      <div className={styles.results}>
+        <span
+          className={styles.recordCount}
+        >{t`${formatNumber(displayedRecords.length)} of ${formatNumber(totalCount + liveRecords.length)}`}</span>
+        <div className={styles.tableWrapper}>
           <EventLogResultsTable
             records={displayedRecords}
             loading={loading}
@@ -225,26 +176,26 @@ export const SettingsLogs = () => {
             onLoadMore={loadMore}
             selectedTable={selectedTable}
           />
-        </StyledTableWrapper>
-      </StyledResults>
+        </div>
+      </div>
     );
   };
 
   return (
-    <StyledRoot>
+    <div className={styles.root}>
       <Card.Root
         rounded
         fullWidth
         backgroundColor={themeCssVariables.background.secondary}
       >
-        <StyledCardContent>
-          <StyledSelectorRow>
-            <StyledSelectorGrow>
+        <div className={styles.cardContent}>
+          <div className={styles.selectorRow}>
+            <div className={styles.selectorGrow}>
               <EventLogTableSelector
                 value={selectedTable}
                 onChange={handleTableChange}
               />
-            </StyledSelectorGrow>
+            </div>
             {canQuery && (
               <IconButton
                 variant="outline"
@@ -255,16 +206,16 @@ export const SettingsLogs = () => {
                 {isPaused ? <IconPlayerPlay /> : <IconPlayerPause />}
               </IconButton>
             )}
-          </StyledSelectorRow>
+          </div>
           <EventLogFilters
             table={selectedTable}
             value={filters}
             onChange={handleFiltersChange}
           />
-        </StyledCardContent>
+        </div>
       </Card.Root>
 
       {renderResults()}
-    </StyledRoot>
+    </div>
   );
 };

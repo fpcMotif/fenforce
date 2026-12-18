@@ -3,7 +3,6 @@ import { SettingsDiscoveryHeroCard } from '@/settings/components/SettingsDiscove
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
 import { SettingsLabContent } from '@/settings/lab/components/SettingsLabContent';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Section } from 'twenty-ui/components';
 import {
@@ -15,32 +14,13 @@ import {
 } from 'twenty-ui/icon';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
-import { MOBILE_VIEWPORT, useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import coverDark from '~/pages/settings/community/assets/cover-dark.png';
 import coverLight from '~/pages/settings/community/assets/cover-light.png';
 
+import styles from './SettingsCommunity.module.css';
+
 const SETTINGS_COMMUNITY_HERO_INSTANCE_ID_PREFIX = 'settings-community-hero';
-
-const StyledCardLink = styled.a`
-  display: block;
-  min-width: 0;
-  text-decoration: none;
-`;
-
-const StyledCardsGrid = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[2]};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const StyledFeaturesContent = styled.div`
-  display: grid;
-  gap: ${themeCssVariables.spacing[4]};
-`;
 
 type SettingsCommunityLink = {
   href: string;
@@ -95,9 +75,10 @@ export const SettingsCommunity = () => {
             title={t`Join the community`}
             description={t`Stay up to date with product news and community updates.`}
           />
-          <StyledCardsGrid>
+          <div className={styles.cardsGrid}>
             {socialLinks.map(({ href, Icon, iconColor, cardTitle }) => (
-              <StyledCardLink
+              <a
+                className={styles.cardLink}
                 key={href}
                 href={href}
                 target="_blank"
@@ -113,9 +94,9 @@ export const SettingsCommunity = () => {
                   iconColor={iconColor}
                   title={cardTitle}
                 />
-              </StyledCardLink>
+              </a>
             ))}
-          </StyledCardsGrid>
+          </div>
         </Section.Root>
 
         <Section.Root>
@@ -123,7 +104,8 @@ export const SettingsCommunity = () => {
             title={t`Partners`}
             description={t`Hire a partner to help you implement and customize Twenty.`}
           />
-          <StyledCardLink
+          <a
+            className={styles.cardLink}
             href="https://twenty.com/partners/list"
             target="_blank"
             rel="noopener noreferrer"
@@ -137,7 +119,7 @@ export const SettingsCommunity = () => {
               }
               title={t`Browse partners`}
             />
-          </StyledCardLink>
+          </a>
         </Section.Root>
 
         <Section.Root>
@@ -145,9 +127,10 @@ export const SettingsCommunity = () => {
             title={t`Features`}
             description={t`Try our upcoming features. Note they are still in beta. Please bear with us and report any issues you find.`}
           />
-          <StyledFeaturesContent>
+          <div className={styles.featuresContent}>
             <SettingsLabContent />
-            <StyledCardLink
+            <a
+              className={styles.cardLink}
               href="https://twenty.com/releases"
               target="_blank"
               rel="noopener noreferrer"
@@ -161,8 +144,8 @@ export const SettingsCommunity = () => {
                 }
                 title={t`Read changelog`}
               />
-            </StyledCardLink>
-          </StyledFeaturesContent>
+            </a>
+          </div>
         </Section.Root>
       </SettingsPageContainer>
     </SettingsPageLayout>

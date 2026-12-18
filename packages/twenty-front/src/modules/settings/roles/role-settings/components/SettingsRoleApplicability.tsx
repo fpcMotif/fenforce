@@ -1,31 +1,48 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 
 import { Section } from 'twenty-ui/components';
 import { IconKey, IconLego, IconUsers } from 'twenty-ui/icon';
 import { Checkbox } from 'twenty-ui/primitives/input';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
 
-const StyledCheckboxContainer = styled.div<{ disabled: boolean }>`
-  align-items: center;
-  border-radius: ${themeCssVariables.border.radius.sm};
-  cursor: ${({ disabled }) => (disabled ? 'not-allowed' : 'pointer')};
-  display: flex;
-  justify-content: space-between;
-  padding: ${themeCssVariables.spacing[1]};
-  transition: background-color
-    calc(${themeCssVariables.animation.duration.normal} * 1s) ease;
-
-  &:hover {
-    background-color: ${themeCssVariables.background.transparent.light};
-  }
-`;
-
-const StyledCheckboxLabel = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsRoleApplicability.module.css';
+type StyledCheckboxContainerProps = ComponentProps<'div'> & {
+  disabled: boolean;
+};
+const StyledCheckboxContainer = ({
+  className,
+  style,
+  disabled,
+  ...props
+}: StyledCheckboxContainerProps) => (
+  <div
+    className={clsx(styles.checkboxContainer, className)}
+    style={
+      {
+        ...style,
+        '--checkbox-container-1': (({ disabled }) =>
+          disabled ? 'not-allowed' : 'pointer')({ disabled, ...props } as {
+          disabled: boolean;
+        }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledCheckboxLabelProps = ComponentProps<'div'>;
+const StyledCheckboxLabel = ({
+  className,
+  ...props
+}: StyledCheckboxLabelProps) => (
+  <div
+    className={clsx(styles.checkboxLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 type SettingsRoleApplicabilityValues = {
   canBeAssignedToUsers: boolean;

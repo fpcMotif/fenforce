@@ -1,5 +1,3 @@
-import { styled } from '@linaria/react';
-
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { useAtomState } from '@/ui/utilities/state/jotai/hooks/useAtomState';
 import { getDateFnsLocale } from '@/ui/field/display/utils/getDateFnsLocale';
@@ -14,15 +12,10 @@ import { type APP_LOCALES } from 'twenty-shared/translations';
 import { isDefined } from 'twenty-shared/utils';
 import { useLocaleOptions } from '~/localization/hooks/useLocaleOptions';
 import { dateLocaleState } from '~/localization/states/dateLocaleState';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { dynamicActivate } from '~/utils/i18n/dynamicActivate';
 import { logError } from '~/utils/logError';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './LocalePicker.module.css';
 
 export const LocalePicker = () => {
   const { t } = useLingui();
@@ -77,7 +70,7 @@ export const LocalePicker = () => {
   };
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Select
         dropdownId="preferred-locale"
         label={t`Language`}
@@ -90,6 +83,6 @@ export const LocalePicker = () => {
           handleLocaleChange(value as keyof typeof APP_LOCALES)
         }
       />
-    </StyledContainer>
+    </div>
   );
 };

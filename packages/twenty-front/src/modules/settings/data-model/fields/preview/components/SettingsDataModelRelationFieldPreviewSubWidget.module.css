@@ -1,0 +1,16 @@
+.cardContainer {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+
+  > div {
+    border-radius: var(--t-border-radius-md);
+    color: var(--t-font-color-primary);
+  }
+}
+
+.cardContentContainer {
+  > div {
+    padding: var(--t-spacing-2);
+  }
+}

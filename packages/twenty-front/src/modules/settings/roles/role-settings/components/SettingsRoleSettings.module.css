@@ -1,0 +1,11 @@
+.inputsContainer {
+  display: flex;
+  gap: var(--t-spacing-2);
+  margin-bottom: var(--t-spacing-2);
+  width: 100%;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+}

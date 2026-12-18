@@ -3,25 +3,18 @@ import { TableBody } from '@/ui/layout/table/components/TableBody';
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { IconButton } from 'twenty-ui/components';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
 import { IconX } from 'twenty-ui/icon';
 import { themeCssVariables } from 'twenty-ui/theme';
 
+import styles from './SettingsApplicationRegistrationRedirectURIsTable.module.css';
+
 type SettingsApplicationRegistrationRedirectURIsTableProps = {
   redirectUris: string[];
   updateRedirectUris: (redirectUris: string[]) => void;
 };
-
-const StyledTableContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledTableBodyContainer = styled.div`
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-`;
 
 export const SettingsApplicationRegistrationRedirectURIsTable = ({
   redirectUris,
@@ -30,7 +23,7 @@ export const SettingsApplicationRegistrationRedirectURIsTable = ({
   return (
     <>
       {redirectUris.length > 0 && (
-        <StyledTableContainer>
+        <div className={styles.tableContainer}>
           <Table>
             <TableRow
               gridAutoColumns="1fr 20px"
@@ -39,7 +32,7 @@ export const SettingsApplicationRegistrationRedirectURIsTable = ({
               <TableHeader>{t`URI`}</TableHeader>
               <TableHeader></TableHeader>
             </TableRow>
-            <StyledTableBodyContainer>
+            <div className={styles.tableBodyContainer}>
               <TableBody>
                 {redirectUris.map((redirectUri) => (
                   <TableRow
@@ -68,9 +61,9 @@ export const SettingsApplicationRegistrationRedirectURIsTable = ({
                   </TableRow>
                 ))}
               </TableBody>
-            </StyledTableBodyContainer>
+            </div>
           </Table>
-        </StyledTableContainer>
+        </div>
       )}
     </>
   );

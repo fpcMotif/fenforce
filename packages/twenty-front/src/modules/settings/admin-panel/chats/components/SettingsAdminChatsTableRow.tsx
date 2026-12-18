@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 
 import { isNonEmptyString } from '@sniptt/guards';
@@ -13,19 +12,11 @@ import { type AdminChatThreadListItem } from '@/settings/admin-panel/chats/types
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 
+import styles from './SettingsAdminChatsTableRow.module.css';
+
 type SettingsAdminChatsTableRowProps = {
   thread: AdminChatThreadListItem;
 };
-
-const StyledFlagsContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-  overflow: hidden;
-`;
-
-const StyledZeroReplies = styled.span`
-  color: ${themeCssVariables.color.red};
-`;
 
 export const SettingsAdminChatsTableRow = ({
   thread,
@@ -65,17 +56,17 @@ export const SettingsAdminChatsTableRow = ({
       <TableCell align="right">{thread.messageCount}</TableCell>
       <TableCell align="right">
         {thread.userReplyCount === 0 ? (
-          <StyledZeroReplies>{thread.userReplyCount}</StyledZeroReplies>
+          <span className={styles.zeroReplies}>{thread.userReplyCount}</span>
         ) : (
           thread.userReplyCount
         )}
       </TableCell>
       <TableCell minWidth="0" overflow="hidden">
-        <StyledFlagsContainer>
+        <div className={styles.flagsContainer}>
           {thread.hasError && <Tag color="red">{t`Error`}</Tag>}
           {isDefined(thread.deletedAt) && <Tag color="gray">{t`Archived`}</Tag>}
           {thread.isOnboardingThread && <Tag color="blue">{t`Onboarding`}</Tag>}
-        </StyledFlagsContainer>
+        </div>
       </TableCell>
       <TableCell align="right">
         {new Date(thread.createdAt).toLocaleDateString()}

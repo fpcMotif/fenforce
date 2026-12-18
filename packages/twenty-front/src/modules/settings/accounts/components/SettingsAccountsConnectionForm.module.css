@@ -1,0 +1,46 @@
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-6);
+}
+
+.connectionSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+}
+
+.sectionHeader {
+  margin-bottom: var(--t-spacing-2);
+}
+
+.sectionTitle {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  margin: 0;
+  margin-bottom: var(--t-spacing-1);
+}
+
+.sectionDescription {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  margin: 0;
+}
+
+.fieldRow {
+  display: flex;
+  gap: var(--t-spacing-3);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.fieldGroup {
+  flex: 1;
+
+  & > * {
+    width: 100%;
+  }
+}

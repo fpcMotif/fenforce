@@ -1,17 +1,12 @@
 import { currentWorkspaceMembersState } from '@/auth/states/currentWorkspaceMembersState';
 import { SettingsCard } from '@/settings/components/SettingsCard';
 import { type SettingsRoleAssignmentConfirmationModalSelectedRoleTarget } from '@/settings/roles/role-assignment/types/SettingsRoleAssignmentConfirmationModalSelectedRoleTarget';
-
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { Avatar } from 'twenty-ui/primitives/data-display';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 
-const StyledSettingsCardContainer = styled.div`
-  margin-top: ${themeCssVariables.spacing[6]};
-`;
+import styles from './SettingsRoleAssignmentConfirmationModalSubtitle.module.css';
 
 type SettingsRoleAssignmentConfirmationModalSubtitleProps = {
   selectedRoleTarget: SettingsRoleAssignmentConfirmationModalSelectedRoleTarget;
@@ -37,7 +32,7 @@ export const SettingsRoleAssignmentConfirmationModalSubtitle = ({
   return (
     <>
       {t`${workspaceMemberName} will be unassigned from the following role:`}
-      <StyledSettingsCardContainer>
+      <div className={styles.settingsCardContainer}>
         <SettingsCard
           title={selectedRoleTarget.role?.label || ''}
           Icon={
@@ -55,7 +50,7 @@ export const SettingsRoleAssignmentConfirmationModalSubtitle = ({
             selectedRoleTarget.role && onRoleClick(selectedRoleTarget.role.id)
           }
         />
-      </StyledSettingsCardContainer>
+      </div>
     </>
   );
 };

@@ -1,0 +1,39 @@
+.scrollWrapperContainer {
+  height: 100%;
+  overflow: hidden;
+}
+
+.tableContainer {
+  > div {
+    min-width: 100%;
+  }
+}
+
+.resizableHeaderContainer {
+  position: relative;
+  user-select: var(--resizable-header-container-1);
+}
+
+.resizeHandle {
+  background: var(--resize-handle-1);
+  bottom: 0;
+  cursor: col-resize;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+
+  &:hover {
+    background: var(--t-color-blue);
+  }
+}
+
+.loadingMore {
+  color: var(--t-font-color-tertiary);
+  padding: var(--t-spacing-4);
+  text-align: center;
+}
+
+.intersectionObserver {
+  height: 1px;
+}

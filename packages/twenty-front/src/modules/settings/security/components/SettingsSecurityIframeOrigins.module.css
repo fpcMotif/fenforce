@@ -1,0 +1,16 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+}
+
+.row {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  justify-content: space-between;
+}
+
+.origin {
+  overflow-wrap: anywhere;
+}

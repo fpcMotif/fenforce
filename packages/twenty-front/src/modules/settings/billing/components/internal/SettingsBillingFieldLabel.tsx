@@ -1,10 +1,16 @@
-import { styled } from '@linaria/react';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { clsx } from 'clsx';
+import { type ComponentPropsWithoutRef } from 'react';
 
-export const StyledSettingsBillingFieldLabel = styled.span`
-  color: ${themeCssVariables.font.color.light};
-  display: block;
-  font-size: ${themeCssVariables.font.size.xs};
-  font-weight: ${themeCssVariables.font.weight.semiBold};
-  margin-bottom: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SettingsBillingFieldLabel.module.css';
+
+type StyledSettingsBillingFieldLabelProps = ComponentPropsWithoutRef<'span'>;
+export const StyledSettingsBillingFieldLabel = ({
+  className,
+  ...props
+}: StyledSettingsBillingFieldLabelProps) => (
+  <span
+    className={clsx(styles.fieldLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);

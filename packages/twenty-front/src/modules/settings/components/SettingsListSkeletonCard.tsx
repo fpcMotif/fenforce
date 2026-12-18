@@ -1,18 +1,9 @@
-import { styled } from '@linaria/react';
 import { Card } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledCardContainer = styled.div`
-  height: 40px;
-
-  > div {
-    background-color: ${themeCssVariables.background.secondary};
-    height: 100%;
-  }
-`;
+import styles from './SettingsListSkeletonCard.module.css';
 
 export const SettingsListSkeletonCard = () => (
-  <StyledCardContainer>
+  <div className={styles.cardContainer}>
     <Card.Root />
-  </StyledCardContainer>
+  </div>
 );

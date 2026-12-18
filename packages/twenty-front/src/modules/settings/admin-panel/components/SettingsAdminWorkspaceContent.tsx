@@ -8,7 +8,6 @@ import { LinkChip } from '@/ui/navigation/link/components/LinkChip/LinkChip';
 import { DEFAULT_WORKSPACE_LOGO } from '@/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { UserContext } from '@/users/contexts/UserContext';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useContext } from 'react';
@@ -29,23 +28,17 @@ import {
   IconUser,
 } from 'twenty-ui/icon';
 import { Status } from 'twenty-ui/primitives/data-display';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { type GetUpgradeStatusQuery } from '~/generated-admin/graphql';
 import { dateLocaleState } from '~/localization/states/dateLocaleState';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 import { formatDateTimeString } from '~/utils/string/formatDateTimeString';
 
+import styles from './SettingsAdminWorkspaceContent.module.css';
+
 type SettingsAdminWorkspaceContentProps = {
   activeWorkspace: WorkspaceInfo | undefined;
   workspaceUpgradeStatus?: GetUpgradeStatusQuery['getUpgradeStatus'][number];
 };
-
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[3]};
-  margin-top: ${themeCssVariables.spacing[6]};
-`;
 
 export const SettingsAdminWorkspaceContent = ({
   activeWorkspace,
@@ -141,7 +134,7 @@ export const SettingsAdminWorkspaceContent = ({
   if (!activeWorkspace) return null;
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <Section.Root>
         <Section.Header
           title={t`Workspace Info`}
@@ -229,6 +222,6 @@ export const SettingsAdminWorkspaceContent = ({
           />
         </Section.Root>
       )}
-    </StyledContainer>
+    </div>
   );
 };

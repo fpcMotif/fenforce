@@ -4,23 +4,13 @@ import { isMultiWorkspaceEnabledState } from '@/client-config/states/isMultiWork
 import { SettingsCard } from '@/settings/components/SettingsCard';
 import { UndecoratedLink } from '@/ui/navigation/link/components/UndecoratedLink/UndecoratedLink';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { IconWorld, IconWorldWww } from 'twenty-ui/icon';
 import { Status } from 'twenty-ui/primitives/data-display';
-import { MOBILE_VIEWPORT, themeCssVariables } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: ${themeCssVariables.spacing[2]};
-
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    flex-direction: column;
-  }
-`;
+import styles from './SettingsWorkspaceDomainCard.module.css';
 
 export const SettingsWorkspaceDomainCard = () => {
   const { t } = useLingui();
@@ -37,7 +27,7 @@ export const SettingsWorkspaceDomainCard = () => {
   }
 
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <UndecoratedLink to={getSettingsPath(SettingsPath.Subdomain)} fullWidth>
         <SettingsCard title={t`Subdomain`} Icon={<IconWorldWww />} />
       </UndecoratedLink>
@@ -60,6 +50,6 @@ export const SettingsWorkspaceDomainCard = () => {
           />
         </UndecoratedLink>
       )}
-    </StyledContainer>
+    </div>
   );
 };

@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { FormProviderDecorator } from '~/testing/decorators/FormProviderDecorator';
 import { IconsProviderDecorator } from '~/testing/decorators/IconsProviderDecorator';
@@ -8,14 +7,12 @@ import { SettingsDataModelObjectAboutForm } from '@/settings/data-model/objects/
 import { ComponentDecorator } from 'twenty-ui/testing';
 import { getTestEnrichedObjectMetadataItemsMock } from '~/testing/utils/getTestEnrichedObjectMetadataItemsMock';
 
+import styles from './SettingsDataModelObjectAboutForm.stories.module.css';
+
 const mockedCompanyObjectMetadataItem =
   getTestEnrichedObjectMetadataItemsMock().find(
     (item) => item.nameSingular === 'company',
   );
-
-const StyledContainer = styled.div`
-  flex: 1;
-`;
 
 const meta: Meta<typeof SettingsDataModelObjectAboutForm> = {
   title:
@@ -23,9 +20,9 @@ const meta: Meta<typeof SettingsDataModelObjectAboutForm> = {
   component: SettingsDataModelObjectAboutForm,
   decorators: [
     (Story) => (
-      <StyledContainer>
+      <div className={styles.container}>
         <Story />
-      </StyledContainer>
+      </div>
     ),
     FormProviderDecorator,
     IconsProviderDecorator,

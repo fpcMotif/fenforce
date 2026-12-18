@@ -1,0 +1,10 @@
+.errorMessage {
+  color: var(--t-color-red);
+  margin-top: var(--t-spacing-2);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-8);
+}

@@ -6,7 +6,6 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ReactNode } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
@@ -14,14 +13,9 @@ import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components';
 import { themeCssVariables } from 'twenty-ui/theme';
 
-export type DetailRow = { key: string; label: string; value: ReactNode };
+import styles from './SettingsLayoutDetailScaffold.module.css';
 
-const StyledDescription = styled.div`
-  color: ${themeCssVariables.font.color.secondary};
-  font-size: ${themeCssVariables.font.size.md};
-  line-height: 1.5;
-  white-space: pre-wrap;
-`;
+export type DetailRow = { key: string; label: string; value: ReactNode };
 
 const GRID_TEMPLATE = '220px 1fr';
 
@@ -79,7 +73,7 @@ export const SettingsLayoutDetailScaffold = ({
                   title={t`About`}
                   description={t`Description provided by the application`}
                 />
-                <StyledDescription>{trimmedDescription}</StyledDescription>
+                <div className={styles.description}>{trimmedDescription}</div>
               </Section.Root>
             )}
             <Section.Root>

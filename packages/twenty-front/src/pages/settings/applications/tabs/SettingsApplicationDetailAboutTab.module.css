@@ -1,0 +1,93 @@
+.contentContainer {
+  align-items: flex-start;
+  container-name: application-about;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+/* The sidebar only sticks while both columns fit side by side: once they
+ * stack, a sticky sidebar would cover the description below it. It sticks
+ * at the page's top padding so it does not jump when scrolling starts. */
+.sidebarColumn {
+  flex: 1 1 0;
+  min-width: 160px;
+
+  @container application-about (min-width: 648px) {
+    position: sticky;
+    top: var(--settings-page-container-padding-top, 0);
+  }
+}
+
+.mainColumn {
+  display: flex;
+  flex: 0 0 472px;
+  flex-direction: column;
+  gap: var(--t-spacing-3);
+  max-width: 100%;
+  min-width: 0;
+  padding-bottom: var(--t-spacing-4);
+}
+
+.markdownContent {
+  :global(.markdown-section) {
+    color: var(--t-font-color-secondary);
+    font-size: var(--t-font-size-md);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  :global(.markdown-section) h1,
+  :global(.markdown-section) h2 {
+    color: var(--t-font-color-primary);
+    font-size: var(--t-font-size-xl);
+    line-height: 1.2;
+    margin-bottom: var(--t-spacing-2);
+    margin-top: var(--t-spacing-6);
+  }
+
+  :global(.markdown-section) h3,
+  :global(.markdown-section) h4 {
+    color: var(--t-font-color-primary);
+    font-size: var(--t-font-size-lg);
+    font-weight: var(--t-font-weight-semi-bold);
+    line-height: 1.2;
+    margin-bottom: var(--t-spacing-2);
+    margin-top: var(--t-spacing-5);
+  }
+
+  :global(.markdown-section) > :first-child {
+    margin-top: 0;
+  }
+
+  :global(.markdown-section) ul,
+  :global(.markdown-section) ol {
+    margin-bottom: var(--t-spacing-3);
+    margin-top: var(--t-spacing-2);
+    padding-left: var(--t-spacing-5);
+  }
+
+  :global(.markdown-section) li {
+    margin-bottom: var(--t-spacing-1) !important;
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  :global(.markdown-section) :global(.markdown-code-outer-container) {
+    margin: var(--t-spacing-3) 0 var(--t-spacing-4);
+  }
+
+  :global(.markdown-section) :global(.markdown-block-code) {
+    padding: var(--t-spacing-3) var(--t-spacing-4);
+  }
+
+  :global(.markdown-section) :global(.markdown-block-code) code {
+    color: var(--t-font-color-primary);
+    display: block;
+    font-family: var(--t-code-font-family), monospace;
+    font-size: var(--t-font-size-sm);
+    line-height: 1.6;
+  }
+}

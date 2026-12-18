@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -7,17 +6,8 @@ import { z } from 'zod';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { useLingui } from '@lingui/react/macro';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-`;
-
-const StyledLinkContainer = styled.div`
-  flex: 1;
-  margin-right: ${themeCssVariables.spacing[2]};
-`;
+import styles from './SettingsApplicationRegistrationRedirectURIsInput.module.css';
 
 type SettingsApplicationRegistrationRedirectURIsInputProps = {
   updateRedirectUris: (newRedirectUris: string[]) => void;
@@ -71,8 +61,8 @@ export const SettingsApplicationRegistrationRedirectURIsInput = ({
 
   return (
     <form onSubmit={submit}>
-      <StyledContainer>
-        <StyledLinkContainer>
+      <div className={styles.container}>
+        <div className={styles.linkContainer}>
           <Controller
             name="redirectUri"
             control={control}
@@ -87,9 +77,9 @@ export const SettingsApplicationRegistrationRedirectURIsInput = ({
               />
             )}
           />
-        </StyledLinkContainer>
+        </div>
         <Button type="submit">{t`Add URI`}</Button>
-      </StyledContainer>
+      </div>
     </form>
   );
 };

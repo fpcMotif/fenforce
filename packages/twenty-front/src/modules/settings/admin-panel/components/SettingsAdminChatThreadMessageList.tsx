@@ -1,5 +1,4 @@
 import { t } from '@lingui/core/macro';
-import { styled } from '@linaria/react';
 
 import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
@@ -13,15 +12,11 @@ import { SettingsAdminChatMessage } from '@/settings/admin-panel/components/Sett
 import { type AdminChatThreadMessage } from '@/settings/admin-panel/types/AdminChatThreadMessage';
 import { isRenderableAdminChatMessagePart } from '@/settings/admin-panel/utils/isRenderableAdminChatMessagePart';
 
+import styles from './SettingsAdminChatThreadMessageList.module.css';
+
 type SettingsAdminChatThreadMessageListProps = {
   messages: AdminChatThreadMessage[];
 };
-
-const StyledMessagesContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[4]};
-`;
 
 export const SettingsAdminChatThreadMessageList = ({
   messages,
@@ -49,11 +44,11 @@ export const SettingsAdminChatThreadMessageList = ({
 
   return (
     <ChatReferenceNavigationEnabledContext.Provider value={false}>
-      <StyledMessagesContainer>
+      <div className={styles.messagesContainer}>
         {visibleMessages.map((message) => (
           <SettingsAdminChatMessage key={message.id} message={message} />
         ))}
-      </StyledMessagesContainer>
+      </div>
     </ChatReferenceNavigationEnabledContext.Provider>
   );
 };

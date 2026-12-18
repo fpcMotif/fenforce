@@ -1,0 +1,80 @@
+.cardContent {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-4);
+  min-width: 0;
+  padding: var(--t-spacing-3) var(--t-spacing-3) var(--t-spacing-3)
+    var(--t-spacing-4);
+}
+
+.logo {
+  align-items: center;
+  color: var(--t-font-color-primary);
+  display: flex;
+  flex: 0 0 var(--t-spacing-8);
+  height: var(--t-spacing-8);
+  justify-content: center;
+  width: var(--t-spacing-8);
+}
+
+.body {
+  align-self: stretch;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+}
+
+.title {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actionSlot {
+  display: flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.description {
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-sm);
+}
+
+.installAction {
+  align-items: center;
+  background: var(--t-background-transparent-lighter);
+  border: 1px solid var(--t-background-transparent-medium);
+  border-radius: var(--t-border-radius-sm);
+  box-sizing: border-box;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  font-size: var(--t-font-size-sm);
+  font-weight: var(--t-font-weight-medium);
+  gap: var(--t-spacing-1);
+  height: var(--t-spacing-6);
+  padding: 0 var(--t-spacing-2);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--t-background-transparent-light);
+  }
+
+  &[aria-disabled='true'] {
+    color: var(--t-font-color-light);
+    cursor: not-allowed;
+  }
+}

@@ -1,15 +1,8 @@
 import { SettingsTableCard } from '@/settings/components/SettingsTableCard';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Section } from 'twenty-ui/components';
-import { themeCssVariables } from 'twenty-ui/theme';
 
-const StyledSettingsTableCardContainer = styled.div`
-  > * {
-    padding-left: ${themeCssVariables.spacing[2]};
-    padding-right: ${themeCssVariables.spacing[2]};
-  }
-`;
+import styles from './SettingsAdminHealthAccountSyncCountersTable.module.css';
 
 export const SettingsAdminHealthAccountSyncCountersTable = ({
   details,
@@ -48,7 +41,7 @@ export const SettingsAdminHealthAccountSyncCountersTable = ({
   return (
     <Section.Root>
       <Section.Header title={title} description={description} />
-      <StyledSettingsTableCardContainer>
+      <div className={styles.settingsTableCardContainer}>
         <SettingsTableCard
           items={items}
           rounded
@@ -56,7 +49,7 @@ export const SettingsAdminHealthAccountSyncCountersTable = ({
           labelAlign="left"
           valueAlign="right"
         />
-      </StyledSettingsTableCardContainer>
+      </div>
     </Section.Root>
   );
 };

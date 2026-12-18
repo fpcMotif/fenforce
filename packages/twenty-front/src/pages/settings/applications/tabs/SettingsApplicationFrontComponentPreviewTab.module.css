@@ -1,0 +1,34 @@
+.previewFrame {
+  background: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-light);
+  border-radius: var(--t-border-radius-md);
+  display: flex;
+  height: 600px;
+  overflow: auto;
+  width: 100%;
+}
+
+.headlessNotice {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  height: 100%;
+  justify-content: center;
+  padding: var(--t-spacing-6);
+  text-align: center;
+  width: 100%;
+}
+
+.headlessTitle {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+}
+
+.rendererContainer {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}

@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { FormProvider } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -18,12 +17,7 @@ import { NotFound } from '~/pages/not-found/NotFound';
 import { useImapSmtpCaldavConnectionForm } from '@/settings/accounts/hooks/useImapSmtpCaldavConnectionForm';
 import { SettingsAccountsConnectionForm } from './SettingsAccountsConnectionForm';
 
-const StyledLoadingContainer = styled.div`
-  align-items: center;
-  display: flex;
-  height: 200px;
-  justify-content: center;
-`;
+import styles from './SettingsAccountsEditImapSmtpCaldavConnection.module.css';
 
 export const SettingsAccountsEditImapSmtpCaldavConnection = () => {
   const { t } = useLingui();
@@ -47,9 +41,9 @@ export const SettingsAccountsEditImapSmtpCaldavConnection = () => {
 
   if (loading && !connectedAccount) {
     return (
-      <StyledLoadingContainer>
+      <div className={styles.loadingContainer}>
         <Loader />
-      </StyledLoadingContainer>
+      </div>
     );
   }
 

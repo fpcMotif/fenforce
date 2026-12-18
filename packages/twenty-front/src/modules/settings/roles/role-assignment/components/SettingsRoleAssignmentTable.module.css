@@ -1,0 +1,19 @@
+.table {
+  border-bottom: 1px solid var(--t-border-color-light);
+}
+
+.tableRows {
+  gap: var(--t-spacing-0_5);
+  padding-block: var(--t-spacing-2);
+}
+
+.searchContainer {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.searchInputContainer {
+  > * input {
+    background: var(--t-background-transparent-lighter);
+    border: 1px solid var(--t-border-color-medium);
+  }
+}

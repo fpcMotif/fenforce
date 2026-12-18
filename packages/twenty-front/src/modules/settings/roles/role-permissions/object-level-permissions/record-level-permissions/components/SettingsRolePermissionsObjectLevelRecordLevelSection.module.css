@@ -1,0 +1,8 @@
+.content {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.cardContainer {
+  margin-top: var(--t-spacing-4);
+  overflow: hidden;
+}

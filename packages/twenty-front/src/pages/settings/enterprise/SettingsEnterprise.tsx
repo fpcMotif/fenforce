@@ -25,7 +25,6 @@ import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useLoadCurrentUser } from '@/users/hooks/useLoadCurrentUser';
 import { useLazyQuery, useMutation } from '@apollo/client/react';
-import { styled } from '@linaria/react';
 import {
   ENTERPRISE_INSTANCE_TYPE,
   type EnterpriseInstanceType,
@@ -42,8 +41,9 @@ import {
   IconUser,
 } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { isGraphqlErrorOfType } from '~/utils/is-graphql-error-of-type.util';
+
+import styles from './SettingsEnterprise.module.css';
 
 const RELEASE_ENTERPRISE_BINDING_CONFIRMATION_MODAL_ID =
   'release-enterprise-binding-confirmation-modal';
@@ -60,53 +60,6 @@ type SubscriptionStatus = {
   currentPeriodEnd: string | null;
   isCancellationScheduled: boolean;
 };
-
-type StatusDotVariant = 'active' | 'warning' | 'inactive';
-
-const STATUS_DOT_COLOR: Record<StatusDotVariant, string> = {
-  active: themeCssVariables.color.green,
-  warning: themeCssVariables.color.orange,
-  inactive: themeCssVariables.color.red,
-};
-
-const StyledStatusDot = styled.div<{ variant: StatusDotVariant }>`
-  background-color: ${({ variant }) => STATUS_DOT_COLOR[variant]};
-  border-radius: 50%;
-  corner-shape: round;
-  height: 8px;
-  width: 8px;
-`;
-
-const StyledStatusContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledCancellationNotice = styled.div`
-  color: ${themeCssVariables.font.color.danger};
-  font-size: ${themeCssVariables.font.size.sm};
-  margin-top: ${themeCssVariables.spacing[3]};
-`;
-
-const StyledInputContainer = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  width: 100%;
-`;
-
-const StyledInputWrapper = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
-
-const StyledActivateButtonWrapper = styled.div`
-  flex-shrink: 0;
-`;
-
-const StyledSpacer = styled.div`
-  height: ${themeCssVariables.spacing[4]};
-`;
 
 export const SettingsEnterprise = ({
   isAdminPanelTab = false,
@@ -529,8 +482,8 @@ export const SettingsEnterprise = ({
         title={t`Activate Organization Key`}
         description={t`Paste your Organization key below to activate. Keep a copy of this key somewhere safe: the same key is reused to set up a development instance or to move your license to a replacement server.`}
       />
-      <StyledInputContainer>
-        <StyledInputWrapper>
+      <div className={styles.inputContainer}>
+        <div className={styles.inputWrapper}>
           <SettingsTextInput
             instanceId="organization-key-input"
             value={enterpriseKey}
@@ -539,8 +492,8 @@ export const SettingsEnterprise = ({
             fullWidth
             onInputEnter={handleActivate}
           />
-        </StyledInputWrapper>
-        <StyledActivateButtonWrapper>
+        </div>
+        <div className={styles.activateButtonWrapper}>
           <Button
             startIcon={<IconKey />}
             onClick={handleActivate}
@@ -550,8 +503,8 @@ export const SettingsEnterprise = ({
           >
             {isActivating ? t`Activating...` : t`Activate`}
           </Button>
-        </StyledActivateButtonWrapper>
-      </StyledInputContainer>
+        </div>
+      </div>
     </Section.Root>
   );
 
@@ -684,20 +637,20 @@ export const SettingsEnterprise = ({
             >
               {isRefreshingToken ? t`Reloading...` : t`Reload validity token`}
             </Button>
-            <StyledSpacer />
+            <div className={styles.spacer} />
             <SubscriptionInfoContainer>
               <SubscriptionInfoRowContainer
                 label={t`Status`}
                 Icon={IconCheck}
                 currentValue={
-                  <StyledStatusContainer>
-                    <StyledStatusDot variant="active" />
+                  <div className={styles.statusContainer}>
+                    <div className={styles.statusDot} data-variant="active" />
                     {stripeStatus === 'trialing' ? (
                       <Trans>Trial</Trans>
                     ) : (
                       <Trans>Active</Trans>
                     )}
-                  </StyledStatusContainer>
+                  </div>
                 }
               />
               {licensee && (
@@ -749,9 +702,10 @@ export const SettingsEnterprise = ({
                 label={t`Status`}
                 Icon={IconCheck}
                 currentValue={
-                  <StyledStatusContainer>
-                    <StyledStatusDot
-                      variant={isCancelScheduled ? 'inactive' : 'active'}
+                  <div className={styles.statusContainer}>
+                    <div
+                      className={styles.statusDot}
+                      data-variant={isCancelScheduled ? 'inactive' : 'active'}
                     />
                     {isCancelScheduled ? (
                       <Trans>Cancelling</Trans>
@@ -760,7 +714,7 @@ export const SettingsEnterprise = ({
                     ) : (
                       <Trans>Active</Trans>
                     )}
-                  </StyledStatusContainer>
+                  </div>
                 }
               />
               {licensee && (
@@ -779,9 +733,9 @@ export const SettingsEnterprise = ({
               )}
             </SubscriptionInfoContainer>
             {cancellationMessage && (
-              <StyledCancellationNotice>
+              <div className={styles.cancellationNotice}>
                 {cancellationMessage}
-              </StyledCancellationNotice>
+              </div>
             )}
           </Section.Root>
           <Section.Root>
@@ -826,10 +780,10 @@ export const SettingsEnterprise = ({
                 label={t`Status`}
                 Icon={IconCheck}
                 currentValue={
-                  <StyledStatusContainer>
-                    <StyledStatusDot variant="inactive" />
+                  <div className={styles.statusContainer}>
+                    <div className={styles.statusDot} data-variant="inactive" />
                     <Trans>Canceled</Trans>
-                  </StyledStatusContainer>
+                  </div>
                 }
               />
               <SubscriptionInfoRowContainer
@@ -878,12 +832,13 @@ export const SettingsEnterprise = ({
                 label={t`Status`}
                 Icon={IconCheck}
                 currentValue={
-                  <StyledStatusContainer>
-                    <StyledStatusDot
-                      variant={hasValidityToken ? 'warning' : 'inactive'}
+                  <div className={styles.statusContainer}>
+                    <div
+                      className={styles.statusDot}
+                      data-variant={hasValidityToken ? 'warning' : 'inactive'}
                     />
                     <Trans>Payment issue</Trans>
-                  </StyledStatusContainer>
+                  </div>
                 }
               />
               {hasValidityToken && isDefined(licenseExpiresAt) && (
@@ -906,9 +861,9 @@ export const SettingsEnterprise = ({
               />
             </SubscriptionInfoContainer>
             {hasValidityToken && isDefined(licenseExpiresAt) && (
-              <StyledCancellationNotice>
+              <div className={styles.cancellationNotice}>
                 {t`Update your payment method before ${licenseExpiresAtDate} to avoid losing access.`}
-              </StyledCancellationNotice>
+              </div>
             )}
           </Section.Root>
           <Section.Root>
@@ -944,10 +899,10 @@ export const SettingsEnterprise = ({
                 label={t`Status`}
                 Icon={IconCheck}
                 currentValue={
-                  <StyledStatusContainer>
-                    <StyledStatusDot variant="inactive" />
+                  <div className={styles.statusContainer}>
+                    <div className={styles.statusDot} data-variant="inactive" />
                     <Trans>Incomplete</Trans>
-                  </StyledStatusContainer>
+                  </div>
                 }
               />
             </SubscriptionInfoContainer>

@@ -1,0 +1,7 @@
+.tableContainer {
+  margin-top: var(--t-spacing-4);
+}
+
+.tableBodyContainer {
+  border-bottom: 1px solid var(--t-border-color-light);
+}

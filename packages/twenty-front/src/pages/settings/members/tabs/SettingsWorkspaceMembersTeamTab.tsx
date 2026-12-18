@@ -10,7 +10,6 @@ import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { TooltipDelay } from '@/ui/layout/tooltip/constants/TooltipDelay';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { type WorkspaceMember } from '@/workspace-member/types/WorkspaceMember';
-import { styled } from '@linaria/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
@@ -37,46 +36,7 @@ import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 
-const StyledTableContainer = styled.div<{ hasMoreRows?: boolean }>`
-  > div {
-    border-bottom: ${({ hasMoreRows }) =>
-      hasMoreRows
-        ? 'none'
-        : `1px solid ${themeCssVariables.border.color.light}`};
-  }
-`;
-
-const StyledIconWrapper = styled.div`
-  align-items: center;
-  display: flex;
-  margin-right: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTextContainerWithEllipsis = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledSearchContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledTableRows = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-  padding-top: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledChevronWrapper = styled.div`
-  align-items: center;
-  color: ${themeCssVariables.font.color.secondary};
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-`;
+import styles from './SettingsWorkspaceMembersTeamTab.module.css';
 
 export const SettingsWorkspaceMembersTeamTab = () => {
   const theme = useTheme();
@@ -164,7 +124,7 @@ export const SettingsWorkspaceMembersTeamTab = () => {
         title={t`Manage Members`}
         description={t`Manage the members of your workspace here`}
       />
-      <StyledSearchContainer>
+      <div className={styles.searchContainer}>
         <SearchInput
           value={searchFilter}
           onChange={handleSearchChange}
@@ -201,8 +161,11 @@ export const SettingsWorkspaceMembersTeamTab = () => {
             </Dropdown.Section>
           </DropdownContent>
         </DropdownRoot>
-      </StyledSearchContainer>
-      <StyledTableContainer hasMoreRows={hasNextPage}>
+      </div>
+      <div
+        className={styles.tableContainer}
+        data-has-more-rows={hasNextPage || undefined}
+      >
         <Table>
           <TableRow
             gridAutoColumns="150px 1fr 40px"
@@ -216,7 +179,7 @@ export const SettingsWorkspaceMembersTeamTab = () => {
             </TableHeader>
             <TableHeader align="right"></TableHeader>
           </TableRow>
-          <StyledTableRows>
+          <div className={styles.tableRows}>
             {optimizedWorkspaceMembers.length > 0 ? (
               optimizedWorkspaceMembers.map((workspaceMember) => (
                 <TableRow
@@ -234,7 +197,7 @@ export const SettingsWorkspaceMembersTeamTab = () => {
                   }}
                 >
                   <TableCell color={themeCssVariables.font.color.primary}>
-                    <StyledIconWrapper>
+                    <div className={styles.iconWrapper}>
                       <Avatar
                         src={getAbsoluteImageUrl(workspaceMember.avatarUrl)}
                         colorSeed={workspaceMember.id}
@@ -242,33 +205,34 @@ export const SettingsWorkspaceMembersTeamTab = () => {
                         shape="circle"
                         size="sm"
                       />
-                    </StyledIconWrapper>
+                    </div>
                     <Tooltip
                       content={`${workspaceMember.name.firstName} ${workspaceMember.name.lastName}`}
                       side="top"
                       positionMethod="fixed"
                       delay={TooltipDelay.shortDelay}
                     >
-                      <StyledTextContainerWithEllipsis
+                      <div
+                        className={styles.textContainerWithEllipsis}
                         id={`hover-text-${workspaceMember.id}`}
                       >
                         {workspaceMember.name.firstName +
                           ' ' +
                           workspaceMember.name.lastName}
-                      </StyledTextContainerWithEllipsis>
+                      </div>
                     </Tooltip>
                   </TableCell>
                   <TableCell>
-                    <StyledTextContainerWithEllipsis>
+                    <div className={styles.textContainerWithEllipsis}>
                       {workspaceMember.userEmail}
-                    </StyledTextContainerWithEllipsis>
+                    </div>
                   </TableCell>
                   <TableCell align="right">
-                    <StyledChevronWrapper>
+                    <div className={styles.chevronWrapper}>
                       {currentWorkspaceMember?.id !== workspaceMember.id && (
                         <IconChevronRight size={theme.icon.size.sm} />
                       )}
-                    </StyledChevronWrapper>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))
@@ -279,7 +243,7 @@ export const SettingsWorkspaceMembersTeamTab = () => {
                   : t`No members match your search`}
               </TableCell>
             )}
-          </StyledTableRows>
+          </div>
           {hasNextPage && (
             <TableRow
               gridAutoColumns="250px 1fr 1fr"
@@ -293,7 +257,7 @@ export const SettingsWorkspaceMembersTeamTab = () => {
             </TableRow>
           )}
         </Table>
-      </StyledTableContainer>
+      </div>
     </Section.Root>
   );
 };

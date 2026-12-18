@@ -1,5 +1,4 @@
-import { styled } from '@linaria/react';
-
+import { type CSSProperties } from 'react';
 import { useObjectMetadataItems } from '@/object-metadata/hooks/useObjectMetadataItems';
 import { getObjectColorWithFallback } from '@/object-metadata/utils/getObjectColorWithFallback';
 import { isDefined } from 'twenty-shared/utils';
@@ -14,10 +13,12 @@ import {
   type IconComponent,
 } from 'twenty-ui/icon';
 import { Avatar } from 'twenty-ui/primitives/data-display';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { type SettingsAgentToolApplication } from '~/pages/settings/ai/types/SettingsAgentToolApplication';
 import { type SettingsAgentToolMarketplaceApp } from '~/pages/settings/ai/types/SettingsAgentToolMarketplaceApp';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
+
+import styles from './SettingsToolIcon.module.css';
 
 type SettingsToolIconProps = {
   icon?: string | null;
@@ -40,47 +41,6 @@ const getOperationIcon = (toolName: string): IconComponent | null => {
 
   return null;
 };
-
-const StyledCompositeContainer = styled.div`
-  align-items: center;
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  display: flex;
-  flex-shrink: 0;
-  height: 16px;
-  justify-content: center;
-  position: relative;
-  width: 16px;
-`;
-
-const StyledMainIconWrapper = styled.div<{
-  $backgroundColor: string;
-  $borderColor?: string;
-}>`
-  align-items: center;
-  background-color: ${({ $backgroundColor }) => $backgroundColor};
-  border: ${({ $borderColor }) =>
-    $borderColor ? `1px solid ${$borderColor}` : 'none'};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-sizing: border-box;
-  display: flex;
-  inset: 0;
-  justify-content: center;
-  position: absolute;
-`;
-
-const StyledOperationOverlay = styled.div`
-  align-items: center;
-  background-color: ${themeCssVariables.grayScale.gray4};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  bottom: -5px;
-  display: flex;
-  height: 14px;
-  justify-content: center;
-  position: absolute;
-  right: -6px;
-  width: 12px;
-`;
 
 export const SettingsToolIcon = ({
   icon,
@@ -129,42 +89,57 @@ export const SettingsToolIcon = ({
 
   if (isDefined(OperationIcon)) {
     return (
-      <StyledCompositeContainer>
-        <StyledMainIconWrapper
-          $backgroundColor={objectStyle?.backgroundColor ?? 'transparent'}
-          $borderColor={objectStyle?.borderColor}
+      <div className={styles.compositeContainer}>
+        <div
+          className={styles.mainIconWrapper}
+          style={
+            {
+              '--settings-tool-icon-bg':
+                objectStyle?.backgroundColor ?? 'transparent',
+              '--settings-tool-icon-border': objectStyle?.borderColor
+                ? `1px solid ${objectStyle.borderColor}`
+                : 'none',
+            } as CSSProperties
+          }
         >
           <MainIcon
             size="14px"
             stroke={theme.icon.stroke.md}
             color={objectStyle?.iconColor ?? theme.font.color.secondary}
           />
-        </StyledMainIconWrapper>
-        <StyledOperationOverlay>
+        </div>
+        <div className={styles.operationOverlay}>
           <OperationIcon
             size="12px"
             stroke={theme.icon.stroke.md}
             color={theme.font.color.tertiary}
           />
-        </StyledOperationOverlay>
-      </StyledCompositeContainer>
+        </div>
+      </div>
     );
   }
 
   if (isDefined(objectStyle)) {
     return (
-      <StyledCompositeContainer>
-        <StyledMainIconWrapper
-          $backgroundColor={objectStyle.backgroundColor}
-          $borderColor={objectStyle.borderColor}
+      <div className={styles.compositeContainer}>
+        <div
+          className={styles.mainIconWrapper}
+          style={
+            {
+              '--settings-tool-icon-bg': objectStyle.backgroundColor,
+              '--settings-tool-icon-border': objectStyle.borderColor
+                ? `1px solid ${objectStyle.borderColor}`
+                : 'none',
+            } as CSSProperties
+          }
         >
           <MainIcon
             size="14px"
             stroke={theme.icon.stroke.md}
             color={objectStyle.iconColor}
           />
-        </StyledMainIconWrapper>
-      </StyledCompositeContainer>
+        </div>
+      </div>
     );
   }
 

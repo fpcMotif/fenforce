@@ -1,38 +1,55 @@
 import { WebhookEntitySelect } from '@/settings/developers/components/WebhookEntitySelect';
 import { Select } from '@/ui/input/components/Select';
 import { useIsMobile } from 'twenty-ui/utilities';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { IconBox, IconNorthStar, IconPlus, IconTrash } from 'twenty-ui/icon';
 import { type SelectOption } from 'twenty-ui/primitives/input';
 import { IconButton } from 'twenty-ui/components';
 import { themeCssVariables } from 'twenty-ui/theme';
+import { type ComponentProps, type CSSProperties } from 'react';
+import { clsx } from 'clsx';
+
+import styles from './SettingsDatabaseEventsForm.module.css';
 
 const OBJECT_DROPDOWN_WIDTH = 240;
 const ACTION_DROPDOWN_WIDTH = 240;
 const OBJECT_MOBILE_WIDTH = 150;
 const ACTION_MOBILE_WIDTH = 140;
-
-const StyledFilterRow = styled.div<{ isMobile: boolean }>`
-  align-items: center;
-  display: grid;
-  gap: ${themeCssVariables.spacing[2]};
-  grid-template-columns: ${({ isMobile }) =>
-    isMobile
-      ? `minmax(${OBJECT_MOBILE_WIDTH}px, 1fr) ${ACTION_MOBILE_WIDTH}px ${
-          themeCssVariables.spacing[8]
-        }`
-      : `minmax(${OBJECT_DROPDOWN_WIDTH}px, 1fr) ${ACTION_DROPDOWN_WIDTH}px ${
-          themeCssVariables.spacing[8]
-        }`};
-  margin-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledPlaceholder = styled.div`
-  height: ${themeCssVariables.spacing[8]};
-  width: ${themeCssVariables.spacing[8]};
-`;
+type StyledFilterRowProps = ComponentProps<'div'> & { isMobile: boolean };
+const StyledFilterRow = ({
+  className,
+  style,
+  isMobile,
+  ...props
+}: StyledFilterRowProps) => (
+  <div
+    className={clsx(styles.filterRow, className)}
+    style={
+      {
+        ...style,
+        '--filter-row-1': (({ isMobile }) =>
+          isMobile
+            ? `minmax(${OBJECT_MOBILE_WIDTH}px, 1fr) ${ACTION_MOBILE_WIDTH}px ${
+                themeCssVariables.spacing[8]
+              }`
+            : `minmax(${OBJECT_DROPDOWN_WIDTH}px, 1fr) ${ACTION_DROPDOWN_WIDTH}px ${
+                themeCssVariables.spacing[8]
+              }`)({ isMobile, ...props } as { isMobile: boolean }),
+      } as CSSProperties
+    }
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPlaceholderProps = ComponentProps<'div'>;
+const StyledPlaceholder = ({ className, ...props }: StyledPlaceholderProps) => (
+  <div
+    className={clsx(styles.placeholder, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsDatabaseEventsForm = ({
   events,

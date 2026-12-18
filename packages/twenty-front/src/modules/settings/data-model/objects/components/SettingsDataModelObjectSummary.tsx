@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 
 import { ObjectMetadataIcon } from '@/object-metadata/components/ObjectMetadataIcon';
@@ -6,7 +5,9 @@ import { type EnrichedObjectMetadataItem } from '@/object-metadata/types/Enriche
 import { SettingsItemTypeTag } from '@/settings/components/SettingsItemTypeTag';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
 import { IconBox } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsDataModelObjectSummary.module.css';
 
 export type SettingsDataModelObjectPreviewProps = {
   className?: string;
@@ -23,39 +24,6 @@ export type SettingsDataModelObjectPreviewProps = {
   >[];
   pluralizeLabel?: boolean;
 };
-
-const StyledObjectPreview = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-`;
-
-const StyledObjectName = styled.div`
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  max-width: 60%;
-`;
-
-const StyledOverflowingTextWithTooltip = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
-
-const StyledNumber = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-  padding-right: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledIconContainer = styled.div`
-  flex-shrink: 0;
-`;
-
-const StyledSeparator = styled.div`
-  align-self: stretch;
-  background: ${themeCssVariables.background.quaternary};
-  height: 1px;
-  margin-bottom: ${themeCssVariables.spacing[2]};
-  margin-top: ${themeCssVariables.spacing[2]};
-`;
 
 type SettingsDataModelObjectPreviewItemProps = {
   objectMetadataItem: Pick<
@@ -82,16 +50,19 @@ const SettingsDataModelObjectPreviewItem = ({
 
   return (
     <>
-      {index > 0 && <StyledSeparator />}
-      <StyledObjectPreview key={`${objectMetadataItem.labelSingular}-${index}`}>
-        <StyledObjectName>
-          <StyledIconContainer>
+      {index > 0 && <div className={styles.separator} />}
+      <div
+        className={styles.objectPreview}
+        key={`${objectMetadataItem.labelSingular}-${index}`}
+      >
+        <div className={styles.objectName}>
+          <div className={styles.iconContainer}>
             <ObjectMetadataIcon
               objectMetadataItem={objectMetadataItem}
               size={theme.icon.size.sm}
               stroke={theme.icon.stroke.md}
             />
-          </StyledIconContainer>
+          </div>
           <OverflowingTextWithTooltip
             text={
               pluralizeLabel
@@ -99,9 +70,9 @@ const SettingsDataModelObjectPreviewItem = ({
                 : objectMetadataItem.labelSingular
             }
           />
-        </StyledObjectName>
+        </div>
         <SettingsItemTypeTag item={objectMetadataItem} />
-      </StyledObjectPreview>
+      </div>
     </>
   );
 };
@@ -115,24 +86,24 @@ const SettingsDataModelObjectPreviewOtherObjects = ({
 
   return (
     <>
-      <StyledSeparator />
-      <StyledObjectPreview key={`other-objects`}>
-        <StyledObjectName>
-          <StyledIconContainer>
+      <div className={styles.separator} />
+      <div className={styles.objectPreview} key={`other-objects`}>
+        <div className={styles.objectName}>
+          <div className={styles.iconContainer}>
             <IconBox
               size={theme.icon.size.sm}
               stroke={theme.icon.stroke.md}
               color={theme.font.color.tertiary}
             />
-          </StyledIconContainer>
-          <StyledOverflowingTextWithTooltip>
+          </div>
+          <div className={styles.overflowingTextWithTooltip}>
             <OverflowingTextWithTooltip text={t`Other objects`} />
-          </StyledOverflowingTextWithTooltip>
-        </StyledObjectName>
-        <StyledNumber>
+          </div>
+        </div>
+        <div className={styles.number}>
           <OverflowingTextWithTooltip text={`${selected - 3}`} />
-        </StyledNumber>
-      </StyledObjectPreview>
+        </div>
+      </div>
     </>
   );
 };

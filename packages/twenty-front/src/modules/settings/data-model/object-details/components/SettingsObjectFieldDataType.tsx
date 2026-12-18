@@ -1,10 +1,12 @@
-import { styled } from '@linaria/react';
 import { Link } from 'react-router-dom';
 
 import { type SettingsFieldType } from '@/settings/data-model/types/SettingsFieldType';
 import { getSettingsFieldTypeConfig } from '@/settings/data-model/utils/getSettingsFieldTypeConfig';
+import { clsx } from 'clsx';
 import { type IconComponent, IconTwentyStar } from 'twenty-ui/icon';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
+
+import styles from './SettingsObjectFieldDataType.module.css';
 
 type SettingsObjectFieldDataTypeProps = {
   to?: string;
@@ -15,48 +17,6 @@ type SettingsObjectFieldDataTypeProps = {
   onClick?: (event: React.MouseEvent) => void;
 };
 
-const StyledDataType = styled.div<{
-  value: SettingsFieldType;
-  to?: string;
-}>`
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: ${themeCssVariables.border.radius.sm};
-  color: ${({ to }) =>
-    to
-      ? themeCssVariables.font.color.secondary
-      : themeCssVariables.font.color.primary};
-  cursor: ${({ to }) => (to ? 'pointer' : 'default')};
-  display: flex;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[2]};
-  height: 20px;
-  overflow: hidden;
-  text-decoration: ${({ to }) => (to ? 'underline' : 'none')};
-  user-select: none;
-
-  &:hover {
-    color: ${({ to }) =>
-      to
-        ? themeCssVariables.font.color.primary
-        : themeCssVariables.font.color.primary};
-  }
-`;
-
-const StyledLabelContainer = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledIconWrapper = styled.div`
-  display: flex;
-  flex: 1 0 auto;
-`;
-
-const StyledSpan = styled.span`
-  color: ${themeCssVariables.font.color.extraLight};
-`;
 export const SettingsObjectFieldDataType = ({
   to,
   value,
@@ -71,19 +31,33 @@ export const SettingsObjectFieldDataType = ({
     IconFromProps ?? fieldTypeConfig?.Icon ?? IconTwentyStar;
   const label = labelFromProps ?? fieldTypeConfig?.label;
 
-  return (
-    <StyledDataType
-      as={to ? Link : 'div'}
-      to={to}
-      value={value}
-      onClick={onClick}
-    >
-      <StyledIconWrapper>
+  const content = (
+    <>
+      <div className={styles.iconWrapper}>
         <Icon size={theme.icon.size.sm} />
-      </StyledIconWrapper>
-      <StyledLabelContainer>
-        {label} <StyledSpan>{labelDetail && `· ${labelDetail}`}</StyledSpan>
-      </StyledLabelContainer>
-    </StyledDataType>
+      </div>
+      <div className={styles.labelContainer}>
+        {label}{' '}
+        <span className={styles.span}>{labelDetail && `· ${labelDetail}`}</span>
+      </div>
+    </>
+  );
+
+  if (to) {
+    return (
+      <Link
+        className={clsx(styles.dataType, styles.dataTypeLink)}
+        to={to}
+        onClick={onClick}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={styles.dataType} onClick={onClick}>
+      {content}
+    </div>
   );
 };

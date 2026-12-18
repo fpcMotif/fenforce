@@ -1,0 +1,6 @@
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
+  width: 100%;
+}

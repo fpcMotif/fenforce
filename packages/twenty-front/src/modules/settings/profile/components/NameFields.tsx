@@ -1,4 +1,3 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
@@ -9,14 +8,9 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { useCanEditProfileField } from '@/settings/profile/hooks/useCanEditProfileField';
 import { useUpdateWorkspaceMemberSettings } from '@/settings/profile/hooks/useUpdateWorkspaceMemberSettings';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
-import { themeCssVariables } from 'twenty-ui/theme';
 import { logError } from '~/utils/logError';
 
-const StyledComboInputContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: ${themeCssVariables.spacing[4]};
-`;
+import styles from './NameFields.module.css';
 
 type NameFieldsProps = {
   autoSave?: boolean;
@@ -95,7 +89,7 @@ export const NameFields = ({ autoSave = true }: NameFieldsProps) => {
   const lastNameTextInputId = `${currentWorkspaceMember?.id}-last-name`;
 
   return (
-    <StyledComboInputContainer>
+    <div className={styles.comboInputContainer}>
       <SettingsTextInput
         instanceId={firstNameTextInputId}
         label={t`First Name`}
@@ -114,6 +108,6 @@ export const NameFields = ({ autoSave = true }: NameFieldsProps) => {
         fullWidth
         disabled={!canEditLastName}
       />
-    </StyledComboInputContainer>
+    </div>
   );
 };

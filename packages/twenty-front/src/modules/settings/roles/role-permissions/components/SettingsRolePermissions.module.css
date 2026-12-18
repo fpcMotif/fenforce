@@ -1,0 +1,5 @@
+.rolePermissionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-8);
+}

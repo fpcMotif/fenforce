@@ -1,9 +1,8 @@
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { IconX } from 'twenty-ui/icon';
 import { Tooltip } from 'twenty-ui/primitives/surfaces';
-import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 
 import ClaudeLogo from '@/settings/mcp-and-apis/assets/mcp-clients/claude-color.png';
 import CursorLogo from '@/settings/mcp-and-apis/assets/mcp-clients/cursor.svg';
@@ -12,6 +11,9 @@ import OpenAiLogo from '@/settings/mcp-and-apis/assets/mcp-clients/openai.svg';
 import { McpClientLogo } from '@/settings/mcp-and-apis/components/McpClientLogo';
 import { buildEmailingDomainAiSetupPrompt } from '@/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
+import { clsx } from 'clsx';
+
+import styles from './SettingsEmailingDomainAiSetup.module.css';
 
 type SettingsEmailingDomainAiSetupProps = {
   domain: string;
@@ -22,97 +24,60 @@ type SettingsEmailingDomainAiSetupProps = {
     priority?: number | null;
   }[];
 };
-
-const StyledContainer = styled.div`
-  align-items: center;
-  align-self: flex-end;
-  display: inline-flex;
-  max-width: 100%;
-  position: relative;
-`;
-
-const StyledPromptButton = styled.button`
-  align-items: center;
-  background: ${themeCssVariables.background.transparent.lighter};
-  border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.pill};
-  color: ${themeCssVariables.font.color.secondary};
-  cursor: pointer;
-  display: inline-flex;
-  font-family: inherit;
-  font-size: ${themeCssVariables.font.size.sm};
-  gap: ${themeCssVariables.spacing[2]};
-  min-height: ${themeCssVariables.spacing[7]};
-  min-width: 0;
-  padding: 0 ${themeCssVariables.spacing[2]};
-  transition: background ${themeCssVariables.animation.duration.normal}s ease;
-
-  &:hover,
-  &:focus-visible {
-    background: ${themeCssVariables.background.transparent.light};
-    border-color: ${themeCssVariables.border.color.medium};
-    color: ${themeCssVariables.font.color.primary};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${themeCssVariables.border.color.blue};
-    outline-offset: 2px;
-  }
-`;
-
-const StyledButtonLabel = styled.span`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const StyledLogos = styled.span`
-  align-items: center;
-  display: flex;
-  flex: 0 0 auto;
-  gap: ${themeCssVariables.spacing[1]};
-`;
-
-const StyledLogo = styled.span`
-  display: block;
-  height: ${themeCssVariables.spacing[4]};
-  width: ${themeCssVariables.spacing[4]};
-`;
-
-const StyledDismissButton = styled.button`
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: ${themeCssVariables.border.radius.rounded};
-  color: ${themeCssVariables.font.color.secondary};
-  cursor: pointer;
-  display: flex;
-  height: ${themeCssVariables.spacing[6]};
-  inset-inline-end: calc(-1 * ${themeCssVariables.spacing[7]});
-  justify-content: center;
-  opacity: 0;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  transition: opacity ${themeCssVariables.animation.duration.normal}s ease;
-  visibility: hidden;
-  width: ${themeCssVariables.spacing[6]};
-
-  ${StyledContainer}:hover &,
-  ${StyledContainer}:focus-within & {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  @media (hover: none) {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  &:hover {
-    background: ${themeCssVariables.background.transparent.light};
-  }
-`;
+type StyledContainerProps = ComponentProps<'div'>;
+const StyledContainer = ({ className, ...props }: StyledContainerProps) => (
+  <div
+    className={clsx(styles.container, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledPromptButtonProps = ComponentProps<'button'>;
+const StyledPromptButton = ({
+  className,
+  ...props
+}: StyledPromptButtonProps) => (
+  <button
+    className={clsx(styles.promptButton, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledButtonLabelProps = ComponentProps<'span'>;
+const StyledButtonLabel = ({ className, ...props }: StyledButtonLabelProps) => (
+  <span
+    className={clsx(styles.buttonLabel, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLogosProps = ComponentProps<'span'>;
+const StyledLogos = ({ className, ...props }: StyledLogosProps) => (
+  <span
+    className={clsx(styles.logos, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledLogoProps = ComponentProps<'span'>;
+const StyledLogo = ({ className, ...props }: StyledLogoProps) => (
+  <span
+    className={clsx(styles.logo, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
+type StyledDismissButtonProps = ComponentProps<'button'>;
+const StyledDismissButton = ({
+  className,
+  ...props
+}: StyledDismissButtonProps) => (
+  <button
+    className={clsx(styles.dismissButton, className)}
+    // oxlint-disable-next-line react/jsx-props-no-spreading
+    {...props}
+  />
+);
 
 export const SettingsEmailingDomainAiSetup = ({
   domain,

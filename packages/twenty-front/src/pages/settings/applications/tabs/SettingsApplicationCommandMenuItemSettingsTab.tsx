@@ -3,11 +3,12 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableHeader } from '@/ui/layout/table/components/TableHeader';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { TableSection } from '@/ui/layout/table/components/TableSection';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { type ReactNode } from 'react';
 import { Section } from 'twenty-ui/components';
 import { themeCssVariables } from 'twenty-ui/theme';
+
+import styles from './SettingsApplicationCommandMenuItemSettingsTab.module.css';
 
 type SettingsApplicationCommandMenuItemSettingsTabProps = {
   label: string;
@@ -21,15 +22,6 @@ type SettingsApplicationCommandMenuItemSettingsTabProps = {
   createdAt: string;
   updatedAt: string;
 };
-
-const StyledMonoText = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-family: ${themeCssVariables.code.font.family}, monospace;
-  font-size: ${themeCssVariables.font.size.sm};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
 
 const formatDateTime = (isoString: string): string => {
   const date = new Date(isoString);
@@ -67,7 +59,11 @@ export const SettingsApplicationCommandMenuItemSettingsTab = ({
     {
       key: 'icon',
       label: t`Icon`,
-      value: icon ? <StyledMonoText>{icon}</StyledMonoText> : t`Not set`,
+      value: icon ? (
+        <span className={styles.monoText}>{icon}</span>
+      ) : (
+        t`Not set`
+      ),
     },
     {
       key: 'isPinned',
@@ -77,13 +73,15 @@ export const SettingsApplicationCommandMenuItemSettingsTab = ({
     {
       key: 'availabilityType',
       label: t`Availability`,
-      value: <StyledMonoText>{availabilityType}</StyledMonoText>,
+      value: <span className={styles.monoText}>{availabilityType}</span>,
     },
     {
       key: 'conditionalAvailabilityExpression',
       label: t`Conditional availability`,
       value: conditionalAvailabilityExpression ? (
-        <StyledMonoText>{conditionalAvailabilityExpression}</StyledMonoText>
+        <span className={styles.monoText}>
+          {conditionalAvailabilityExpression}
+        </span>
       ) : (
         t`Not set`
       ),
@@ -92,7 +90,7 @@ export const SettingsApplicationCommandMenuItemSettingsTab = ({
       key: 'frontComponent',
       label: t`Front component`,
       value: frontComponentName ? (
-        <StyledMonoText>{frontComponentName}</StyledMonoText>
+        <span className={styles.monoText}>{frontComponentName}</span>
       ) : (
         t`Not set`
       ),
@@ -101,7 +99,9 @@ export const SettingsApplicationCommandMenuItemSettingsTab = ({
       key: 'universalIdentifier',
       label: t`Universal identifier`,
       value: (
-        <StyledMonoText>{universalIdentifier ?? t`Not set`}</StyledMonoText>
+        <span className={styles.monoText}>
+          {universalIdentifier ?? t`Not set`}
+        </span>
       ),
     },
     {

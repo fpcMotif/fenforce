@@ -1,0 +1,11 @@
+.featureFlagName {
+  color: var(--t-font-color-primary);
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-regular);
+  min-width: 0;
+}
+
+.tabPanel {
+  height: 100%;
+  min-height: 0;
+}

@@ -4,37 +4,18 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { UserContext } from '@/users/contexts/UserContext';
-import { styled } from '@linaria/react';
 import { t } from '@lingui/core/macro';
 import { useContext } from 'react';
 import { OverflowingTextWithTooltip } from 'twenty-ui/primitives/typography';
 import { IconKey, useIcons } from 'twenty-ui/icon';
 import { Avatar } from 'twenty-ui/primitives/data-display';
-import { useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { type Agent, type ApiKeyForRole } from '~/generated-metadata/graphql';
 import { dateLocaleState } from '~/localization/states/dateLocaleState';
 import { getAbsoluteImageUrl } from '~/utils/image/getAbsoluteImageUrl';
 import { formatDateString } from '~/utils/string/formatDateString';
 
-const StyledIconWrapper = styled.div`
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-`;
-
-const StyledNameCell = styled.div`
-  color: ${themeCssVariables.font.color.primary};
-  flex: 1;
-  min-width: 0;
-`;
-
-const StyledNameContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[2]};
-  overflow: hidden;
-  width: 100%;
-`;
+import styles from './SettingsRoleAssignmentTableRow.module.css';
 
 export type RoleTarget =
   | { type: 'member'; data: PartialWorkspaceMember }
@@ -116,12 +97,12 @@ export const SettingsRoleAssignmentTableRow = ({
   return (
     <TableRow gridAutoColumns="2fr 4fr">
       <TableCell overflow="hidden">
-        <StyledNameContainer>
-          <StyledIconWrapper>{renderIcon()}</StyledIconWrapper>
-          <StyledNameCell>
+        <div className={styles.nameContainer}>
+          <div className={styles.iconWrapper}>{renderIcon()}</div>
+          <div className={styles.nameCell}>
             <OverflowingTextWithTooltip text={renderName()} />
-          </StyledNameCell>
-        </StyledNameContainer>
+          </div>
+        </div>
       </TableCell>
       <TableCell overflow="hidden">
         <OverflowingTextWithTooltip text={renderSecondaryInfo()} />

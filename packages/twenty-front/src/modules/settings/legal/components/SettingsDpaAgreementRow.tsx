@@ -1,5 +1,4 @@
 import { themeCssVariables } from 'twenty-ui/theme';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { Button } from 'twenty-ui/primitives/input';
 import { IconDownload } from 'twenty-ui/icon';
@@ -9,13 +8,9 @@ import { TableCell } from '@/ui/layout/table/components/TableCell';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { beautifyExactDateTime } from '~/utils/date-utils';
 
-export const DPA_AGREEMENT_ROW_GRID_COLUMNS = '3fr 2fr 2fr 140px';
+import styles from './SettingsDpaAgreementRow.module.css';
 
-const StyledEllipsisLabel = styled.div`
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
+export const DPA_AGREEMENT_ROW_GRID_COLUMNS = '3fr 2fr 2fr 140px';
 
 type SettingsDpaAgreementRowProps = {
   agreement: DpaAgreement;
@@ -41,7 +36,7 @@ export const SettingsDpaAgreementRow = ({
         overflow="hidden"
         textOverflow="ellipsis"
       >
-        <StyledEllipsisLabel>{label}</StyledEllipsisLabel>
+        <div className={styles.ellipsisLabel}>{label}</div>
       </TableCell>
       <TableCell>{agreement.templateVersion}</TableCell>
       <TableCell>{beautifyExactDateTime(agreement.acceptedAt)}</TableCell>

@@ -1,0 +1,13 @@
+.section {
+  margin-top: var(--t-spacing-5);
+}
+
+.searchInputContainer {
+  padding-bottom: var(--t-spacing-2);
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--t-spacing-2);
+}

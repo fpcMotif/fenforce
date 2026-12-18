@@ -10,7 +10,6 @@ import { StyledSettingsDataModelTableBodyContainer } from '@/settings/data-model
 import { SettingsObjectMetadataItemTableRow } from '@/settings/data-model/object-details/components/SettingsObjectItemTableRow';
 import {
   SETTINGS_OBJECT_TABLE_ROW_GRID_TEMPLATE_COLUMNS,
-  SETTINGS_OBJECT_TABLE_ROW_MOBILE_MIN_WIDTH,
   StyledStickyFirstCell,
 } from '@/settings/data-model/object-details/components/SettingsObjectItemTableRowStyledComponents';
 import { SettingsObjectInactiveMenuDropDown } from '@/settings/data-model/objects/components/SettingsObjectInactiveMenuDropDown';
@@ -24,39 +23,19 @@ import { TableRow } from '@/ui/layout/table/components/TableRow';
 import { useSortedArray } from '@/ui/layout/table/hooks/useSortedArray';
 import { isAdvancedModeEnabledState } from '@/ui/navigation/navigation-drawer/states/isAdvancedModeEnabledState';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { useMemo, useState } from 'react';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Dropdown, SearchInput, SettingsRow } from 'twenty-ui/components';
 import { IconArchive, IconChevronRight, IconSettings } from 'twenty-ui/icon';
-import { MOBILE_VIEWPORT, useTheme, themeCssVariables } from 'twenty-ui/theme';
+import { useTheme } from 'twenty-ui/theme';
 import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { GET_SETTINGS_OBJECT_TABLE_METADATA } from '~/pages/settings/data-model/constants/SettingsObjectTableMetadata';
 import type { SettingsObjectTableItem } from '~/pages/settings/data-model/types/SettingsObjectTableItem';
 import { normalizeSearchText } from '~/utils/normalizeSearchText';
 
-const StyledIconChevronRightContainer = styled.div`
-  color: ${themeCssVariables.font.color.tertiary};
-`;
-
-const StyledSearchInputContainer = styled.div`
-  padding-bottom: ${themeCssVariables.spacing[2]};
-`;
-
-const StyledScrollWrapper = styled.div`
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-`;
-
-const StyledScrollableContent = styled.div`
-  @media (max-width: ${MOBILE_VIEWPORT}px) {
-    min-width: ${SETTINGS_OBJECT_TABLE_ROW_MOBILE_MIN_WIDTH};
-  }
-`;
+import styles from './SettingsObjectTable.module.css';
 
 export const SettingsObjectTable = ({
   objectMetadataItems,
@@ -156,7 +135,7 @@ export const SettingsObjectTable = ({
   return (
     <>
       {withSearchBar && (
-        <StyledSearchInputContainer>
+        <div className={styles.searchInputContainer}>
           <SearchInput
             placeholder={t`Search for an object...`}
             value={searchTerm}
@@ -195,11 +174,11 @@ export const SettingsObjectTable = ({
               </DropdownRoot>
             )}
           />
-        </StyledSearchInputContainer>
+        </div>
       )}
 
-      <StyledScrollWrapper>
-        <StyledScrollableContent>
+      <div className={styles.scrollWrapper}>
+        <div className={styles.scrollableContent}>
           <Table>
             <TableRow
               gridTemplateColumns={
@@ -250,12 +229,12 @@ export const SettingsObjectTable = ({
                       totalObjectCount={objectSettingsItem.totalObjectCount}
                       action={
                         isActive ? (
-                          <StyledIconChevronRightContainer>
+                          <div className={styles.iconChevronRightContainer}>
                             <IconChevronRight
                               size={theme.icon.size.md}
                               stroke={theme.icon.stroke.sm}
                             />
-                          </StyledIconChevronRightContainer>
+                          </div>
                         ) : (
                           <SettingsObjectInactiveMenuDropDown
                             isCustomObject={getIsMetadataItemCustom(
@@ -302,8 +281,8 @@ export const SettingsObjectTable = ({
               </TableBody>
             </StyledSettingsDataModelTableBodyContainer>
           </Table>
-        </StyledScrollableContent>
-      </StyledScrollWrapper>
+        </div>
+      </div>
     </>
   );
 };

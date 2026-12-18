@@ -1,0 +1,13 @@
+.cardGrid {
+  display: grid;
+  gap: var(--t-spacing-4);
+  grid-template-columns: 1fr;
+}
+
+.image {
+  border-bottom: 1px solid var(--t-border-color-medium);
+  display: flex;
+  height: 120px;
+  object-fit: cover;
+  width: 100%;
+}

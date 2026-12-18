@@ -1,15 +1,9 @@
-import { styled } from '@linaria/react';
 import type { IconComponent } from 'twenty-ui/icon';
-import { themeCssVariables } from 'twenty-ui/theme';
 
 import { CancelButton } from './CancelButton';
 import { SaveButton } from './SaveButton';
 
-const StyledContainer = styled.div`
-  align-items: center;
-  display: flex;
-  gap: ${themeCssVariables.spacing[1]};
-`;
+import styles from './SaveAndCancelButtons.module.css';
 
 type SaveAndCancelButtonsProps = {
   onSave?: () => void;
@@ -31,7 +25,7 @@ export const SaveAndCancelButtons = ({
   saveIcon,
 }: SaveAndCancelButtonsProps) => {
   return (
-    <StyledContainer>
+    <div className={styles.container}>
       <CancelButton
         onCancel={onCancel}
         disabled={isCancelDisabled}
@@ -44,6 +38,6 @@ export const SaveAndCancelButtons = ({
         inverted={inverted}
         saveIcon={saveIcon}
       />
-    </StyledContainer>
+    </div>
   );
 };
