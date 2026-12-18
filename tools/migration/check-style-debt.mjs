@@ -53,15 +53,20 @@ const RULES = [
   },
 ];
 
-const omittedDirectory = /^(?:node_modules|dist|_generated|generated|locales)$/;
+const omittedDirectory =
+  /^(?:node_modules|dist|_generated|generated(?:-.+)?|locales)$/;
 const sourceFile = /\.(?:ts|tsx)$/;
+
+function isOmittedDirectory(directoryName) {
+  return omittedDirectory.test(directoryName);
+}
 
 function filesUnder(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
 
     if (entry.isDirectory())
-      return omittedDirectory.test(entry.name) ? [] : filesUnder(path);
+      return isOmittedDirectory(entry.name) ? [] : filesUnder(path);
 
     return sourceFile.test(entry.name) && !entry.name.endsWith('.d.ts')
       ? [path]
@@ -153,7 +158,29 @@ function selfTest() {
   assert.equal(ratchet({ old: 1 }, { old: 2 }).length, 0);
   assert.equal(ratchet({ fresh: 1 }, { old: 2 }).length, 1);
   assert.equal(ratchet({ old: 3 }, { old: 2 }).length, 1);
-  console.log('PASS: 10 style-debt counting and ratchet controls.');
+
+  for (const directoryName of [
+    'node_modules',
+    'dist',
+    'locales',
+    'generated',
+    '_generated',
+    'generated-metadata',
+    'generated-admin',
+  ])
+    assert.equal(isOmittedDirectory(directoryName), true);
+
+  for (const directoryName of [
+    'generate',
+    'general',
+    'graphql-type-generators',
+    'ai-generate-text',
+  ])
+    assert.equal(isOmittedDirectory(directoryName), false);
+
+  console.log(
+    'PASS: 21 style-debt counting, directory-omission, and ratchet controls.',
+  );
 }
 
 if (argumentsList.includes('--self-test')) selfTest();
