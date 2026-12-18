@@ -7,10 +7,6 @@ import { billingState } from '@/client-config/states/billingState';
 import { supportChatState } from '@/client-config/states/supportChatState';
 import { usePermissionFlagMap } from '@/settings/roles/hooks/usePermissionFlagMap';
 import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
-import {
-  type NavigationDrawerItemIndentationLevel,
-  type NavigationDrawerItemModifier,
-} from '@/ui/navigation/navigation-drawer/components/NavigationDrawerItem';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
@@ -20,7 +16,6 @@ import {
   IconAt,
   IconCalendarEvent,
   IconColorSwatch,
-  type IconComponent,
   IconCreditCard,
   IconDoorEnter,
   IconHelpCircle,
@@ -35,26 +30,13 @@ import {
   IconUserCircle,
   IconUsers,
 } from 'twenty-ui/icon';
+import {
+  type SettingsNavigationItem,
+  type SettingsNavigationSection,
+} from '@/settings/types/SettingsNavigationItem';
 import { PermissionFlagType } from '~/generated-metadata/graphql';
 
-export type SettingsNavigationSection = {
-  label: string;
-  items: SettingsNavigationItem[];
-  isAdvanced?: boolean;
-};
-
-export type SettingsNavigationItem = {
-  label: string;
-  path?: SettingsPath;
-  onClick?: () => void;
-  Icon: IconComponent;
-  indentationLevel?: NavigationDrawerItemIndentationLevel;
-  matchSubPages?: boolean;
-  isHidden?: boolean;
-  subItems?: SettingsNavigationItem[];
-  isAdvanced?: boolean;
-  modifier?: NavigationDrawerItemModifier;
-};
+export type { SettingsNavigationItem, SettingsNavigationSection };
 
 const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
   const billing = useAtomStateValue(billingState);

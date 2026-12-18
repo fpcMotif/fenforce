@@ -1,7 +1,6 @@
-import { useMatch, useResolvedPath } from 'react-router-dom';
-
+import { useNavigationPort } from '@/ports/navigation/hooks/useNavigationPort';
 import { AdvancedSettingsWrapper } from '@/settings/components/AdvancedSettingsWrapper';
-import { type SettingsNavigationItem } from '@/settings/hooks/useSettingsNavigationItems';
+import { type SettingsNavigationItem } from '@/settings/types/SettingsNavigationItem';
 import { NavigationDrawerItem } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerItem';
 import { type NavigationDrawerSubItemState } from '@/ui/navigation/navigation-drawer/types/NavigationDrawerSubItemState';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
@@ -17,6 +16,7 @@ export const SettingsNavigationDrawerItem = ({
   subItemState,
   hasActiveSubItem = false,
 }: SettingsNavigationDrawerItemProps) => {
+  const { useMatch, useResolvedPath } = useNavigationPort();
   const href = item.path ? getSettingsPath(item.path) : '';
   const pathName = useResolvedPath(href).pathname;
   const matchResult = useMatch({

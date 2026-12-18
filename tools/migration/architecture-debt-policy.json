@@ -28,6 +28,10 @@
   "legacyRules": [
     { "name": "apollo", "specifier": "^(@apollo/|apollo-)" },
     {
+      "name": "generated-graphql",
+      "specifier": "^~/generated(?:-metadata)?/graphql(/|$)"
+    },
+    {
       "name": "react-router",
       "specifier": "^(react-router|react-router-dom)(/|$)"
     },

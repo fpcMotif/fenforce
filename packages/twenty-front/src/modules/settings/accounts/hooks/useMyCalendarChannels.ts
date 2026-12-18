@@ -1,18 +1,7 @@
-import { type CalendarChannel } from '@/accounts/types/CalendarChannel';
-import { GET_MY_CALENDAR_CHANNELS } from '@/settings/accounts/graphql/queries/getMyCalendarChannels';
-import { useApolloClient, useQuery } from '@apollo/client/react';
+import { useDataPort } from '@/ports/data/hooks/useDataPort';
 
 export const useMyCalendarChannels = () => {
-  const apolloClient = useApolloClient();
+  const { useMyCalendarChannels: useMyCalendarChannelsPort } = useDataPort();
 
-  const { data, loading } = useQuery<{
-    myCalendarChannels: CalendarChannel[];
-  }>(GET_MY_CALENDAR_CHANNELS, {
-    client: apolloClient,
-  });
-
-  return {
-    channels: data?.myCalendarChannels ?? [],
-    loading,
-  };
+  return useMyCalendarChannelsPort();
 };

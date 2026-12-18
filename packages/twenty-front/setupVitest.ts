@@ -1,5 +1,5 @@
 import * as matchers from '@testing-library/jest-dom/matchers';
-import { expect, vi } from 'vite-plus/test';
+import { beforeAll, expect, vi } from 'vite-plus/test';
 import {
   ReadableStream as NodeReadableStream,
   TransformStream as NodeTransformStream,
@@ -9,12 +9,26 @@ import { TextDecoder, TextEncoder } from 'node:util';
 
 import { i18n } from '@lingui/core';
 import { SOURCE_LOCALE } from 'twenty-shared/translations';
+import { registerDefaultDataPort } from '@/ports/data/contexts/DataPortContext';
+import { registerDefaultNavigationPort } from '@/ports/navigation/contexts/NavigationPortContext';
 import { messages as enMessages } from '~/locales/generated/en';
 
 expect.extend(matchers);
 vi.mock('hex-rgb');
 i18n.load({ [SOURCE_LOCALE]: enMessages });
 i18n.activate(SOURCE_LOCALE);
+
+beforeAll(async () => {
+  const [{ apolloDataPort }, { reactRouterNavigationPort }] = await Promise.all(
+    [
+      import('@/ports/data/adapters/apollo/apolloDataPort'),
+      import('@/ports/navigation/adapters/react-router/reactRouterNavigationPort'),
+    ],
+  );
+
+  registerDefaultDataPort(apolloDataPort);
+  registerDefaultNavigationPort(reactRouterNavigationPort);
+});
 
 // jsdom has no TextEncoder/TextDecoder, and @ai-sdk/provider-utils builds one
 // while being imported.

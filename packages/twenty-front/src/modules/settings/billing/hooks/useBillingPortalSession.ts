@@ -1,27 +1,23 @@
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
+import { useDataPort } from '@/ports/data/hooks/useDataPort';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
-import { useLazyQuery } from '@apollo/client/react';
 import { useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { useToast } from 'twenty-ui/components';
-import { BillingPortalSessionDocument } from '~/generated-metadata/graphql';
 
 export const useBillingPortalSession = (returnUrlPath: string) => {
   const { t } = useLingui();
   const currentWorkspace = useAtomStateValue(currentWorkspaceState);
   const { redirect } = useRedirect();
   const { enqueueToast } = useToast();
+  const { useBillingPortalSession: useBillingPortalSessionPort } =
+    useDataPort();
 
   const hasSubscriptions =
     (currentWorkspace?.billingSubscriptions.length ?? 0) > 0;
 
-  const [getBillingPortalSession, { loading }] = useLazyQuery(
-    BillingPortalSessionDocument,
-    {
-      fetchPolicy: 'network-only',
-    },
-  );
+  const { getBillingPortalSession, loading } = useBillingPortalSessionPort();
 
   const showBillingPortalSessionError = () => {
     enqueueToast({
@@ -38,13 +34,9 @@ export const useBillingPortalSession = (returnUrlPath: string) => {
     }
 
     try {
-      const { data } = await getBillingPortalSession({
-        variables: {
-          returnUrlPath,
-        },
+      const { url: billingPortalSessionUrl } = await getBillingPortalSession({
+        returnUrlPath,
       });
-
-      const billingPortalSessionUrl = data?.billingPortalSession.url;
 
       if (!isDefined(billingPortalSessionUrl)) {
         showBillingPortalSessionError();

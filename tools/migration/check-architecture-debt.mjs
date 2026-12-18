@@ -563,8 +563,54 @@ function selfTest() {
     canonicalRuntime(dirname(repository)).error,
     'local-import-escapes-repository',
   );
+  sources.set(
+    relay,
+    "import { SignInDocument } from '~/generated-metadata/graphql';",
+  );
+  assert(
+    scanGraph([seed], virtualRead, virtualResolve).violations.some(
+      (item) => item.rule === 'generated-graphql' && item.chain.length === 2,
+    ),
+  );
+  sources.set(
+    relay,
+    "import { FindManyCompaniesDocument } from '~/generated/graphql';",
+  );
+  assert(
+    scanGraph([seed], virtualRead, virtualResolve).violations.some(
+      (item) => item.rule === 'generated-graphql' && item.chain.length === 2,
+    ),
+  );
+  sources.set(
+    relay,
+    "import type { AuthToken } from '~/generated-metadata/graphql';\nimport type { Company } from '~/generated/graphql';",
+  );
+  assert.equal(
+    scanGraph([seed], virtualRead, virtualResolve).violations.length,
+    0,
+  );
+  assert.equal(
+    ratchet(
+      {
+        'packages/twenty-front/src/modules/settings/example.ts#generated-graphql#~/generated-metadata/graphql': 1,
+      },
+      {},
+    ).length,
+    1,
+  );
+  assert.equal(
+    ratchet(
+      {
+        'packages/twenty-front/src/modules/object-record/example.ts#generated-graphql#~/generated/graphql': 2,
+      },
+      {
+        'packages/twenty-front/src/modules/object-record/example.ts#generated-graphql#~/generated/graphql': 1,
+      },
+    ).length,
+    1,
+  );
   console.log(
-    'PASS: 20 architecture and ratchet controls, including real TypeScript-alias resolution and dynamic-import ablations.',
+    'PASS: 25 architecture and ratchet controls, including real TypeScript-alias resolution, generated GraphQL tracking, and dynamic-import ablations.',
   );
 }
 
