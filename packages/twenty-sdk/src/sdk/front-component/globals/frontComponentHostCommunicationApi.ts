@@ -28,20 +28,20 @@ type OpenRoutedSidePanelPageParams<T extends AppPath> = {
 type OpenPurposeBuiltSidePanelPageParams =
   | {
       // Deprecated: use `to: AppPath.RecordShowPage` with typed `params`.
-      page: SidePanelPages.ViewRecord;
+      page: typeof SidePanelPages.ViewRecord;
       recordId: string;
       objectNameSingular: string;
       tab?: string;
       resetNavigationStack?: boolean;
     }
   | {
-      page: SidePanelPages.EditRichText;
+      page: typeof SidePanelPages.EditRichText;
       recordId: string;
       objectNameSingular: string;
       fieldName?: string;
     }
   | {
-      page: SidePanelPages.ComposeEmail;
+      page: typeof SidePanelPages.ComposeEmail;
       connectedAccountId: string;
       threadId?: string;
       defaultTo?: string;
@@ -51,7 +51,7 @@ type OpenPurposeBuiltSidePanelPageParams =
       pageIcon?: string;
     }
   | {
-      page: SidePanelPages.ViewFrontComponent;
+      page: typeof SidePanelPages.ViewFrontComponent;
       frontComponentId: string;
       recordId?: string;
       objectNameSingular?: string;
@@ -60,7 +60,7 @@ type OpenPurposeBuiltSidePanelPageParams =
       resetNavigationStack?: boolean;
     }
   | {
-      page: SidePanelPages.AskAI;
+      page: typeof SidePanelPages.AskAI;
       pageTitle: string;
       pageIcon?: string;
       shouldResetSearchState?: boolean;
@@ -73,14 +73,14 @@ type OpenPurposeBuiltSidePanelPageParams =
   | {
       page: Exclude<
         SidePanelPages,
-        | SidePanelPages.RoutedPage
-        | SidePanelPages.ViewRecord
-        | SidePanelPages.EditRichText
-        | SidePanelPages.ComposeEmail
-        | SidePanelPages.ViewFrontComponent
-        | SidePanelPages.AskAI
-        | SidePanelPages.ViewRecords
-        | SidePanelPages.Copilot
+        | typeof SidePanelPages.RoutedPage
+        | typeof SidePanelPages.ViewRecord
+        | typeof SidePanelPages.EditRichText
+        | typeof SidePanelPages.ComposeEmail
+        | typeof SidePanelPages.ViewFrontComponent
+        | typeof SidePanelPages.AskAI
+        | typeof SidePanelPages.ViewRecords
+        | typeof SidePanelPages.Copilot
       >;
       pageTitle: string;
       pageIcon?: string;
