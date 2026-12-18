@@ -5,8 +5,11 @@
   "compatibility_date": "2026-09-28",
   "workers_dev": true,
   "preview_urls": false,
+  "vars": {
+    "FENFORCE_ROUTE_ALLOWLIST": "/objects/companies"
+  },
   "assets": {
-    "directory": "../../packages/twenty-front/build-convex",
+    "directory": "./dist-assets",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": true

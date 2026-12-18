@@ -1,0 +1,6 @@
+{
+  "ignoreDependencies": [
+    "@effect/ui-devtools",
+    "@stylexjs/babel-plugin"
+  ]
+}
