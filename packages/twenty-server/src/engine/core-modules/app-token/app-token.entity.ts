@@ -17,17 +17,19 @@ import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { type AuthProviderEnum } from 'src/engine/core-modules/workspace/types/workspace.type';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
 
-export enum AppTokenType {
-  RefreshToken = 'REFRESH_TOKEN',
-  CodeChallenge = 'CODE_CHALLENGE',
-  AuthorizationCode = 'AUTHORIZATION_CODE',
-  PasswordResetToken = 'PASSWORD_RESET_TOKEN',
-  InvitationToken = 'INVITATION_TOKEN',
-  OnboardingInvitationToken = 'ONBOARDING_INVITATION_TOKEN',
-  EmailVerificationToken = 'EMAIL_VERIFICATION_TOKEN',
-  EnterpriseValidityToken = 'ENTERPRISE_VALIDITY_TOKEN',
-  SsoExchangeToken = 'SSO_EXCHANGE_TOKEN',
-}
+export const AppTokenType = {
+  RefreshToken: 'REFRESH_TOKEN',
+  CodeChallenge: 'CODE_CHALLENGE',
+  AuthorizationCode: 'AUTHORIZATION_CODE',
+  PasswordResetToken: 'PASSWORD_RESET_TOKEN',
+  InvitationToken: 'INVITATION_TOKEN',
+  OnboardingInvitationToken: 'ONBOARDING_INVITATION_TOKEN',
+  EmailVerificationToken: 'EMAIL_VERIFICATION_TOKEN',
+  EnterpriseValidityToken: 'ENTERPRISE_VALIDITY_TOKEN',
+  SsoExchangeToken: 'SSO_EXCHANGE_TOKEN',
+} as const;
+
+export type AppTokenType = (typeof AppTokenType)[keyof typeof AppTokenType];
 
 @Entity({ name: 'appToken', schema: 'core' })
 @Index('IDX_APP_TOKEN_USER_ID', ['userId'], { where: '"userId" IS NOT NULL' })

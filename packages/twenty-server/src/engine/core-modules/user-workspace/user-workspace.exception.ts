@@ -4,9 +4,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum UserWorkspaceExceptionCode {
-  USER_WORKSPACE_NOT_FOUND = 'WORKSPACE_NOT_FOUND',
-}
+export const UserWorkspaceExceptionCode = {
+  USER_WORKSPACE_NOT_FOUND: 'WORKSPACE_NOT_FOUND',
+} as const;
+
+export type UserWorkspaceExceptionCode =
+  (typeof UserWorkspaceExceptionCode)[keyof typeof UserWorkspaceExceptionCode];
 
 const getUserWorkspaceExceptionUserFriendlyMessage = (
   code: UserWorkspaceExceptionCode,

@@ -6,9 +6,12 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum ThrottlerExceptionCode {
-  LIMIT_REACHED = 'LIMIT_REACHED',
-}
+export const ThrottlerExceptionCode = {
+  LIMIT_REACHED: 'LIMIT_REACHED',
+} as const;
+
+export type ThrottlerExceptionCode =
+  (typeof ThrottlerExceptionCode)[keyof typeof ThrottlerExceptionCode];
 
 const getThrottlerExceptionUserFriendlyMessage = (
   code: ThrottlerExceptionCode,

@@ -19,12 +19,15 @@ import { WasIntroducedInUpgrade } from 'src/engine/core-modules/upgrade/decorato
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
 
-export enum KeyValuePairType {
-  USER_VARIABLE = 'USER_VARIABLE',
-  FEATURE_FLAG = 'FEATURE_FLAG',
-  CONFIG_VARIABLE = 'CONFIG_VARIABLE',
-  APPLICATION_VARIABLE = 'APPLICATION_VARIABLE',
-}
+export const KeyValuePairType = {
+  USER_VARIABLE: 'USER_VARIABLE',
+  FEATURE_FLAG: 'FEATURE_FLAG',
+  CONFIG_VARIABLE: 'CONFIG_VARIABLE',
+  APPLICATION_VARIABLE: 'APPLICATION_VARIABLE',
+} as const;
+
+export type KeyValuePairType =
+  (typeof KeyValuePairType)[keyof typeof KeyValuePairType];
 
 @Entity({ name: 'keyValuePair', schema: 'core' })
 @ObjectType('KeyValuePair')

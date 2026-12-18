@@ -5,30 +5,30 @@ import { type WorkBook } from 'xlsx-ugnis';
 
 export type SpreadsheetImportStep =
   | {
-      type: SpreadsheetImportStepType.upload;
+      type: typeof SpreadsheetImportStepType.upload;
     }
   | {
-      type: SpreadsheetImportStepType.selectSheet;
+      type: typeof SpreadsheetImportStepType.selectSheet;
       workbook: WorkBook;
     }
   | {
-      type: SpreadsheetImportStepType.selectHeader;
+      type: typeof SpreadsheetImportStepType.selectHeader;
       data: ImportedRow[];
     }
   | {
-      type: SpreadsheetImportStepType.matchColumns;
+      type: typeof SpreadsheetImportStepType.matchColumns;
       data: ImportedRow[];
       headerValues: ImportedRow;
     }
   | {
-      type: SpreadsheetImportStepType.validateData;
+      type: typeof SpreadsheetImportStepType.validateData;
       data: any[];
       importedColumns: SpreadsheetColumns;
     }
   | {
-      type: SpreadsheetImportStepType.loading;
+      type: typeof SpreadsheetImportStepType.loading;
     }
   | {
-      type: SpreadsheetImportStepType.importData;
+      type: typeof SpreadsheetImportStepType.importData;
       recordsToImportCount: number;
     };

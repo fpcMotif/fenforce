@@ -71,7 +71,7 @@
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
 
-    "typescript/no-redeclare": "error",
+    "typescript/no-redeclare": "off",
     "typescript/ban-ts-comment": "error",
     "typescript/consistent-type-imports": [
       "error",

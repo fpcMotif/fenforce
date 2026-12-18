@@ -24,7 +24,10 @@ export type MetadataValidationErrorResponse = {
   };
 };
 
-export enum WorkspaceMigrationV2ExceptionCode {
-  BUILDER_INTERNAL_SERVER_ERROR = 'BUILDER_INTERNAL_SERVER_ERROR',
-  RUNNER_INTERNAL_SERVER_ERROR = 'RUNNER_INTERNAL_SERVER_ERROR',
-}
+export const WorkspaceMigrationV2ExceptionCode = {
+  BUILDER_INTERNAL_SERVER_ERROR: 'BUILDER_INTERNAL_SERVER_ERROR',
+  RUNNER_INTERNAL_SERVER_ERROR: 'RUNNER_INTERNAL_SERVER_ERROR',
+} as const;
+
+export type WorkspaceMigrationV2ExceptionCode =
+  (typeof WorkspaceMigrationV2ExceptionCode)[keyof typeof WorkspaceMigrationV2ExceptionCode];

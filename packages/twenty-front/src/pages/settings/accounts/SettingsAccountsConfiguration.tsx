@@ -16,10 +16,13 @@ import { SettingsAccountsConfigurationSelectedMessageChannelEffect } from '~/pag
 import { SettingsAccountsConfigurationStepCalendar } from '~/pages/settings/accounts/SettingsAccountsConfigurationStepCalendar';
 import { SettingsAccountsConfigurationStepEmail } from '~/pages/settings/accounts/SettingsAccountsConfigurationStepEmail';
 
-enum SettingsAccountsConfigurationStep {
-  Email = 'email',
-  Calendar = 'calendar',
-}
+const SettingsAccountsConfigurationStep = {
+  Email: 'email',
+  Calendar: 'calendar',
+} as const;
+
+type SettingsAccountsConfigurationStep =
+  (typeof SettingsAccountsConfigurationStep)[keyof typeof SettingsAccountsConfigurationStep];
 
 export const SettingsAccountsConfiguration = () => {
   const { t } = useLingui();

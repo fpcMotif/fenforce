@@ -23,8 +23,8 @@ import { isDefined } from 'twenty-shared/utils';
 type ActivityRichTextEditorProps = {
   activityId: string;
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Task
-    | CoreObjectNameSingular.Note;
+    | typeof CoreObjectNameSingular.Task
+    | typeof CoreObjectNameSingular.Note;
 };
 
 export const ActivityRichTextEditor = ({

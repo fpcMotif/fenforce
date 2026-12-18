@@ -1,27 +1,30 @@
 import { type BillingPlanKey } from 'src/engine/core-modules/billing/enums/billing-plan-key.enum';
 import { type SubscriptionInterval } from 'src/engine/core-modules/billing/enums/billing-subscription-interval.enum';
 
-export enum SubscriptionUpdateType {
-  PLAN = 'PLAN',
-  RESOURCE_CREDIT_PRICE = 'RESOURCE_CREDIT_PRICE',
-  SEATS = 'SEATS',
-  INTERVAL = 'INTERVAL',
-}
+export const SubscriptionUpdateType = {
+  PLAN: 'PLAN',
+  RESOURCE_CREDIT_PRICE: 'RESOURCE_CREDIT_PRICE',
+  SEATS: 'SEATS',
+  INTERVAL: 'INTERVAL',
+} as const;
+
+export type SubscriptionUpdateType =
+  (typeof SubscriptionUpdateType)[keyof typeof SubscriptionUpdateType];
 
 export type SubscriptionUpdate =
   | {
-      type: SubscriptionUpdateType.PLAN;
+      type: typeof SubscriptionUpdateType.PLAN;
       newPlan: BillingPlanKey;
     }
   | {
-      type: SubscriptionUpdateType.RESOURCE_CREDIT_PRICE;
+      type: typeof SubscriptionUpdateType.RESOURCE_CREDIT_PRICE;
       newResourceCreditPriceId: string;
     }
   | {
-      type: SubscriptionUpdateType.SEATS;
+      type: typeof SubscriptionUpdateType.SEATS;
       newSeats: number;
     }
   | {
-      type: SubscriptionUpdateType.INTERVAL;
+      type: typeof SubscriptionUpdateType.INTERVAL;
       newInterval: SubscriptionInterval;
     };

@@ -4,17 +4,23 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum DashboardExceptionCode {
-  DASHBOARD_NOT_FOUND = 'DASHBOARD_NOT_FOUND',
-  DASHBOARD_DUPLICATION_FAILED = 'DASHBOARD_DUPLICATION_FAILED',
-  PAGE_LAYOUT_NOT_FOUND = 'PAGE_LAYOUT_NOT_FOUND',
-}
+export const DashboardExceptionCode = {
+  DASHBOARD_NOT_FOUND: 'DASHBOARD_NOT_FOUND',
+  DASHBOARD_DUPLICATION_FAILED: 'DASHBOARD_DUPLICATION_FAILED',
+  PAGE_LAYOUT_NOT_FOUND: 'PAGE_LAYOUT_NOT_FOUND',
+} as const;
 
-export enum DashboardExceptionMessageKey {
-  DASHBOARD_NOT_FOUND = 'DASHBOARD_NOT_FOUND',
-  DASHBOARD_DUPLICATION_FAILED = 'DASHBOARD_DUPLICATION_FAILED',
-  PAGE_LAYOUT_NOT_FOUND = 'PAGE_LAYOUT_NOT_FOUND',
-}
+export type DashboardExceptionCode =
+  (typeof DashboardExceptionCode)[keyof typeof DashboardExceptionCode];
+
+export const DashboardExceptionMessageKey = {
+  DASHBOARD_NOT_FOUND: 'DASHBOARD_NOT_FOUND',
+  DASHBOARD_DUPLICATION_FAILED: 'DASHBOARD_DUPLICATION_FAILED',
+  PAGE_LAYOUT_NOT_FOUND: 'PAGE_LAYOUT_NOT_FOUND',
+} as const;
+
+export type DashboardExceptionMessageKey =
+  (typeof DashboardExceptionMessageKey)[keyof typeof DashboardExceptionMessageKey];
 
 const getDashboardExceptionUserFriendlyMessage = (
   code: DashboardExceptionCode,

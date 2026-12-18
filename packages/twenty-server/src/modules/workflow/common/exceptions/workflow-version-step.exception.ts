@@ -4,12 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum WorkflowVersionStepExceptionCode {
-  INVALID_REQUEST = 'INVALID_REQUEST',
-  NOT_FOUND = 'NOT_FOUND',
-  CODE_STEP_FAILURE = 'CODE_STEP_FAILURE',
-  AI_AGENT_STEP_FAILURE = 'AI_AGENT_STEP_FAILURE',
-}
+export const WorkflowVersionStepExceptionCode = {
+  INVALID_REQUEST: 'INVALID_REQUEST',
+  NOT_FOUND: 'NOT_FOUND',
+  CODE_STEP_FAILURE: 'CODE_STEP_FAILURE',
+  AI_AGENT_STEP_FAILURE: 'AI_AGENT_STEP_FAILURE',
+} as const;
+
+export type WorkflowVersionStepExceptionCode =
+  (typeof WorkflowVersionStepExceptionCode)[keyof typeof WorkflowVersionStepExceptionCode];
 
 const getWorkflowVersionStepExceptionUserFriendlyMessage = (
   code: WorkflowVersionStepExceptionCode,

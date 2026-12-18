@@ -20,7 +20,9 @@ export const useActivities = ({
   skip,
   limit,
 }: {
-  objectNameSingular: CoreObjectNameSingular.Note | CoreObjectNameSingular.Task;
+  objectNameSingular:
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
   targetableObjects: ActivityTargetableObject[];
   activityTargetsOrderByVariables: RecordGqlOperationOrderBy;
   skip?: boolean;

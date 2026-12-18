@@ -2,7 +2,7 @@ import { type CommonPropertiesJwtPayload } from 'src/engine/core-modules/auth/ty
 import { JwtTokenTypeEnum } from 'src/engine/core-modules/auth/types/jwt-token-type.enum';
 
 export type ApprovedAccessDomainJwtPayload = CommonPropertiesJwtPayload & {
-  type: JwtTokenTypeEnum.APPROVED_ACCESS_DOMAIN;
+  type: typeof JwtTokenTypeEnum.APPROVED_ACCESS_DOMAIN;
   workspaceId: string;
   approvedAccessDomainId: string;
   domain: string;

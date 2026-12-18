@@ -4,11 +4,14 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum ConnectedAccountSyncWebhookExceptionCode {
-  MISSING_REQUEST_BODY = 'MISSING_REQUEST_BODY',
-  INVALID_PAYLOAD = 'INVALID_PAYLOAD',
-  INVALID_SIGNATURE = 'INVALID_SIGNATURE',
-}
+export const ConnectedAccountSyncWebhookExceptionCode = {
+  MISSING_REQUEST_BODY: 'MISSING_REQUEST_BODY',
+  INVALID_PAYLOAD: 'INVALID_PAYLOAD',
+  INVALID_SIGNATURE: 'INVALID_SIGNATURE',
+} as const;
+
+export type ConnectedAccountSyncWebhookExceptionCode =
+  (typeof ConnectedAccountSyncWebhookExceptionCode)[keyof typeof ConnectedAccountSyncWebhookExceptionCode];
 
 const getConnectedAccountSyncWebhookExceptionUserFriendlyMessage = (
   code: ConnectedAccountSyncWebhookExceptionCode,

@@ -6,10 +6,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum EventLogsExceptionCode {
-  CLICKHOUSE_NOT_CONFIGURED = 'CLICKHOUSE_NOT_CONFIGURED',
-  NO_ENTITLEMENT = 'NO_ENTITLEMENT',
-}
+export const EventLogsExceptionCode = {
+  CLICKHOUSE_NOT_CONFIGURED: 'CLICKHOUSE_NOT_CONFIGURED',
+  NO_ENTITLEMENT: 'NO_ENTITLEMENT',
+} as const;
+
+export type EventLogsExceptionCode =
+  (typeof EventLogsExceptionCode)[keyof typeof EventLogsExceptionCode];
 
 const getEventLogsExceptionUserFriendlyMessage = (
   code: EventLogsExceptionCode,

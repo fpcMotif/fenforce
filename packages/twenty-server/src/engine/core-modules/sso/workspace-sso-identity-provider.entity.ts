@@ -17,13 +17,16 @@ export enum IdentityProviderType {
   SAML = 'SAML',
 }
 
-export enum OidcResponseType {
+export const OidcResponseType = {
   // Only Authorization Code is used for now
-  CODE = 'code',
-  ID_TOKEN = 'id_token',
-  TOKEN = 'token',
-  NONE = 'none',
-}
+  CODE: 'code',
+  ID_TOKEN: 'id_token',
+  TOKEN: 'token',
+  NONE: 'none',
+} as const;
+
+export type OidcResponseType =
+  (typeof OidcResponseType)[keyof typeof OidcResponseType];
 
 registerEnumType(IdentityProviderType, {
   name: 'IdentityProviderType',

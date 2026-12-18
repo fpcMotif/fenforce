@@ -49,8 +49,11 @@ export interface LambdaDriverOptions extends LambdaClientConfig {
   resourceNamespace: string;
 }
 
-export enum LambdaExecutionPhase {
-  BUILD = 'build',
-  FETCH_CODE = 'fetch-code',
-  INVOKE = 'invoke',
-}
+export const LambdaExecutionPhase = {
+  BUILD: 'build',
+  FETCH_CODE: 'fetch-code',
+  INVOKE: 'invoke',
+} as const;
+
+export type LambdaExecutionPhase =
+  (typeof LambdaExecutionPhase)[keyof typeof LambdaExecutionPhase];

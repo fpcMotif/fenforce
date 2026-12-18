@@ -5,8 +5,8 @@ import { isDefined } from 'twenty-shared/utils';
 
 export const isMinMaxRangeValid = (
   settingId:
-    | CHART_CONFIGURATION_SETTING_IDS.MIN_RANGE
-    | CHART_CONFIGURATION_SETTING_IDS.MAX_RANGE,
+    | typeof CHART_CONFIGURATION_SETTING_IDS.MIN_RANGE
+    | typeof CHART_CONFIGURATION_SETTING_IDS.MAX_RANGE,
   newValue: number,
   configuration: ChartConfiguration,
 ): boolean => {

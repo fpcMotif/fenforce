@@ -9,13 +9,16 @@ import { isDefined } from 'twenty-shared/utils';
 import { POD_NAME } from 'src/engine/core-modules/metrics/constants/pod-name.constant';
 import { MetricsService } from 'src/engine/core-modules/metrics/metrics.service';
 
-export enum DatabasePoolName {
-  Core = 'core',
-  WorkspacePrimary = 'workspace_primary',
-  WorkspaceReplica = 'workspace_replica',
-  WorkspaceV2Primary = 'workspace_v2_primary',
-  WorkspaceV2Replica = 'workspace_v2_replica',
-}
+export const DatabasePoolName = {
+  Core: 'core',
+  WorkspacePrimary: 'workspace_primary',
+  WorkspaceReplica: 'workspace_replica',
+  WorkspaceV2Primary: 'workspace_v2_primary',
+  WorkspaceV2Replica: 'workspace_v2_replica',
+} as const;
+
+export type DatabasePoolName =
+  (typeof DatabasePoolName)[keyof typeof DatabasePoolName];
 
 type PoolConnectCallback = (
   error: Error | undefined,

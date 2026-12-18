@@ -12,8 +12,9 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { UserContext } from '@/users/contexts/UserContext';
 import { stringifyRelativeDateFilter } from '@/views/view-filter-value/utils/stringifyRelativeDateFilter';
 import { useContext } from 'react';
-import { type FirstDayOfTheWeek, ViewFilterOperand } from 'twenty-shared/types';
+import { ViewFilterOperand } from 'twenty-shared/types';
 import {
+  convertCalendarStartDayNonIsoNumberToFirstDayOfTheWeek,
   isDefined,
   type RelativeDateFilter,
   resolveDateFilter,
@@ -61,17 +62,12 @@ export const ObjectFilterDropdownDateInput = () => {
   const handleRelativeDateChange = (
     relativeDate: RelativeDateFilter | null,
   ) => {
-    const userDefinedCalendarStartDay =
-      CalendarStartDay[
-        currentWorkspaceMember?.calendarStartDay ?? CalendarStartDay.SYSTEM
-      ];
-    const defaultSystemCalendarStartDay = detectCalendarStartDay();
-
-    const resolvedCalendarStartDay = (
-      userDefinedCalendarStartDay === CalendarStartDay[CalendarStartDay.SYSTEM]
-        ? defaultSystemCalendarStartDay
-        : userDefinedCalendarStartDay
-    ) as FirstDayOfTheWeek;
+    const resolvedCalendarStartDay =
+      convertCalendarStartDayNonIsoNumberToFirstDayOfTheWeek(
+        (currentWorkspaceMember?.calendarStartDay ??
+          CalendarStartDay.SYSTEM) as CalendarStartDay,
+        detectCalendarStartDay(),
+      );
 
     const newFilterValue = relativeDate
       ? stringifyRelativeDateFilter({

@@ -1,12 +1,15 @@
 import { type Router } from 'express';
 
-export enum ExceptionHandlerDriver {
-  SENTRY = 'SENTRY',
-  CONSOLE = 'CONSOLE',
-}
+export const ExceptionHandlerDriver = {
+  SENTRY: 'SENTRY',
+  CONSOLE: 'CONSOLE',
+} as const;
+
+export type ExceptionHandlerDriver =
+  (typeof ExceptionHandlerDriver)[keyof typeof ExceptionHandlerDriver];
 
 export interface ExceptionHandlerSentryDriverFactoryOptions {
-  type: ExceptionHandlerDriver.SENTRY;
+  type: typeof ExceptionHandlerDriver.SENTRY;
   options: {
     environment?: string;
     release?: string;
@@ -17,7 +20,7 @@ export interface ExceptionHandlerSentryDriverFactoryOptions {
 }
 
 export interface ExceptionHandlerDriverFactoryOptions {
-  type: ExceptionHandlerDriver.CONSOLE;
+  type: typeof ExceptionHandlerDriver.CONSOLE;
 }
 
 export type ExceptionHandlerModuleOptions =

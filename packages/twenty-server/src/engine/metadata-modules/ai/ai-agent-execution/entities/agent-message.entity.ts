@@ -21,10 +21,13 @@ export enum AgentMessageRole {
   ASSISTANT = 'assistant',
 }
 
-export enum AgentMessageStatus {
-  QUEUED = 'queued',
-  SENT = 'sent',
-}
+export const AgentMessageStatus = {
+  QUEUED: 'queued',
+  SENT: 'sent',
+} as const;
+
+export type AgentMessageStatus =
+  (typeof AgentMessageStatus)[keyof typeof AgentMessageStatus];
 
 @Entity({ name: 'agentMessage', schema: 'core' })
 @Index('IDX_AGENT_MESSAGE_THREAD_ID_IS_HIDDEN_UNIQUE', ['threadId'], {

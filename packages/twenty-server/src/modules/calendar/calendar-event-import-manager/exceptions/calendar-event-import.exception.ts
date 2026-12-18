@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CalendarEventImportExceptionCode {
-  PROVIDER_NOT_SUPPORTED = 'PROVIDER_NOT_SUPPORTED',
-  UNKNOWN = 'UNKNOWN',
-}
+export const CalendarEventImportExceptionCode = {
+  PROVIDER_NOT_SUPPORTED: 'PROVIDER_NOT_SUPPORTED',
+  UNKNOWN: 'UNKNOWN',
+} as const;
+
+export type CalendarEventImportExceptionCode =
+  (typeof CalendarEventImportExceptionCode)[keyof typeof CalendarEventImportExceptionCode];
 
 const getCalendarEventImportExceptionUserFriendlyMessage = (
   code: CalendarEventImportExceptionCode,

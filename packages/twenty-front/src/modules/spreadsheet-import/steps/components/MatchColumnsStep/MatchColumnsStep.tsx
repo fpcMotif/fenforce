@@ -242,9 +242,8 @@ export const MatchColumnsStep = ({
 
   const hasMatchedColumns = columns.some(
     (column) =>
-      ![SpreadsheetColumnType.ignored, SpreadsheetColumnType.empty].includes(
-        column.type,
-      ),
+      column.type !== SpreadsheetColumnType.ignored &&
+      column.type !== SpreadsheetColumnType.empty,
   );
 
   const onBackConfirmation = () => {

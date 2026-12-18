@@ -1,4 +1,7 @@
-export enum EmailOperation {
-  SEND = 'SEND',
-  DRAFT = 'DRAFT',
-}
+export const EmailOperation = {
+  SEND: 'SEND',
+  DRAFT: 'DRAFT',
+} as const;
+
+export type EmailOperation =
+  (typeof EmailOperation)[keyof typeof EmailOperation];

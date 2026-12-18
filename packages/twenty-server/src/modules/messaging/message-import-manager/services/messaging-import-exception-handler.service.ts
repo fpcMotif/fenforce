@@ -24,11 +24,14 @@ import {
 import { MessageNetworkExceptionCode } from 'src/modules/messaging/message-import-manager/drivers/exceptions/message-network.exception';
 import { MessagingMonitoringService } from 'src/modules/messaging/monitoring/services/messaging-monitoring.service';
 
-export enum MessageImportSyncStep {
-  MESSAGE_LIST_FETCH = 'MESSAGE_LIST_FETCH',
-  MESSAGES_IMPORT_PENDING = 'MESSAGES_IMPORT_PENDING',
-  MESSAGES_IMPORT_ONGOING = 'MESSAGES_IMPORT_ONGOING',
-}
+export const MessageImportSyncStep = {
+  MESSAGE_LIST_FETCH: 'MESSAGE_LIST_FETCH',
+  MESSAGES_IMPORT_PENDING: 'MESSAGES_IMPORT_PENDING',
+  MESSAGES_IMPORT_ONGOING: 'MESSAGES_IMPORT_ONGOING',
+} as const;
+
+export type MessageImportSyncStep =
+  (typeof MessageImportSyncStep)[keyof typeof MessageImportSyncStep];
 
 @Injectable()
 export class MessageImportExceptionHandlerService {

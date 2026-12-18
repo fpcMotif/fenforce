@@ -6,7 +6,9 @@ import { getObjectMorphJunctionConfig } from '@/object-record/record-field/ui/ut
 import { isDefined } from 'twenty-shared/utils';
 
 type FindActivityTargetsOperationSignatureFactory = {
-  objectNameSingular: CoreObjectNameSingular.Note | CoreObjectNameSingular.Task;
+  objectNameSingular:
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
   objectMetadataItems: EnrichedObjectMetadataItem[];
 };
 

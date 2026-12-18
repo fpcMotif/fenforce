@@ -2,33 +2,33 @@ import { type SpreadsheetColumnType } from '@/spreadsheet-import/types/Spreadshe
 import { type SpreadsheetMatchedOptions } from '@/spreadsheet-import/types/SpreadsheetMatchedOptions';
 
 type SpreadsheetEmptyColumn = {
-  type: SpreadsheetColumnType.empty;
+  type: typeof SpreadsheetColumnType.empty;
   index: number;
   header: string;
 };
 
 type SpreadsheetIgnoredColumn = {
-  type: SpreadsheetColumnType.ignored;
+  type: typeof SpreadsheetColumnType.ignored;
   index: number;
   header: string;
 };
 
 type SpreadsheetMatchedColumn = {
-  type: SpreadsheetColumnType.matched;
+  type: typeof SpreadsheetColumnType.matched;
   index: number;
   header: string;
   value: string;
 };
 
 type SpreadsheetMatchedSwitchColumn = {
-  type: SpreadsheetColumnType.matchedCheckbox;
+  type: typeof SpreadsheetColumnType.matchedCheckbox;
   index: number;
   header: string;
   value: string;
 };
 
 export type SpreadsheetMatchedSelectColumn = {
-  type: SpreadsheetColumnType.matchedSelect;
+  type: typeof SpreadsheetColumnType.matchedSelect;
   index: number;
   header: string;
   value: string;
@@ -36,7 +36,7 @@ export type SpreadsheetMatchedSelectColumn = {
 };
 
 export type SpreadsheetMatchedSelectOptionsColumn = {
-  type: SpreadsheetColumnType.matchedSelectOptions;
+  type: typeof SpreadsheetColumnType.matchedSelectOptions;
   index: number;
   header: string;
   value: string;
@@ -44,7 +44,7 @@ export type SpreadsheetMatchedSelectOptionsColumn = {
 };
 
 export type SpreadsheetErrorColumn = {
-  type: SpreadsheetColumnType.matchedError;
+  type: typeof SpreadsheetColumnType.matchedError;
   index: number;
   header: string;
   value: string;

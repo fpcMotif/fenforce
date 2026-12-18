@@ -6,7 +6,7 @@ import { isDefined } from '../validation';
 export const getSettingsPath = <T extends SettingsPath>(
   to: T,
   params?: {
-    [key in PathParam<`/${AppPath.Settings}/${T}`>]: string | null;
+    [key in PathParam<`/${typeof AppPath.Settings}/${T}`>]: string | null;
   },
   queryParams?: Record<string, any>,
   hash?: string,

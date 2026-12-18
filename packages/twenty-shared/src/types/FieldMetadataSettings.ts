@@ -6,17 +6,23 @@ import { type RelationOnDeleteAction } from '@/types/RelationOnDeleteAction';
 import { type RelationType } from '@/types/RelationType';
 import { type SerializedRelation } from '@/types/SerializedRelation';
 
-export enum NumberDataType {
-  FLOAT = 'float',
-  INT = 'int',
-  BIGINT = 'bigint',
-}
+export const NumberDataType = {
+  FLOAT: 'float',
+  INT: 'int',
+  BIGINT: 'bigint',
+} as const;
 
-export enum DateDisplayFormat {
-  RELATIVE = 'RELATIVE',
-  USER_SETTINGS = 'USER_SETTINGS',
-  CUSTOM = 'CUSTOM',
-}
+export type NumberDataType =
+  (typeof NumberDataType)[keyof typeof NumberDataType];
+
+export const DateDisplayFormat = {
+  RELATIVE: 'RELATIVE',
+  USER_SETTINGS: 'USER_SETTINGS',
+  CUSTOM: 'CUSTOM',
+} as const;
+
+export type DateDisplayFormat =
+  (typeof DateDisplayFormat)[keyof typeof DateDisplayFormat];
 
 export type FieldNumberVariant = 'number' | 'percentage';
 

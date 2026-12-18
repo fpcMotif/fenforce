@@ -4,12 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum SkillExceptionCode {
-  SKILL_NOT_FOUND = 'SKILL_NOT_FOUND',
-  SKILL_ALREADY_EXISTS = 'SKILL_ALREADY_EXISTS',
-  SKILL_IS_STANDARD = 'SKILL_IS_STANDARD',
-  INVALID_SKILL_INPUT = 'INVALID_SKILL_INPUT',
-}
+export const SkillExceptionCode = {
+  SKILL_NOT_FOUND: 'SKILL_NOT_FOUND',
+  SKILL_ALREADY_EXISTS: 'SKILL_ALREADY_EXISTS',
+  SKILL_IS_STANDARD: 'SKILL_IS_STANDARD',
+  INVALID_SKILL_INPUT: 'INVALID_SKILL_INPUT',
+} as const;
+
+export type SkillExceptionCode =
+  (typeof SkillExceptionCode)[keyof typeof SkillExceptionCode];
 
 const getSkillExceptionUserFriendlyMessage = (code: SkillExceptionCode) => {
   switch (code) {

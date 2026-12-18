@@ -333,8 +333,8 @@ export class ApplicationTokenService {
     userWorkspaceId?: string;
     userId?: string;
     tokenType:
-      | JwtTokenTypeEnum.APPLICATION_ACCESS
-      | JwtTokenTypeEnum.APPLICATION_REFRESH;
+      | typeof JwtTokenTypeEnum.APPLICATION_ACCESS
+      | typeof JwtTokenTypeEnum.APPLICATION_REFRESH;
     expiresIn: string;
     workspaceDeletionRequestTimestamp?: string;
   }): Promise<AuthToken> {

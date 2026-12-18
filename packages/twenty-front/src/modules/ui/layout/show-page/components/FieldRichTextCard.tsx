@@ -54,8 +54,8 @@ export const FieldRichTextCard = () => {
   });
 
   const activityObjectNameSingular = targetRecord.targetObjectNameSingular as
-    | CoreObjectNameSingular.Note
-    | CoreObjectNameSingular.Task;
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
 
   if (!isDefined(activityBodyV2)) {
     return <LoadingSkeleton />;

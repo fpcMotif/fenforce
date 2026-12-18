@@ -17,18 +17,18 @@ import {
 } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-runner/exceptions/workspace-migration-action-execution.exception';
 
 export interface CreateEnumOperationSpec {
-  operation: EnumOperation.CREATE;
+  operation: typeof EnumOperation.CREATE;
   enumName: string;
   values: string[];
 }
 
 export interface DropEnumOperationSpec {
-  operation: EnumOperation.DROP;
+  operation: typeof EnumOperation.DROP;
   enumName: string;
 }
 
 export interface RenameEnumOperationSpec {
-  operation: EnumOperation.RENAME;
+  operation: typeof EnumOperation.RENAME;
   fromName: string;
   toName: string;
 }
@@ -38,11 +38,13 @@ export type EnumOperationSpec =
   | DropEnumOperationSpec
   | RenameEnumOperationSpec;
 
-export enum EnumOperation {
-  CREATE = 'create',
-  DROP = 'drop',
-  RENAME = 'rename',
-}
+export const EnumOperation = {
+  CREATE: 'create',
+  DROP: 'drop',
+  RENAME: 'rename',
+} as const;
+
+export type EnumOperation = (typeof EnumOperation)[keyof typeof EnumOperation];
 
 const collectEnumOperationsForBasicEnumField = ({
   flatFieldMetadata,

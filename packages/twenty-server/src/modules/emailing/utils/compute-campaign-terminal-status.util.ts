@@ -11,8 +11,8 @@ export const computeCampaignTerminalStatus = ({
   CampaignCounts,
   'totalCount' | 'inProgressCount' | 'failedCount' | 'skippedCount'
 >):
-  | MessageCampaignStatus.SENT
-  | MessageCampaignStatus.SENT_WITH_ERRORS
+  | typeof MessageCampaignStatus.SENT
+  | typeof MessageCampaignStatus.SENT_WITH_ERRORS
   | undefined => {
   if (inProgressCount > 0) {
     return undefined;

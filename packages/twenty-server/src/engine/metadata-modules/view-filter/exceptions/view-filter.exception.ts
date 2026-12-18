@@ -17,20 +17,26 @@ export class ViewFilterException extends CustomException<ViewFilterExceptionCode
   }
 }
 
-export enum ViewFilterExceptionCode {
-  VIEW_FILTER_NOT_FOUND = 'VIEW_FILTER_NOT_FOUND',
-  INVALID_VIEW_FILTER_DATA = 'INVALID_VIEW_FILTER_DATA',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-}
+export const ViewFilterExceptionCode = {
+  VIEW_FILTER_NOT_FOUND: 'VIEW_FILTER_NOT_FOUND',
+  INVALID_VIEW_FILTER_DATA: 'INVALID_VIEW_FILTER_DATA',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+} as const;
 
-export enum ViewFilterExceptionMessageKey {
-  WORKSPACE_ID_REQUIRED = 'WORKSPACE_ID_REQUIRED',
-  VIEW_ID_REQUIRED = 'VIEW_ID_REQUIRED',
-  VIEW_FILTER_NOT_FOUND = 'VIEW_FILTER_NOT_FOUND',
-  INVALID_VIEW_FILTER_DATA = 'INVALID_VIEW_FILTER_DATA',
-  FIELD_METADATA_ID_REQUIRED = 'FIELD_METADATA_ID_REQUIRED',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-}
+export type ViewFilterExceptionCode =
+  (typeof ViewFilterExceptionCode)[keyof typeof ViewFilterExceptionCode];
+
+export const ViewFilterExceptionMessageKey = {
+  WORKSPACE_ID_REQUIRED: 'WORKSPACE_ID_REQUIRED',
+  VIEW_ID_REQUIRED: 'VIEW_ID_REQUIRED',
+  VIEW_FILTER_NOT_FOUND: 'VIEW_FILTER_NOT_FOUND',
+  INVALID_VIEW_FILTER_DATA: 'INVALID_VIEW_FILTER_DATA',
+  FIELD_METADATA_ID_REQUIRED: 'FIELD_METADATA_ID_REQUIRED',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+} as const;
+
+export type ViewFilterExceptionMessageKey =
+  (typeof ViewFilterExceptionMessageKey)[keyof typeof ViewFilterExceptionMessageKey];
 
 export const generateViewFilterExceptionMessage = (
   key: ViewFilterExceptionMessageKey,

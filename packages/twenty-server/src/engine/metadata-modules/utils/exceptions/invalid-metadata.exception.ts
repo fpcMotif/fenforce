@@ -4,17 +4,20 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum InvalidMetadataExceptionCode {
-  LABEL_REQUIRED = 'Label required',
-  INPUT_TOO_SHORT = 'Input too short',
-  EXCEEDS_MAX_LENGTH = 'Exceeds max length',
-  RESERVED_KEYWORD = 'Reserved keyword',
-  NOT_CAMEL_CASE = 'Not camel case',
-  INVALID_LABEL = 'Invalid label',
-  NAME_NOT_SYNCED_WITH_LABEL = 'Name not synced with label',
-  INVALID_STRING = 'Invalid string',
-  NOT_AVAILABLE = 'Name not available',
-}
+export const InvalidMetadataExceptionCode = {
+  LABEL_REQUIRED: 'Label required',
+  INPUT_TOO_SHORT: 'Input too short',
+  EXCEEDS_MAX_LENGTH: 'Exceeds max length',
+  RESERVED_KEYWORD: 'Reserved keyword',
+  NOT_CAMEL_CASE: 'Not camel case',
+  INVALID_LABEL: 'Invalid label',
+  NAME_NOT_SYNCED_WITH_LABEL: 'Name not synced with label',
+  INVALID_STRING: 'Invalid string',
+  NOT_AVAILABLE: 'Name not available',
+} as const;
+
+export type InvalidMetadataExceptionCode =
+  (typeof InvalidMetadataExceptionCode)[keyof typeof InvalidMetadataExceptionCode];
 
 const getInvalidMetadataExceptionUserFriendlyMessage = (
   code: InvalidMetadataExceptionCode,

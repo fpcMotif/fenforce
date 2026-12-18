@@ -17,20 +17,26 @@ export class ViewSortException extends CustomException<ViewSortExceptionCode> {
   }
 }
 
-export enum ViewSortExceptionCode {
-  VIEW_SORT_NOT_FOUND = 'VIEW_SORT_NOT_FOUND',
-  INVALID_VIEW_SORT_DATA = 'INVALID_VIEW_SORT_DATA',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-}
+export const ViewSortExceptionCode = {
+  VIEW_SORT_NOT_FOUND: 'VIEW_SORT_NOT_FOUND',
+  INVALID_VIEW_SORT_DATA: 'INVALID_VIEW_SORT_DATA',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+} as const;
 
-export enum ViewSortExceptionMessageKey {
-  WORKSPACE_ID_REQUIRED = 'WORKSPACE_ID_REQUIRED',
-  VIEW_ID_REQUIRED = 'VIEW_ID_REQUIRED',
-  VIEW_SORT_NOT_FOUND = 'VIEW_SORT_NOT_FOUND',
-  INVALID_VIEW_SORT_DATA = 'INVALID_VIEW_SORT_DATA',
-  FIELD_METADATA_ID_REQUIRED = 'FIELD_METADATA_ID_REQUIRED',
-  VIEW_NOT_FOUND = 'VIEW_NOT_FOUND',
-}
+export type ViewSortExceptionCode =
+  (typeof ViewSortExceptionCode)[keyof typeof ViewSortExceptionCode];
+
+export const ViewSortExceptionMessageKey = {
+  WORKSPACE_ID_REQUIRED: 'WORKSPACE_ID_REQUIRED',
+  VIEW_ID_REQUIRED: 'VIEW_ID_REQUIRED',
+  VIEW_SORT_NOT_FOUND: 'VIEW_SORT_NOT_FOUND',
+  INVALID_VIEW_SORT_DATA: 'INVALID_VIEW_SORT_DATA',
+  FIELD_METADATA_ID_REQUIRED: 'FIELD_METADATA_ID_REQUIRED',
+  VIEW_NOT_FOUND: 'VIEW_NOT_FOUND',
+} as const;
+
+export type ViewSortExceptionMessageKey =
+  (typeof ViewSortExceptionMessageKey)[keyof typeof ViewSortExceptionMessageKey];
 
 export const generateViewSortExceptionMessage = (
   key: ViewSortExceptionMessageKey,

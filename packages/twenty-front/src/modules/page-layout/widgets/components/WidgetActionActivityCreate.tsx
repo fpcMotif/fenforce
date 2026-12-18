@@ -5,8 +5,8 @@ import { type CoreObjectNameSingular } from 'twenty-shared/types';
 
 type WidgetActionActivityCreateProps = {
   activityObjectNameSingular:
-    | CoreObjectNameSingular.Note
-    | CoreObjectNameSingular.Task;
+    | typeof CoreObjectNameSingular.Note
+    | typeof CoreObjectNameSingular.Task;
 };
 
 export const WidgetActionActivityCreate = ({

@@ -4,12 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum CommandMenuItemExceptionCode {
-  COMMAND_MENU_ITEM_NOT_FOUND = 'COMMAND_MENU_ITEM_NOT_FOUND',
-  INVALID_COMMAND_MENU_ITEM_INPUT = 'INVALID_COMMAND_MENU_ITEM_INPUT',
-  WORKFLOW_OR_FRONT_COMPONENT_REQUIRED = 'WORKFLOW_OR_FRONT_COMPONENT_REQUIRED',
-  COMMAND_MENU_ITEM_CANNOT_BE_RESET = 'COMMAND_MENU_ITEM_CANNOT_BE_RESET',
-}
+export const CommandMenuItemExceptionCode = {
+  COMMAND_MENU_ITEM_NOT_FOUND: 'COMMAND_MENU_ITEM_NOT_FOUND',
+  INVALID_COMMAND_MENU_ITEM_INPUT: 'INVALID_COMMAND_MENU_ITEM_INPUT',
+  WORKFLOW_OR_FRONT_COMPONENT_REQUIRED: 'WORKFLOW_OR_FRONT_COMPONENT_REQUIRED',
+  COMMAND_MENU_ITEM_CANNOT_BE_RESET: 'COMMAND_MENU_ITEM_CANNOT_BE_RESET',
+} as const;
+
+export type CommandMenuItemExceptionCode =
+  (typeof CommandMenuItemExceptionCode)[keyof typeof CommandMenuItemExceptionCode];
 
 const getCommandMenuItemExceptionUserFriendlyMessage = (
   code: CommandMenuItemExceptionCode,

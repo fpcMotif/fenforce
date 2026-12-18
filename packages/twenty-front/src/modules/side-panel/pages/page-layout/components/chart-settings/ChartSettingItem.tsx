@@ -121,8 +121,8 @@ export const ChartSettingItem = ({
             !isDefined(value) ||
             isMinMaxRangeValid(
               item.id as
-                | CHART_CONFIGURATION_SETTING_IDS.MIN_RANGE
-                | CHART_CONFIGURATION_SETTING_IDS.MAX_RANGE,
+                | typeof CHART_CONFIGURATION_SETTING_IDS.MIN_RANGE
+                | typeof CHART_CONFIGURATION_SETTING_IDS.MAX_RANGE,
               value,
               configuration,
             )

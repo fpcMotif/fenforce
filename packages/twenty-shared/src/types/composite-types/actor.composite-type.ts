@@ -5,18 +5,21 @@ import { type CompositeType } from '../composite-types/composite-type.interface'
 import type { ConnectedAccountProvider } from '../ConnectedAccountProvider';
 import { type FieldMetadataDefaultOption } from '../FieldMetadataOptions';
 
-export enum FieldActorSource {
-  EMAIL = 'EMAIL',
-  CALENDAR = 'CALENDAR',
-  WORKFLOW = 'WORKFLOW',
-  AGENT = 'AGENT',
-  API = 'API',
-  IMPORT = 'IMPORT',
-  MANUAL = 'MANUAL',
-  SYSTEM = 'SYSTEM',
-  WEBHOOK = 'WEBHOOK',
-  APPLICATION = 'APPLICATION',
-}
+export const FieldActorSource = {
+  EMAIL: 'EMAIL',
+  CALENDAR: 'CALENDAR',
+  WORKFLOW: 'WORKFLOW',
+  AGENT: 'AGENT',
+  API: 'API',
+  IMPORT: 'IMPORT',
+  MANUAL: 'MANUAL',
+  SYSTEM: 'SYSTEM',
+  WEBHOOK: 'WEBHOOK',
+  APPLICATION: 'APPLICATION',
+} as const;
+
+export type FieldActorSource =
+  (typeof FieldActorSource)[keyof typeof FieldActorSource];
 
 export const actorCompositeType: CompositeType = {
   type: FieldMetadataType.ACTOR,

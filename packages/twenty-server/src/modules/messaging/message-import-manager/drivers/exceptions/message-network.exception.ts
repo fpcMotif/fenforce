@@ -1,9 +1,12 @@
-export enum MessageNetworkExceptionCode {
-  ECONNREFUSED = 'ECONNREFUSED',
-  ECONNRESET = 'ECONNRESET',
-  ENOTFOUND = 'ENOTFOUND',
-  ECONNABORTED = 'ECONNABORTED',
-  ETIMEDOUT = 'ETIMEDOUT',
-  ERR_NETWORK = 'ERR_NETWORK',
-  EHOSTUNREACH = 'EHOSTUNREACH',
-}
+export const MessageNetworkExceptionCode = {
+  ECONNREFUSED: 'ECONNREFUSED',
+  ECONNRESET: 'ECONNRESET',
+  ENOTFOUND: 'ENOTFOUND',
+  ECONNABORTED: 'ECONNABORTED',
+  ETIMEDOUT: 'ETIMEDOUT',
+  ERR_NETWORK: 'ERR_NETWORK',
+  EHOSTUNREACH: 'EHOSTUNREACH',
+} as const;
+
+export type MessageNetworkExceptionCode =
+  (typeof MessageNetworkExceptionCode)[keyof typeof MessageNetworkExceptionCode];

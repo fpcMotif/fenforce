@@ -22,10 +22,13 @@ import { type JsonbProperty } from 'src/engine/workspace-manager/workspace-migra
 
 const DEFAULT_LOGIC_FUNCTION_TIMEOUT_SECONDS = 300; // 5 minutes
 
-export enum LogicFunctionRuntime {
-  NODE18 = 'nodejs18.x',
-  NODE22 = 'nodejs22.x',
-}
+export const LogicFunctionRuntime = {
+  NODE18: 'nodejs18.x',
+  NODE22: 'nodejs22.x',
+} as const;
+
+export type LogicFunctionRuntime =
+  (typeof LogicFunctionRuntime)[keyof typeof LogicFunctionRuntime];
 
 export enum LogicFunctionExecutionMode {
   LIVE = 'LIVE',

@@ -4,11 +4,15 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum ConnectedAccountExceptionCode {
-  CONNECTED_ACCOUNT_NOT_FOUND = 'CONNECTED_ACCOUNT_NOT_FOUND',
-  INVALID_CONNECTED_ACCOUNT_INPUT = 'INVALID_CONNECTED_ACCOUNT_INPUT',
-  CONNECTED_ACCOUNT_OWNERSHIP_VIOLATION = 'CONNECTED_ACCOUNT_OWNERSHIP_VIOLATION',
-}
+export const ConnectedAccountExceptionCode = {
+  CONNECTED_ACCOUNT_NOT_FOUND: 'CONNECTED_ACCOUNT_NOT_FOUND',
+  INVALID_CONNECTED_ACCOUNT_INPUT: 'INVALID_CONNECTED_ACCOUNT_INPUT',
+  CONNECTED_ACCOUNT_OWNERSHIP_VIOLATION:
+    'CONNECTED_ACCOUNT_OWNERSHIP_VIOLATION',
+} as const;
+
+export type ConnectedAccountExceptionCode =
+  (typeof ConnectedAccountExceptionCode)[keyof typeof ConnectedAccountExceptionCode];
 
 const getConnectedAccountExceptionUserFriendlyMessage = (
   code: ConnectedAccountExceptionCode,

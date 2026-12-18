@@ -4,13 +4,16 @@ import { assertUnreachable, isDefined } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum ConnectedAccountRefreshAccessTokenExceptionCode {
-  REFRESH_TOKEN_NOT_FOUND = 'REFRESH_TOKEN_NOT_FOUND',
-  INVALID_REFRESH_TOKEN = 'INVALID_REFRESH_TOKEN',
-  PROVIDER_NOT_SUPPORTED = 'PROVIDER_NOT_SUPPORTED',
-  TEMPORARY_NETWORK_ERROR = 'TEMPORARY_NETWORK_ERROR',
-  ACCESS_TOKEN_NOT_FOUND = 'ACCESS_TOKEN_NOT_FOUND',
-}
+export const ConnectedAccountRefreshAccessTokenExceptionCode = {
+  REFRESH_TOKEN_NOT_FOUND: 'REFRESH_TOKEN_NOT_FOUND',
+  INVALID_REFRESH_TOKEN: 'INVALID_REFRESH_TOKEN',
+  PROVIDER_NOT_SUPPORTED: 'PROVIDER_NOT_SUPPORTED',
+  TEMPORARY_NETWORK_ERROR: 'TEMPORARY_NETWORK_ERROR',
+  ACCESS_TOKEN_NOT_FOUND: 'ACCESS_TOKEN_NOT_FOUND',
+} as const;
+
+export type ConnectedAccountRefreshAccessTokenExceptionCode =
+  (typeof ConnectedAccountRefreshAccessTokenExceptionCode)[keyof typeof ConnectedAccountRefreshAccessTokenExceptionCode];
 
 const getConnectedAccountRefreshAccessTokenExceptionUserFriendlyMessage = (
   code: ConnectedAccountRefreshAccessTokenExceptionCode,

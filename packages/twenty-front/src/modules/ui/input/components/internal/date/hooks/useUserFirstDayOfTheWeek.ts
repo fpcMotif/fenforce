@@ -21,7 +21,7 @@ export const useUserFirstDayOfTheWeek = () => {
     currentWorkspaceMemberCalendarStartDayNonIsoNumber,
   )
     ? convertCalendarStartDayNonIsoNumberToFirstDayOfTheWeek(
-        currentWorkspaceMemberCalendarStartDayNonIsoNumber,
+        currentWorkspaceMemberCalendarStartDayNonIsoNumber as CalendarStartDay,
         systemFirstDayOfTheWeek,
       )
     : undefined;

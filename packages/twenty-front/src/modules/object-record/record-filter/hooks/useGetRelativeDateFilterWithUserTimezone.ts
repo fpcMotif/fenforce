@@ -3,8 +3,10 @@ import { detectCalendarStartDay } from '@/localization/utils/detection/detectCal
 import { useUserTimezone } from '@/ui/input/components/internal/date/hooks/useUserTimezone';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { CalendarStartDay } from 'twenty-shared/constants';
-import { type FirstDayOfTheWeek } from 'twenty-shared/types';
-import { type RelativeDateFilter } from 'twenty-shared/utils';
+import {
+  convertCalendarStartDayNonIsoNumberToFirstDayOfTheWeek,
+  type RelativeDateFilter,
+} from 'twenty-shared/utils';
 
 export const useGetRelativeDateFilterWithUserTimezone = () => {
   const { userTimezone } = useUserTimezone();
@@ -13,17 +15,12 @@ export const useGetRelativeDateFilterWithUserTimezone = () => {
   const getRelativeDateFilterWithUserTimezone = (
     relativeDateFilter: RelativeDateFilter,
   ): RelativeDateFilter => {
-    const userDefinedCalendarStartDay =
-      CalendarStartDay[
-        currentWorkspaceMember?.calendarStartDay ?? CalendarStartDay.SYSTEM
-      ];
-    const defaultSystemCalendarStartDay = detectCalendarStartDay();
-
-    const resolvedCalendarStartDay = (
-      userDefinedCalendarStartDay === CalendarStartDay[CalendarStartDay.SYSTEM]
-        ? defaultSystemCalendarStartDay
-        : userDefinedCalendarStartDay
-    ) as FirstDayOfTheWeek;
+    const resolvedCalendarStartDay =
+      convertCalendarStartDayNonIsoNumberToFirstDayOfTheWeek(
+        (currentWorkspaceMember?.calendarStartDay ??
+          CalendarStartDay.SYSTEM) as CalendarStartDay,
+        detectCalendarStartDay(),
+      );
 
     return {
       ...relativeDateFilter,

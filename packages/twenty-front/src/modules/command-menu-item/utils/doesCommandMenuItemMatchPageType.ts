@@ -4,7 +4,7 @@ import {
   type CommandMenuItemFieldsFragment,
 } from '~/generated-metadata/graphql';
 
-const PAGE_TYPES_WITH_RECORD_CONTEXT = new Set([
+const PAGE_TYPES_WITH_RECORD_CONTEXT = new Set<ContextStorePageType>([
   ContextStorePageType.Index,
   ContextStorePageType.Record,
 ]);

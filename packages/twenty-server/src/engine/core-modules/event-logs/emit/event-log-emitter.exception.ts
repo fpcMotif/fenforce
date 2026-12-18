@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum EventLogEmitterExceptionCode {
-  INVALID_TYPE = 'INVALID_TYPE',
-  INVALID_INPUT = 'INVALID_INPUT',
-}
+export const EventLogEmitterExceptionCode = {
+  INVALID_TYPE: 'INVALID_TYPE',
+  INVALID_INPUT: 'INVALID_INPUT',
+} as const;
+
+export type EventLogEmitterExceptionCode =
+  (typeof EventLogEmitterExceptionCode)[keyof typeof EventLogEmitterExceptionCode];
 
 const getEventLogEmitterExceptionUserFriendlyMessage = (
   code: EventLogEmitterExceptionCode,

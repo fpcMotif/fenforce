@@ -4,13 +4,16 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum RoleTargetExceptionCode {
-  ROLE_TARGET_NOT_FOUND = 'ROLE_TARGET_NOT_FOUND',
-  INVALID_ROLE_TARGET_DATA = 'INVALID_ROLE_TARGET_DATA',
-  ROLE_TARGET_MISSING_IDENTIFIER = 'ROLE_TARGET_MISSING_IDENTIFIER',
-  ROLE_CANNOT_BE_ASSIGNED_TO_ENTITY = 'ROLE_CANNOT_BE_ASSIGNED_TO_ENTITY',
-  ROLE_NOT_FOUND = 'ROLE_NOT_FOUND',
-}
+export const RoleTargetExceptionCode = {
+  ROLE_TARGET_NOT_FOUND: 'ROLE_TARGET_NOT_FOUND',
+  INVALID_ROLE_TARGET_DATA: 'INVALID_ROLE_TARGET_DATA',
+  ROLE_TARGET_MISSING_IDENTIFIER: 'ROLE_TARGET_MISSING_IDENTIFIER',
+  ROLE_CANNOT_BE_ASSIGNED_TO_ENTITY: 'ROLE_CANNOT_BE_ASSIGNED_TO_ENTITY',
+  ROLE_NOT_FOUND: 'ROLE_NOT_FOUND',
+} as const;
+
+export type RoleTargetExceptionCode =
+  (typeof RoleTargetExceptionCode)[keyof typeof RoleTargetExceptionCode];
 
 const getRoleTargetExceptionUserFriendlyMessage = (
   code: RoleTargetExceptionCode,

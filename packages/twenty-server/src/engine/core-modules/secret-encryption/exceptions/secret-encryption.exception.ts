@@ -4,15 +4,18 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum SecretEncryptionExceptionCode {
-  NO_ENCRYPTION_KEY_CONFIGURED = 'NO_ENCRYPTION_KEY_CONFIGURED',
-  UNKNOWN_KEY_ID = 'UNKNOWN_KEY_ID',
-  MALFORMED_ENVELOPE = 'MALFORMED_ENVELOPE',
-  UNKNOWN_ENVELOPE_VERSION = 'UNKNOWN_ENVELOPE_VERSION',
-  INVALID_KEY_ID_FORMAT = 'INVALID_KEY_ID_FORMAT',
-  CIPHERTEXT_TOO_SHORT = 'CIPHERTEXT_TOO_SHORT',
-  ALREADY_ENCRYPTED = 'ALREADY_ENCRYPTED',
-}
+export const SecretEncryptionExceptionCode = {
+  NO_ENCRYPTION_KEY_CONFIGURED: 'NO_ENCRYPTION_KEY_CONFIGURED',
+  UNKNOWN_KEY_ID: 'UNKNOWN_KEY_ID',
+  MALFORMED_ENVELOPE: 'MALFORMED_ENVELOPE',
+  UNKNOWN_ENVELOPE_VERSION: 'UNKNOWN_ENVELOPE_VERSION',
+  INVALID_KEY_ID_FORMAT: 'INVALID_KEY_ID_FORMAT',
+  CIPHERTEXT_TOO_SHORT: 'CIPHERTEXT_TOO_SHORT',
+  ALREADY_ENCRYPTED: 'ALREADY_ENCRYPTED',
+} as const;
+
+export type SecretEncryptionExceptionCode =
+  (typeof SecretEncryptionExceptionCode)[keyof typeof SecretEncryptionExceptionCode];
 
 const getSecretEncryptionExceptionUserFriendlyMessage = (
   code: SecretEncryptionExceptionCode,

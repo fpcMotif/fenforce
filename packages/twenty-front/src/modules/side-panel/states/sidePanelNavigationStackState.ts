@@ -1,7 +1,7 @@
 import { createAtomState } from '@/ui/utilities/state/jotai/utils/createAtomState';
 import { type PurposeBuiltSidePanelPage } from '@/side-panel/types/SidePanelPage';
 import { type Location } from 'react-router-dom';
-import type { SidePanelPages } from 'twenty-shared/types';
+import { type SidePanelPages } from 'twenty-shared/types';
 import { type IconComponent } from 'twenty-ui/icon';
 
 type SidePanelNavigationStackItemBase = {
@@ -20,7 +20,7 @@ export type SidePanelRoutedLocation = Pick<
 
 export type SidePanelNavigationStackItem =
   | (SidePanelNavigationStackItemBase & {
-      page: SidePanelPages.RoutedPage;
+      page: typeof SidePanelPages.RoutedPage;
       routedLocation: SidePanelRoutedLocation;
     })
   | (SidePanelNavigationStackItemBase & {

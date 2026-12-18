@@ -5,7 +5,7 @@ export interface BaseDriverConfig {
 }
 
 export interface AwsSesDriverConfig extends BaseDriverConfig {
-  driver: EmailingDomainDriver.AWS_SES;
+  driver: typeof EmailingDomainDriver.AWS_SES;
   region: string;
   accountId: string;
   accessKeyId?: string;
@@ -14,6 +14,6 @@ export interface AwsSesDriverConfig extends BaseDriverConfig {
 }
 
 export interface ResendDriverConfig extends BaseDriverConfig {
-  driver: EmailingDomainDriver.RESEND;
+  driver: typeof EmailingDomainDriver.RESEND;
   domainRegion?: string;
 }

@@ -1,24 +1,27 @@
 import { BadRequestException } from '@nestjs/common';
 
-export enum FilterComparators {
-  eq = 'eq',
-  neq = 'neq',
-  in = 'in',
-  containsAny = 'containsAny',
-  is = 'is',
-  gt = 'gt',
-  gte = 'gte',
-  lt = 'lt',
-  lte = 'lte',
-  startsWith = 'startsWith',
-  endsWith = 'endsWith',
-  like = 'like',
-  ilike = 'ilike',
+export const FilterComparators = {
+  eq: 'eq',
+  neq: 'neq',
+  in: 'in',
+  containsAny: 'containsAny',
+  is: 'is',
+  gt: 'gt',
+  gte: 'gte',
+  lt: 'lt',
+  lte: 'lte',
+  startsWith: 'startsWith',
+  endsWith: 'endsWith',
+  like: 'like',
+  ilike: 'ilike',
 
   // Not handled rigth now
   // regex = 'regex',
   // iregex = 'iregex',
-}
+} as const;
+
+export type FilterComparators =
+  (typeof FilterComparators)[keyof typeof FilterComparators];
 
 export const parseBaseFilter = (
   baseFilter: string,

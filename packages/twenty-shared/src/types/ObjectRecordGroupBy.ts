@@ -1,12 +1,15 @@
 import { type ObjectRecord } from '@/types/ObjectRecord';
 import { type ObjectRecordGroupByDateGranularity } from '@/types/ObjectRecordGroupByDateGranularity';
 
-export enum OrderByDirection {
-  AscNullsFirst = 'AscNullsFirst',
-  AscNullsLast = 'AscNullsLast',
-  DescNullsFirst = 'DescNullsFirst',
-  DescNullsLast = 'DescNullsLast',
-}
+export const OrderByDirection = {
+  AscNullsFirst: 'AscNullsFirst',
+  AscNullsLast: 'AscNullsLast',
+  DescNullsFirst: 'DescNullsFirst',
+  DescNullsLast: 'DescNullsLast',
+} as const;
+
+export type OrderByDirection =
+  (typeof OrderByDirection)[keyof typeof OrderByDirection];
 
 export type AggregateOrderByWithGroupByField = {
   aggregate: {

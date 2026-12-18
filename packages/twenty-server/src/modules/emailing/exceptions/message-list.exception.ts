@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum MessageListExceptionCode {
-  MESSAGE_LIST_NOT_FOUND = 'MESSAGE_LIST_NOT_FOUND',
-  MESSAGE_LIST_DUPLICATION_FAILED = 'MESSAGE_LIST_DUPLICATION_FAILED',
-}
+export const MessageListExceptionCode = {
+  MESSAGE_LIST_NOT_FOUND: 'MESSAGE_LIST_NOT_FOUND',
+  MESSAGE_LIST_DUPLICATION_FAILED: 'MESSAGE_LIST_DUPLICATION_FAILED',
+} as const;
+
+export type MessageListExceptionCode =
+  (typeof MessageListExceptionCode)[keyof typeof MessageListExceptionCode];
 
 const getMessageListExceptionUserFriendlyMessage = (
   code: MessageListExceptionCode,

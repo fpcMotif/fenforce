@@ -15,11 +15,13 @@ import { isDefined } from 'twenty-shared/utils';
 const searchParams = new URLSearchParams(window.location.search);
 const email = searchParams.get('email');
 
-enum LoadingStatus {
-  Loading = 'loading',
-  RequestingCaptchaToken = 'requestingCaptchaToken',
-  Done = 'done',
-}
+const LoadingStatus = {
+  Loading: 'loading',
+  RequestingCaptchaToken: 'requestingCaptchaToken',
+  Done: 'done',
+} as const;
+
+type LoadingStatus = (typeof LoadingStatus)[keyof typeof LoadingStatus];
 
 export const SignInUpWorkspaceScopeFormEffect = () => {
   const workspaceAuthProviders = useAtomStateValue(workspaceAuthProvidersState);

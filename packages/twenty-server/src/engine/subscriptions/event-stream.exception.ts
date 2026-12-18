@@ -4,10 +4,13 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum EventStreamExceptionCode {
-  EVENT_STREAM_ALREADY_EXISTS = 'EVENT_STREAM_ALREADY_EXISTS',
-  NOT_AUTHORIZED = 'NOT_AUTHORIZED',
-}
+export const EventStreamExceptionCode = {
+  EVENT_STREAM_ALREADY_EXISTS: 'EVENT_STREAM_ALREADY_EXISTS',
+  NOT_AUTHORIZED: 'NOT_AUTHORIZED',
+} as const;
+
+export type EventStreamExceptionCode =
+  (typeof EventStreamExceptionCode)[keyof typeof EventStreamExceptionCode];
 
 const getEventStreamExceptionUserFriendlyMessage = (
   code: EventStreamExceptionCode,

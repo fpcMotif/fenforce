@@ -4,13 +4,18 @@ import { assertUnreachable } from 'twenty-shared/utils';
 
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum TwoFactorAuthenticationExceptionCode {
-  INVALID_CONFIGURATION = 'INVALID_CONFIGURATION',
-  TWO_FACTOR_AUTHENTICATION_METHOD_NOT_FOUND = 'TWO_FACTOR_AUTHENTICATION_METHOD_NOT_FOUND',
-  INVALID_OTP = 'INVALID_OTP',
-  TWO_FACTOR_AUTHENTICATION_METHOD_ALREADY_PROVISIONED = 'TWO_FACTOR_AUTHENTICATION_METHOD_ALREADY_PROVISIONED',
-  MALFORMED_DATABASE_OBJECT = 'MALFORMED_DATABASE_OBJECT',
-}
+export const TwoFactorAuthenticationExceptionCode = {
+  INVALID_CONFIGURATION: 'INVALID_CONFIGURATION',
+  TWO_FACTOR_AUTHENTICATION_METHOD_NOT_FOUND:
+    'TWO_FACTOR_AUTHENTICATION_METHOD_NOT_FOUND',
+  INVALID_OTP: 'INVALID_OTP',
+  TWO_FACTOR_AUTHENTICATION_METHOD_ALREADY_PROVISIONED:
+    'TWO_FACTOR_AUTHENTICATION_METHOD_ALREADY_PROVISIONED',
+  MALFORMED_DATABASE_OBJECT: 'MALFORMED_DATABASE_OBJECT',
+} as const;
+
+export type TwoFactorAuthenticationExceptionCode =
+  (typeof TwoFactorAuthenticationExceptionCode)[keyof typeof TwoFactorAuthenticationExceptionCode];
 
 const getTwoFactorAuthenticationExceptionUserFriendlyMessage = (
   code: TwoFactorAuthenticationExceptionCode,

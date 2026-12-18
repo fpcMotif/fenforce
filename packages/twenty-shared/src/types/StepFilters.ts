@@ -1,10 +1,13 @@
 import { type ViewFilterOperandDeprecated } from '@/types/ViewFilterOperandDeprecated';
 import { type ViewFilterOperand } from './ViewFilterOperand';
 
-export enum StepLogicalOperator {
-  AND = 'AND',
-  OR = 'OR',
-}
+export const StepLogicalOperator = {
+  AND: 'AND',
+  OR: 'OR',
+} as const;
+
+export type StepLogicalOperator =
+  (typeof StepLogicalOperator)[keyof typeof StepLogicalOperator];
 
 export type StepFilterGroup = {
   id: string;

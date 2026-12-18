@@ -5,18 +5,21 @@ import { assertUnreachable } from 'twenty-shared/utils';
 import { STANDARD_ERROR_MESSAGE } from 'src/engine/api/common/common-query-runners/errors/standard-error-message.constant';
 import { CustomException } from 'src/utils/custom-exception';
 
-export enum EmailingDomainDriverExceptionCode {
-  NOT_FOUND = 'NOT_FOUND',
-  TEMPORARY_ERROR = 'TEMPORARY_ERROR',
-  INSUFFICIENT_PERMISSIONS = 'INSUFFICIENT_PERMISSIONS',
-  CONFIGURATION_ERROR = 'CONFIGURATION_ERROR',
-  SENDING_SUSPENDED = 'SENDING_SUSPENDED',
-  SANDBOX_ACCOUNT = 'SANDBOX_ACCOUNT',
-  ALL_RECIPIENTS_SUPPRESSED = 'ALL_RECIPIENTS_SUPPRESSED',
-  UNSUBSCRIBE_NOT_READY = 'UNSUBSCRIBE_NOT_READY',
-  UNSUBSCRIBE_MULTIPLE_RECIPIENTS = 'UNSUBSCRIBE_MULTIPLE_RECIPIENTS',
-  UNKNOWN = 'UNKNOWN',
-}
+export const EmailingDomainDriverExceptionCode = {
+  NOT_FOUND: 'NOT_FOUND',
+  TEMPORARY_ERROR: 'TEMPORARY_ERROR',
+  INSUFFICIENT_PERMISSIONS: 'INSUFFICIENT_PERMISSIONS',
+  CONFIGURATION_ERROR: 'CONFIGURATION_ERROR',
+  SENDING_SUSPENDED: 'SENDING_SUSPENDED',
+  SANDBOX_ACCOUNT: 'SANDBOX_ACCOUNT',
+  ALL_RECIPIENTS_SUPPRESSED: 'ALL_RECIPIENTS_SUPPRESSED',
+  UNSUBSCRIBE_NOT_READY: 'UNSUBSCRIBE_NOT_READY',
+  UNSUBSCRIBE_MULTIPLE_RECIPIENTS: 'UNSUBSCRIBE_MULTIPLE_RECIPIENTS',
+  UNKNOWN: 'UNKNOWN',
+} as const;
+
+export type EmailingDomainDriverExceptionCode =
+  (typeof EmailingDomainDriverExceptionCode)[keyof typeof EmailingDomainDriverExceptionCode];
 
 const getEmailingDomainDriverExceptionUserFriendlyMessage = (
   code: EmailingDomainDriverExceptionCode,

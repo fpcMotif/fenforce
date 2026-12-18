@@ -68,12 +68,22 @@ const getSubDirectoryPaths = (directoryPath: string): string[] => {
 };
 
 const partitionFileExportsByType = (declarations: DeclarationOccurrence[]) => {
+  const valueDeclarationNames = new Set(
+    declarations
+      .filter(({ kind }) => kind !== 'type' && kind !== 'interface')
+      .map(({ name }) => name),
+  );
+
   return declarations.reduce<{
     typeAndInterfaceDeclarations: DeclarationOccurrence[];
     otherDeclarations: DeclarationOccurrence[];
   }>(
     (acc, { kind, name }) => {
       if (kind === 'type' || kind === 'interface') {
+        if (valueDeclarationNames.has(name)) {
+          return acc;
+        }
+
         return {
           ...acc,
           typeAndInterfaceDeclarations: [

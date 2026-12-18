@@ -3,7 +3,7 @@ import { JwtTokenTypeEnum } from 'src/engine/core-modules/auth/types/jwt-token-t
 import { type AuthProviderEnum } from 'src/engine/core-modules/workspace/types/workspace.type';
 
 export type RefreshTokenJwtPayload = CommonPropertiesJwtPayload & {
-  type: JwtTokenTypeEnum.REFRESH;
+  type: typeof JwtTokenTypeEnum.REFRESH;
   workspaceId?: string | null;
   userId: string;
   jti?: string;

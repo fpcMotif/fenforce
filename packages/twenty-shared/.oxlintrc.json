@@ -19,7 +19,7 @@
     "no-unused-vars": "off",
     "no-redeclare": "off",
     "import/no-duplicates": "error",
-    "typescript/no-redeclare": "error",
+    "typescript/no-redeclare": "off",
     "typescript/ban-ts-comment": "error",
     "typescript/consistent-type-imports": [
       "error",

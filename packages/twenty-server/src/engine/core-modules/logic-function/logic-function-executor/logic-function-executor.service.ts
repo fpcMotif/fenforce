@@ -92,10 +92,13 @@ export class LogicFunctionExecutionException extends CustomException<LogicFuncti
   }
 }
 
-export enum LogicFunctionExecutionExceptionCode {
-  LOGIC_FUNCTION_NOT_FOUND = 'LOGIC_FUNCTION_NOT_FOUND',
-  RATE_LIMIT_EXCEEDED = 'RATE_LIMIT_EXCEEDED',
-}
+export const LogicFunctionExecutionExceptionCode = {
+  LOGIC_FUNCTION_NOT_FOUND: 'LOGIC_FUNCTION_NOT_FOUND',
+  RATE_LIMIT_EXCEEDED: 'RATE_LIMIT_EXCEEDED',
+} as const;
+
+export type LogicFunctionExecutionExceptionCode =
+  (typeof LogicFunctionExecutionExceptionCode)[keyof typeof LogicFunctionExecutionExceptionCode];
 
 @Injectable()
 export class LogicFunctionExecutorService {
