@@ -454,6 +454,7 @@
       "name": "twenty-oxlint-rules",
       "devDependencies": {
         "@oxlint/plugins": "^1.51.0",
+        "@types/node": "^24.0.0",
         "@typescript/native-preview": "^7.0.0-dev.20260116.1",
         "@vitest/coverage-v8": "^4.1.0",
         "esbuild": "^0.28.1",

@@ -209,6 +209,8 @@ export { getUniqueConstraintsFields } from './indexMetadata/getUniqueConstraints
 export { isAutoSelectModelId } from './isAutoSelectModelId';
 export { isFieldValueRestricted } from './isFieldValueRestricted';
 export { fastDeepEqual } from './json/fast-deep-equal';
+export type { PathParam } from './navigation/generatePath';
+export { generatePath } from './navigation/generatePath';
 export { getAppPath } from './navigation/getAppPath';
 export { getSettingsPath } from './navigation/getSettingsPath';
 export { getPageLayoutWidgetHeightBehavior } from './pageLayout/getPageLayoutWidgetHeightBehavior';

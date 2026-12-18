@@ -252,7 +252,7 @@ export const rule = defineRule({
             isLastSegment,
           );
 
-          if ('error' in result) {
+          if (result.error) {
             context.report({
               node,
               messageId: result.error.messageId,

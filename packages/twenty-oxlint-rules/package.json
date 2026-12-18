@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@typescript/native-preview": "^7.0.0-dev.20260116.1",
     "@oxlint/plugins": "^1.51.0",
+    "@types/node": "^24.0.0",
+    "@typescript/native-preview": "^7.0.0-dev.20260116.1",
     "@vitest/coverage-v8": "^4.1.0",
     "esbuild": "^0.28.1",
     "oxlint": "^1.51.0",

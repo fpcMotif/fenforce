@@ -3,6 +3,7 @@ import { type ConnectedAccount } from '@/accounts/types/ConnectedAccount';
 import { type MessageChannel } from '@/accounts/types/MessageChannel';
 import { type EnrichedObjectMetadataItem } from '@/object-metadata/types/EnrichedObjectMetadataItem';
 import { type ObjectMetadataItemIdentifier } from '@/object-metadata/types/ObjectMetadataItemIdentifier';
+import { type RecordGqlConnectionEdgesRequired } from '@/object-record/graphql/types/RecordGqlConnectionEdgesRequired';
 import { type ObjectRecord } from '@/object-record/types/ObjectRecord';
 import { type OnFindManyRecordsCompleted } from '@/object-record/types/OnFindManyRecordsCompleted';
 import {
@@ -62,9 +63,11 @@ export type UseFindManyRecordsPortResult<T extends ObjectRecord> = {
   totalCount?: number;
   loading: boolean;
   error?: Error;
-  fetchMoreRecords: () => Promise<unknown>;
+  fetchMoreRecords: () => Promise<
+    { data?: RecordGqlConnectionEdgesRequired; error?: Error } | undefined
+  >;
   queryIdentifier: string;
-  hasNextPage?: boolean;
+  hasNextPage: boolean;
   pageInfo?: DataPageInfo;
   refetch: (...args: any[]) => Promise<unknown>;
 };
@@ -121,7 +124,7 @@ export type AuthPortOperations = {
   checkUserExistsData?: CheckUserExistsQuery;
   checkUserExistsQuery: (options?: {
     variables?: CheckUserExistsQueryVariables;
-  }) => Promise<unknown>;
+  }) => Promise<AuthOperationResult<CheckUserExistsQuery>>;
   getLoginTokenFromCredentials: (options: {
     variables: GetLoginTokenFromCredentialsMutationVariables;
   }) => Promise<AuthOperationResult<GetLoginTokenFromCredentialsMutation>>;
