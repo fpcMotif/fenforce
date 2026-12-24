@@ -15,7 +15,7 @@ Status: working backend with synthetic tests. The trade rules marked as assumpti
 `productionReady` → `inspectionPassed` → `carrierReceived` → `onBoard` → `departed` → `arrived` → `delivered`.
 `bookingConfirmed`, `exportCleared` and `importCleared` run alongside and must finish before the goods can move on.
 
-A late step moves every later step by the planned lead time. An explicit estimate, such as a booked departure, stays put unless the goods cannot make it.
+A late step moves every later step by the planned lead time. An explicit estimate, such as a booked departure, stays put unless the goods cannot make it. A booked arrival moves with its departure.
 Each delay names the milestone that caused it and the party to chase.
 
 ## Functions

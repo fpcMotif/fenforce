@@ -7,7 +7,7 @@ import {
   type ShippingOrderRules,
   type TransportMode,
 } from './shipmentContract';
-import { requirePastDate } from './shipmentDates';
+import { addDays, daysBetween, requirePastDate } from './shipmentDates';
 import {
   requireSingleConveyance,
   requireQuantityAvailable,
@@ -154,6 +154,15 @@ const setActual = (
   milestones[milestone].actual = date;
 };
 
+const moveArrivalEstimate = (
+  arrival: string | null,
+  previousDeparture: string | null,
+  departure: string,
+) =>
+  arrival === null || previousDeparture === null
+    ? arrival
+    : addDays(arrival, daysBetween(previousDeparture, departure));
+
 const requireReasonForChange = (changing: boolean, reason: string) => {
   salesText(reason, changing);
 };
@@ -298,7 +307,15 @@ const SHIPMENT_COMMAND_HANDLERS: ShipmentCommandHandlers = {
       command.correctionReason,
     );
     salesText(command.evidenceReference);
+    const { departed, arrived } = shipment.milestones;
+    const previousDeparture = departed.actual ?? departed.estimated;
     setActual(shipment, command.milestone, command.date, environment);
+    if (command.milestone === 'departed')
+      arrived.estimated = moveArrivalEstimate(
+        arrived.estimated,
+        previousDeparture,
+        command.date,
+      );
   },
   withdrawActual: (shipment, command) => {
     const { milestones } = shipment;
@@ -313,6 +330,9 @@ const SHIPMENT_COMMAND_HANDLERS: ShipmentCommandHandlers = {
       ),
       'SHIPMENT_LATER_MILESTONE_DONE',
     );
+    // The arrival estimate was based on this departure, so keep them paired.
+    if (command.milestone === 'departed')
+      milestones.departed.estimated = milestones.departed.actual;
     milestones[command.milestone].actual = null;
   },
   recordDelivery: (shipment, command, environment) => {

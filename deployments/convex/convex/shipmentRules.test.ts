@@ -155,6 +155,61 @@ describe('delay forecast', () => {
     });
   });
 
+  it('moves the booked arrival when the goods miss the booked departure', () => {
+    const shipment = after([
+      SHIPMENT_BOOKING,
+      {
+        type: 'reviseEstimate',
+        milestone: 'productionReady',
+        date: '2026-03-10',
+        reason: 'Line stopped',
+      },
+    ]);
+    expect(forecastOf(shipment, 'departed')?.forecast).toBe('2026-03-16');
+    expect(forecastOf(shipment, 'arrived')?.forecast).toBe('2026-04-13');
+  });
+
+  it('moves the arrival estimate once for a late departure, then trusts a newer estimate', () => {
+    const departed = after([
+      ...onBoardCommands,
+      actual('departed', '2026-03-14'),
+    ]);
+    expect(forecastOf(departed, 'arrived', '2026-03-14')?.forecast).toBe(
+      '2026-04-11',
+    );
+    const updated = after(
+      [
+        {
+          type: 'reviseEstimate',
+          milestone: 'arrived',
+          date: '2026-04-09',
+          reason: 'Carrier update',
+        },
+      ],
+      SHIPPING_RULES,
+      departed,
+    );
+    expect(forecastOf(updated, 'arrived', '2026-03-14')?.forecast).toBe(
+      '2026-04-09',
+    );
+  });
+
+  it('blames the ship when it slips further than the late goods', () => {
+    const shipment = after([
+      { ...SHIPMENT_BOOKING, departureDate: '2026-03-23' },
+      {
+        type: 'reviseEstimate',
+        milestone: 'productionReady',
+        date: '2026-03-05',
+        reason: 'Line stopped',
+      },
+    ]);
+    expect(forecastOf(shipment, 'onBoard')).toMatchObject({
+      daysLate: 12,
+      causedBy: 'onBoard',
+    });
+  });
+
   it('moves an unfinished step to today once its date has passed', () => {
     const shipment = after([SHIPMENT_BOOKING]);
     expect(forecastOf(shipment, 'productionReady', '2026-03-06')).toMatchObject(

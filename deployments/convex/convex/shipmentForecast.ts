@@ -19,19 +19,37 @@ type ForecastOrder = Pick<
 >;
 type Forecast = Map<ShipmentMilestone, ShipmentForecastEntry>;
 
+const expectedDate = (shipment: ShipmentState, milestone: ShipmentMilestone) =>
+  shipment.milestones[milestone].estimated ??
+  shipment.milestones[milestone].planned;
+
 const earliestAfter = (
+  shipment: ShipmentState,
   milestone: ShipmentMilestone,
-  planned: string,
-  estimated: string | null,
   prerequisite: ShipmentForecastEntry,
   inspectionRequired: boolean,
 ) => {
-  const carriesLeadTime =
-    estimated === null &&
-    leadTimeSource(milestone, inspectionRequired) === prerequisite.milestone;
-  return carriesLeadTime
-    ? addDays(prerequisite.forecast, daysBetween(prerequisite.planned, planned))
-    : prerequisite.forecast;
+  const source = leadTimeSource(milestone, inspectionRequired);
+  if (source !== prerequisite.milestone) return prerequisite.forecast;
+  const { planned, estimated } = shipment.milestones[milestone];
+  if (planned !== null && estimated === null)
+    return addDays(
+      prerequisite.forecast,
+      daysBetween(prerequisite.planned, planned),
+    );
+  // A booked arrival assumes the booked departure, so missing it moves both.
+  const departure = expectedDate(shipment, 'departed');
+  if (
+    milestone !== 'arrived' ||
+    prerequisite.done ||
+    estimated === null ||
+    departure === null
+  )
+    return prerequisite.forecast;
+  return addDays(
+    prerequisite.forecast,
+    Math.max(0, daysBetween(departure, estimated)),
+  );
 };
 
 const rootCause = (
@@ -46,7 +64,7 @@ const rootCause = (
     .filter(({ date }) => date > ownDate)
     .sort((first, second) => second.date.localeCompare(first.date))[0];
   const lateSource = constraints.find(
-    ({ entry }) => entry.milestone === source && entry.daysLate > 0,
+    ({ entry }) => entry.milestone === source && entry.daysLate >= daysLate,
   );
   const origin = binding ?? lateSource;
   if (origin === undefined) return milestone;
@@ -69,9 +87,8 @@ const forecastMilestone = (
     const entry = forecast.get(prerequisite);
     if (entry === undefined) return [];
     const date = earliestAfter(
+      shipment,
       milestone,
-      planned,
-      estimated,
       entry,
       order.inspectionRequired,
     );
