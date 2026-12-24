@@ -44,7 +44,8 @@ export class FindRecordsService {
       return {
         success: false,
         message: 'Select at least one field in select parameter',
-        error: 'Select is required',
+        error:
+          '"select" is required: list the fields to return, for example "select": ["name", "createdAt"], or ["*"] for every field.',
       };
     }
 

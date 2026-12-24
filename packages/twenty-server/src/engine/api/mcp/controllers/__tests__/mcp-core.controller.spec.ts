@@ -8,6 +8,7 @@ import { McpCoreController } from 'src/engine/api/mcp/controllers/mcp-core.contr
 import { type JsonRpc } from 'src/engine/api/mcp/dtos/json-rpc';
 import { McpAuthGuard } from 'src/engine/api/mcp/guards/mcp-auth.guard';
 import { McpProtocolService } from 'src/engine/api/mcp/services/mcp-protocol.service';
+import { McpStatelessProtocolService } from 'src/engine/api/mcp/services/mcp-stateless-protocol.service';
 import { type FlatApiKey } from 'src/engine/core-modules/api-key/types/flat-api-key.type';
 import { type FlatWorkspace } from 'src/engine/core-modules/workspace/types/flat-workspace.type';
 import { AccessTokenService } from 'src/engine/core-modules/auth/token/services/access-token.service';
@@ -20,6 +21,10 @@ import { WorkspaceCacheStorageService } from 'src/engine/workspace-cache-storage
 describe('McpCoreController', () => {
   let controller: McpCoreController;
   let mcpProtocolService: jest.Mocked<McpProtocolService>;
+  const mcpStatelessProtocolService = {
+    isStatelessRequest: jest.fn(),
+    handleRequest: jest.fn(),
+  };
 
   beforeEach(async () => {
     const mockMcpProtocolService = {
@@ -32,6 +37,10 @@ describe('McpCoreController', () => {
         {
           provide: McpProtocolService,
           useValue: mockMcpProtocolService,
+        },
+        {
+          provide: McpStatelessProtocolService,
+          useValue: mcpStatelessProtocolService,
         },
         {
           provide: AccessTokenService,
@@ -61,6 +70,7 @@ describe('McpCoreController', () => {
 
     controller = module.get<McpCoreController>(McpCoreController);
     mcpProtocolService = module.get(McpProtocolService);
+    mcpStatelessProtocolService.isStatelessRequest.mockResolvedValue(false);
   });
 
   it('should be defined', () => {
@@ -72,6 +82,7 @@ describe('McpCoreController', () => {
     const mockUser = { id: 'user-1' } as UserEntity;
     const mockUserWorkspaceId = 'user-workspace-1';
     const mockApiKey = { id: 'api-key-1' } as FlatApiKey;
+    const mockReq = {} as import('express').Request;
     const mockRes = {
       status: jest.fn().mockReturnThis(),
       setHeader: jest.fn(),
@@ -114,6 +125,7 @@ describe('McpCoreController', () => {
         undefined,
         undefined,
         mockRes,
+        mockReq,
       );
 
       expect(mcpProtocolService.handleMCPCoreQuery).toHaveBeenCalledWith(
@@ -127,6 +139,36 @@ describe('McpCoreController', () => {
         },
       );
       expect(result).toEqual(mockResponse);
+    });
+
+    it('should hand a stateless request over with the authenticated caller', async () => {
+      mcpStatelessProtocolService.isStatelessRequest.mockResolvedValue(true);
+
+      const result = await controller.handleMcpCore(
+        { jsonrpc: '2.0', method: 'tools/list', id: '1' },
+        mockWorkspace,
+        mockApiKey,
+        mockUser,
+        mockUserWorkspaceId,
+        undefined,
+        'application/json, text/event-stream',
+        mockRes,
+        mockReq,
+      );
+
+      expect(result).toBeUndefined();
+      expect(mcpStatelessProtocolService.handleRequest).toHaveBeenCalledWith(
+        mockReq,
+        mockRes,
+        {
+          workspace: mockWorkspace,
+          userId: mockUser.id,
+          userWorkspaceId: mockUserWorkspaceId,
+          apiKey: mockApiKey,
+          application: undefined,
+        },
+      );
+      expect(mcpProtocolService.handleMCPCoreQuery).not.toHaveBeenCalled();
     });
 
     it('should handle initialize method', async () => {
@@ -162,6 +204,7 @@ describe('McpCoreController', () => {
         undefined,
         undefined,
         mockRes,
+        mockReq,
       );
 
       expect(mcpProtocolService.handleMCPCoreQuery).toHaveBeenCalledWith(
@@ -209,6 +252,7 @@ describe('McpCoreController', () => {
         undefined,
         undefined,
         mockRes,
+        mockReq,
       );
 
       expect(mcpProtocolService.handleMCPCoreQuery).toHaveBeenCalledWith(
@@ -241,6 +285,7 @@ describe('McpCoreController', () => {
         undefined,
         undefined,
         mockRes,
+        mockReq,
       );
 
       expect(result).toBeUndefined();
@@ -275,6 +320,7 @@ describe('McpCoreController', () => {
         undefined,
         undefined,
         mockRes,
+        mockReq,
       );
 
       expect(mcpProtocolService.handleMCPCoreQuery).toHaveBeenCalledWith(
@@ -317,6 +363,7 @@ describe('McpCoreController', () => {
         undefined,
         'application/json, text/event-stream',
         mockRes,
+        mockReq,
       );
 
       expect(result).toBeUndefined();
@@ -377,6 +424,7 @@ describe('McpCoreController', () => {
         undefined,
         'application/json',
         mockRes,
+        mockReq,
       );
 
       expect(result).toEqual(mockResponse);
@@ -402,6 +450,7 @@ describe('McpCoreController', () => {
         undefined,
         'application/json, text/event-stream',
         mockRes,
+        mockReq,
       );
 
       expect(result).toBeUndefined();

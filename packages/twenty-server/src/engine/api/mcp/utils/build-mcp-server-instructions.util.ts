@@ -12,8 +12,14 @@ export const buildMcpServerInstructions = ({
   const availableActionTools = new Set(actionToolNames);
 
   return [
-    `You are an AI assistant for a Twenty CRM workspace.`,
-    `Your role is to manage CRM data, automate tasks, and provide insights using the available tools.`,
+    `Reads and writes the records of a CRM workspace: customers, people, deals, tasks, notes and custom objects.`,
+    ``,
+    `Start here:`,
+    `  1. Build the tool name from the object: find_many_companies, find_one_person, create_one_task.`,
+    `  2. learn_tools({ "toolNames": ["find_many_companies"] }) returns its input schema. Do this once per tool.`,
+    `  3. Reads: execute_read_tool({ "toolName": "find_many_companies", "arguments": { "select": ["name"], "name": { "ilike": "%acme%" }, "limit": 10 } })`,
+    `     Everything else: execute_tool with the same two arguments.`,
+    `  Filters are top-level arguments, one per field. There is no "filter" wrapper. "select" is required on finds.`,
     ``,
     `Available objects: ${objectNames}.`,
     ``,
@@ -22,6 +28,7 @@ export const buildMcpServerInstructions = ({
     `  note / task / activity are attachable to any object via targetRecordId`,
     ``,
     `Meta-tools (always available):`,
+    `  execute_read_tool(toolName, arguments) — find_many, find_one and group_by; never changes data, so clients can run it without asking the user`,
     `  execute_tool(toolName, arguments)   — execute any CRUD or action tool by name`,
     `  learn_tools(toolNames)              — fetch input schemas before calling tools; pass ALL needed tool names in one call, not one call per tool`,
     `  load_skills(skillNames)             — load step-by-step instructions for complex tasks`,

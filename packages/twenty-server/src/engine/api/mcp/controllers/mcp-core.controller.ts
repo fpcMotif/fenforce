@@ -5,6 +5,7 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  Req,
   Res,
   UseFilters,
   UseGuards,
@@ -12,13 +13,14 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 
-import { type Response } from 'express';
+import { type Request, type Response } from 'express';
 import { ApiPath } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 
 import { JsonRpc } from 'src/engine/api/mcp/dtos/json-rpc';
 import { McpAuthGuard } from 'src/engine/api/mcp/guards/mcp-auth.guard';
 import { McpProtocolService } from 'src/engine/api/mcp/services/mcp-protocol.service';
+import { McpStatelessProtocolService } from 'src/engine/api/mcp/services/mcp-stateless-protocol.service';
 import { writeSseEvent } from 'src/engine/api/mcp/utils/write-sse-event.util';
 import { RestApiExceptionFilter } from 'src/engine/api/rest/rest-api-exception.filter';
 import { AuthRestApiExceptionFilter } from 'src/engine/core-modules/auth/filters/auth-rest-api-exception.filter';
@@ -44,7 +46,10 @@ import { WorkspaceNotSuspendedGuard } from 'src/engine/guards/workspace-not-susp
 )
 @UseFilters(RestApiExceptionFilter, AuthRestApiExceptionFilter)
 export class McpCoreController {
-  constructor(private readonly mcpProtocolService: McpProtocolService) {}
+  constructor(
+    private readonly mcpProtocolService: McpProtocolService,
+    private readonly mcpStatelessProtocolService: McpStatelessProtocolService,
+  ) {}
 
   @Post()
   @HttpCode(HttpStatus.OK)
@@ -66,6 +71,7 @@ export class McpCoreController {
     application: FlatApplication | undefined,
     @Headers('accept') acceptHeader: string | undefined,
     @Res({ passthrough: true }) res: Response,
+    @Req() req: Request,
   ) {
     const authContext = {
       workspace,
@@ -74,6 +80,16 @@ export class McpCoreController {
       apiKey,
       application,
     };
+
+    if (await this.mcpStatelessProtocolService.isStatelessRequest(req)) {
+      await this.mcpStatelessProtocolService.handleRequest(
+        req,
+        res,
+        authContext,
+      );
+
+      return;
+    }
 
     // JSON-RPC notifications (no id) expect no response body regardless of Accept
     if (!isDefined(body.id)) {

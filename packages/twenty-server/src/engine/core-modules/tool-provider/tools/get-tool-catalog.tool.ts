@@ -9,6 +9,9 @@ import { type RolePermissionConfig } from 'src/engine/twenty-orm/types/role-perm
 
 export const GET_TOOL_CATALOG_TOOL_NAME = 'get_tool_catalog';
 
+// Beyond this the descriptions alone overflow most clients' output limit.
+const MAX_TOOLS_WITH_DESCRIPTION = 60;
+
 const availableCategories = Object.values(ToolCategory)
   .map((entry) => entry.toString())
   .join(', ');
@@ -25,7 +28,7 @@ export const getToolCatalogInputSchema = z.object({
 export type GetToolCatalogInput = z.infer<typeof getToolCatalogInputSchema>;
 
 export type GetToolCatalogResult = {
-  catalog: Record<string, Array<{ name: string; description: string }>>;
+  catalog: Record<string, Array<{ name: string; description?: string }>>;
   message: string;
 };
 
@@ -88,9 +91,20 @@ export const createGetToolCatalogTool = (
       0,
     );
 
+    const message = `Found ${totalTools} tool(s) across ${Object.keys(catalog).length} category(ies).`;
+
+    if (totalTools <= MAX_TOOLS_WITH_DESCRIPTION) {
+      return { catalog, message };
+    }
+
     return {
-      catalog,
-      message: `Found ${totalTools} tool(s) across ${Object.keys(catalog).length} category(ies).`,
+      catalog: Object.fromEntries(
+        Object.entries(catalog).map(([category, tools]) => [
+          category,
+          tools.map(({ name }) => ({ name })),
+        ]),
+      ),
+      message: `${message} Names only, because the list is long. Pass the names you need to learn_tools for their descriptions and schemas.`,
     };
   },
 });
