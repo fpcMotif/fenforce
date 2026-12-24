@@ -5,7 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { renderHook } from '@testing-library/react';
 import { type ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { SettingsPath } from 'twenty-shared/types';
+import { FeatureFlagKey, SettingsPath } from 'twenty-shared/types';
 import {
   type Billing,
   OnboardingStatus,
@@ -13,6 +13,7 @@ import {
 } from '~/generated-metadata/graphql';
 
 import { currentUserState } from '@/auth/states/currentUserState';
+import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { billingState } from '@/client-config/states/billingState';
 import { usePermissionFlagMap } from '@/settings/roles/hooks/usePermissionFlagMap';
 import {
@@ -25,6 +26,7 @@ import { Provider as JotaiProvider } from 'jotai';
 import { SOURCE_LOCALE } from 'twenty-shared/translations';
 import { ToastProvider } from 'twenty-ui/components';
 import { messages } from '~/locales/generated/en';
+import { mockCurrentWorkspace } from '~/testing/mock-data/users';
 
 i18n.load({
   [SOURCE_LOCALE]: messages,
@@ -188,6 +190,16 @@ describe('useSettingsNavigationItems', () => {
       [PermissionFlagType.CONNECTED_ACCOUNTS]: false,
     }));
 
+    jotaiStore.set(currentWorkspaceState.atom, {
+      ...mockCurrentWorkspace,
+      featureFlags: [
+        {
+          key: FeatureFlagKey.IS_AGENT_ACTION_APPROVAL_ENABLED,
+          value: true,
+        },
+      ],
+    });
+
     const { result } = renderHook(() => useSettingsNavigationItems(), {
       wrapper: Wrapper,
     });
@@ -202,6 +214,18 @@ describe('useSettingsNavigationItems', () => {
       userSection?.items
         .filter((item) => item.path !== SettingsPath.Accounts)
         .every((item) => !item.isHidden),
+    ).toBe(true);
+  });
+
+  it('should hide agent approvals until the feature is on', () => {
+    const { result } = renderHook(() => useSettingsNavigationItems(), {
+      wrapper: Wrapper,
+    });
+
+    expect(
+      result.current
+        .flatMap((section) => section.items)
+        .find((item) => item.path === SettingsPath.AgentApprovals)?.isHidden,
     ).toBe(true);
   });
 });

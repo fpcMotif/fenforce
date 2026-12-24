@@ -3,6 +3,7 @@ import { type APP_LOCALES } from 'twenty-shared/translations';
 
 import { type CodeExecutionStreamEmitter } from 'src/engine/core-modules/tool-provider/interfaces/code-execution-stream-emitter.type';
 
+import { type AgentActionPolicy } from 'src/engine/core-modules/agent-action/types/agent-action-policy.type';
 import { type FlatApplication } from 'src/engine/core-modules/application/types/flat-application.type';
 import { type WorkspaceAuthContext } from 'src/engine/core-modules/auth/types/workspace-auth-context.type';
 import { type RolePermissionConfig } from 'src/engine/twenty-orm/types/role-permission-config.type';
@@ -20,4 +21,6 @@ export type ToolContext = {
   threadId?: string;
   locale?: keyof typeof APP_LOCALES;
   onCodeExecutionUpdate?: CodeExecutionStreamEmitter;
+  // Left out, risky actions wait for a person.
+  agentActionPolicy?: AgentActionPolicy;
 };

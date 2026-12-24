@@ -1,12 +1,17 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 
+import { QUERY_MAX_RECORDS } from 'twenty-shared/constants';
 import { type AggregateOperations } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 import { Repository } from 'typeorm';
 
 import { type ObjectRecordGroupBy } from 'src/engine/api/graphql/workspace-query-builder/interfaces/object-record.interface';
 
+import { type AgentActionEntity } from 'src/engine/core-modules/agent-action/entities/agent-action.entity';
+import { AgentActionGateService } from 'src/engine/core-modules/agent-action/services/agent-action-gate.service';
+import { type AffectedRecords } from 'src/engine/core-modules/agent-action/types/affected-records.type';
+import { type AgentActionExecutionOptions } from 'src/engine/core-modules/agent-action/types/agent-action-execution-options.type';
 import { type ToolProviderContext } from 'src/engine/core-modules/tool-provider/interfaces/tool-provider-context.type';
 
 import { LogicFunctionExecutorService } from 'src/engine/core-modules/logic-function/logic-function-executor/logic-function-executor.service';
@@ -56,12 +61,14 @@ export class ToolExecutorService {
     private readonly userRepository: Repository<UserEntity>,
     @InjectRepository(UserWorkspaceEntity)
     private readonly userWorkspaceRepository: Repository<UserWorkspaceEntity>,
+    private readonly agentActionGateService: AgentActionGateService,
   ) {}
 
   async dispatch(
     descriptor: ToolIndexEntry | ToolDescriptor,
     args: Record<string, unknown> | undefined,
     context: ToolProviderContext,
+    options?: AgentActionExecutionOptions,
   ): Promise<ToolOutput> {
     const safeArgs = args ?? {};
     const executionContext = await (context.resolveExecutionContext?.() ??
@@ -75,8 +82,87 @@ export class ToolExecutorService {
         workspaceCacheService: this.workspaceCacheService,
       },
       (contextWithAuth) =>
-        this.dispatchByExecutionRef(descriptor, safeArgs, contextWithAuth),
+        this.agentActionGateService.run({
+          descriptor,
+          args: safeArgs,
+          context: contextWithAuth,
+          options,
+          findAffectedRecords: () =>
+            this.findAffectedRecords(descriptor, safeArgs, contextWithAuth),
+          execute: () =>
+            this.dispatchByExecutionRef(descriptor, safeArgs, contextWithAuth),
+        }),
     );
+  }
+
+  async findRequestedAction(
+    agentActionId: string,
+    context: ToolProviderContext,
+  ): Promise<AgentActionEntity | null> {
+    const executionContext = await (context.resolveExecutionContext?.() ??
+      context);
+
+    return withResolvedToolAuthContext(
+      {
+        context: executionContext,
+        userRepository: this.userRepository,
+        userWorkspaceRepository: this.userWorkspaceRepository,
+        workspaceCacheService: this.workspaceCacheService,
+      },
+      (contextWithAuth) =>
+        this.agentActionGateService.findForPrincipal({
+          agentActionId,
+          context: contextWithAuth,
+        }),
+    );
+  }
+
+  // A person approves "these 3 records", while the tool takes an id or a filter
+  // that may match others by the time it runs.
+  private async findAffectedRecords(
+    { executionRef }: ToolIndexEntry,
+    args: Record<string, unknown>,
+    context: ToolProviderContext,
+  ): Promise<AffectedRecords | null> {
+    if (
+      executionRef.kind !== 'database_crud' ||
+      !isDefined(context.authContext)
+    ) {
+      return null;
+    }
+
+    let filter: Record<string, unknown>;
+
+    switch (executionRef.operation) {
+      case 'delete_one':
+        filter = { id: { eq: args.id } };
+        break;
+      case 'delete_many':
+      case 'update_many':
+        filter = args.filter as Record<string, unknown>;
+        break;
+      default:
+        return null;
+    }
+
+    const { result, recordReferences } = await this.findRecordsService.execute({
+      objectName: executionRef.objectNameSingular,
+      filter,
+      limit: QUERY_MAX_RECORDS,
+      shouldBuildEffectiveSelectFields: false,
+      authContext: context.authContext,
+      rolePermissionConfig: context.rolePermissionConfig,
+    });
+
+    if (!isDefined(result)) {
+      return null;
+    }
+
+    return {
+      // Typed as a number, but Postgres returns count() as a string.
+      count: Number(result.count),
+      records: recordReferences ?? [],
+    };
   }
 
   private async dispatchByExecutionRef(

@@ -1,3 +1,4 @@
+import { AiChatAgentAction } from '@/ai/agent-actions/components/AiChatAgentAction';
 import { AiChatCompactionIndicator } from '@/ai/components/AiChatCompactionIndicator';
 import { AiChatInitialLoadingIndicator } from '@/ai/components/AiChatInitialLoadingIndicator';
 import { CodeExecutionDisplay } from '@/ai/components/CodeExecutionDisplay';
@@ -20,8 +21,10 @@ import { getToolName, isToolUIPart } from 'ai';
 import {
   ASK_QUESTIONS_TOOL_NAME,
   type ExtendedUIMessagePart,
+  getAgentActionAwaitingApprovalId,
   isSucceededCompleteWorkspaceSetupToolPart,
 } from 'twenty-shared/ai';
+import { isDefined } from 'twenty-shared/utils';
 import { themeCssVariables } from 'twenty-ui/theme';
 
 const StyledMessagePartsContainer = styled.div`
@@ -64,6 +67,18 @@ const MessagePartRenderer = ({
         if (getToolName(part) === ASK_QUESTIONS_TOOL_NAME) {
           return (
             <AiChatQuestionStatusRenderer
+              toolPart={part}
+              isStreaming={isStreaming}
+            />
+          );
+        }
+
+        const agentActionId = getAgentActionAwaitingApprovalId(part.output);
+
+        if (isDefined(agentActionId)) {
+          return (
+            <AiChatAgentAction
+              agentActionId={agentActionId}
               toolPart={part}
               isStreaming={isStreaming}
             />
@@ -115,10 +130,11 @@ export const AiChatAssistantMessageRenderer = ({
     filteredParts,
     (part) =>
       isToolUIPart(part) &&
-      shouldToolPartRenderStandalone(
-        part,
-        widgetByToolName.get(getEffectiveToolName(part)),
-      ),
+      (isDefined(getAgentActionAwaitingApprovalId(part.output)) ||
+        shouldToolPartRenderStandalone(
+          part,
+          widgetByToolName.get(getEffectiveToolName(part)),
+        )),
   );
 
   const lastRenderItemIndex = renderItems.length - 1;

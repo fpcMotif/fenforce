@@ -3,7 +3,10 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { type ToolSet, jsonSchema } from 'ai';
 import { type ToolCategory } from 'twenty-shared/ai';
 import { type APP_LOCALES } from 'twenty-shared/translations';
+import { isDefined } from 'twenty-shared/utils';
 
+import { type AgentActionExecutionOptions } from 'src/engine/core-modules/agent-action/types/agent-action-execution-options.type';
+import { buildAgentActionStatusOutput } from 'src/engine/core-modules/agent-action/utils/build-agent-action-status-output.util';
 import { type FlatApplication } from 'src/engine/core-modules/application/types/flat-application.type';
 import { type ToolProviderContext } from 'src/engine/core-modules/tool-provider/interfaces/tool-provider-context.type';
 import { type ToolProvider } from 'src/engine/core-modules/tool-provider/interfaces/tool-provider.interface';
@@ -311,7 +314,10 @@ export class ToolRegistryService {
     toolName: string,
     args: Record<string, unknown> | undefined,
     context: ToolContext,
-    options?: { compactOutput?: boolean; spillLargeOutput?: boolean },
+    options?: {
+      compactOutput?: boolean;
+      spillLargeOutput?: boolean;
+    } & AgentActionExecutionOptions,
   ): Promise<ToolOutput> {
     try {
       const fullContext = this.buildContextFromToolContext(context);
@@ -340,6 +346,10 @@ export class ToolRegistryService {
         entry,
         args,
         fullContext,
+        {
+          approvedAgentActionId: options?.approvedAgentActionId,
+          idempotencyKey: options?.idempotencyKey,
+        },
       );
 
       const compacted = options?.compactOutput
@@ -367,6 +377,51 @@ export class ToolRegistryService {
         error: errorMessage,
       };
     }
+  }
+
+  // Runs the arguments that were stored for approval, never ones the model
+  // repeats, and under the caller's permissions as they are now.
+  async executeApprovedAction(
+    agentActionId: string,
+    context: ToolContext,
+    options?: {
+      compactOutput?: boolean;
+      spillLargeOutput?: boolean;
+      isToolAllowed?: (toolName: string) => boolean;
+    },
+  ): Promise<ToolOutput> {
+    const fullContext = this.buildContextFromToolContext(context);
+    const agentAction = await this.toolExecutorService.findRequestedAction(
+      agentActionId,
+      fullContext,
+    );
+
+    if (
+      !isDefined(agentAction) ||
+      options?.isToolAllowed?.(agentAction.toolName) === false
+    ) {
+      return {
+        success: false,
+        message: 'No such approval request',
+        error:
+          'The id is wrong, or the request belongs to another agent or conversation.',
+      };
+    }
+
+    if (agentAction.status !== 'APPROVED') {
+      return buildAgentActionStatusOutput(agentAction);
+    }
+
+    return this.resolveAndExecute(
+      agentAction.toolName,
+      agentAction.arguments,
+      context,
+      {
+        compactOutput: options?.compactOutput,
+        spillLargeOutput: options?.spillLargeOutput,
+        approvedAgentActionId: agentActionId,
+      },
+    );
   }
 
   async spillToolOutputIfTooLarge(
@@ -463,6 +518,7 @@ export class ToolRegistryService {
       threadId: context.threadId,
       locale: context.locale,
       onCodeExecutionUpdate: context.onCodeExecutionUpdate,
+      agentActionPolicy: context.agentActionPolicy,
     };
   }
 }

@@ -93,20 +93,20 @@ export default {
         346,
         347,
         350,
-        389,
-        397,
-        399,
+        390,
+        398,
         400,
         401,
         402,
-        404,
-        406,
-        412,
-        431,
-        444,
-        565,
-        569,
-        596
+        403,
+        405,
+        407,
+        413,
+        432,
+        445,
+        566,
+        570,
+        597
     ],
     "types": {
         "BillingProductDTO": {
@@ -6305,6 +6305,47 @@ export default {
                 1
             ]
         },
+        "AgentAction": {
+            "id": [
+                3
+            ],
+            "toolName": [
+                1
+            ],
+            "toolLabel": [
+                1
+            ],
+            "arguments": [
+                9
+            ],
+            "affectedRecordCount": [
+                30
+            ],
+            "affectedRecordNames": [
+                1
+            ],
+            "status": [
+                1
+            ],
+            "outcome": [
+                1
+            ],
+            "canDecide": [
+                8
+            ],
+            "createdAt": [
+                4
+            ],
+            "decidedAt": [
+                4
+            ],
+            "expiresAt": [
+                4
+            ],
+            "__typename": [
+                1
+            ]
+        },
         "Webhook": {
             "id": [
                 3
@@ -6519,7 +6560,7 @@ export default {
                 1
             ],
             "series": [
-                364
+                365
             ],
             "xAxisLabel": [
                 1
@@ -6568,7 +6609,7 @@ export default {
                 1
             ],
             "data": [
-                366
+                367
             ],
             "__typename": [
                 1
@@ -6576,7 +6617,7 @@ export default {
         },
         "LineChartData": {
             "series": [
-                367
+                368
             ],
             "xAxisLabel": [
                 1
@@ -6613,7 +6654,7 @@ export default {
         },
         "PieChartData": {
             "data": [
-                369
+                370
             ],
             "showLegend": [
                 8
@@ -6718,13 +6759,13 @@ export default {
         },
         "EventLogQueryResult": {
             "records": [
-                374
+                375
             ],
             "totalCount": [
                 30
             ],
             "pageInfo": [
-                375
+                376
             ],
             "__typename": [
                 1
@@ -6828,7 +6869,7 @@ export default {
                 1
             ],
             "parts": [
-                360
+                361
             ],
             "processedAt": [
                 4
@@ -6900,7 +6941,7 @@ export default {
         },
         "AiSystemPromptPreview": {
             "sections": [
-                382
+                383
             ],
             "estimatedTokenCount": [
                 30
@@ -6928,7 +6969,7 @@ export default {
                 30
             ],
             "error": [
-                384
+                385
             ],
             "__typename": [
                 1
@@ -6961,10 +7002,10 @@ export default {
         },
         "StartWorkspaceSetupChatResult": {
             "outcome": [
-                389
+                390
             ],
             "thread": [
-                381
+                382
             ],
             "__typename": [
                 1
@@ -7016,10 +7057,10 @@ export default {
                 3
             ],
             "evaluations": [
-                391
+                392
             ],
             "messages": [
-                380
+                381
             ],
             "createdAt": [
                 4
@@ -7081,7 +7122,7 @@ export default {
                 9
             ],
             "scope": [
-                397
+                398
             ],
             "__typename": [
                 1
@@ -7096,19 +7137,19 @@ export default {
                 1
             ],
             "syncStatus": [
-                399
-            ],
-            "syncStage": [
                 400
             ],
-            "visibility": [
+            "syncStage": [
                 401
+            ],
+            "visibility": [
+                402
             ],
             "isContactAutoCreationEnabled": [
                 8
             ],
             "contactAutoCreationPolicy": [
-                402
+                403
             ],
             "isSyncEnabled": [
                 8
@@ -7159,7 +7200,7 @@ export default {
                 1
             ],
             "pendingSyncAction": [
-                404
+                405
             ],
             "messageChannelId": [
                 3
@@ -7201,7 +7242,7 @@ export default {
                 1
             ],
             "provenance": [
-                406
+                407
             ],
             "__typename": [
                 1
@@ -7230,7 +7271,7 @@ export default {
                 3
             ],
             "through": [
-                407
+                408
             ],
             "__typename": [
                 1
@@ -7250,7 +7291,7 @@ export default {
                 1
             ],
             "emit": [
-                408
+                409
             ],
             "action": [
                 1
@@ -7320,7 +7361,7 @@ export default {
         },
         "CollectionHash": {
             "collectionName": [
-                412
+                413
             ],
             "hash": [
                 1
@@ -7384,13 +7425,13 @@ export default {
         },
         "MinimalMetadata": {
             "objectMetadataItems": [
-                413
-            ],
-            "views": [
                 414
             ],
+            "views": [
+                415
+            ],
             "collectionHashes": [
-                411
+                412
             ],
             "__typename": [
                 1
@@ -7401,7 +7442,7 @@ export default {
                 171,
                 {
                     "target": [
-                        417,
+                        418,
                         "RecordSharingTargetInput!"
                     ]
                 }
@@ -7468,7 +7509,7 @@ export default {
                 159,
                 {
                     "input": [
-                        418,
+                        419,
                         "UsageQuotaScopeInput!"
                     ]
                 }
@@ -7477,7 +7518,7 @@ export default {
                 191,
                 {
                     "input": [
-                        419
+                        420
                     ]
                 }
             ],
@@ -7599,7 +7640,7 @@ export default {
                 2,
                 {
                     "input": [
-                        420,
+                        421,
                         "GetApiKeyInput!"
                     ]
                 }
@@ -7717,7 +7758,7 @@ export default {
                 10,
                 {
                     "input": [
-                        421,
+                        422,
                         "AgentIdInput!"
                     ]
                 }
@@ -7730,7 +7771,7 @@ export default {
                         "CursorPaging!"
                     ],
                     "filter": [
-                        422,
+                        423,
                         "ObjectFilter!"
                     ]
                 }
@@ -7760,7 +7801,7 @@ export default {
                 23,
                 {
                     "input": [
-                        423,
+                        424,
                         "LogicFunctionIdInput!"
                     ]
                 }
@@ -7772,7 +7813,7 @@ export default {
                 9,
                 {
                     "input": [
-                        423,
+                        424,
                         "LogicFunctionIdInput!"
                     ]
                 }
@@ -7781,7 +7822,7 @@ export default {
                 1,
                 {
                     "input": [
-                        423,
+                        424,
                         "LogicFunctionIdInput!"
                     ]
                 }
@@ -8021,7 +8062,7 @@ export default {
                 340,
                 {
                     "input": [
-                        424,
+                        425,
                         "PreviewMessageCampaignAudienceInput!"
                     ]
                 }
@@ -8030,7 +8071,7 @@ export default {
                 348,
                 {
                     "input": [
-                        425,
+                        426,
                         "FindMessageSuppressionsInput!"
                     ]
                 }
@@ -8050,7 +8091,7 @@ export default {
                 329,
                 {
                     "filter": [
-                        426
+                        427
                     ]
                 }
             ],
@@ -8058,7 +8099,7 @@ export default {
                 325
             ],
             "getToolIndex": [
-                359
+                360
             ],
             "getToolInputSchema": [
                 9,
@@ -8070,9 +8111,27 @@ export default {
                 }
             ],
             "webhooks": [
-                358
+                359
             ],
             "webhook": [
+                359,
+                {
+                    "id": [
+                        3,
+                        "UUID!"
+                    ]
+                }
+            ],
+            "agentActions": [
+                358,
+                {
+                    "limit": [
+                        30,
+                        "Int!"
+                    ]
+                }
+            ],
+            "agentAction": [
                 358,
                 {
                     "id": [
@@ -8082,7 +8141,7 @@ export default {
                 }
             ],
             "myMessageFolders": [
-                403,
+                404,
                 {
                     "messageChannelId": [
                         3
@@ -8090,7 +8149,7 @@ export default {
                 }
             ],
             "myCalendarChannels": [
-                398,
+                399,
                 {
                     "connectedAccountId": [
                         3
@@ -8098,20 +8157,20 @@ export default {
                 }
             ],
             "getPermissionFlags": [
-                410
+                411
             ],
             "minimalMetadata": [
-                415
+                416
             ],
             "appKeyValue": [
-                396,
+                397,
                 {
                     "key": [
                         1,
                         "String!"
                     ],
                     "scope": [
-                        397
+                        398
                     ]
                 }
             ],
@@ -8128,7 +8187,7 @@ export default {
                 237,
                 {
                     "filter": [
-                        427
+                        428
                     ]
                 }
             ],
@@ -8142,16 +8201,16 @@ export default {
                 }
             ],
             "findWorkspaceAiStats": [
-                393
+                394
             ],
             "aiChatUsage": [
-                378
+                379
             ],
             "chatThreads": [
-                381
+                382
             ],
             "chatThread": [
-                381,
+                382,
                 {
                     "id": [
                         3,
@@ -8160,7 +8219,7 @@ export default {
                 }
             ],
             "chatMessages": [
-                380,
+                381,
                 {
                     "threadId": [
                         3,
@@ -8169,7 +8228,7 @@ export default {
                 }
             ],
             "chatStreamCatchupChunks": [
-                385,
+                386,
                 {
                     "threadId": [
                         3,
@@ -8178,7 +8237,7 @@ export default {
                 }
             ],
             "chatThreadsForRecord": [
-                381,
+                382,
                 {
                     "objectNameSingular": [
                         1,
@@ -8199,13 +8258,13 @@ export default {
                 }
             ],
             "getAiSystemPromptPreview": [
-                383
+                384
             ],
             "skills": [
-                379
+                380
             ],
             "skill": [
-                379,
+                380,
                 {
                     "id": [
                         3,
@@ -8214,7 +8273,7 @@ export default {
                 }
             ],
             "agentTurns": [
-                392,
+                393,
                 {
                     "agentId": [
                         3,
@@ -8223,22 +8282,22 @@ export default {
                 }
             ],
             "timelineActivityTypes": [
-                409
+                410
             ],
             "metadataTranslations": [
-                405,
+                406,
                 {
                     "input": [
-                        428,
+                        429,
                         "MetadataTranslationsInput!"
                     ]
                 }
             ],
             "recordPermissions": [
-                390,
+                391,
                 {
                     "targets": [
-                        429,
+                        430,
                         "[RecordPermissionsTargetInput!]!"
                     ]
                 }
@@ -8301,37 +8360,37 @@ export default {
                 242
             ],
             "eventLogs": [
-                376,
+                377,
                 {
                     "input": [
-                        430,
+                        431,
                         "EventLogQueryInput!"
                     ]
                 }
             ],
             "pieChartData": [
-                370,
+                371,
                 {
                     "input": [
-                        434,
+                        435,
                         "PieChartDataInput!"
                     ]
                 }
             ],
             "lineChartData": [
-                368,
+                369,
                 {
                     "input": [
-                        435,
+                        436,
                         "LineChartDataInput!"
                     ]
                 }
             ],
             "barChartData": [
-                365,
+                366,
                 {
                     "input": [
-                        436,
+                        437,
                         "BarChartDataInput!"
                     ]
                 }
@@ -8483,10 +8542,10 @@ export default {
         },
         "ObjectFilter": {
             "and": [
-                422
+                423
             ],
             "or": [
-                422
+                423
             ],
             "id": [
                 33
@@ -8607,10 +8666,10 @@ export default {
         },
         "EventLogQueryInput": {
             "table": [
-                431
+                432
             ],
             "filters": [
-                432
+                433
             ],
             "first": [
                 30
@@ -8631,7 +8690,7 @@ export default {
                 1
             ],
             "dateRange": [
-                433
+                434
             ],
             "recordId": [
                 1
@@ -8692,7 +8751,7 @@ export default {
                 8,
                 {
                     "input": [
-                        438,
+                        439,
                         "AddQuerySubscriptionInput!"
                     ]
                 }
@@ -8701,7 +8760,7 @@ export default {
                 8,
                 {
                     "input": [
-                        439,
+                        440,
                         "RemoveQueryFromEventStreamInput!"
                     ]
                 }
@@ -8710,11 +8769,11 @@ export default {
                 171,
                 {
                     "target": [
-                        417,
+                        418,
                         "RecordSharingTargetInput!"
                     ],
                     "principal": [
-                        440,
+                        441,
                         "RecordSharePrincipalInput!"
                     ],
                     "enabled": [
@@ -8730,7 +8789,7 @@ export default {
                 164,
                 {
                     "inputs": [
-                        441,
+                        442,
                         "[CreateNavigationMenuItemInput!]!"
                     ]
                 }
@@ -8739,7 +8798,7 @@ export default {
                 164,
                 {
                     "input": [
-                        441,
+                        442,
                         "CreateNavigationMenuItemInput!"
                     ]
                 }
@@ -8748,7 +8807,7 @@ export default {
                 164,
                 {
                     "inputs": [
-                        442,
+                        443,
                         "[UpdateOneNavigationMenuItemInput!]!"
                     ]
                 }
@@ -8757,7 +8816,7 @@ export default {
                 164,
                 {
                     "input": [
-                        442,
+                        443,
                         "UpdateOneNavigationMenuItemInput!"
                     ]
                 }
@@ -8831,7 +8890,7 @@ export default {
                 161,
                 {
                     "file": [
-                        444,
+                        445,
                         "Upload!"
                     ]
                 }
@@ -8840,7 +8899,7 @@ export default {
                 161,
                 {
                     "file": [
-                        444,
+                        445,
                         "Upload!"
                     ]
                 }
@@ -8867,7 +8926,7 @@ export default {
                 161,
                 {
                     "file": [
-                        444,
+                        445,
                         "Upload!"
                     ],
                     "fieldMetadataUniversalIdentifier": [
@@ -8880,7 +8939,7 @@ export default {
                 160,
                 {
                     "input": [
-                        445,
+                        446,
                         "CreateUsageLimitInput!"
                     ]
                 }
@@ -8889,7 +8948,7 @@ export default {
                 160,
                 {
                     "input": [
-                        446,
+                        447,
                         "UpdateUsageLimitInput!"
                     ]
                 }
@@ -8907,7 +8966,7 @@ export default {
                 57,
                 {
                     "input": [
-                        447,
+                        448,
                         "CreateViewFilterGroupInput!"
                     ]
                 }
@@ -8920,7 +8979,7 @@ export default {
                         "String!"
                     ],
                     "input": [
-                        448,
+                        449,
                         "UpdateViewFilterGroupInput!"
                     ]
                 }
@@ -8947,7 +9006,7 @@ export default {
                 59,
                 {
                     "input": [
-                        449,
+                        450,
                         "CreateViewFilterInput!"
                     ]
                 }
@@ -8956,7 +9015,7 @@ export default {
                 59,
                 {
                     "input": [
-                        450,
+                        451,
                         "UpdateViewFilterInput!"
                     ]
                 }
@@ -8965,7 +9024,7 @@ export default {
                 59,
                 {
                     "input": [
-                        452,
+                        453,
                         "DeleteViewFilterInput!"
                     ]
                 }
@@ -8974,7 +9033,7 @@ export default {
                 59,
                 {
                     "input": [
-                        453,
+                        454,
                         "DestroyViewFilterInput!"
                     ]
                 }
@@ -8983,7 +9042,7 @@ export default {
                 65,
                 {
                     "input": [
-                        454,
+                        455,
                         "CreateViewInput!"
                     ]
                 }
@@ -8996,7 +9055,7 @@ export default {
                         "String!"
                     ],
                     "input": [
-                        455,
+                        456,
                         "UpdateViewInput!"
                     ]
                 }
@@ -9023,7 +9082,7 @@ export default {
                 65,
                 {
                     "input": [
-                        456,
+                        457,
                         "UpsertViewWidgetInput!"
                     ]
                 }
@@ -9032,7 +9091,7 @@ export default {
                 62,
                 {
                     "input": [
-                        462,
+                        463,
                         "CreateViewSortInput!"
                     ]
                 }
@@ -9041,7 +9100,7 @@ export default {
                 62,
                 {
                     "input": [
-                        463,
+                        464,
                         "UpdateViewSortInput!"
                     ]
                 }
@@ -9050,7 +9109,7 @@ export default {
                 8,
                 {
                     "input": [
-                        465,
+                        466,
                         "DeleteViewSortInput!"
                     ]
                 }
@@ -9059,7 +9118,7 @@ export default {
                 8,
                 {
                     "input": [
-                        466,
+                        467,
                         "DestroyViewSortInput!"
                     ]
                 }
@@ -9068,7 +9127,7 @@ export default {
                 55,
                 {
                     "input": [
-                        467,
+                        468,
                         "UpdateViewFieldInput!"
                     ]
                 }
@@ -9077,7 +9136,7 @@ export default {
                 55,
                 {
                     "input": [
-                        469,
+                        470,
                         "CreateViewFieldInput!"
                     ]
                 }
@@ -9086,7 +9145,7 @@ export default {
                 55,
                 {
                     "inputs": [
-                        469,
+                        470,
                         "[CreateViewFieldInput!]!"
                     ]
                 }
@@ -9095,7 +9154,7 @@ export default {
                 55,
                 {
                     "input": [
-                        470,
+                        471,
                         "DeleteViewFieldInput!"
                     ]
                 }
@@ -9104,7 +9163,7 @@ export default {
                 55,
                 {
                     "input": [
-                        471,
+                        472,
                         "DestroyViewFieldInput!"
                     ]
                 }
@@ -9113,7 +9172,7 @@ export default {
                 64,
                 {
                     "input": [
-                        472,
+                        473,
                         "UpdateViewFieldGroupInput!"
                     ]
                 }
@@ -9122,7 +9181,7 @@ export default {
                 64,
                 {
                     "input": [
-                        474,
+                        475,
                         "CreateViewFieldGroupInput!"
                     ]
                 }
@@ -9131,7 +9190,7 @@ export default {
                 64,
                 {
                     "inputs": [
-                        474,
+                        475,
                         "[CreateViewFieldGroupInput!]!"
                     ]
                 }
@@ -9140,7 +9199,7 @@ export default {
                 64,
                 {
                     "input": [
-                        475,
+                        476,
                         "DeleteViewFieldGroupInput!"
                     ]
                 }
@@ -9149,7 +9208,7 @@ export default {
                 64,
                 {
                     "input": [
-                        476,
+                        477,
                         "DestroyViewFieldGroupInput!"
                     ]
                 }
@@ -9158,7 +9217,7 @@ export default {
                 65,
                 {
                     "input": [
-                        477,
+                        478,
                         "UpsertFieldsWidgetInput!"
                     ]
                 }
@@ -9167,7 +9226,7 @@ export default {
                 2,
                 {
                     "input": [
-                        480,
+                        481,
                         "CreateApiKeyInput!"
                     ]
                 }
@@ -9176,7 +9235,7 @@ export default {
                 2,
                 {
                     "input": [
-                        481,
+                        482,
                         "UpdateApiKeyInput!"
                     ]
                 }
@@ -9185,7 +9244,7 @@ export default {
                 2,
                 {
                     "input": [
-                        482,
+                        483,
                         "RevokeApiKeyInput!"
                     ]
                 }
@@ -9395,7 +9454,7 @@ export default {
                 192,
                 {
                     "input": [
-                        483,
+                        484,
                         "CreateApprovedAccessDomainInput!"
                     ]
                 }
@@ -9404,7 +9463,7 @@ export default {
                 8,
                 {
                     "input": [
-                        484,
+                        485,
                         "DeleteApprovedAccessDomainInput!"
                     ]
                 }
@@ -9413,7 +9472,7 @@ export default {
                 192,
                 {
                     "input": [
-                        485,
+                        486,
                         "ValidateApprovedAccessDomainInput!"
                     ]
                 }
@@ -9422,7 +9481,7 @@ export default {
                 144,
                 {
                     "input": [
-                        486,
+                        487,
                         "CreatePageLayoutTabInput!"
                     ]
                 }
@@ -9435,7 +9494,7 @@ export default {
                         "String!"
                     ],
                     "input": [
-                        487,
+                        488,
                         "UpdatePageLayoutTabInput!"
                     ]
                 }
@@ -9453,7 +9512,7 @@ export default {
                 145,
                 {
                     "input": [
-                        488,
+                        489,
                         "CreatePageLayoutInput!"
                     ]
                 }
@@ -9466,7 +9525,7 @@ export default {
                         "String!"
                     ],
                     "input": [
-                        489,
+                        490,
                         "UpdatePageLayoutInput!"
                     ]
                 }
@@ -9488,7 +9547,7 @@ export default {
                         "String!"
                     ],
                     "input": [
-                        490,
+                        491,
                         "UpdatePageLayoutWithTabsInput!"
                     ]
                 }
@@ -9524,7 +9583,7 @@ export default {
                 100,
                 {
                     "input": [
-                        493,
+                        494,
                         "CreatePageLayoutWidgetInput!"
                     ]
                 }
@@ -9537,7 +9596,7 @@ export default {
                         "String!"
                     ],
                     "input": [
-                        494,
+                        495,
                         "UpdatePageLayoutWidgetInput!"
                     ]
                 }
@@ -9555,7 +9614,7 @@ export default {
                 10,
                 {
                     "input": [
-                        495,
+                        496,
                         "CreateAgentInput!"
                     ]
                 }
@@ -9564,7 +9623,7 @@ export default {
                 10,
                 {
                     "input": [
-                        496,
+                        497,
                         "UpdateAgentInput!"
                     ]
                 }
@@ -9573,7 +9632,7 @@ export default {
                 10,
                 {
                     "input": [
-                        421,
+                        422,
                         "AgentIdInput!"
                     ]
                 }
@@ -9582,7 +9641,7 @@ export default {
                 25,
                 {
                     "input": [
-                        497,
+                        498,
                         "CreateOneObjectInput!"
                     ]
                 }
@@ -9591,7 +9650,7 @@ export default {
                 25,
                 {
                     "input": [
-                        499,
+                        500,
                         "DeleteOneObjectInput!"
                     ]
                 }
@@ -9600,7 +9659,7 @@ export default {
                 25,
                 {
                     "input": [
-                        500,
+                        501,
                         "UpdateOneObjectInput!"
                     ]
                 }
@@ -9609,7 +9668,7 @@ export default {
                 25,
                 {
                     "inputs": [
-                        500,
+                        501,
                         "[UpdateOneObjectInput!]!"
                     ]
                 }
@@ -9618,7 +9677,7 @@ export default {
                 270,
                 {
                     "input": [
-                        503,
+                        504,
                         "CreateOneIndexInput!"
                     ]
                 }
@@ -9627,7 +9686,7 @@ export default {
                 270,
                 {
                     "input": [
-                        506,
+                        507,
                         "DeleteOneIndexInput!"
                     ]
                 }
@@ -9636,7 +9695,7 @@ export default {
                 23,
                 {
                     "input": [
-                        423,
+                        424,
                         "LogicFunctionIdInput!"
                     ]
                 }
@@ -9645,7 +9704,7 @@ export default {
                 23,
                 {
                     "input": [
-                        507,
+                        508,
                         "CreateLogicFunctionFromSourceInput!"
                     ]
                 }
@@ -9654,7 +9713,7 @@ export default {
                 149,
                 {
                     "input": [
-                        508,
+                        509,
                         "ExecuteOneLogicFunctionInput!"
                     ]
                 }
@@ -9663,7 +9722,7 @@ export default {
                 8,
                 {
                     "input": [
-                        509,
+                        510,
                         "UpdateLogicFunctionFromSourceInput!"
                     ]
                 }
@@ -9672,7 +9731,7 @@ export default {
                 14,
                 {
                     "input": [
-                        511,
+                        512,
                         "CreateCommandMenuItemInput!"
                     ]
                 }
@@ -9681,7 +9740,7 @@ export default {
                 14,
                 {
                     "input": [
-                        512,
+                        513,
                         "UpdateCommandMenuItemInput!"
                     ]
                 }
@@ -9717,7 +9776,7 @@ export default {
                 13,
                 {
                     "input": [
-                        513,
+                        514,
                         "CreateFrontComponentInput!"
                     ]
                 }
@@ -9726,7 +9785,7 @@ export default {
                 13,
                 {
                     "input": [
-                        514,
+                        515,
                         "UpdateFrontComponentInput!"
                     ]
                 }
@@ -9744,7 +9803,7 @@ export default {
                 71,
                 {
                     "data": [
-                        516,
+                        517,
                         "ActivateWorkspaceInput!"
                     ]
                 }
@@ -9753,7 +9812,7 @@ export default {
                 71,
                 {
                     "data": [
-                        517,
+                        518,
                         "UpdateWorkspaceInput!"
                     ]
                 }
@@ -9762,7 +9821,7 @@ export default {
                 71,
                 {
                     "data": [
-                        518,
+                        519,
                         "UpdateWorkspaceAllowedIframeOriginsInput!"
                     ]
                 }
@@ -9793,7 +9852,7 @@ export default {
                 234,
                 {
                     "input": [
-                        519,
+                        520,
                         "CreateApplicationRegistrationInput!"
                     ]
                 }
@@ -9802,7 +9861,7 @@ export default {
                 78,
                 {
                     "input": [
-                        520,
+                        521,
                         "UpdateApplicationRegistrationInput!"
                     ]
                 }
@@ -9829,7 +9888,7 @@ export default {
                 206,
                 {
                     "input": [
-                        522,
+                        523,
                         "CreateApplicationRegistrationVariableInput!"
                     ]
                 }
@@ -9838,7 +9897,7 @@ export default {
                 206,
                 {
                     "input": [
-                        523,
+                        524,
                         "UpdateApplicationRegistrationVariableInput!"
                     ]
                 }
@@ -9865,7 +9924,7 @@ export default {
                 78,
                 {
                     "file": [
-                        444,
+                        445,
                         "Upload!"
                     ],
                     "universalIdentifier": [
@@ -9899,7 +9958,7 @@ export default {
                 258,
                 {
                     "input": [
-                        525,
+                        526,
                         "GrantApplicationCapabilitiesInput!"
                     ]
                 }
@@ -9932,7 +9991,7 @@ export default {
                 256,
                 {
                     "input": [
-                        526,
+                        527,
                         "TriggerInstallApplicationJobInput!"
                     ]
                 }
@@ -9941,7 +10000,7 @@ export default {
                 257,
                 {
                     "input": [
-                        527,
+                        528,
                         "TriggerUninstallApplicationJobInput!"
                     ]
                 }
@@ -9954,7 +10013,7 @@ export default {
                         "UUID!"
                     ],
                     "input": [
-                        528,
+                        529,
                         "UpdateApplicationInput!"
                     ]
                 }
@@ -9984,7 +10043,7 @@ export default {
                 262,
                 {
                     "input": [
-                        529,
+                        530,
                         "CreateOneFieldMetadataInput!"
                     ]
                 }
@@ -9993,7 +10052,7 @@ export default {
                 262,
                 {
                     "input": [
-                        531,
+                        532,
                         "UpdateOneFieldMetadataInput!"
                     ]
                 }
@@ -10002,7 +10061,7 @@ export default {
                 262,
                 {
                     "input": [
-                        533,
+                        534,
                         "DeleteOneFieldInput!"
                     ]
                 }
@@ -10011,7 +10070,7 @@ export default {
                 61,
                 {
                     "input": [
-                        534,
+                        535,
                         "CreateViewGroupInput!"
                     ]
                 }
@@ -10020,7 +10079,7 @@ export default {
                 61,
                 {
                     "inputs": [
-                        534,
+                        535,
                         "[CreateViewGroupInput!]!"
                     ]
                 }
@@ -10029,7 +10088,7 @@ export default {
                 61,
                 {
                     "input": [
-                        535,
+                        536,
                         "UpdateViewGroupInput!"
                     ]
                 }
@@ -10038,7 +10097,7 @@ export default {
                 61,
                 {
                     "inputs": [
-                        535,
+                        536,
                         "[UpdateViewGroupInput!]!"
                     ]
                 }
@@ -10047,7 +10106,7 @@ export default {
                 61,
                 {
                     "input": [
-                        537,
+                        538,
                         "DeleteViewGroupInput!"
                     ]
                 }
@@ -10056,7 +10115,7 @@ export default {
                 61,
                 {
                     "input": [
-                        538,
+                        539,
                         "DestroyViewGroupInput!"
                     ]
                 }
@@ -10078,7 +10137,7 @@ export default {
                 50,
                 {
                     "createRoleInput": [
-                        539,
+                        540,
                         "CreateRoleInput!"
                     ]
                 }
@@ -10087,7 +10146,7 @@ export default {
                 50,
                 {
                     "updateRoleInput": [
-                        540,
+                        541,
                         "UpdateRoleInput!"
                     ]
                 }
@@ -10105,7 +10164,7 @@ export default {
                 47,
                 {
                     "upsertObjectPermissionsInput": [
-                        542,
+                        543,
                         "UpsertObjectPermissionsInput!"
                     ]
                 }
@@ -10114,7 +10173,7 @@ export default {
                 48,
                 {
                     "upsertPermissionFlagsInput": [
-                        544,
+                        545,
                         "UpsertPermissionFlagsInput!"
                     ]
                 }
@@ -10123,7 +10182,7 @@ export default {
                 42,
                 {
                     "upsertFieldPermissionsInput": [
-                        545,
+                        546,
                         "UpsertFieldPermissionsInput!"
                     ]
                 }
@@ -10132,7 +10191,7 @@ export default {
                 283,
                 {
                     "input": [
-                        547,
+                        548,
                         "UpsertRowLevelPermissionPredicatesInput!"
                     ]
                 }
@@ -10163,7 +10222,7 @@ export default {
                 343,
                 {
                     "input": [
-                        550,
+                        551,
                         "SendMessageCampaignInput!"
                     ]
                 }
@@ -10172,7 +10231,7 @@ export default {
                 341,
                 {
                     "input": [
-                        551,
+                        552,
                         "CancelMessageCampaignInput!"
                     ]
                 }
@@ -10181,7 +10240,7 @@ export default {
                 342,
                 {
                     "input": [
-                        552,
+                        553,
                         "SendMessageCampaignTestInput!"
                     ]
                 }
@@ -10199,7 +10258,7 @@ export default {
                 345,
                 {
                     "input": [
-                        553,
+                        554,
                         "CreateMessageSuppressionInput!"
                     ]
                 }
@@ -10217,7 +10276,7 @@ export default {
                 349,
                 {
                     "input": [
-                        554,
+                        555,
                         "CreateUnsubscribeTopicInput!"
                     ]
                 }
@@ -10226,7 +10285,7 @@ export default {
                 349,
                 {
                     "input": [
-                        555,
+                        556,
                         "UpdateUnsubscribeTopicInput!"
                     ]
                 }
@@ -10244,7 +10303,7 @@ export default {
                 329,
                 {
                     "input": [
-                        556,
+                        557,
                         "UpdateMessageChannelInput!"
                     ]
                 }
@@ -10253,7 +10312,7 @@ export default {
                 339,
                 {
                     "input": [
-                        558,
+                        559,
                         "CreateEmailGroupChannelInput!"
                     ]
                 }
@@ -10262,7 +10321,7 @@ export default {
                 329,
                 {
                     "input": [
-                        559,
+                        560,
                         "UpdateEmailGroupChannelInput!"
                     ]
                 }
@@ -10280,7 +10339,7 @@ export default {
                 329,
                 {
                     "input": [
-                        560,
+                        561,
                         "CreateAppMessageChannelInput!"
                     ]
                 }
@@ -10289,7 +10348,7 @@ export default {
                 329,
                 {
                     "input": [
-                        561,
+                        562,
                         "UpdateAppMessageChannelInput!"
                     ]
                 }
@@ -10307,7 +10366,7 @@ export default {
                 338,
                 {
                     "input": [
-                        562,
+                        563,
                         "IngestAppMessagesInput!"
                     ]
                 }
@@ -10316,7 +10375,7 @@ export default {
                 325,
                 {
                     "input": [
-                        566,
+                        567,
                         "CreateEmailingDomainInput!"
                     ]
                 }
@@ -10340,34 +10399,34 @@ export default {
                 }
             ],
             "runAgent": [
-                361,
+                362,
                 {
                     "input": [
-                        567,
+                        568,
                         "RunAgentInput!"
                     ]
                 }
             ],
             "createWebhook": [
-                358,
+                359,
                 {
                     "input": [
-                        571,
+                        572,
                         "CreateWebhookInput!"
                     ]
                 }
             ],
             "updateWebhook": [
-                358,
+                359,
                 {
                     "input": [
-                        572,
+                        573,
                         "UpdateWebhookInput!"
                     ]
                 }
             ],
             "deleteWebhook": [
-                358,
+                359,
                 {
                     "id": [
                         3,
@@ -10375,38 +10434,51 @@ export default {
                     ]
                 }
             ],
+            "decideAgentAction": [
+                358,
+                {
+                    "id": [
+                        3,
+                        "UUID!"
+                    ],
+                    "isApproved": [
+                        8,
+                        "Boolean!"
+                    ]
+                }
+            ],
             "updateMessageFolder": [
-                403,
+                404,
                 {
                     "input": [
-                        574,
+                        575,
                         "UpdateMessageFolderInput!"
                     ]
                 }
             ],
             "updateMessageFolders": [
-                403,
+                404,
                 {
                     "input": [
-                        576,
+                        577,
                         "UpdateMessageFoldersInput!"
                     ]
                 }
             ],
             "updateCalendarChannel": [
-                398,
+                399,
                 {
                     "input": [
-                        577,
+                        578,
                         "UpdateCalendarChannelInput!"
                     ]
                 }
             ],
             "setAppKeyValue": [
-                396,
+                397,
                 {
                     "input": [
-                        579,
+                        580,
                         "SetAppKeyValueInput!"
                     ]
                 }
@@ -10419,24 +10491,24 @@ export default {
                         "String!"
                     ],
                     "scope": [
-                        397
+                        398
                     ]
                 }
             ],
             "enqueueJob": [
-                394,
+                395,
                 {
                     "input": [
-                        580,
+                        581,
                         "EnqueueJobInput!"
                     ]
                 }
             ],
             "enqueueJobs": [
-                395,
+                396,
                 {
                     "input": [
-                        581,
+                        582,
                         "EnqueueJobsInput!"
                     ]
                 }
@@ -10445,7 +10517,7 @@ export default {
                 8,
                 {
                     "input": [
-                        583,
+                        584,
                         "ReportAppConnectionAuthFailureInput!"
                     ]
                 }
@@ -10485,10 +10557,10 @@ export default {
                 }
             ],
             "createChatThread": [
-                381
+                382
             ],
             "sendChatMessage": [
-                386,
+                387,
                 {
                     "threadId": [
                         3,
@@ -10509,13 +10581,13 @@ export default {
                         1
                     ],
                     "fileAttachments": [
-                        584,
+                        585,
                         "[FileAttachmentInput!]"
                     ]
                 }
             ],
             "retryChatMessage": [
-                386,
+                387,
                 {
                     "threadId": [
                         3,
@@ -10527,7 +10599,7 @@ export default {
                 }
             ],
             "answerAgentChatQuestion": [
-                386,
+                387,
                 {
                     "threadId": [
                         3,
@@ -10538,14 +10610,14 @@ export default {
                         "UUID!"
                     ],
                     "answers": [
-                        585,
+                        586,
                         "[AgentChatQuestionAnswerInput!]!"
                     ],
                     "modelId": [
                         1
                     ],
                     "fileAttachments": [
-                        584,
+                        585,
                         "[FileAttachmentInput!]"
                     ]
                 }
@@ -10560,7 +10632,7 @@ export default {
                 }
             ],
             "renameChatThread": [
-                381,
+                382,
                 {
                     "id": [
                         3,
@@ -10573,7 +10645,7 @@ export default {
                 }
             ],
             "archiveChatThread": [
-                381,
+                382,
                 {
                     "id": [
                         3,
@@ -10582,7 +10654,7 @@ export default {
                 }
             ],
             "unarchiveChatThread": [
-                381,
+                382,
                 {
                     "id": [
                         3,
@@ -10609,7 +10681,7 @@ export default {
                 }
             ],
             "startWorkspaceSetupChat": [
-                388,
+                389,
                 {
                     "companyContext": [
                         9
@@ -10620,25 +10692,25 @@ export default {
                 }
             ],
             "createSkill": [
-                379,
+                380,
                 {
                     "input": [
-                        586,
+                        587,
                         "CreateSkillInput!"
                     ]
                 }
             ],
             "updateSkill": [
-                379,
+                380,
                 {
                     "input": [
-                        587,
+                        588,
                         "UpdateSkillInput!"
                     ]
                 }
             ],
             "deleteSkill": [
-                379,
+                380,
                 {
                     "id": [
                         3,
@@ -10647,7 +10719,7 @@ export default {
                 }
             ],
             "activateSkill": [
-                379,
+                380,
                 {
                     "id": [
                         3,
@@ -10656,7 +10728,7 @@ export default {
                 }
             ],
             "deactivateSkill": [
-                379,
+                380,
                 {
                     "id": [
                         3,
@@ -10665,7 +10737,7 @@ export default {
                 }
             ],
             "evaluateAgentTurn": [
-                391,
+                392,
                 {
                     "turnId": [
                         3,
@@ -10674,7 +10746,7 @@ export default {
                 }
             ],
             "runEvaluationInput": [
-                392,
+                393,
                 {
                     "agentId": [
                         3,
@@ -10687,16 +10759,16 @@ export default {
                 }
             ],
             "updateTimelineActivityType": [
-                409,
+                410,
                 {
                     "input": [
-                        588,
+                        589,
                         "UpdateTimelineActivityTypeInput!"
                     ]
                 }
             ],
             "resetTimelineActivityType": [
-                409,
+                410,
                 {
                     "id": [
                         3,
@@ -10708,7 +10780,7 @@ export default {
                 292,
                 {
                     "input": [
-                        589,
+                        590,
                         "GetAuthorizationUrlForSSOInput!"
                     ]
                 }
@@ -10874,7 +10946,7 @@ export default {
                 295,
                 {
                     "input": [
-                        590
+                        591
                     ]
                 }
             ],
@@ -10886,7 +10958,7 @@ export default {
                         "String!"
                     ],
                     "file": [
-                        444,
+                        445,
                         "Upload!"
                     ]
                 }
@@ -11082,7 +11154,7 @@ export default {
                 8,
                 {
                     "input": [
-                        591,
+                        592,
                         "UpdateWorkspaceMemberSettingsInput!"
                     ]
                 }
@@ -11116,7 +11188,7 @@ export default {
                 243,
                 {
                     "input": [
-                        592,
+                        593,
                         "SetupOIDCSsoInput!"
                     ]
                 }
@@ -11125,7 +11197,7 @@ export default {
                 243,
                 {
                     "input": [
-                        593,
+                        594,
                         "SetupSAMLSsoInput!"
                     ]
                 }
@@ -11134,7 +11206,7 @@ export default {
                 239,
                 {
                     "input": [
-                        594,
+                        595,
                         "DeleteSsoInput!"
                     ]
                 }
@@ -11143,13 +11215,13 @@ export default {
                 240,
                 {
                     "input": [
-                        595,
+                        596,
                         "EditSsoInput!"
                     ]
                 }
             ],
             "createObjectEvent": [
-                373,
+                374,
                 {
                     "event": [
                         1,
@@ -11169,10 +11241,10 @@ export default {
                 }
             ],
             "trackAnalytics": [
-                373,
+                374,
                 {
                     "type": [
-                        596,
+                        597,
                         "AnalyticsType!"
                     ],
                     "name": [
@@ -11187,7 +11259,7 @@ export default {
                 }
             ],
             "duplicateDashboard": [
-                371,
+                372,
                 {
                     "id": [
                         3,
@@ -11212,25 +11284,25 @@ export default {
                 307
             ],
             "createCalendarEvent": [
-                363,
+                364,
                 {
                     "input": [
-                        597,
+                        598,
                         "CreateCalendarEventInput!"
                     ]
                 }
             ],
             "sendEmail": [
-                372,
+                373,
                 {
                     "input": [
-                        598,
+                        599,
                         "SendEmailInput!"
                     ]
                 }
             ],
             "startChannelSync": [
-                362,
+                363,
                 {
                     "connectedAccountId": [
                         3,
@@ -11246,7 +11318,7 @@ export default {
                         "String!"
                     ],
                     "connectionParameters": [
-                        600,
+                        601,
                         "EmailAccountConnectionParameters!"
                     ],
                     "id": [
@@ -11258,7 +11330,7 @@ export default {
                 203,
                 {
                     "input": [
-                        602,
+                        603,
                         "UpdateLabPublicFeatureFlagInput!"
                     ]
                 }
@@ -11326,7 +11398,7 @@ export default {
                 314,
                 {
                     "file": [
-                        444,
+                        445,
                         "Upload!"
                     ],
                     "applicationUniversalIdentifier": [
@@ -11351,7 +11423,7 @@ export default {
                         "String!"
                     ],
                     "files": [
-                        603,
+                        604,
                         "[ApplicationFileUploadRequestInput!]!"
                     ]
                 }
@@ -11479,7 +11551,7 @@ export default {
                 3
             ],
             "update": [
-                443
+                444
             ],
             "__typename": [
                 1
@@ -11552,7 +11624,7 @@ export default {
                 3
             ],
             "payload": [
-                445
+                446
             ],
             "__typename": [
                 1
@@ -11635,7 +11707,7 @@ export default {
                 3
             ],
             "update": [
-                451
+                452
             ],
             "__typename": [
                 1
@@ -11812,19 +11884,19 @@ export default {
                 3
             ],
             "view": [
-                457
-            ],
-            "viewFields": [
                 458
             ],
-            "viewFilters": [
+            "viewFields": [
                 459
             ],
-            "viewFilterGroups": [
+            "viewFilters": [
                 460
             ],
-            "viewSorts": [
+            "viewFilterGroups": [
                 461
+            ],
+            "viewSorts": [
+                462
             ],
             "__typename": [
                 1
@@ -11973,7 +12045,7 @@ export default {
                 3
             ],
             "update": [
-                464
+                465
             ],
             "__typename": [
                 1
@@ -12011,7 +12083,7 @@ export default {
                 3
             ],
             "update": [
-                468
+                469
             ],
             "__typename": [
                 1
@@ -12087,7 +12159,7 @@ export default {
                 3
             ],
             "update": [
-                473
+                474
             ],
             "__typename": [
                 1
@@ -12151,10 +12223,10 @@ export default {
                 3
             ],
             "groups": [
-                478
+                479
             ],
             "fields": [
-                479
+                480
             ],
             "__typename": [
                 1
@@ -12174,7 +12246,7 @@ export default {
                 8
             ],
             "fields": [
-                479
+                480
             ],
             "__typename": [
                 1
@@ -12345,7 +12417,7 @@ export default {
                 8
             ],
             "tabs": [
-                491
+                492
             ],
             "__typename": [
                 1
@@ -12368,7 +12440,7 @@ export default {
                 104
             ],
             "widgets": [
-                492
+                493
             ],
             "__typename": [
                 1
@@ -12533,7 +12605,7 @@ export default {
         },
         "CreateOneObjectInput": {
             "object": [
-                498
+                499
             ],
             "__typename": [
                 1
@@ -12593,7 +12665,7 @@ export default {
         },
         "UpdateOneObjectInput": {
             "update": [
-                501
+                502
             ],
             "id": [
                 3
@@ -12649,7 +12721,7 @@ export default {
                 27
             ],
             "translations": [
-                502
+                503
             ],
             "__typename": [
                 1
@@ -12671,7 +12743,7 @@ export default {
         },
         "CreateOneIndexInput": {
             "index": [
-                504
+                505
             ],
             "__typename": [
                 1
@@ -12682,7 +12754,7 @@ export default {
                 3
             ],
             "fields": [
-                505
+                506
             ],
             "indexType": [
                 271
@@ -12767,7 +12839,7 @@ export default {
                 3
             ],
             "update": [
-                510
+                511
             ],
             "__typename": [
                 1
@@ -12936,7 +13008,7 @@ export default {
                 3
             ],
             "update": [
-                515
+                516
             ],
             "__typename": [
                 1
@@ -13077,7 +13149,7 @@ export default {
                 1
             ],
             "update": [
-                521
+                522
             ],
             "__typename": [
                 1
@@ -13122,7 +13194,7 @@ export default {
                 1
             ],
             "update": [
-                524
+                525
             ],
             "__typename": [
                 1
@@ -13179,7 +13251,7 @@ export default {
         },
         "CreateOneFieldMetadataInput": {
             "field": [
-                530
+                531
             ],
             "__typename": [
                 1
@@ -13258,7 +13330,7 @@ export default {
                 3
             ],
             "update": [
-                532
+                533
             ],
             "__typename": [
                 1
@@ -13323,7 +13395,7 @@ export default {
                 9
             ],
             "translations": [
-                502
+                503
             ],
             "__typename": [
                 1
@@ -13362,7 +13434,7 @@ export default {
                 3
             ],
             "update": [
-                536
+                537
             ],
             "__typename": [
                 1
@@ -13447,7 +13519,7 @@ export default {
         },
         "UpdateRoleInput": {
             "update": [
-                541
+                542
             ],
             "id": [
                 3
@@ -13502,7 +13574,7 @@ export default {
                 3
             ],
             "objectPermissions": [
-                543
+                544
             ],
             "__typename": [
                 1
@@ -13544,7 +13616,7 @@ export default {
                 3
             ],
             "fieldPermissions": [
-                546
+                547
             ],
             "__typename": [
                 1
@@ -13575,10 +13647,10 @@ export default {
                 3
             ],
             "predicates": [
-                548
+                549
             ],
             "predicateGroups": [
-                549
+                550
             ],
             "__typename": [
                 1
@@ -13722,7 +13794,7 @@ export default {
                 3
             ],
             "update": [
-                557
+                558
             ],
             "__typename": [
                 1
@@ -13815,7 +13887,7 @@ export default {
                 3
             ],
             "messages": [
-                563
+                564
             ],
             "__typename": [
                 1
@@ -13838,7 +13910,7 @@ export default {
                 4
             ],
             "participants": [
-                564
+                565
             ],
             "__typename": [
                 1
@@ -13846,7 +13918,7 @@ export default {
         },
         "AppMessageParticipantInput": {
             "role": [
-                565
+                566
             ],
             "handle": [
                 1
@@ -13884,7 +13956,7 @@ export default {
                 3
             ],
             "messages": [
-                568
+                569
             ],
             "__typename": [
                 1
@@ -13892,13 +13964,13 @@ export default {
         },
         "RunAgentMessageInput": {
             "role": [
-                569
+                570
             ],
             "content": [
                 1
             ],
             "attachments": [
-                570
+                571
             ],
             "__typename": [
                 1
@@ -13941,7 +14013,7 @@ export default {
                 3
             ],
             "update": [
-                573
+                574
             ],
             "__typename": [
                 1
@@ -13969,7 +14041,7 @@ export default {
                 3
             ],
             "update": [
-                575
+                576
             ],
             "__typename": [
                 1
@@ -13988,7 +14060,7 @@ export default {
                 3
             ],
             "update": [
-                575
+                576
             ],
             "__typename": [
                 1
@@ -13999,7 +14071,7 @@ export default {
                 3
             ],
             "update": [
-                578
+                579
             ],
             "__typename": [
                 1
@@ -14007,13 +14079,13 @@ export default {
         },
         "UpdateCalendarChannelInputUpdates": {
             "visibility": [
-                401
+                402
             ],
             "isContactAutoCreationEnabled": [
                 8
             ],
             "contactAutoCreationPolicy": [
-                402
+                403
             ],
             "isSyncEnabled": [
                 8
@@ -14030,7 +14102,7 @@ export default {
                 9
             ],
             "scope": [
-                397
+                398
             ],
             "__typename": [
                 1
@@ -14064,7 +14136,7 @@ export default {
                 9
             ],
             "jobs": [
-                582
+                583
             ],
             "retryLimit": [
                 30
@@ -14186,7 +14258,7 @@ export default {
                 8
             ],
             "translations": [
-                502
+                503
             ],
             "__typename": [
                 1
@@ -14352,7 +14424,7 @@ export default {
                 1
             ],
             "files": [
-                599
+                600
             ],
             "__typename": [
                 1
@@ -14374,13 +14446,13 @@ export default {
                 1
             ],
             "IMAP": [
-                601
+                602
             ],
             "SMTP": [
-                601
+                602
             ],
             "CALDAV": [
-                601
+                602
             ],
             "__typename": [
                 1
@@ -14445,13 +14517,13 @@ export default {
                 284,
                 {
                     "input": [
-                        605,
+                        606,
                         "LogicFunctionLogsInput!"
                     ]
                 }
             ],
             "onAgentChatEvent": [
-                387,
+                388,
                 {
                     "threadId": [
                         3,
@@ -14460,19 +14532,19 @@ export default {
                 }
             ],
             "eventLogsLive": [
-                374,
+                375,
                 {
                     "table": [
-                        431,
+                        432,
                         "EventLogTable!"
                     ]
                 }
             ],
             "exportRecords": [
-                377,
+                378,
                 {
                     "input": [
-                        606,
+                        607,
                         "CreateRecordExportInput!"
                     ]
                 }

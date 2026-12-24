@@ -378,6 +378,12 @@ const SettingsSkillForm = lazy(() =>
   })),
 );
 
+const SettingsAgentApprovals = lazy(() =>
+  import('~/pages/settings/ai/SettingsAgentApprovals').then((module) => ({
+    default: module.SettingsAgentApprovals,
+  })),
+);
+
 const SettingsAiPrompts = lazy(() =>
   import('~/pages/settings/ai/SettingsAiPrompts').then((module) => ({
     default: module.SettingsAiPrompts,
@@ -743,6 +749,10 @@ const createSettingsRouteElements = ({
       element={<SettingsTwoFactorAuthenticationMethod />}
     />
     <Route path={SettingsPath.Experience} element={<SettingsExperience />} />
+    <Route
+      path={SettingsPath.AgentApprovals}
+      element={<SettingsAgentApprovals />}
+    />
     <Route
       element={
         <SettingsProtectedRouteWrapper

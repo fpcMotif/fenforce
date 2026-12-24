@@ -7,6 +7,7 @@
  *                              |___/
  */
 
+export { AGENT_ACTION_AWAITING_APPROVAL_STATUS } from './constants/agent-action-awaiting-approval-status.const';
 export type { AiEvaluationQuestionType } from './constants/ai-evaluation-question-type.const';
 export { AI_EVALUATION_QUESTION_TYPES } from './constants/ai-evaluation-question-type.const';
 export { AI_MODEL_EFFORT_LABELS } from './constants/ai-model-effort-labels.const';
@@ -29,7 +30,10 @@ export { DATABASE_CRUD_OPERATIONS } from './constants/database-crud-operation.co
 export { DEFAULT_AI_AGENT_MODEL_TIER } from './constants/default-ai-agent-model-tier.const';
 export { DEFAULT_AI_CHAT_MODEL_TIER } from './constants/default-ai-chat-model-tier.const';
 export { JEV_MODEL_ID } from './constants/jev-model-id.const';
+export { RUN_APPROVED_ACTION_TOOL_NAME } from './constants/run-approved-action-tool-name.const';
 export { ToolCategory } from './constants/tool-category.const';
+export type { AgentActionStatus } from './types/AgentActionStatus';
+export type { AgentActionToolResult } from './types/AgentActionToolResult';
 export type { AgentChatSubscriptionEvent } from './types/AgentChatSubscriptionEvent';
 export type {
   AgentResponseFormatType,
@@ -71,6 +75,7 @@ export {
 } from './types/ToolWidget';
 export { formatRecordReference } from './utils/format-record-reference.util';
 export { formatSkillReference } from './utils/format-skill-reference.util';
+export { getAgentActionAwaitingApprovalId } from './utils/get-agent-action-awaiting-approval-id.util';
 export { getAiModelTierFromModelId } from './utils/get-ai-model-tier-from-model-id.util';
 export { inferAiSdkPackage } from './utils/infer-ai-sdk-package.util';
 export { isAiEvaluationQuestionType } from './utils/is-ai-evaluation-question-type.util';

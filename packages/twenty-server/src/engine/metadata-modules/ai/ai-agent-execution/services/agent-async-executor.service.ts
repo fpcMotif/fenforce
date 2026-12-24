@@ -31,8 +31,10 @@ import { ToolRegistryService } from 'src/engine/core-modules/tool-provider/servi
 import {
   createExecuteToolTool,
   createLearnToolsTool,
+  createRunApprovedActionTool,
   EXECUTE_TOOL_TOOL_NAME,
   LEARN_TOOLS_TOOL_NAME,
+  RUN_APPROVED_ACTION_TOOL_NAME,
 } from 'src/engine/core-modules/tool-provider/tools';
 import { type ToolContext } from 'src/engine/core-modules/tool-provider/types/tool-context.type';
 import { buildToolCatalogSection } from 'src/engine/core-modules/tool-provider/utils/build-tool-catalog-section.util';
@@ -168,6 +170,7 @@ export class AgentAsyncExecutorService {
         runAsRoleId,
       }),
       requireExplicitObjectGrants: true,
+      agentActionPolicy: 'PREAUTHORIZED',
       authContext,
       actorContext,
       userId,
@@ -251,6 +254,11 @@ export class AgentAsyncExecutorService {
         { isToolAllowed, spillLargeOutput: true },
       ),
       [EXECUTE_TOOL_TOOL_NAME]: createExecuteToolTool(
+        this.toolRegistry,
+        toolContext,
+        { isToolAllowed, compactOutput: true, spillLargeOutput: true },
+      ),
+      [RUN_APPROVED_ACTION_TOOL_NAME]: createRunApprovedActionTool(
         this.toolRegistry,
         toolContext,
         { isToolAllowed, compactOutput: true, spillLargeOutput: true },

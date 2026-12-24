@@ -1,4 +1,4 @@
-import { SettingsPath } from 'twenty-shared/types';
+import { FeatureFlagKey, SettingsPath } from 'twenty-shared/types';
 
 import { useAuth } from '@/auth/hooks/useAuth';
 import { currentUserState } from '@/auth/states/currentUserState';
@@ -12,6 +12,7 @@ import {
   type NavigationDrawerItemModifier,
 } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerItem';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
 import { t } from '@lingui/core/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import {
@@ -31,6 +32,7 @@ import {
   IconPlug,
   IconServer,
   IconSettings2,
+  IconShield,
   IconSparkles,
   IconUserCircle,
   IconUsers,
@@ -72,6 +74,10 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
     isNonEmptyString(supportChat.supportFrontChatId);
 
   const permissionMap = usePermissionFlagMap();
+  const isAgentActionApprovalEnabled = useIsFeatureEnabled(
+    FeatureFlagKey.IS_AGENT_ACTION_APPROVAL_ENABLED,
+  );
+
   return [
     {
       label: t`User`,
@@ -85,6 +91,12 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           label: t`Experience`,
           path: SettingsPath.Experience,
           Icon: IconColorSwatch,
+        },
+        {
+          label: t`Agent approvals`,
+          path: SettingsPath.AgentApprovals,
+          Icon: IconShield,
+          isHidden: !isAgentActionApprovalEnabled,
         },
         {
           label: t`Accounts`,

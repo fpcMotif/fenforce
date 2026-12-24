@@ -35,6 +35,7 @@ const build = () => {
     {} as never,
     {} as never,
     {} as never,
+    { run: ({ execute }: { execute: () => unknown }) => execute() } as never,
   );
   const current = {
     workspaceId: 'workspace',

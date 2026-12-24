@@ -2067,6 +2067,7 @@ enum FeatureFlagKey {
   IS_DEFERRED_WORKSPACE_MIGRATION_ACTIONS_ENABLED
   IS_EXECUTION_QUOTA_ENABLED
   IS_RECORD_CREATION_FORM_ENABLED
+  IS_AGENT_ACTION_APPROVAL_ENABLED
 }
 
 type WorkspaceUrls {
@@ -3248,6 +3249,21 @@ type ImapSmtpCaldavConnectionSuccess {
   connectedAccountId: String!
 }
 
+type AgentAction {
+  id: UUID!
+  toolName: String!
+  toolLabel: String!
+  arguments: JSON!
+  affectedRecordCount: Int
+  affectedRecordNames: [String!]!
+  status: String!
+  outcome: String
+  canDecide: Boolean!
+  createdAt: DateTime!
+  decidedAt: DateTime
+  expiresAt: DateTime
+}
+
 type Webhook {
   id: UUID!
   targetUrl: String!
@@ -3885,6 +3901,8 @@ type Query {
   getToolInputSchema(toolName: String!): JSON
   webhooks: [Webhook!]!
   webhook(id: UUID!): Webhook
+  agentActions(limit: Int! = 50): [AgentAction!]!
+  agentAction(id: UUID!): AgentAction
   myMessageFolders(messageChannelId: UUID): [MessageFolder!]!
   myCalendarChannels(connectedAccountId: UUID): [CalendarChannel!]!
   getPermissionFlags: [PermissionFlag!]!
@@ -4239,6 +4257,7 @@ type Mutation {
   createWebhook(input: CreateWebhookInput!): Webhook!
   updateWebhook(input: UpdateWebhookInput!): Webhook!
   deleteWebhook(id: UUID!): Webhook!
+  decideAgentAction(id: UUID!, isApproved: Boolean!): AgentAction!
   updateMessageFolder(input: UpdateMessageFolderInput!): MessageFolder!
   updateMessageFolders(input: UpdateMessageFoldersInput!): [MessageFolder!]!
   updateCalendarChannel(input: UpdateCalendarChannelInput!): CalendarChannel!

@@ -205,7 +205,7 @@
     {
       "kind": "settings",
       "source": "packages/twenty-shared/src/types/SettingsPath.ts",
-      "sourceSha256": "d6384ca4fde4c58682fb7abfbf6961e440b791629c53ad2a2d88d4ed199911da",
+      "sourceSha256": "d8d3095403fc6fb531cce9da85b592935bc9e4fbd6e612596fdcc27079c70e12",
       "entries": [
         {
           "member": "ProfilePage",
@@ -222,6 +222,12 @@
         {
           "member": "Experience",
           "feature": "FE-19",
+          "status": "unverified",
+          "evidence": []
+        },
+        {
+          "member": "AgentApprovals",
+          "feature": "FE-29",
           "status": "unverified",
           "evidence": []
         },
@@ -835,7 +841,7 @@
     {
       "kind": "flags",
       "source": "packages/twenty-shared/src/types/FeatureFlagKey.ts",
-      "sourceSha256": "c0fdea83e8e76a41b24143b3cdd230b2d8b074e0ce8f5a26d20b04bab6e1761c",
+      "sourceSha256": "eac5dbe7756fc9c0d2cf42db174a503f6dfbeb751904ddf7b16799c023efd10a",
       "entries": [
         {
           "member": "IS_ASYNC_CSV_EXPORT_ENABLED",
@@ -930,6 +936,12 @@
         {
           "member": "IS_RECORD_CREATION_FORM_ENABLED",
           "feature": "FE-06",
+          "status": "unverified",
+          "evidence": []
+        },
+        {
+          "member": "IS_AGENT_ACTION_APPROVAL_ENABLED",
+          "feature": "FE-29",
           "status": "unverified",
           "evidence": []
         }

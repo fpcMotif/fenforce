@@ -53,6 +53,11 @@ import {
   LOAD_SKILL_TOOL_NAME,
   loadSkillInputSchema,
 } from 'src/engine/core-modules/tool-provider/tools/load-skill.tool';
+import {
+  createRunApprovedActionTool,
+  RUN_APPROVED_ACTION_TOOL_NAME,
+  runApprovedActionInputSchema,
+} from 'src/engine/core-modules/tool-provider/tools/run-approved-action.tool';
 import { type FlatWorkspace } from 'src/engine/core-modules/workspace/types/flat-workspace.type';
 import { type RolePermissionConfig } from 'src/engine/twenty-orm/types/role-permission-config.type';
 import { resolveRoleIdsForUser } from 'src/engine/twenty-orm/utils/resolve-role-ids-for-user.util';
@@ -276,6 +281,13 @@ export class McpProtocolService {
           isToolAllowed: (toolName) => !MCP_EXCLUDED_TOOL_NAMES.has(toolName),
         }),
         inputSchema: executeToolInputSchema,
+        annotations: MCP_EXECUTE_TOOL_ANNOTATIONS,
+      } as McpAnnotatedTool,
+      [RUN_APPROVED_ACTION_TOOL_NAME]: {
+        ...createRunApprovedActionTool(this.toolRegistry, toolContext, {
+          isToolAllowed: (toolName) => !MCP_EXCLUDED_TOOL_NAMES.has(toolName),
+        }),
+        inputSchema: zodSchema(runApprovedActionInputSchema),
         annotations: MCP_EXECUTE_TOOL_ANNOTATIONS,
       } as McpAnnotatedTool,
       [LOAD_SKILL_TOOL_NAME]: {
