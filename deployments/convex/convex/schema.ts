@@ -9,6 +9,7 @@ import {
 } from './salesContract';
 
 import { decisionValidator, lifecycleValidator } from './approvalContract';
+import { shipmentTables } from './shipmentTables';
 import { accountValuesValidator, industryValidator } from './accountContract';
 import { membershipRoleValidator } from './membershipRole';
 import {
@@ -55,6 +56,7 @@ export default defineSchema({
     'userId',
     'expirationTime',
   ]),
+  ...shipmentTables,
   employeeIdentities: defineTable({
     issuer: v.string(),
     tenant: v.string(),
