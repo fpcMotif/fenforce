@@ -13,6 +13,14 @@ const executeToolInputZodSchema = z.object({
   arguments: z
     .record(z.string(), z.unknown())
     .describe('Arguments matching the schema returned by learn_tools.'),
+  idempotencyKey: z
+    .string()
+    .min(1)
+    .max(200)
+    .optional()
+    .describe(
+      'Unique id you choose for one intended change. Send the same key when retrying after a timeout, and the change is not made twice.',
+    ),
 });
 
 export type ExecuteToolInput = z.infer<typeof executeToolInputZodSchema>;
@@ -55,7 +63,7 @@ export const createExecuteToolTool = (
     'Execute a tool by name with arguments. Call learn_tools first to discover the required input schema.',
   inputSchema: executeToolInputSchema,
   execute: async (parameters: ExecuteToolInput): Promise<ToolOutput> => {
-    const { toolName, arguments: args = {} } = parameters;
+    const { toolName, arguments: args = {}, idempotencyKey } = parameters;
 
     if (options?.isToolAllowed?.(toolName) === false) {
       return {
@@ -68,6 +76,7 @@ export const createExecuteToolTool = (
     return toolRegistry.resolveAndExecute(toolName, args, context, {
       compactOutput: options?.compactOutput,
       spillLargeOutput: options?.spillLargeOutput,
+      idempotencyKey,
     });
   },
 });

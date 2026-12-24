@@ -22,6 +22,15 @@ export const PUBLIC_FEATURE_FLAGS: PublicFeatureFlag[] = [
       icon: 'IconRelationManyToMany',
     },
   },
+  {
+    key: FeatureFlagKey.IS_AGENT_ACTION_APPROVAL_ENABLED,
+    metadata: {
+      label: 'Agent approvals',
+      description:
+        'Make AI agents wait for a person before they delete, send, or change things in bulk',
+      icon: 'IconShield',
+    },
+  },
   ...(process.env.CLOUDFLARE_API_KEY
     ? [
         // {

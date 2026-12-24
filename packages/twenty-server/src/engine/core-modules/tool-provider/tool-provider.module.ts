@@ -1,6 +1,7 @@
 import { forwardRef, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { AgentActionModule } from 'src/engine/core-modules/agent-action/agent-action.module';
 import { FileEntity } from 'src/engine/core-modules/file/entities/file.entity';
 import { FilesFieldModule } from 'src/engine/core-modules/file/files-field/files-field.module';
 import { RecordCrudModule } from 'src/engine/core-modules/record-crud/record-crud.module';
@@ -55,6 +56,7 @@ import { ToolRegistryService } from './services/tool-registry.service';
 
 @Module({
   imports: [
+    AgentActionModule,
     ApplicationTranslationCatalogModule,
     ToolModule,
     RecordCrudModule,

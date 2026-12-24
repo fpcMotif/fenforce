@@ -23,3 +23,10 @@ export {
   type LoadSkillInput,
   type LoadSkillResult,
 } from './load-skill.tool';
+
+export {
+  RUN_APPROVED_ACTION_TOOL_NAME,
+  createRunApprovedActionTool,
+  runApprovedActionInputSchema,
+  type RunApprovedActionInput,
+} from './run-approved-action.tool';

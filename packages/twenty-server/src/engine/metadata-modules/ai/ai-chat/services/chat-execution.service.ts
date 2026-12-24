@@ -36,9 +36,11 @@ import {
   createExecuteToolTool,
   createLearnToolsTool,
   createLoadSkillTool,
+  createRunApprovedActionTool,
   EXECUTE_TOOL_TOOL_NAME,
   LEARN_TOOLS_TOOL_NAME,
   LOAD_SKILL_TOOL_NAME,
+  RUN_APPROVED_ACTION_TOOL_NAME,
 } from 'src/engine/core-modules/tool-provider/tools';
 import { estimateToolOutputTokens } from 'src/engine/core-modules/tool-provider/utils/estimate-tool-output-tokens.util';
 import { getToolMetricName } from 'src/engine/core-modules/tool-provider/utils/get-tool-metric-name.util';
@@ -74,6 +76,7 @@ import {
 import { type ExtractedFile } from 'src/engine/metadata-modules/ai/ai-chat/types/extracted-file.type';
 import { buildWorkspaceSetupChatThreadId } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-workspace-setup-chat-thread-id.util';
 import { buildFullSystemPrompt } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-full-system-prompt.util';
+import { isLastStepAwaitingApproval } from 'src/engine/metadata-modules/ai/ai-chat/utils/is-last-step-awaiting-approval.util';
 import { hasNoAssistantMessage } from 'src/engine/metadata-modules/ai/ai-chat/utils/has-no-assistant-message.util';
 import { hasSucceededWorkspaceSetupCompletion } from 'src/engine/metadata-modules/ai/ai-chat/utils/has-succeeded-workspace-setup-completion.util';
 import { collectReferencedSkillIds } from 'src/engine/metadata-modules/ai/ai-chat/utils/collect-referenced-skill-ids.util';
@@ -308,6 +311,15 @@ export class ChatExecutionService {
         },
       ),
       [EXECUTE_TOOL_TOOL_NAME]: createExecuteToolTool(
+        this.toolRegistry,
+        toolContext,
+        {
+          compactOutput: true,
+          spillLargeOutput: true,
+          isToolAllowed,
+        },
+      ),
+      [RUN_APPROVED_ACTION_TOOL_NAME]: createRunApprovedActionTool(
         this.toolRegistry,
         toolContext,
         {
@@ -553,6 +565,7 @@ export class ChatExecutionService {
         isStepCount(AGENT_CONFIG.MAX_STEPS)(step) ||
         hasToolCall(ASK_QUESTIONS_TOOL_NAME)(step) ||
         hasToolCall(COMPLETE_WORKSPACE_SETUP_TOOL_NAME)(step) ||
+        isLastStepAwaitingApproval(step) ||
         hasNoMoreAvailableCredits,
       ...buildAiTelemetry({
         functionId: isWorkspaceSetupThread
