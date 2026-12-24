@@ -1,0 +1,21 @@
+{
+  "name": "fenforce-trade-documents",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests",
+    "benchmark": "bun tests/benchmark.ts",
+    "check": "bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.2",
+    "typescript": "7.0.2"
+  }
+}
