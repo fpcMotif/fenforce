@@ -4,9 +4,11 @@ import { defineSchema, defineTable } from 'convex/server';
 import { v } from 'convex/values';
 
 import { decisionValidator, lifecycleValidator } from './approvalContract';
+import { paymentTables } from './payments/tables';
 
 export default defineSchema({
   ...authTables,
+  ...paymentTables,
   syntheticApprovalRuns: defineTable({
     instanceId: v.string(),
     workflowId: v.optional(vWorkflowId),
