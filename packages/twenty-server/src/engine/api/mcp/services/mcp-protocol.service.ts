@@ -24,6 +24,7 @@ import {
   LIST_SKILLS_TOOL_NAME,
   listSkillsInputSchema,
 } from 'src/engine/api/mcp/tools/list-skills.tool';
+import { type McpAuthContext } from 'src/engine/api/mcp/types/mcp-auth-context.type';
 import { type McpToolAnnotations } from 'src/engine/api/mcp/types/mcp-tool-annotations.type';
 import { wrapJsonRpcResponse } from 'src/engine/api/mcp/utils/wrap-jsonrpc-response.util';
 import { ApiKeyRoleService } from 'src/engine/core-modules/api-key/services/api-key-role.service';
@@ -40,6 +41,7 @@ import {
 } from 'src/engine/core-modules/tool-provider/tools';
 import {
   createExecuteToolTool,
+  EXECUTE_READ_TOOL_TOOL_NAME,
   EXECUTE_TOOL_TOOL_NAME,
   executeToolInputSchema,
 } from 'src/engine/core-modules/tool-provider/tools/execute-tool.tool';
@@ -67,6 +69,13 @@ type McpAnnotatedTool = ToolSet[string] & {
 
 const MCP_PRELOADED_TOOL_ANNOTATIONS: Record<string, McpToolAnnotations> = {
   search_help_center: MCP_OPEN_WORLD_READ_ONLY_TOOL_ANNOTATIONS,
+};
+
+// recordReferences feeds the in-app chat's record links; over MCP it only
+// repeats the ids and names already in the records.
+const MCP_EXECUTE_OUTPUT_OPTIONS = {
+  compactOutput: true,
+  omitRecordReferences: true,
 };
 
 const annotatePreloadedMcpTools = (toolSet: ToolSet): ToolSet =>
@@ -131,6 +140,25 @@ export class McpProtocolService {
         serverInfo: MCP_SERVER_INFO,
         instructions,
       },
+    });
+  }
+
+  async buildCallerInstructions({
+    workspace,
+    userWorkspaceId,
+    apiKey,
+    application,
+  }: McpAuthContext): Promise<string> {
+    const callerRoles = await this.resolveCallerRoles({
+      workspaceId: workspace.id,
+      userWorkspaceId,
+      apiKey,
+      application,
+    });
+
+    return this.mcpInstructionBuilderService.buildInstructions({
+      workspaceId: workspace.id,
+      ...callerRoles,
     });
   }
 
@@ -253,6 +281,9 @@ export class McpProtocolService {
       actorContext,
     };
 
+    const isToolAllowed = (toolName: string) =>
+      !MCP_EXCLUDED_TOOL_NAMES.has(toolName);
+
     const preloadedTools = await this.toolRegistry.getToolsByName(
       COMMON_PRELOAD_TOOLS,
       toolContext,
@@ -273,10 +304,20 @@ export class McpProtocolService {
       } as McpAnnotatedTool,
       [EXECUTE_TOOL_TOOL_NAME]: {
         ...createExecuteToolTool(this.toolRegistry, toolContext, {
-          isToolAllowed: (toolName) => !MCP_EXCLUDED_TOOL_NAMES.has(toolName),
+          isToolAllowed,
+          ...MCP_EXECUTE_OUTPUT_OPTIONS,
         }),
         inputSchema: executeToolInputSchema,
         annotations: MCP_EXECUTE_TOOL_ANNOTATIONS,
+      } as McpAnnotatedTool,
+      [EXECUTE_READ_TOOL_TOOL_NAME]: {
+        ...createExecuteToolTool(this.toolRegistry, toolContext, {
+          isToolAllowed,
+          ...MCP_EXECUTE_OUTPUT_OPTIONS,
+          readOnly: true,
+        }),
+        inputSchema: executeToolInputSchema,
+        annotations: MCP_CLOSED_WORLD_READ_ONLY_TOOL_ANNOTATIONS,
       } as McpAnnotatedTool,
       [LOAD_SKILL_TOOL_NAME]: {
         ...createLoadSkillTool(
@@ -308,7 +349,7 @@ export class McpProtocolService {
       } as McpAnnotatedTool,
       [LEARN_TOOLS_TOOL_NAME]: {
         ...createLearnToolsTool(this.toolRegistry, toolContext, {
-          isToolAllowed: (toolName) => !MCP_EXCLUDED_TOOL_NAMES.has(toolName),
+          isToolAllowed,
         }),
         inputSchema: zodSchema(learnToolsInputSchema),
         annotations: MCP_CLOSED_WORLD_READ_ONLY_TOOL_ANNOTATIONS,
@@ -319,19 +360,7 @@ export class McpProtocolService {
   // Returns null for JSON-RPC notifications (no id), which require no response body
   async handleMCPCoreQuery(
     { id, method, params }: JsonRpc,
-    {
-      workspace,
-      userId,
-      userWorkspaceId,
-      apiKey,
-      application,
-    }: {
-      workspace: FlatWorkspace;
-      userId?: string;
-      userWorkspaceId?: string;
-      apiKey: FlatApiKey | undefined;
-      application?: FlatApplication;
-    },
+    { workspace, userId, userWorkspaceId, apiKey, application }: McpAuthContext,
     sseWriter?: (data: Record<string, unknown>) => void,
   ): Promise<Record<string, unknown> | null> {
     try {

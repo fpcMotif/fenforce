@@ -15,6 +15,7 @@ import { resolveToolName } from 'src/engine/core-modules/tool-provider/utils/res
 
 import { JSON_RPC_ERROR_CODE } from 'src/engine/api/mcp/constants/json-rpc-error-code.const';
 import { MCP_PROGRESS_NOTIFICATION_METHOD } from 'src/engine/api/mcp/constants/mcp-progress-notification.const';
+import { MCP_TOOL_TITLES } from 'src/engine/api/mcp/constants/mcp-tool-titles.const';
 import { type McpToolAnnotations } from 'src/engine/api/mcp/types/mcp-tool-annotations.type';
 import { getProgressToken } from 'src/engine/api/mcp/utils/get-progress-token.util';
 import { wrapJsonRpcResponse } from 'src/engine/api/mcp/utils/wrap-jsonrpc-response.util';
@@ -172,6 +173,9 @@ export class McpToolExecutorService {
 
         return {
           name,
+          ...(isDefined(MCP_TOOL_TITLES[name]) && {
+            title: MCP_TOOL_TITLES[name],
+          }),
           description: toolDefinition.description,
           inputSchema,
           ...(isDefined(toolDefinition.annotations) && {

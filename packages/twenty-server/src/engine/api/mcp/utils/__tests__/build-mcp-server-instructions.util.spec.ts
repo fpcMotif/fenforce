@@ -2,6 +2,7 @@ import { LIST_OBJECT_METADATA_NAMES_TOOL_NAME } from 'src/engine/api/mcp/tools/l
 import { LIST_SKILLS_TOOL_NAME } from 'src/engine/api/mcp/tools/list-skills.tool';
 import { buildMcpServerInstructions } from 'src/engine/api/mcp/utils/build-mcp-server-instructions.util';
 import {
+  EXECUTE_READ_TOOL_TOOL_NAME,
   EXECUTE_TOOL_TOOL_NAME,
   LEARN_TOOLS_TOOL_NAME,
   LOAD_SKILL_TOOL_NAME,
@@ -64,6 +65,7 @@ describe('buildMcpServerInstructions', () => {
     });
 
     for (const toolName of [
+      EXECUTE_READ_TOOL_TOOL_NAME,
       EXECUTE_TOOL_TOOL_NAME,
       LEARN_TOOLS_TOOL_NAME,
       LOAD_SKILL_TOOL_NAME,

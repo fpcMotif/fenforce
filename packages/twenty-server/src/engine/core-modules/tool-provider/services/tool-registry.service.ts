@@ -3,6 +3,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { type ToolSet, jsonSchema } from 'ai';
 import { type ToolCategory } from 'twenty-shared/ai';
 import { type APP_LOCALES } from 'twenty-shared/translations';
+import { isDefined } from 'twenty-shared/utils';
 
 import { type FlatApplication } from 'src/engine/core-modules/application/types/flat-application.type';
 import { type ToolProviderContext } from 'src/engine/core-modules/tool-provider/interfaces/tool-provider-context.type';
@@ -18,6 +19,8 @@ import { type ToolContext } from 'src/engine/core-modules/tool-provider/types/to
 import { type ToolDescriptor } from 'src/engine/core-modules/tool-provider/types/tool-descriptor.type';
 import { type ToolIndexEntry } from 'src/engine/core-modules/tool-provider/types/tool-index-entry.type';
 import { findSimilarToolNames } from 'src/engine/core-modules/tool-provider/utils/find-similar-tool-names.util';
+import { inlineSmallSchemaDefinitions } from 'src/engine/core-modules/tool-provider/utils/inline-small-schema-definitions.util';
+import { isReadOnlyToolEntry } from 'src/engine/core-modules/tool-provider/utils/is-read-only-tool-entry.util';
 import { wrapWithErrorHandler } from 'src/engine/core-modules/tool-provider/utils/tool-error.util';
 import { ToolOutputSpillService } from 'src/engine/core-modules/tool/services/tool-output-spill.service';
 import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.type';
@@ -275,7 +278,11 @@ export class ToolRegistryService {
       }
 
       if (aspects.includes('schema') && schemas) {
-        info.inputSchema = schemas.get(entry.name);
+        const inputSchema = schemas.get(entry.name);
+
+        info.inputSchema = isDefined(inputSchema)
+          ? inlineSmallSchemaDefinitions(inputSchema)
+          : undefined;
       }
 
       return info;
@@ -311,7 +318,11 @@ export class ToolRegistryService {
     toolName: string,
     args: Record<string, unknown> | undefined,
     context: ToolContext,
-    options?: { compactOutput?: boolean; spillLargeOutput?: boolean },
+    options?: {
+      compactOutput?: boolean;
+      spillLargeOutput?: boolean;
+      readOnly?: boolean;
+    },
   ): Promise<ToolOutput> {
     try {
       const fullContext = this.buildContextFromToolContext(context);
@@ -333,6 +344,14 @@ export class ToolRegistryService {
           success: false,
           message: `Tool "${toolName}" not found`,
           error: `Tool "${toolName}" not found.${suggestionHint} Pass your best candidate name to learn_tools to confirm it before executing.`,
+        };
+      }
+
+      if (options?.readOnly === true && !isReadOnlyToolEntry(entry)) {
+        return {
+          success: false,
+          message: `Tool "${toolName}" is not a record read`,
+          error: `Tool "${toolName}" is not a record read, so nothing ran. If the person asked for this action, use execute_tool.`,
         };
       }
 

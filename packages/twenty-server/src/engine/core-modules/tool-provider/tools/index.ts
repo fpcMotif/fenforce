@@ -8,6 +8,7 @@ export {
 } from './learn-tools.tool';
 
 export {
+  EXECUTE_READ_TOOL_TOOL_NAME,
   EXECUTE_TOOL_TOOL_NAME,
   createExecuteToolTool,
   executeToolInputSchema,
