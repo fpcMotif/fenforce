@@ -4,6 +4,7 @@ import {
   Headers,
   HttpCode,
   HttpStatus,
+  Logger,
   Post,
   Req,
   Res,
@@ -20,7 +21,10 @@ import { isDefined } from 'twenty-shared/utils';
 import { JsonRpc } from 'src/engine/api/mcp/dtos/json-rpc';
 import { McpAuthGuard } from 'src/engine/api/mcp/guards/mcp-auth.guard';
 import { McpProtocolService } from 'src/engine/api/mcp/services/mcp-protocol.service';
-import { McpStatelessProtocolService } from 'src/engine/api/mcp/services/mcp-stateless-protocol.service';
+import {
+  handleStatelessMcpRequest,
+  isStatelessMcpRequest,
+} from 'src/engine/api/mcp/utils/handle-stateless-mcp-request.util';
 import { writeSseEvent } from 'src/engine/api/mcp/utils/write-sse-event.util';
 import { RestApiExceptionFilter } from 'src/engine/api/rest/rest-api-exception.filter';
 import { AuthRestApiExceptionFilter } from 'src/engine/core-modules/auth/filters/auth-rest-api-exception.filter';
@@ -46,10 +50,9 @@ import { WorkspaceNotSuspendedGuard } from 'src/engine/guards/workspace-not-susp
 )
 @UseFilters(RestApiExceptionFilter, AuthRestApiExceptionFilter)
 export class McpCoreController {
-  constructor(
-    private readonly mcpProtocolService: McpProtocolService,
-    private readonly mcpStatelessProtocolService: McpStatelessProtocolService,
-  ) {}
+  private readonly logger = new Logger(McpCoreController.name);
+
+  constructor(private readonly mcpProtocolService: McpProtocolService) {}
 
   @Post()
   @HttpCode(HttpStatus.OK)
@@ -81,12 +84,14 @@ export class McpCoreController {
       application,
     };
 
-    if (await this.mcpStatelessProtocolService.isStatelessRequest(req)) {
-      await this.mcpStatelessProtocolService.handleRequest(
-        req,
-        res,
+    if (await isStatelessMcpRequest(req)) {
+      await handleStatelessMcpRequest({
+        request: req,
+        response: res,
         authContext,
-      );
+        mcpProtocolService: this.mcpProtocolService,
+        onError: (error) => this.logger.warn(error.message),
+      });
 
       return;
     }

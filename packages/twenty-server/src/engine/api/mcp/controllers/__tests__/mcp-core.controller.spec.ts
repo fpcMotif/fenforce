@@ -8,7 +8,10 @@ import { McpCoreController } from 'src/engine/api/mcp/controllers/mcp-core.contr
 import { type JsonRpc } from 'src/engine/api/mcp/dtos/json-rpc';
 import { McpAuthGuard } from 'src/engine/api/mcp/guards/mcp-auth.guard';
 import { McpProtocolService } from 'src/engine/api/mcp/services/mcp-protocol.service';
-import { McpStatelessProtocolService } from 'src/engine/api/mcp/services/mcp-stateless-protocol.service';
+import {
+  handleStatelessMcpRequest,
+  isStatelessMcpRequest,
+} from 'src/engine/api/mcp/utils/handle-stateless-mcp-request.util';
 import { type FlatApiKey } from 'src/engine/core-modules/api-key/types/flat-api-key.type';
 import { type FlatWorkspace } from 'src/engine/core-modules/workspace/types/flat-workspace.type';
 import { AccessTokenService } from 'src/engine/core-modules/auth/token/services/access-token.service';
@@ -18,13 +21,11 @@ import { type UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { JwtAuthGuard } from 'src/engine/guards/jwt-auth.guard';
 import { WorkspaceCacheStorageService } from 'src/engine/workspace-cache-storage/workspace-cache-storage.service';
 
+jest.mock('src/engine/api/mcp/utils/handle-stateless-mcp-request.util');
+
 describe('McpCoreController', () => {
   let controller: McpCoreController;
   let mcpProtocolService: jest.Mocked<McpProtocolService>;
-  const mcpStatelessProtocolService = {
-    isStatelessRequest: jest.fn(),
-    handleRequest: jest.fn(),
-  };
 
   beforeEach(async () => {
     const mockMcpProtocolService = {
@@ -37,10 +38,6 @@ describe('McpCoreController', () => {
         {
           provide: McpProtocolService,
           useValue: mockMcpProtocolService,
-        },
-        {
-          provide: McpStatelessProtocolService,
-          useValue: mcpStatelessProtocolService,
         },
         {
           provide: AccessTokenService,
@@ -70,7 +67,7 @@ describe('McpCoreController', () => {
 
     controller = module.get<McpCoreController>(McpCoreController);
     mcpProtocolService = module.get(McpProtocolService);
-    mcpStatelessProtocolService.isStatelessRequest.mockResolvedValue(false);
+    jest.mocked(isStatelessMcpRequest).mockResolvedValue(false);
   });
 
   it('should be defined', () => {
@@ -142,7 +139,7 @@ describe('McpCoreController', () => {
     });
 
     it('should hand a stateless request over with the authenticated caller', async () => {
-      mcpStatelessProtocolService.isStatelessRequest.mockResolvedValue(true);
+      jest.mocked(isStatelessMcpRequest).mockResolvedValue(true);
 
       const result = await controller.handleMcpCore(
         { jsonrpc: '2.0', method: 'tools/list', id: '1' },
@@ -157,16 +154,18 @@ describe('McpCoreController', () => {
       );
 
       expect(result).toBeUndefined();
-      expect(mcpStatelessProtocolService.handleRequest).toHaveBeenCalledWith(
-        mockReq,
-        mockRes,
-        {
-          workspace: mockWorkspace,
-          userId: mockUser.id,
-          userWorkspaceId: mockUserWorkspaceId,
-          apiKey: mockApiKey,
-          application: undefined,
-        },
+      expect(handleStatelessMcpRequest).toHaveBeenCalledWith(
+        expect.objectContaining({
+          request: mockReq,
+          response: mockRes,
+          authContext: {
+            workspace: mockWorkspace,
+            userId: mockUser.id,
+            userWorkspaceId: mockUserWorkspaceId,
+            apiKey: mockApiKey,
+            application: undefined,
+          },
+        }),
       );
       expect(mcpProtocolService.handleMCPCoreQuery).not.toHaveBeenCalled();
     });

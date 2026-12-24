@@ -143,6 +143,25 @@ export class McpProtocolService {
     });
   }
 
+  async buildCallerInstructions({
+    workspace,
+    userWorkspaceId,
+    apiKey,
+    application,
+  }: McpAuthContext): Promise<string> {
+    const callerRoles = await this.resolveCallerRoles({
+      workspaceId: workspace.id,
+      userWorkspaceId,
+      apiKey,
+      application,
+    });
+
+    return this.mcpInstructionBuilderService.buildInstructions({
+      workspaceId: workspace.id,
+      ...callerRoles,
+    });
+  }
+
   async resolveCallerRoles({
     workspaceId,
     userWorkspaceId,

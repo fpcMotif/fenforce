@@ -7,19 +7,11 @@ import {
 } from '@modelcontextprotocol/client';
 import express, { type Request, type Response } from 'express';
 
-import { type McpInstructionBuilderService } from 'src/engine/api/mcp/services/mcp-instruction-builder.service';
-import { type McpProtocolService } from 'src/engine/api/mcp/services/mcp-protocol.service';
-import { McpStatelessProtocolService } from 'src/engine/api/mcp/services/mcp-stateless-protocol.service';
 import { type McpAuthContext } from 'src/engine/api/mcp/types/mcp-auth-context.type';
-
-// The real services load the whole tool stack; only their contract matters here.
-jest.mock('src/engine/api/mcp/services/mcp-protocol.service', () => ({
-  McpProtocolService: class {},
-}));
-jest.mock(
-  'src/engine/api/mcp/services/mcp-instruction-builder.service',
-  () => ({ McpInstructionBuilderService: class {} }),
-);
+import {
+  handleStatelessMcpRequest,
+  isStatelessMcpRequest,
+} from 'src/engine/api/mcp/utils/handle-stateless-mcp-request.util';
 
 const PROTOCOL_VERSION = '2026-07-28';
 
@@ -29,7 +21,7 @@ const buildStatelessMeta = (protocolVersion = PROTOCOL_VERSION) => ({
   'io.modelcontextprotocol/clientCapabilities': {},
 });
 
-describe('McpStatelessProtocolService', () => {
+describe('handleStatelessMcpRequest', () => {
   const authContext = {
     workspace: { id: 'workspace-1' },
     userWorkspaceId: 'user-workspace-1',
@@ -37,8 +29,7 @@ describe('McpStatelessProtocolService', () => {
   } as unknown as McpAuthContext;
 
   const handleMCPCoreQuery = jest.fn();
-  const resolveCallerRoles = jest.fn();
-  const buildInstructions = jest.fn();
+  const buildCallerInstructions = jest.fn();
 
   let httpServer: HttpServer;
   let endpoint: string;
@@ -46,21 +37,19 @@ describe('McpStatelessProtocolService', () => {
   beforeAll(async () => {
     jest.useRealTimers();
 
-    const service = new McpStatelessProtocolService(
-      {
-        handleMCPCoreQuery,
-        resolveCallerRoles,
-      } as unknown as McpProtocolService,
-      { buildInstructions } as unknown as McpInstructionBuilderService,
-    );
-
     const app = express();
 
     app.use(express.json());
     app.post('/mcp', (request: Request, response: Response, next) => {
       const serve = async () => {
-        if (await service.isStatelessRequest(request)) {
-          await service.handleRequest(request, response, authContext);
+        if (await isStatelessMcpRequest(request)) {
+          await handleStatelessMcpRequest({
+            request,
+            response,
+            authContext,
+            mcpProtocolService: { handleMCPCoreQuery, buildCallerInstructions },
+            onError: jest.fn(),
+          });
 
           return;
         }
@@ -81,11 +70,7 @@ describe('McpStatelessProtocolService', () => {
   });
 
   beforeEach(() => {
-    resolveCallerRoles.mockResolvedValue({
-      roleId: 'role-1',
-      rolePermissionConfig: { unionOf: ['role-1'] },
-    });
-    buildInstructions.mockResolvedValue('Use learn_tools first.');
+    buildCallerInstructions.mockResolvedValue('Use learn_tools first.');
     handleMCPCoreQuery.mockImplementation(async ({ id, method }) => ({
       id,
       jsonrpc: '2.0',
@@ -181,7 +166,7 @@ describe('McpStatelessProtocolService', () => {
       cacheScope: 'private',
       ttlMs: 300_000,
     });
-    expect(buildInstructions).not.toHaveBeenCalled();
+    expect(buildCallerInstructions).not.toHaveBeenCalled();
   });
 
   it('should reject a call whose header names a different tool than its body', async () => {

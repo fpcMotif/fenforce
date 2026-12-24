@@ -26,7 +26,7 @@ To list a tool directly, so that a model can call it without `learn_tools`, also
 
 `McpCoreController` serves two revisions of MCP on one endpoint:
 
-- `2026-07-28` (stateless, no `initialize`) goes through `McpStatelessProtocolService` and the official SDK.
+- `2026-07-28` (stateless, no `initialize`) goes through `handleStatelessMcpRequest` and the official SDK.
 - `2025-06-18` keeps the original handler.
 
 Both call `McpProtocolService.handleMCPCoreQuery`, so tools, permissions and results are the same.
