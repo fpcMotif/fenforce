@@ -1,0 +1,32 @@
+name: CI Buyer Risk
+
+on:
+  pull_request:
+    paths:
+      - experiments/buyer-risk/**
+      - .github/workflows/ci-buyer-risk.yaml
+  push:
+    branches: [main]
+    paths:
+      - experiments/buyer-risk/**
+      - .github/workflows/ci-buyer-risk.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  buyer-risk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: experiments/buyer-risk
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.3'
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck, test and benchmark
+        run: bun run check
