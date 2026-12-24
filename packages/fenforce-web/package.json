@@ -1,0 +1,62 @@
+{
+  "name": "fenforce-web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#domain/*": "./src/domain/*.ts",
+    "#services/*": "./src/services/*.ts",
+    "#i18n/*": "./src/i18n/*.ts",
+    "#theme/*": "./src/theme/*.ts",
+    "#kit/*": "./src/kit/*.ts",
+    "#auth/*": "./src/auth/*.ts",
+    "#workspace/*": "./src/workspace/*.ts",
+    "#pages/*": "./src/pages/*.ts",
+    "#testing/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "prepare": "effect-tsgo patch --typescript && varlock codegen",
+    "i18n:compile": "lingui compile --config lingui.config.ts --strict",
+    "env:check": "varlock load --agent",
+    "env:scan": "varlock scan",
+    "typecheck": "tsc --noEmit",
+    "effect:check": "effect-tsgo diagnostics --project tsconfig.json --strict",
+    "effect:verify": "bun scripts/verify-effect-tooling.ts",
+    "fmt": "bun fmt --no-script --config .oxfmtrc.json index.ts src tests scripts oxlint.config.ts stylex.config.ts vite.config.ts lingui.config.ts",
+    "lint": "bun lint --no-script --type-aware --max-warnings=0 index.ts src tests scripts oxlint.config.ts lingui.config.ts",
+    "fmt:check": "bun fmt --no-script --config .oxfmtrc.json --check index.ts src tests scripts oxlint.config.ts stylex.config.ts vite.config.ts lingui.config.ts",
+    "analyze": "fallow --root . --fail-on-issues --dupes-threshold 1",
+    "test": "varlock run -- bun test --environment=happy-dom",
+    "build": "varlock run -- vite build",
+    "proof:stylex": "varlock run -- bun scripts/verify-stylex-proof.ts",
+    "check": "bun run env:check && bun run i18n:compile && bun run typecheck && bun run effect:check && bun run effect:verify && bun run lint && bun run fmt:check && bun run analyze && bun run test && bun run env:scan"
+  },
+  "dependencies": {
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@7bff56b",
+    "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@7bff56b",
+    "@lingui/core": "^5.9.5",
+    "@sniptt/guards": "0.2.0",
+    "@stylexjs/stylex": "0.19.1",
+    "convex": "^1.46.0",
+    "effect": "^4.1.6"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.67.7",
+    "@effect/ui-devtools": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-devtools@7bff56b",
+    "@lingui/cli": "^5.9.5",
+    "@lingui/conf": "^5.9.5",
+    "@lingui/format-po": "^5.9.5",
+    "@stylexjs/unplugin": "0.19.1",
+    "@types/bun": "^1.4.4",
+    "browserslist": "^4.28.4",
+    "fallow": "3.42.0",
+    "happy-dom": "^20.14.6",
+    "lightningcss": "^1.32.0",
+    "oxlint": "1.93.0",
+    "oxlint-plugin-complexity": "4.1.0",
+    "typescript": "7.0.2",
+    "ultracite": "8.1.1",
+    "varlock": "1.24.0",
+    "vite": "^8.1.0"
+  },
+  "packageManager": "bun@1.4.5"
+}

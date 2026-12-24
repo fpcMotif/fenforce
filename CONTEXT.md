@@ -39,6 +39,6 @@ _Avoid_: Treating a styling-library replacement as proof of improved usability.
 ## Related decisions
 
 - [Retain Lingui through the React and TanStack migration](docs/adr/0001-retain-lingui.md).
-- [Retain existing styling and Base UI for M1](docs/adr/0002-stylex-base-ui.md).
+- [Adopt StyleX in fenforce-web and retain Linaria in Twenty baseline](docs/adr/0002-stylex-base-ui.md).
 
 The [migration maps](docs/migration/README.md) track preservation contracts and verification requirements.

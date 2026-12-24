@@ -1,0 +1,6 @@
+node_modules/
+dist/
+env.d.ts
+test-results/
+.fallow/
+src/i18n/catalogs/*.ts

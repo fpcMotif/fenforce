@@ -1,0 +1,968 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar-SA\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. js-lingui-explicit-id
+msgid "brand.name"
+msgstr "Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#. js-lingui-explicit-id
+msgid "Create account"
+msgstr "إنشاء حساب"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your invited employee identity to enter your workspace."
+msgstr "سجّل الدخول بهوية الموظف المدعو لدخول مساحة العمل."
+
+#. js-lingui-explicit-id
+msgid "Continue with employee identity"
+msgstr "المتابعة بهوية الموظف"
+
+#. js-lingui-explicit-id
+msgid "Use preview email and password"
+msgstr "استخدام بريد المعاينة وكلمة المرور"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your preview email and password."
+msgstr "سجّل الدخول ببريد المعاينة وكلمة المرور."
+
+#. js-lingui-explicit-id
+msgid "Enter your invited email, password, and invitation code."
+msgstr "أدخل البريد الإلكتروني المدعو وكلمة المرور ورمز الدعوة."
+
+#. js-lingui-explicit-id
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. js-lingui-explicit-id
+msgid "Password"
+msgstr "كلمة السر"
+
+#. js-lingui-explicit-id
+msgid "Invitation code"
+msgstr "رمز الدعوة"
+
+#. js-lingui-explicit-id
+msgid "Have an invitation code? Create an account"
+msgstr "هل لديك رمز دعوة؟ أنشئ حسابًا"
+
+#. js-lingui-explicit-id
+msgid "Already have an account? Sign in"
+msgstr "هل لديك حساب بالفعل؟ سجّل الدخول"
+
+#. js-lingui-explicit-id
+msgid "Use employee identity instead"
+msgstr "استخدام هوية الموظف بدلاً من ذلك"
+
+#. js-lingui-explicit-id
+msgid "Use a password with at least 12 characters."
+msgstr "استخدم كلمة مرور لا تقل عن 12 حرفًا."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation code and try again."
+msgstr "تعذر تسجيل الدخول. تحقق من رمز الدعوة وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. This email is not invited for preview access."
+msgstr "تعذر تسجيل الدخول. هذا البريد غير مدعو للمعاينة."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Preview email access is disabled."
+msgstr "تعذر تسجيل الدخول. تم تعطيل دخول بريد المعاينة."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your Convex connection and try again."
+msgstr "تعذر تسجيل الدخول. تحقق من اتصال Convex وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation or try again."
+msgstr "تعذر تسجيل الدخول. تحقق من الدعوة وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Signing in…"
+msgstr "جارٍ تسجيل الدخول…"
+
+#. js-lingui-explicit-id
+msgid "Connecting to Fenforce…"
+msgstr "جارٍ الاتصال بـ Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Fenforce sign in"
+msgstr "تسجيل الدخول إلى Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Checking your session…"
+msgstr "جارٍ التحقق من جلستك…"
+
+#. js-lingui-explicit-id
+msgid "Your session has ended"
+msgstr "انتهت جلستك"
+
+#. js-lingui-explicit-id
+msgid "Unable to load Fenforce"
+msgstr "تعذر تحميل Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in again to continue."
+msgstr "سجّل الدخول مرة أخرى للمتابعة."
+
+#. js-lingui-explicit-id
+msgid "Check your connection and try again."
+msgstr "تحقق من اتصالك وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Reload"
+msgstr "إعادة تحميل"
+
+#. js-lingui-explicit-id
+msgid "Sign in again"
+msgstr "تسجيل الدخول مرة أخرى"
+
+#. js-lingui-explicit-id
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#. js-lingui-explicit-id
+msgid "Signing out…"
+msgstr "جارٍ تسجيل الخروج…"
+
+#. js-lingui-explicit-id
+msgid "Unable to complete sign-out"
+msgstr "تعذر إكمال تسجيل الخروج"
+
+#. js-lingui-explicit-id
+msgid "Try signing out again"
+msgstr "حاول تسجيل الخروج مرة أخرى"
+
+#. js-lingui-explicit-id
+msgid "Connection lost. Reconnecting to Fenforce…"
+msgstr "انقطع الاتصال. جارٍ إعادة الاتصال بـ Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Loading your workspaces…"
+msgstr "جارٍ تحميل مساحات العمل…"
+
+#. js-lingui-explicit-id
+msgid "Create workspace"
+msgstr "إنشاء مساحة عمل"
+
+#. js-lingui-explicit-id
+msgid "Create a workspace to start using Fenforce."
+msgstr "أنشئ مساحة عمل لبدء استخدام Fenforce."
+
+#. js-lingui-explicit-id
+msgid "Workspace name"
+msgstr "اسم مساحة العمل"
+
+#. js-lingui-explicit-id
+msgid "Enter a workspace name between 1 and 120 characters."
+msgstr "أدخل اسم مساحة عمل من 1 إلى 120 حرفًا."
+
+#. js-lingui-explicit-id
+msgid "Role"
+msgstr "الدور"
+
+#. js-lingui-explicit-id
+msgid "Sales manager"
+msgstr "مدير المبيعات"
+
+#. js-lingui-explicit-id
+msgid "Seller"
+msgstr "بائع"
+
+#. js-lingui-explicit-id
+msgid "Administrator"
+msgstr "المسؤول"
+
+#. js-lingui-explicit-id
+msgid "Unable to create workspace. Contact your administrator or try again."
+msgstr "تعذر إنشاء مساحة العمل. تواصل مع المسؤول أو حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Workspace unavailable"
+msgstr "مساحة العمل غير متاحة"
+
+#. js-lingui-explicit-id
+msgid "Choose an assigned workspace or contact your administrator."
+msgstr "اختر مساحة عمل مخصصة أو تواصل مع المسؤول."
+
+#. js-lingui-explicit-id
+msgid "Load more workspaces"
+msgstr "تحميل المزيد من مساحات العمل"
+
+#. js-lingui-explicit-id
+msgid "Workspace"
+msgstr "مساحة العمل"
+
+#. js-lingui-explicit-id
+msgid "Administration"
+msgstr "الإدارة"
+
+#. js-lingui-explicit-id
+msgid "Objects"
+msgstr "العناصر"
+
+#. js-lingui-explicit-id
+msgid "Workspace navigation"
+msgstr "تنقل مساحة العمل"
+
+#. js-lingui-explicit-id
+msgid "Members"
+msgstr "الأعضاء"
+
+#. js-lingui-explicit-id
+msgid "Companies"
+msgstr "الشركات"
+
+#. js-lingui-explicit-id
+msgid "People"
+msgstr "الأشخاص"
+
+#. js-lingui-explicit-id
+msgid "Sales projects"
+msgstr "مشاريع المبيعات"
+
+#. js-lingui-explicit-id
+msgid "Sales pipeline"
+msgstr "مسار المبيعات"
+
+#. js-lingui-explicit-id
+msgid "Language"
+msgstr "اللغة"
+
+#. js-lingui-explicit-id
+msgid "Theme"
+msgstr "المظهر"
+
+#. js-lingui-explicit-id
+msgid "Dark mode"
+msgstr "الوضع الداكن"
+
+#. js-lingui-explicit-id
+msgid "Light mode"
+msgstr "الوضع الفاتح"
+
+#. js-lingui-explicit-id
+msgid "Density"
+msgstr "الكثافة"
+
+#. js-lingui-explicit-id
+msgid "Comfortable"
+msgstr "مريح"
+
+#. js-lingui-explicit-id
+msgid "Compact"
+msgstr "مضغوط"
+
+#. js-lingui-explicit-id
+msgid "Search companies"
+msgstr "ابحث في الشركات"
+
+#. js-lingui-explicit-id
+msgid "Close"
+msgstr "إغلاق"
+
+#. js-lingui-explicit-id
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#. js-lingui-explicit-id
+msgid "Back to companies"
+msgstr "العودة إلى الشركات"
+
+#. js-lingui-explicit-id
+msgid "Deferred route"
+msgstr "مسار مؤجل"
+
+#. js-lingui-explicit-id
+msgid "This route is registered for M1 migration."
+msgstr "هذا المسار مسجل لترحيل M1."
+
+#. js-lingui-explicit-id
+msgid "Trash"
+msgstr "سلة المهملات"
+
+#. js-lingui-explicit-id
+msgid "Administrator access is required."
+msgstr "صلاحية المسؤول مطلوبة."
+
+#. js-lingui-explicit-id
+msgid "Sales access is required."
+msgstr "صلاحية المبيعات مطلوبة."
+
+
+#. js-lingui-explicit-id
+msgid "Manage the companies in your workspace."
+msgstr "إدارة الشركات في مساحة العمل الخاصة بك."
+
+#. js-lingui-explicit-id
+msgid "New company"
+msgstr "شركة جديدة"
+
+#. js-lingui-explicit-id
+msgid "Filtered companies"
+msgstr "الشركات المصفاة"
+
+#. js-lingui-explicit-id
+msgid "All companies"
+msgstr "جميع الشركات"
+
+#. js-lingui-explicit-id
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#. js-lingui-explicit-id
+msgid "loaded"
+msgstr "محمّل"
+
+#. js-lingui-explicit-id
+msgid "Name"
+msgstr "الاسم"
+
+#. js-lingui-explicit-id
+msgid "Industry"
+msgstr "القطاع"
+
+#. js-lingui-explicit-id
+msgid "Domain Name"
+msgstr "اسم النطاق"
+
+#. js-lingui-explicit-id
+msgid "Account Owner"
+msgstr "مالك الحساب"
+
+#. js-lingui-explicit-id
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. js-lingui-explicit-id
+msgid "Creation date"
+msgstr "تاريخ الإنشاء"
+
+#. js-lingui-explicit-id
+msgid "Services"
+msgstr "الخدمات"
+
+#. js-lingui-explicit-id
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+#. js-lingui-explicit-id
+msgid "No industry"
+msgstr "بدون قطاع"
+
+#. js-lingui-explicit-id
+msgid "Loading companies…"
+msgstr "جارٍ تحميل الشركات…"
+
+#. js-lingui-explicit-id
+msgid "No companies match"
+msgstr "لا توجد شركات مطابقة"
+
+#. js-lingui-explicit-id
+msgid "Change the search or filters to see more companies."
+msgstr "غيّر البحث أو عوامل التصفية لعرض مزيد من الشركات."
+
+#. js-lingui-explicit-id
+msgid "No companies yet"
+msgstr "لا توجد شركات بعد"
+
+#. js-lingui-explicit-id
+msgid "Create a company to start building your records."
+msgstr "أنشئ شركة للبدء في بناء سجلاتك."
+
+#. js-lingui-explicit-id
+msgid "Load more"
+msgstr "تحميل المزيد"
+
+#. js-lingui-explicit-id
+msgid "That owner filter is unavailable, so all companies are shown."
+msgstr "عامل تصفية المالك غير متاح، لذلك يتم عرض جميع الشركات."
+
+#. js-lingui-explicit-id
+msgid "Search"
+msgstr "بحث"
+
+#. js-lingui-explicit-id
+msgid "Search by name"
+msgstr "البحث بالاسم"
+
+#. js-lingui-explicit-id
+msgid "Clear search"
+msgstr "مسح البحث"
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 200 characters."
+msgstr "أدخل نص بحث لا يتجاوز 200 حرف."
+
+#. js-lingui-explicit-id
+msgid "Filter by industry"
+msgstr "التصفية حسب القطاع"
+
+#. js-lingui-explicit-id
+msgid "All industries"
+msgstr "جميع القطاعات"
+
+#. js-lingui-explicit-id
+msgid "Filter by account owner"
+msgstr "التصفية حسب مالك الحساب"
+
+#. js-lingui-explicit-id
+msgid "All owners"
+msgstr "جميع المالكين"
+
+#. js-lingui-explicit-id
+msgid "Selected owner"
+msgstr "المالك المحدد"
+
+#. js-lingui-explicit-id
+msgid "Load more owners"
+msgstr "تحميل مزيد من المالكين"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name A–Z"
+msgstr "الترتيب: الاسم أ–ي"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name Z–A"
+msgstr "الترتيب: الاسم ي–أ"
+
+#. js-lingui-explicit-id
+msgid "Selected company"
+msgstr "الشركة المحددة"
+
+#. js-lingui-explicit-id
+msgid "Load more companies"
+msgstr "تحميل مزيد من الشركات"
+
+#. js-lingui-explicit-id
+msgid "Unable to load companies. Try again."
+msgstr "تعذر تحميل الشركات. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Select a company."
+msgstr "اختر شركة."
+
+#. js-lingui-explicit-id
+msgid "Saved views"
+msgstr "العروض المحفوظة"
+
+#. js-lingui-explicit-id
+msgid "Shared"
+msgstr "مشترك"
+
+#. js-lingui-explicit-id
+msgid "Delete view"
+msgstr "حذف العرض"
+
+#. js-lingui-explicit-id
+msgid "Load more views"
+msgstr "تحميل مزيد من العروض"
+
+#. js-lingui-explicit-id
+msgid "Save current view"
+msgstr "حفظ العرض الحالي"
+
+#. js-lingui-explicit-id
+msgid "Save view"
+msgstr "حفظ العرض"
+
+#. js-lingui-explicit-id
+msgid "View name"
+msgstr "اسم العرض"
+
+#. js-lingui-explicit-id
+msgid "Share with workspace"
+msgstr "مشاركة مع مساحة العمل"
+
+#. js-lingui-explicit-id
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. js-lingui-explicit-id
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#. js-lingui-explicit-id
+msgid "Enter a view name of up to 100 characters."
+msgstr "أدخل اسم عرض لا يتجاوز 100 حرف."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this view. Try again."
+msgstr "تعذر حفظ هذا العرض. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Confirm delete view"
+msgstr "تأكيد حذف العرض"
+
+#. js-lingui-explicit-id
+msgid "Delete the view"
+msgstr "حذف العرض"
+
+#. js-lingui-explicit-id
+msgid "Deleting…"
+msgstr "جارٍ الحذف…"
+
+#. js-lingui-explicit-id
+msgid "This view changed. Cancel and try again."
+msgstr "تغيّر هذا العرض. ألغِ ثم حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Unable to delete this view. Try again."
+msgstr "تعذر حذف هذا العرض. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "You (default owner)"
+msgstr "أنت (المالك الافتراضي)"
+
+#. js-lingui-explicit-id
+msgid "Load more members"
+msgstr "تحميل مزيد من الأعضاء"
+
+#. js-lingui-explicit-id
+msgid "Reconnecting… Your change will be confirmed when the connection returns."
+msgstr "جارٍ إعادة الاتصال… سيتم تأكيد التغيير عند عودة الاتصال."
+
+#. js-lingui-explicit-id
+msgid "Create company"
+msgstr "إنشاء شركة"
+
+#. js-lingui-explicit-id
+msgid "Enter a company name between 1 and 200 characters."
+msgstr "أدخل اسم شركة بين 1 و200 حرف."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid domain name such as example.com."
+msgstr "أدخل اسم نطاق صالحاً مثل example.com."
+
+#. js-lingui-explicit-id
+msgid "This company changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "تغيّرت هذه الشركة أثناء تعديلك. ألغِ وأعد فتحها لتحميل أحدث إصدار."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this company. Check the details and try again."
+msgstr "تعذر حفظ هذه الشركة. تحقق من التفاصيل وحاول مرة أخرى."
+
+
+#. js-lingui-explicit-id
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#. js-lingui-explicit-id
+msgid "Unassigned"
+msgstr "غير معيّن"
+
+#. js-lingui-explicit-id
+msgid "Loading company…"
+msgstr "جارٍ تحميل الشركة…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load company"
+msgstr "تعذر تحميل الشركة"
+
+#. js-lingui-explicit-id
+msgid "Company not found"
+msgstr "الشركة غير موجودة"
+
+#. js-lingui-explicit-id
+msgid "This company changed before your move to trash was saved. Your request was not applied."
+msgstr "تغيّرت هذه الشركة قبل حفظ نقلها إلى المهملات. لم يُطبّق طلبك."
+
+#. js-lingui-explicit-id
+msgid "Edit company"
+msgstr "تعديل الشركة"
+
+#. js-lingui-explicit-id
+msgid "Company details"
+msgstr "تفاصيل الشركة"
+
+#. js-lingui-explicit-id
+msgid "Details"
+msgstr "التفاصيل"
+
+#. js-lingui-explicit-id
+msgid "Move to trash"
+msgstr "نقل إلى المهملات"
+
+#. js-lingui-explicit-id
+msgid "Confirm move to trash"
+msgstr "تأكيد النقل إلى المهملات"
+
+#. js-lingui-explicit-id
+msgid "Move this company to trash? You can restore it later."
+msgstr "هل تريد نقل هذه الشركة إلى المهملات؟ يمكنك استعادتها لاحقًا."
+
+#. js-lingui-explicit-id
+msgid "Moving…"
+msgstr "جارٍ النقل…"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Cancel and try again with the latest version."
+msgstr "تغيّرت هذه الشركة. ألغِ وحاول مرة أخرى بأحدث إصدار."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this company to trash. Try again."
+msgstr "تعذر نقل هذه الشركة إلى المهملات. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Company restored. It is available in Companies."
+msgstr "تمت استعادة الشركة. وهي متاحة الآن في الشركات."
+
+#. js-lingui-explicit-id
+msgid "Restore"
+msgstr "استعادة"
+
+#. js-lingui-explicit-id
+msgid "Restoring…"
+msgstr "جارٍ الاستعادة…"
+
+#. js-lingui-explicit-id
+msgid "Assign owner"
+msgstr "تعيين المالك"
+
+#. js-lingui-explicit-id
+msgid "Assigning…"
+msgstr "جارٍ التعيين…"
+
+#. js-lingui-explicit-id
+msgid "New owner"
+msgstr "المالك الجديد"
+
+#. js-lingui-explicit-id
+msgid "Choose an active owner"
+msgstr "اختر مالكًا نشطًا"
+
+#. js-lingui-explicit-id
+msgid "Loading trash…"
+msgstr "جارٍ تحميل المهملات…"
+
+#. js-lingui-explicit-id
+msgid "Trash is empty"
+msgstr "سلة المهملات فارغة"
+
+#. js-lingui-explicit-id
+msgid "Unable to load trash. Try again."
+msgstr "تعذر تحميل المهملات. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "The owner is unavailable. A manager must assign an active owner before restoring this company."
+msgstr "المالك غير متاح. يجب أن يعيّن المدير مالكًا نشطًا قبل استعادة هذه الشركة."
+
+#. js-lingui-explicit-id
+msgid "changed before your restore was saved. Your request was not applied."
+msgstr "تغيّر قبل حفظ الاستعادة. لم يُطبّق طلبك."
+
+#. js-lingui-explicit-id
+msgid "Unable to update this company. Try again."
+msgstr "تعذر تحديث هذه الشركة. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "This company changed. Review the latest details and try again."
+msgstr "تغيّرت هذه الشركة. راجع أحدث التفاصيل وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Show history"
+msgstr "عرض السجل"
+
+#. js-lingui-explicit-id
+msgid "Hide history"
+msgstr "إخفاء السجل"
+
+#. js-lingui-explicit-id
+msgid "Company history"
+msgstr "سجل الشركة"
+
+#. js-lingui-explicit-id
+msgid "Loading history…"
+msgstr "جارٍ تحميل السجل…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load history. Try again."
+msgstr "تعذر تحميل السجل. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Revision"
+msgstr "المراجعة"
+
+#. js-lingui-explicit-id
+msgid "Changed by"
+msgstr "تم التعديل بواسطة"
+
+#. js-lingui-explicit-id
+msgid "Before"
+msgstr "قبل"
+
+#. js-lingui-explicit-id
+msgid "After"
+msgstr "بعد"
+
+#. js-lingui-explicit-id
+msgid "Not created yet"
+msgstr "لم يُنشأ بعد"
+
+#. js-lingui-explicit-id
+msgid "Additional domain"
+msgstr "نطاق إضافي"
+
+#. js-lingui-explicit-id
+msgid "State"
+msgstr "الحالة"
+
+#. js-lingui-explicit-id
+msgid "Active"
+msgstr "نشط"
+
+#. js-lingui-explicit-id
+msgid "Trashed"
+msgstr "في المهملات"
+
+#. js-lingui-explicit-id
+msgid "No history yet"
+msgstr "لا يوجد سجل بعد"
+
+#. js-lingui-explicit-id
+msgid "Load more history"
+msgstr "تحميل المزيد من السجل"
+
+#. js-lingui-explicit-id
+msgid "Loading people…"
+msgstr "جارٍ تحميل الأشخاص…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load people. Try again."
+msgstr "تعذر تحميل الأشخاص. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "No people linked to this company yet."
+msgstr "لا يوجد أشخاص مرتبطون بهذه الشركة بعد."
+
+#. js-lingui-explicit-id
+msgid "Load more people"
+msgstr "تحميل المزيد من الأشخاص"
+
+#. js-lingui-explicit-id
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. js-lingui-explicit-id
+msgid "Loading activities…"
+msgstr "جارٍ تحميل الأنشطة…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load activities. Try again."
+msgstr "تعذر تحميل الأنشطة. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "No tasks or notes yet."
+msgstr "لا توجد مهام أو ملاحظات بعد."
+
+#. js-lingui-explicit-id
+msgid "Task title"
+msgstr "عنوان المهمة"
+
+#. js-lingui-explicit-id
+msgid "Due date"
+msgstr "تاريخ الاستحقاق"
+
+#. js-lingui-explicit-id
+msgid "Add task"
+msgstr "إضافة مهمة"
+
+#. js-lingui-explicit-id
+msgid "Enter a task title between 1 and 200 characters."
+msgstr "أدخل عنوان مهمة من 1 إلى 200 حرف."
+
+#. js-lingui-explicit-id
+msgid "Enter a due date as YYYY-MM-DD."
+msgstr "أدخل تاريخ الاستحقاق بصيغة YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+msgid "Note"
+msgstr "ملاحظة"
+
+#. js-lingui-explicit-id
+msgid "Add note"
+msgstr "إضافة ملاحظة"
+
+#. js-lingui-explicit-id
+msgid "Enter a note between 1 and 10,000 characters."
+msgstr "أدخل ملاحظة من 1 إلى 10000 حرف."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this activity. Try again."
+msgstr "تعذر حفظ هذا النشاط. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Unable to update this task. Try again."
+msgstr "تعذر تحديث هذه المهمة. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Task"
+msgstr "مهمة"
+
+#. js-lingui-explicit-id
+msgid "Done"
+msgstr "مكتملة"
+
+#. js-lingui-explicit-id
+msgid "Open"
+msgstr "مفتوحة"
+
+#. js-lingui-explicit-id
+msgid "Due"
+msgstr "الاستحقاق"
+
+#. js-lingui-explicit-id
+msgid "Unable to load this page. Try reloading."
+msgstr "تعذر تحميل هذه الصفحة. حاول إعادة التحميل."
+
+#. js-lingui-explicit-id
+msgid "Unable to assign that owner. Choose an active workspace member."
+msgstr "تعذر تعيين هذا المالك. اختر عضواً نشطاً في مساحة العمل."
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "إدارة الأشخاص في مساحة العمل الخاصة بك."
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "شخص جديد"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "إنشاء شخص"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "تعديل الشخص"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "تفاصيل الشخص"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "اسم العائلة"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "الشركة"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "التصفية حسب الشركة"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "مسح تصفية الشركة"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "عامل تصفية الشركة غير متاح أو غير صالح، لذا لا يتم عرض أشخاص."
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "أدخل عبارة بحث تصل إلى 100 حرف."
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "البحث باسم العائلة"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "البحث عن الأشخاص"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "لا يوجد أشخاص مطابقون"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "غيّر البحث أو تصفية الشركة لرؤية مزيد من الأشخاص."
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "لا يوجد أشخاص بعد"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "أضف شخصاً واربطه بشركة."
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "أدخل اسم عائلة بين 1 و100 حرف."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "أدخل بريداً إلكترونياً صالحاً أو اتركه فارغاً."
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "تلك الشركة غير متاحة. اختر شركة يمكنك الوصول إليها."
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "تغيّر هذا الشخص أثناء تعديلك. ألغِ التعديل وأعد فتحه لتحميل أحدث نسخة."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "تعذر حفظ هذا الشخص. تحقق من التفاصيل وحاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "لم يتم العثور على الشخص"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "الشخص غير متاح"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "رابط هذا الشخص غير صالح أو غير متاح."
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "العودة إلى الأشخاص"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "تغيّر هذا الشخص قبل حفظ نقله إلى المهملات. لم يتم تطبيق طلبك."
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "هل تريد نقل هذا الشخص إلى المهملات؟ يمكنك استعادته لاحقاً."
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "تغيّر هذا الشخص. ألغِ وحاول مرة أخرى بأحدث نسخة."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "تعذر نقل هذا الشخص إلى المهملات. حاول مرة أخرى."
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "سجل الشخص"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "شركة مقيدة"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "تمت استعادة الشخص. أصبح متاحاً في قائمة الأشخاص."
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "تغيّر هذا الشخص قبل حفظ استعادته. لم يتم تطبيق طلبك."
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "تعذر استعادة هذا الشخص. حاول مرة أخرى."

@@ -1,0 +1,968 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. js-lingui-explicit-id
+msgid "brand.name"
+msgstr "Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in"
+msgstr "Sign in"
+
+#. js-lingui-explicit-id
+msgid "Create account"
+msgstr "Create account"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your invited employee identity to enter your workspace."
+msgstr "Sign in with your invited employee identity to enter your workspace."
+
+#. js-lingui-explicit-id
+msgid "Continue with employee identity"
+msgstr "Continue with employee identity"
+
+#. js-lingui-explicit-id
+msgid "Use preview email and password"
+msgstr "Use preview email and password"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your preview email and password."
+msgstr "Sign in with your preview email and password."
+
+#. js-lingui-explicit-id
+msgid "Enter your invited email, password, and invitation code."
+msgstr "Enter your invited email, password, and invitation code."
+
+#. js-lingui-explicit-id
+msgid "Email"
+msgstr "Email"
+
+#. js-lingui-explicit-id
+msgid "Password"
+msgstr "Password"
+
+#. js-lingui-explicit-id
+msgid "Invitation code"
+msgstr "Invitation code"
+
+#. js-lingui-explicit-id
+msgid "Have an invitation code? Create an account"
+msgstr "Have an invitation code? Create an account"
+
+#. js-lingui-explicit-id
+msgid "Already have an account? Sign in"
+msgstr "Already have an account? Sign in"
+
+#. js-lingui-explicit-id
+msgid "Use employee identity instead"
+msgstr "Use employee identity instead"
+
+#. js-lingui-explicit-id
+msgid "Use a password with at least 12 characters."
+msgstr "Use a password with at least 12 characters."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation code and try again."
+msgstr "Unable to sign in. Check your invitation code and try again."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. This email is not invited for preview access."
+msgstr "Unable to sign in. This email is not invited for preview access."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Preview email access is disabled."
+msgstr "Unable to sign in. Preview email access is disabled."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your Convex connection and try again."
+msgstr "Unable to sign in. Check your Convex connection and try again."
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation or try again."
+msgstr "Unable to sign in. Check your invitation or try again."
+
+#. js-lingui-explicit-id
+msgid "Signing in…"
+msgstr "Signing in…"
+
+#. js-lingui-explicit-id
+msgid "Connecting to Fenforce…"
+msgstr "Connecting to Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Fenforce sign in"
+msgstr "Fenforce sign in"
+
+#. js-lingui-explicit-id
+msgid "Checking your session…"
+msgstr "Checking your session…"
+
+#. js-lingui-explicit-id
+msgid "Your session has ended"
+msgstr "Your session has ended"
+
+#. js-lingui-explicit-id
+msgid "Unable to load Fenforce"
+msgstr "Unable to load Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in again to continue."
+msgstr "Sign in again to continue."
+
+#. js-lingui-explicit-id
+msgid "Check your connection and try again."
+msgstr "Check your connection and try again."
+
+#. js-lingui-explicit-id
+msgid "Reload"
+msgstr "Reload"
+
+#. js-lingui-explicit-id
+msgid "Sign in again"
+msgstr "Sign in again"
+
+#. js-lingui-explicit-id
+msgid "Sign out"
+msgstr "Sign out"
+
+#. js-lingui-explicit-id
+msgid "Signing out…"
+msgstr "Signing out…"
+
+#. js-lingui-explicit-id
+msgid "Unable to complete sign-out"
+msgstr "Unable to complete sign-out"
+
+#. js-lingui-explicit-id
+msgid "Try signing out again"
+msgstr "Try signing out again"
+
+#. js-lingui-explicit-id
+msgid "Connection lost. Reconnecting to Fenforce…"
+msgstr "Connection lost. Reconnecting to Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Loading your workspaces…"
+msgstr "Loading your workspaces…"
+
+#. js-lingui-explicit-id
+msgid "Create workspace"
+msgstr "Create workspace"
+
+#. js-lingui-explicit-id
+msgid "Create a workspace to start using Fenforce."
+msgstr "Create a workspace to start using Fenforce."
+
+#. js-lingui-explicit-id
+msgid "Workspace name"
+msgstr "Workspace name"
+
+#. js-lingui-explicit-id
+msgid "Enter a workspace name between 1 and 120 characters."
+msgstr "Enter a workspace name between 1 and 120 characters."
+
+#. js-lingui-explicit-id
+msgid "Role"
+msgstr "Role"
+
+#. js-lingui-explicit-id
+msgid "Sales manager"
+msgstr "Sales manager"
+
+#. js-lingui-explicit-id
+msgid "Seller"
+msgstr "Seller"
+
+#. js-lingui-explicit-id
+msgid "Administrator"
+msgstr "Administrator"
+
+#. js-lingui-explicit-id
+msgid "Unable to create workspace. Contact your administrator or try again."
+msgstr "Unable to create workspace. Contact your administrator or try again."
+
+#. js-lingui-explicit-id
+msgid "Workspace unavailable"
+msgstr "Workspace unavailable"
+
+#. js-lingui-explicit-id
+msgid "Choose an assigned workspace or contact your administrator."
+msgstr "Choose an assigned workspace or contact your administrator."
+
+#. js-lingui-explicit-id
+msgid "Load more workspaces"
+msgstr "Load more workspaces"
+
+#. js-lingui-explicit-id
+msgid "Workspace"
+msgstr "Workspace"
+
+#. js-lingui-explicit-id
+msgid "Administration"
+msgstr "Administration"
+
+#. js-lingui-explicit-id
+msgid "Objects"
+msgstr "Objects"
+
+#. js-lingui-explicit-id
+msgid "Workspace navigation"
+msgstr "Workspace navigation"
+
+#. js-lingui-explicit-id
+msgid "Members"
+msgstr "Members"
+
+#. js-lingui-explicit-id
+msgid "Companies"
+msgstr "Companies"
+
+#. js-lingui-explicit-id
+msgid "People"
+msgstr "People"
+
+#. js-lingui-explicit-id
+msgid "Sales projects"
+msgstr "Sales projects"
+
+#. js-lingui-explicit-id
+msgid "Sales pipeline"
+msgstr "Sales pipeline"
+
+#. js-lingui-explicit-id
+msgid "Language"
+msgstr "Language"
+
+#. js-lingui-explicit-id
+msgid "Theme"
+msgstr "Theme"
+
+#. js-lingui-explicit-id
+msgid "Dark mode"
+msgstr "Dark mode"
+
+#. js-lingui-explicit-id
+msgid "Light mode"
+msgstr "Light mode"
+
+#. js-lingui-explicit-id
+msgid "Density"
+msgstr "Density"
+
+#. js-lingui-explicit-id
+msgid "Comfortable"
+msgstr "Comfortable"
+
+#. js-lingui-explicit-id
+msgid "Compact"
+msgstr "Compact"
+
+#. js-lingui-explicit-id
+msgid "Search companies"
+msgstr "Search companies"
+
+#. js-lingui-explicit-id
+msgid "Close"
+msgstr "Close"
+
+#. js-lingui-explicit-id
+msgid "Page not found"
+msgstr "Page not found"
+
+#. js-lingui-explicit-id
+msgid "Back to companies"
+msgstr "Back to companies"
+
+#. js-lingui-explicit-id
+msgid "Deferred route"
+msgstr "Deferred route"
+
+#. js-lingui-explicit-id
+msgid "This route is registered for M1 migration."
+msgstr "This route is registered for M1 migration."
+
+#. js-lingui-explicit-id
+msgid "Trash"
+msgstr "Trash"
+
+#. js-lingui-explicit-id
+msgid "Administrator access is required."
+msgstr "Administrator access is required."
+
+#. js-lingui-explicit-id
+msgid "Sales access is required."
+msgstr "Sales access is required."
+
+
+#. js-lingui-explicit-id
+msgid "Manage the companies in your workspace."
+msgstr "Manage the companies in your workspace."
+
+#. js-lingui-explicit-id
+msgid "New company"
+msgstr "New company"
+
+#. js-lingui-explicit-id
+msgid "Filtered companies"
+msgstr "Filtered companies"
+
+#. js-lingui-explicit-id
+msgid "All companies"
+msgstr "All companies"
+
+#. js-lingui-explicit-id
+msgid "Loading…"
+msgstr "Loading…"
+
+#. js-lingui-explicit-id
+msgid "loaded"
+msgstr "loaded"
+
+#. js-lingui-explicit-id
+msgid "Name"
+msgstr "Name"
+
+#. js-lingui-explicit-id
+msgid "Industry"
+msgstr "Industry"
+
+#. js-lingui-explicit-id
+msgid "Domain Name"
+msgstr "Domain Name"
+
+#. js-lingui-explicit-id
+msgid "Account Owner"
+msgstr "Account Owner"
+
+#. js-lingui-explicit-id
+msgid "Created by"
+msgstr "Created by"
+
+#. js-lingui-explicit-id
+msgid "Creation date"
+msgstr "Creation date"
+
+#. js-lingui-explicit-id
+msgid "Services"
+msgstr "Services"
+
+#. js-lingui-explicit-id
+msgid "Manufacturing"
+msgstr "Manufacturing"
+
+#. js-lingui-explicit-id
+msgid "No industry"
+msgstr "No industry"
+
+#. js-lingui-explicit-id
+msgid "Loading companies…"
+msgstr "Loading companies…"
+
+#. js-lingui-explicit-id
+msgid "No companies match"
+msgstr "No companies match"
+
+#. js-lingui-explicit-id
+msgid "Change the search or filters to see more companies."
+msgstr "Change the search or filters to see more companies."
+
+#. js-lingui-explicit-id
+msgid "No companies yet"
+msgstr "No companies yet"
+
+#. js-lingui-explicit-id
+msgid "Create a company to start building your records."
+msgstr "Create a company to start building your records."
+
+#. js-lingui-explicit-id
+msgid "Load more"
+msgstr "Load more"
+
+#. js-lingui-explicit-id
+msgid "That owner filter is unavailable, so all companies are shown."
+msgstr "That owner filter is unavailable, so all companies are shown."
+
+#. js-lingui-explicit-id
+msgid "Search"
+msgstr "Search"
+
+#. js-lingui-explicit-id
+msgid "Search by name"
+msgstr "Search by name"
+
+#. js-lingui-explicit-id
+msgid "Clear search"
+msgstr "Clear search"
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 200 characters."
+msgstr "Enter a search of up to 200 characters."
+
+#. js-lingui-explicit-id
+msgid "Filter by industry"
+msgstr "Filter by industry"
+
+#. js-lingui-explicit-id
+msgid "All industries"
+msgstr "All industries"
+
+#. js-lingui-explicit-id
+msgid "Filter by account owner"
+msgstr "Filter by account owner"
+
+#. js-lingui-explicit-id
+msgid "All owners"
+msgstr "All owners"
+
+#. js-lingui-explicit-id
+msgid "Selected owner"
+msgstr "Selected owner"
+
+#. js-lingui-explicit-id
+msgid "Load more owners"
+msgstr "Load more owners"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name A–Z"
+msgstr "Sort: Name A–Z"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name Z–A"
+msgstr "Sort: Name Z–A"
+
+#. js-lingui-explicit-id
+msgid "Selected company"
+msgstr "Selected company"
+
+#. js-lingui-explicit-id
+msgid "Load more companies"
+msgstr "Load more companies"
+
+#. js-lingui-explicit-id
+msgid "Unable to load companies. Try again."
+msgstr "Unable to load companies. Try again."
+
+#. js-lingui-explicit-id
+msgid "Select a company."
+msgstr "Select a company."
+
+#. js-lingui-explicit-id
+msgid "Saved views"
+msgstr "Saved views"
+
+#. js-lingui-explicit-id
+msgid "Shared"
+msgstr "Shared"
+
+#. js-lingui-explicit-id
+msgid "Delete view"
+msgstr "Delete view"
+
+#. js-lingui-explicit-id
+msgid "Load more views"
+msgstr "Load more views"
+
+#. js-lingui-explicit-id
+msgid "Save current view"
+msgstr "Save current view"
+
+#. js-lingui-explicit-id
+msgid "Save view"
+msgstr "Save view"
+
+#. js-lingui-explicit-id
+msgid "View name"
+msgstr "View name"
+
+#. js-lingui-explicit-id
+msgid "Share with workspace"
+msgstr "Share with workspace"
+
+#. js-lingui-explicit-id
+msgid "Cancel"
+msgstr "Cancel"
+
+#. js-lingui-explicit-id
+msgid "Saving…"
+msgstr "Saving…"
+
+#. js-lingui-explicit-id
+msgid "Enter a view name of up to 100 characters."
+msgstr "Enter a view name of up to 100 characters."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this view. Try again."
+msgstr "Unable to save this view. Try again."
+
+#. js-lingui-explicit-id
+msgid "Confirm delete view"
+msgstr "Confirm delete view"
+
+#. js-lingui-explicit-id
+msgid "Delete the view"
+msgstr "Delete the view"
+
+#. js-lingui-explicit-id
+msgid "Deleting…"
+msgstr "Deleting…"
+
+#. js-lingui-explicit-id
+msgid "This view changed. Cancel and try again."
+msgstr "This view changed. Cancel and try again."
+
+#. js-lingui-explicit-id
+msgid "Unable to delete this view. Try again."
+msgstr "Unable to delete this view. Try again."
+
+#. js-lingui-explicit-id
+msgid "You (default owner)"
+msgstr "You (default owner)"
+
+#. js-lingui-explicit-id
+msgid "Load more members"
+msgstr "Load more members"
+
+#. js-lingui-explicit-id
+msgid "Reconnecting… Your change will be confirmed when the connection returns."
+msgstr "Reconnecting… Your change will be confirmed when the connection returns."
+
+#. js-lingui-explicit-id
+msgid "Create company"
+msgstr "Create company"
+
+#. js-lingui-explicit-id
+msgid "Enter a company name between 1 and 200 characters."
+msgstr "Enter a company name between 1 and 200 characters."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid domain name such as example.com."
+msgstr "Enter a valid domain name such as example.com."
+
+#. js-lingui-explicit-id
+msgid "This company changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "This company changed while you were editing. Cancel and reopen it to load the latest version."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this company. Check the details and try again."
+msgstr "Unable to save this company. Check the details and try again."
+
+
+#. js-lingui-explicit-id
+msgid "Save changes"
+msgstr "Save changes"
+
+#. js-lingui-explicit-id
+msgid "Unassigned"
+msgstr "Unassigned"
+
+#. js-lingui-explicit-id
+msgid "Loading company…"
+msgstr "Loading company…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load company"
+msgstr "Unable to load company"
+
+#. js-lingui-explicit-id
+msgid "Company not found"
+msgstr "Company not found"
+
+#. js-lingui-explicit-id
+msgid "This company changed before your move to trash was saved. Your request was not applied."
+msgstr "This company changed before your move to trash was saved. Your request was not applied."
+
+#. js-lingui-explicit-id
+msgid "Edit company"
+msgstr "Edit company"
+
+#. js-lingui-explicit-id
+msgid "Company details"
+msgstr "Company details"
+
+#. js-lingui-explicit-id
+msgid "Details"
+msgstr "Details"
+
+#. js-lingui-explicit-id
+msgid "Move to trash"
+msgstr "Move to trash"
+
+#. js-lingui-explicit-id
+msgid "Confirm move to trash"
+msgstr "Confirm move to trash"
+
+#. js-lingui-explicit-id
+msgid "Move this company to trash? You can restore it later."
+msgstr "Move this company to trash? You can restore it later."
+
+#. js-lingui-explicit-id
+msgid "Moving…"
+msgstr "Moving…"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Cancel and try again with the latest version."
+msgstr "This company changed. Cancel and try again with the latest version."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this company to trash. Try again."
+msgstr "Unable to move this company to trash. Try again."
+
+#. js-lingui-explicit-id
+msgid "Company restored. It is available in Companies."
+msgstr "Company restored. It is available in Companies."
+
+#. js-lingui-explicit-id
+msgid "Restore"
+msgstr "Restore"
+
+#. js-lingui-explicit-id
+msgid "Restoring…"
+msgstr "Restoring…"
+
+#. js-lingui-explicit-id
+msgid "Assign owner"
+msgstr "Assign owner"
+
+#. js-lingui-explicit-id
+msgid "Assigning…"
+msgstr "Assigning…"
+
+#. js-lingui-explicit-id
+msgid "New owner"
+msgstr "New owner"
+
+#. js-lingui-explicit-id
+msgid "Choose an active owner"
+msgstr "Choose an active owner"
+
+#. js-lingui-explicit-id
+msgid "Loading trash…"
+msgstr "Loading trash…"
+
+#. js-lingui-explicit-id
+msgid "Trash is empty"
+msgstr "Trash is empty"
+
+#. js-lingui-explicit-id
+msgid "Unable to load trash. Try again."
+msgstr "Unable to load trash. Try again."
+
+#. js-lingui-explicit-id
+msgid "The owner is unavailable. A manager must assign an active owner before restoring this company."
+msgstr "The owner is unavailable. A manager must assign an active owner before restoring this company."
+
+#. js-lingui-explicit-id
+msgid "changed before your restore was saved. Your request was not applied."
+msgstr "changed before your restore was saved. Your request was not applied."
+
+#. js-lingui-explicit-id
+msgid "Unable to update this company. Try again."
+msgstr "Unable to update this company. Try again."
+
+#. js-lingui-explicit-id
+msgid "This company changed. Review the latest details and try again."
+msgstr "This company changed. Review the latest details and try again."
+
+#. js-lingui-explicit-id
+msgid "Show history"
+msgstr "Show history"
+
+#. js-lingui-explicit-id
+msgid "Hide history"
+msgstr "Hide history"
+
+#. js-lingui-explicit-id
+msgid "Company history"
+msgstr "Company history"
+
+#. js-lingui-explicit-id
+msgid "Loading history…"
+msgstr "Loading history…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load history. Try again."
+msgstr "Unable to load history. Try again."
+
+#. js-lingui-explicit-id
+msgid "Revision"
+msgstr "Revision"
+
+#. js-lingui-explicit-id
+msgid "Changed by"
+msgstr "Changed by"
+
+#. js-lingui-explicit-id
+msgid "Before"
+msgstr "Before"
+
+#. js-lingui-explicit-id
+msgid "After"
+msgstr "After"
+
+#. js-lingui-explicit-id
+msgid "Not created yet"
+msgstr "Not created yet"
+
+#. js-lingui-explicit-id
+msgid "Additional domain"
+msgstr "Additional domain"
+
+#. js-lingui-explicit-id
+msgid "State"
+msgstr "State"
+
+#. js-lingui-explicit-id
+msgid "Active"
+msgstr "Active"
+
+#. js-lingui-explicit-id
+msgid "Trashed"
+msgstr "Trashed"
+
+#. js-lingui-explicit-id
+msgid "No history yet"
+msgstr "No history yet"
+
+#. js-lingui-explicit-id
+msgid "Load more history"
+msgstr "Load more history"
+
+#. js-lingui-explicit-id
+msgid "Loading people…"
+msgstr "Loading people…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load people. Try again."
+msgstr "Unable to load people. Try again."
+
+#. js-lingui-explicit-id
+msgid "No people linked to this company yet."
+msgstr "No people linked to this company yet."
+
+#. js-lingui-explicit-id
+msgid "Load more people"
+msgstr "Load more people"
+
+#. js-lingui-explicit-id
+msgid "Activities"
+msgstr "Activities"
+
+#. js-lingui-explicit-id
+msgid "Loading activities…"
+msgstr "Loading activities…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load activities. Try again."
+msgstr "Unable to load activities. Try again."
+
+#. js-lingui-explicit-id
+msgid "No tasks or notes yet."
+msgstr "No tasks or notes yet."
+
+#. js-lingui-explicit-id
+msgid "Task title"
+msgstr "Task title"
+
+#. js-lingui-explicit-id
+msgid "Due date"
+msgstr "Due date"
+
+#. js-lingui-explicit-id
+msgid "Add task"
+msgstr "Add task"
+
+#. js-lingui-explicit-id
+msgid "Enter a task title between 1 and 200 characters."
+msgstr "Enter a task title between 1 and 200 characters."
+
+#. js-lingui-explicit-id
+msgid "Enter a due date as YYYY-MM-DD."
+msgstr "Enter a due date as YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+msgid "Note"
+msgstr "Note"
+
+#. js-lingui-explicit-id
+msgid "Add note"
+msgstr "Add note"
+
+#. js-lingui-explicit-id
+msgid "Enter a note between 1 and 10,000 characters."
+msgstr "Enter a note between 1 and 10,000 characters."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this activity. Try again."
+msgstr "Unable to save this activity. Try again."
+
+#. js-lingui-explicit-id
+msgid "Unable to update this task. Try again."
+msgstr "Unable to update this task. Try again."
+
+#. js-lingui-explicit-id
+msgid "Task"
+msgstr "Task"
+
+#. js-lingui-explicit-id
+msgid "Done"
+msgstr "Done"
+
+#. js-lingui-explicit-id
+msgid "Open"
+msgstr "Open"
+
+#. js-lingui-explicit-id
+msgid "Due"
+msgstr "Due"
+
+#. js-lingui-explicit-id
+msgid "Unable to load this page. Try reloading."
+msgstr "Unable to load this page. Try reloading."
+
+#. js-lingui-explicit-id
+msgid "Unable to assign that owner. Choose an active workspace member."
+msgstr "Unable to assign that owner. Choose an active workspace member."
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "Manage the people in your workspace."
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "New person"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "Create person"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "Edit person"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "Person details"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "Last name"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "Company"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "Filter by company"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "Clear company filter"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "That company filter is unavailable or invalid, so no people are shown."
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "Enter a search of up to 100 characters."
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "Search by last name"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "Search people"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "No people match"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "Change the search or company filter to see more people."
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "No people yet"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "Add a person and link them to a company."
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "Enter a last name between 1 and 100 characters."
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "Enter a valid email address or leave blank."
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "That company is unavailable. Choose an accessible company."
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "This person changed while you were editing. Cancel and reopen it to load the latest version."
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "Unable to save this person. Check the details and try again."
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "Person not found"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "Person unavailable"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "This person link is invalid or unavailable."
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "Back to people"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "This person changed before your move to trash was saved. Your request was not applied."
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "Move this person to trash? You can restore it later."
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "This person changed. Cancel and try again with the latest version."
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "Unable to move this person to trash. Try again."
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "Person history"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "Restricted company"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "Person restored. It is available in People."
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "This person changed before your restore was saved. Your request was not applied."
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "Unable to restore this person. Try again."

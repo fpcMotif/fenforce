@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as accountActivities from "../accountActivities.js";
+import type * as accountActivityContract from "../accountActivityContract.js";
 import type * as accountAudit from "../accountAudit.js";
 import type * as accountContract from "../accountContract.js";
 import type * as accountFields from "../accountFields.js";
@@ -30,6 +32,7 @@ import type * as auth from "../auth.js";
 import type * as authorization from "../authorization.js";
 import type * as companies from "../companies.js";
 import type * as companyDomain from "../companyDomain.js";
+import type * as contactActivities from "../contactActivities.js";
 import type * as contactAudit from "../contactAudit.js";
 import type * as contactContract from "../contactContract.js";
 import type * as contactFields from "../contactFields.js";
@@ -72,6 +75,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  accountActivities: typeof accountActivities;
+  accountActivityContract: typeof accountActivityContract;
   accountAudit: typeof accountAudit;
   accountContract: typeof accountContract;
   accountFields: typeof accountFields;
@@ -94,6 +99,7 @@ declare const fullApi: ApiFromModules<{
   authorization: typeof authorization;
   companies: typeof companies;
   companyDomain: typeof companyDomain;
+  contactActivities: typeof contactActivities;
   contactAudit: typeof contactAudit;
   contactContract: typeof contactContract;
   contactFields: typeof contactFields;

@@ -1,0 +1,243 @@
+An example execution:
+
+[Frame 0]
+q::initAndInvariant => true
+└─ init => true
+
+[State 0]
+{
+  approvalPending: false,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "init",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: false,
+  phase: SourceLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 1]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 1]
+{
+  approvalPending: true,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "approvalDecided",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: false,
+  phase: SourceLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 2]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 2]
+{
+  approvalPending: true,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "freezeSource",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: false,
+  phase: SourceFrozen,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 3]
+q::stepAndInvariant => true
+└─ step => true
+   └─ approvalDecided => false
+
+[State 3]
+{
+  approvalPending: false,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "approvalApplied",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: SourceFrozen,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 9
+}
+
+[Frame 4]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 4]
+{
+  approvalPending: false,
+  committedUnacknowledged: false,
+  journal: [],
+  mbt::actionTaken: "importAndSwitch",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 0
+}
+
+[Frame 5]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 5]
+{
+  approvalPending: false,
+  committedUnacknowledged: true,
+  journal: [],
+  mbt::actionTaken: "targetWrite",
+  mbt::nondetPicks: { acknowledged: Some(false), v: Some(2) },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 2
+}
+
+[Frame 6]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 6]
+{
+  approvalPending: true,
+  committedUnacknowledged: true,
+  journal: [],
+  mbt::actionTaken: "approvalDecided",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 2
+}
+
+[Frame 7]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 7]
+{
+  approvalPending: false,
+  committedUnacknowledged: true,
+  journal: [9],
+  mbt::actionTaken: "approvalApplied",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 9
+}
+
+[Frame 8]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 8]
+{
+  approvalPending: true,
+  committedUnacknowledged: true,
+  journal: [9],
+  mbt::actionTaken: "approvalDecided",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 9
+}
+
+[Frame 9]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 9]
+{
+  approvalPending: true,
+  committedUnacknowledged: true,
+  journal: [9],
+  mbt::actionTaken: "targetWrite",
+  mbt::nondetPicks: { acknowledged: Some(false), v: Some(2) },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 2
+}
+
+[Frame 10]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 10]
+{
+  approvalPending: false,
+  committedUnacknowledged: true,
+  journal: [9, 9],
+  mbt::actionTaken: "approvalApplied",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: TargetLive,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 9
+}
+
+[Frame 11]
+q::stepAndInvariant => true
+└─ step => true
+
+[State 11]
+{
+  approvalPending: false,
+  committedUnacknowledged: true,
+  journal: [9, 9],
+  mbt::actionTaken: "freezeTarget",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: TargetFrozen,
+  rolledBackAfterLostAck: false,
+  sourceValue: 0,
+  targetValue: 9
+}
+
+[Frame 12]
+q::stepAndInvariant => false
+└─ step => true
+   └─ replayAndSwitchBack => true
+
+[State 12]
+{
+  approvalPending: false,
+  committedUnacknowledged: true,
+  journal: [9, 9],
+  mbt::actionTaken: "replayAndSwitchBack",
+  mbt::nondetPicks: { acknowledged: None, v: None },
+  nonAuthorityWrite: true,
+  phase: SourceLive,
+  rolledBackAfterLostAck: true,
+  sourceValue: 9,
+  targetValue: 9
+}
+
+[violation] Found an issue (8ms at 250 traces/second).
+  ❌ rollbackBlockedByLostAck
+Use --verbosity=3 to show executions.
+Use --seed=0x98 --backend=typescript to reproduce.
+error: Invariant violated

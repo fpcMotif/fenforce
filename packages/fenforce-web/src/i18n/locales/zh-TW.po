@@ -1,0 +1,968 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. js-lingui-explicit-id
+msgid "brand.name"
+msgstr "Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in"
+msgstr "登錄"
+
+#. js-lingui-explicit-id
+msgid "Create account"
+msgstr "建立帳號"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your invited employee identity to enter your workspace."
+msgstr "請使用受邀員工身份登錄以進入工作區。"
+
+#. js-lingui-explicit-id
+msgid "Continue with employee identity"
+msgstr "使用員工身份繼續"
+
+#. js-lingui-explicit-id
+msgid "Use preview email and password"
+msgstr "使用預覽電子郵件和密碼"
+
+#. js-lingui-explicit-id
+msgid "Sign in with your preview email and password."
+msgstr "使用您的預覽電子郵件和密碼登錄。"
+
+#. js-lingui-explicit-id
+msgid "Enter your invited email, password, and invitation code."
+msgstr "輸入受邀電子郵件、密碼和邀請碼。"
+
+#. js-lingui-explicit-id
+msgid "Email"
+msgstr "電子郵件"
+
+#. js-lingui-explicit-id
+msgid "Password"
+msgstr "密碼"
+
+#. js-lingui-explicit-id
+msgid "Invitation code"
+msgstr "邀請碼"
+
+#. js-lingui-explicit-id
+msgid "Have an invitation code? Create an account"
+msgstr "已有邀請碼？建立帳號"
+
+#. js-lingui-explicit-id
+msgid "Already have an account? Sign in"
+msgstr "已有帳號？登錄"
+
+#. js-lingui-explicit-id
+msgid "Use employee identity instead"
+msgstr "改用員工身份登錄"
+
+#. js-lingui-explicit-id
+msgid "Use a password with at least 12 characters."
+msgstr "請使用至少 12 個字元的密碼。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation code and try again."
+msgstr "無法登錄。請檢查您的邀請碼後再試一次。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. This email is not invited for preview access."
+msgstr "無法登錄。此電子郵件尚未受邀體驗預覽。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Preview email access is disabled."
+msgstr "無法登錄。預覽電子郵件登入已停用。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your Convex connection and try again."
+msgstr "無法登錄。請檢查 Convex 連線後再試一次。"
+
+#. js-lingui-explicit-id
+msgid "Unable to sign in. Check your invitation or try again."
+msgstr "無法登錄。請檢查您的邀請資訊後再試一次。"
+
+#. js-lingui-explicit-id
+msgid "Signing in…"
+msgstr "正在登錄…"
+
+#. js-lingui-explicit-id
+msgid "Connecting to Fenforce…"
+msgstr "正在連線至 Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Fenforce sign in"
+msgstr "Fenforce 登錄"
+
+#. js-lingui-explicit-id
+msgid "Checking your session…"
+msgstr "正在驗證您的工作階段…"
+
+#. js-lingui-explicit-id
+msgid "Your session has ended"
+msgstr "您的工作階段已結束"
+
+#. js-lingui-explicit-id
+msgid "Unable to load Fenforce"
+msgstr "無法載入 Fenforce"
+
+#. js-lingui-explicit-id
+msgid "Sign in again to continue."
+msgstr "請重新登錄以繼續。"
+
+#. js-lingui-explicit-id
+msgid "Check your connection and try again."
+msgstr "請檢查您的網路連線後再試一次。"
+
+#. js-lingui-explicit-id
+msgid "Reload"
+msgstr "重新載入"
+
+#. js-lingui-explicit-id
+msgid "Sign in again"
+msgstr "重新登錄"
+
+#. js-lingui-explicit-id
+msgid "Sign out"
+msgstr "登出"
+
+#. js-lingui-explicit-id
+msgid "Signing out…"
+msgstr "正在登出…"
+
+#. js-lingui-explicit-id
+msgid "Unable to complete sign-out"
+msgstr "無法完成登出"
+
+#. js-lingui-explicit-id
+msgid "Try signing out again"
+msgstr "再次嘗試登出"
+
+#. js-lingui-explicit-id
+msgid "Connection lost. Reconnecting to Fenforce…"
+msgstr "連線已中斷。正在重新連線至 Fenforce…"
+
+#. js-lingui-explicit-id
+msgid "Loading your workspaces…"
+msgstr "正在載入工作區…"
+
+#. js-lingui-explicit-id
+msgid "Create workspace"
+msgstr "建立工作區"
+
+#. js-lingui-explicit-id
+msgid "Create a workspace to start using Fenforce."
+msgstr "建立一個工作區以開始使用 Fenforce。"
+
+#. js-lingui-explicit-id
+msgid "Workspace name"
+msgstr "工作區名稱"
+
+#. js-lingui-explicit-id
+msgid "Enter a workspace name between 1 and 120 characters."
+msgstr "請輸入 1 到 120 個字元的工作區名稱。"
+
+#. js-lingui-explicit-id
+msgid "Role"
+msgstr "角色"
+
+#. js-lingui-explicit-id
+msgid "Sales manager"
+msgstr "銷售經理"
+
+#. js-lingui-explicit-id
+msgid "Seller"
+msgstr "銷售"
+
+#. js-lingui-explicit-id
+msgid "Administrator"
+msgstr "管理員"
+
+#. js-lingui-explicit-id
+msgid "Unable to create workspace. Contact your administrator or try again."
+msgstr "無法建立工作區。請聯絡管理員或重試。"
+
+#. js-lingui-explicit-id
+msgid "Workspace unavailable"
+msgstr "工作區無法使用"
+
+#. js-lingui-explicit-id
+msgid "Choose an assigned workspace or contact your administrator."
+msgstr "請選擇已指派的工作區或聯絡管理員。"
+
+#. js-lingui-explicit-id
+msgid "Load more workspaces"
+msgstr "載入更多工作區"
+
+#. js-lingui-explicit-id
+msgid "Workspace"
+msgstr "工作區"
+
+#. js-lingui-explicit-id
+msgid "Administration"
+msgstr "管理"
+
+#. js-lingui-explicit-id
+msgid "Objects"
+msgstr "物件"
+
+#. js-lingui-explicit-id
+msgid "Workspace navigation"
+msgstr "工作區導覽"
+
+#. js-lingui-explicit-id
+msgid "Members"
+msgstr "成員"
+
+#. js-lingui-explicit-id
+msgid "Companies"
+msgstr "公司"
+
+#. js-lingui-explicit-id
+msgid "People"
+msgstr "聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Sales projects"
+msgstr "銷售專案"
+
+#. js-lingui-explicit-id
+msgid "Sales pipeline"
+msgstr "銷售管道"
+
+#. js-lingui-explicit-id
+msgid "Language"
+msgstr "語言"
+
+#. js-lingui-explicit-id
+msgid "Theme"
+msgstr "主題"
+
+#. js-lingui-explicit-id
+msgid "Dark mode"
+msgstr "深色模式"
+
+#. js-lingui-explicit-id
+msgid "Light mode"
+msgstr "淺色模式"
+
+#. js-lingui-explicit-id
+msgid "Density"
+msgstr "密度"
+
+#. js-lingui-explicit-id
+msgid "Comfortable"
+msgstr "舒適"
+
+#. js-lingui-explicit-id
+msgid "Compact"
+msgstr "緊湊"
+
+#. js-lingui-explicit-id
+msgid "Search companies"
+msgstr "搜尋公司"
+
+#. js-lingui-explicit-id
+msgid "Close"
+msgstr "關閉"
+
+#. js-lingui-explicit-id
+msgid "Page not found"
+msgstr "找不到頁面"
+
+#. js-lingui-explicit-id
+msgid "Back to companies"
+msgstr "返回公司列表"
+
+#. js-lingui-explicit-id
+msgid "Deferred route"
+msgstr "待遷移路由"
+
+#. js-lingui-explicit-id
+msgid "This route is registered for M1 migration."
+msgstr "該路由已註冊用於 M1 遷移。"
+
+#. js-lingui-explicit-id
+msgid "Trash"
+msgstr "回收桶"
+
+#. js-lingui-explicit-id
+msgid "Administrator access is required."
+msgstr "需要管理員權限。"
+
+#. js-lingui-explicit-id
+msgid "Sales access is required."
+msgstr "需要銷售權限。"
+
+
+#. js-lingui-explicit-id
+msgid "Manage the companies in your workspace."
+msgstr "管理您工作區中的公司。"
+
+#. js-lingui-explicit-id
+msgid "New company"
+msgstr "新增公司"
+
+#. js-lingui-explicit-id
+msgid "Filtered companies"
+msgstr "已篩選的公司"
+
+#. js-lingui-explicit-id
+msgid "All companies"
+msgstr "全部公司"
+
+#. js-lingui-explicit-id
+msgid "Loading…"
+msgstr "載入中…"
+
+#. js-lingui-explicit-id
+msgid "loaded"
+msgstr "筆已載入"
+
+#. js-lingui-explicit-id
+msgid "Name"
+msgstr "名稱"
+
+#. js-lingui-explicit-id
+msgid "Industry"
+msgstr "產業"
+
+#. js-lingui-explicit-id
+msgid "Domain Name"
+msgstr "網域名稱"
+
+#. js-lingui-explicit-id
+msgid "Account Owner"
+msgstr "客戶負責人"
+
+#. js-lingui-explicit-id
+msgid "Created by"
+msgstr "建立者"
+
+#. js-lingui-explicit-id
+msgid "Creation date"
+msgstr "建立日期"
+
+#. js-lingui-explicit-id
+msgid "Services"
+msgstr "服務"
+
+#. js-lingui-explicit-id
+msgid "Manufacturing"
+msgstr "製造業"
+
+#. js-lingui-explicit-id
+msgid "No industry"
+msgstr "無產業"
+
+#. js-lingui-explicit-id
+msgid "Loading companies…"
+msgstr "正在載入公司…"
+
+#. js-lingui-explicit-id
+msgid "No companies match"
+msgstr "沒有符合的公司"
+
+#. js-lingui-explicit-id
+msgid "Change the search or filters to see more companies."
+msgstr "變更搜尋條件或篩選條件以查看更多公司。"
+
+#. js-lingui-explicit-id
+msgid "No companies yet"
+msgstr "尚無公司"
+
+#. js-lingui-explicit-id
+msgid "Create a company to start building your records."
+msgstr "建立公司以開始建立您的客戶紀錄。"
+
+#. js-lingui-explicit-id
+msgid "Load more"
+msgstr "載入更多"
+
+#. js-lingui-explicit-id
+msgid "That owner filter is unavailable, so all companies are shown."
+msgstr "該負責人篩選條件無法使用，已顯示全部公司。"
+
+#. js-lingui-explicit-id
+msgid "Search"
+msgstr "搜尋"
+
+#. js-lingui-explicit-id
+msgid "Search by name"
+msgstr "依名稱搜尋"
+
+#. js-lingui-explicit-id
+msgid "Clear search"
+msgstr "清除搜尋"
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 200 characters."
+msgstr "請輸入不超過 200 個字元的搜尋字詞。"
+
+#. js-lingui-explicit-id
+msgid "Filter by industry"
+msgstr "依產業篩選"
+
+#. js-lingui-explicit-id
+msgid "All industries"
+msgstr "全部產業"
+
+#. js-lingui-explicit-id
+msgid "Filter by account owner"
+msgstr "依客戶負責人篩選"
+
+#. js-lingui-explicit-id
+msgid "All owners"
+msgstr "全部負責人"
+
+#. js-lingui-explicit-id
+msgid "Selected owner"
+msgstr "已選負責人"
+
+#. js-lingui-explicit-id
+msgid "Load more owners"
+msgstr "載入更多負責人"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name A–Z"
+msgstr "排序：名稱 A–Z"
+
+#. js-lingui-explicit-id
+msgid "Sort: Name Z–A"
+msgstr "排序：名稱 Z–A"
+
+#. js-lingui-explicit-id
+msgid "Selected company"
+msgstr "已選公司"
+
+#. js-lingui-explicit-id
+msgid "Load more companies"
+msgstr "載入更多公司"
+
+#. js-lingui-explicit-id
+msgid "Unable to load companies. Try again."
+msgstr "無法載入公司。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Select a company."
+msgstr "請選擇公司。"
+
+#. js-lingui-explicit-id
+msgid "Saved views"
+msgstr "已儲存檢視"
+
+#. js-lingui-explicit-id
+msgid "Shared"
+msgstr "已共享"
+
+#. js-lingui-explicit-id
+msgid "Delete view"
+msgstr "刪除檢視"
+
+#. js-lingui-explicit-id
+msgid "Load more views"
+msgstr "載入更多檢視"
+
+#. js-lingui-explicit-id
+msgid "Save current view"
+msgstr "儲存目前檢視"
+
+#. js-lingui-explicit-id
+msgid "Save view"
+msgstr "儲存檢視"
+
+#. js-lingui-explicit-id
+msgid "View name"
+msgstr "檢視名稱"
+
+#. js-lingui-explicit-id
+msgid "Share with workspace"
+msgstr "與工作區共享"
+
+#. js-lingui-explicit-id
+msgid "Cancel"
+msgstr "取消"
+
+#. js-lingui-explicit-id
+msgid "Saving…"
+msgstr "正在儲存…"
+
+#. js-lingui-explicit-id
+msgid "Enter a view name of up to 100 characters."
+msgstr "請輸入不超過 100 個字元的檢視名稱。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this view. Try again."
+msgstr "無法儲存此檢視。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Confirm delete view"
+msgstr "確認刪除檢視"
+
+#. js-lingui-explicit-id
+msgid "Delete the view"
+msgstr "刪除檢視"
+
+#. js-lingui-explicit-id
+msgid "Deleting…"
+msgstr "正在刪除…"
+
+#. js-lingui-explicit-id
+msgid "This view changed. Cancel and try again."
+msgstr "此檢視已變更。請取消後重試。"
+
+#. js-lingui-explicit-id
+msgid "Unable to delete this view. Try again."
+msgstr "無法刪除此檢視。請重試。"
+
+#. js-lingui-explicit-id
+msgid "You (default owner)"
+msgstr "您（預設負責人）"
+
+#. js-lingui-explicit-id
+msgid "Load more members"
+msgstr "載入更多成員"
+
+#. js-lingui-explicit-id
+msgid "Reconnecting… Your change will be confirmed when the connection returns."
+msgstr "正在重新連線…連線恢復後將確認您的變更。"
+
+#. js-lingui-explicit-id
+msgid "Create company"
+msgstr "建立公司"
+
+#. js-lingui-explicit-id
+msgid "Enter a company name between 1 and 200 characters."
+msgstr "請輸入 1 到 200 個字元的公司名稱。"
+
+#. js-lingui-explicit-id
+msgid "Enter a valid domain name such as example.com."
+msgstr "請輸入有效的網域名稱，例如 example.com。"
+
+#. js-lingui-explicit-id
+msgid "This company changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "此公司在您編輯期間發生了變更。請取消並重新開啟以載入最新版本。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this company. Check the details and try again."
+msgstr "無法儲存此公司。請檢查詳細資訊後重試。"
+
+
+#. js-lingui-explicit-id
+msgid "Save changes"
+msgstr "儲存變更"
+
+#. js-lingui-explicit-id
+msgid "Unassigned"
+msgstr "未指派"
+
+#. js-lingui-explicit-id
+msgid "Loading company…"
+msgstr "正在載入公司…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load company"
+msgstr "無法載入公司"
+
+#. js-lingui-explicit-id
+msgid "Company not found"
+msgstr "找不到公司"
+
+#. js-lingui-explicit-id
+msgid "This company changed before your move to trash was saved. Your request was not applied."
+msgstr "此公司在您的移至垃圾桶操作儲存前發生了變更。您的要求未套用。"
+
+#. js-lingui-explicit-id
+msgid "Edit company"
+msgstr "編輯公司"
+
+#. js-lingui-explicit-id
+msgid "Company details"
+msgstr "公司詳情"
+
+#. js-lingui-explicit-id
+msgid "Details"
+msgstr "詳情"
+
+#. js-lingui-explicit-id
+msgid "Move to trash"
+msgstr "移至垃圾桶"
+
+#. js-lingui-explicit-id
+msgid "Confirm move to trash"
+msgstr "確認移至垃圾桶"
+
+#. js-lingui-explicit-id
+msgid "Move this company to trash? You can restore it later."
+msgstr "要將此公司移至垃圾桶嗎？您稍後可以還原。"
+
+#. js-lingui-explicit-id
+msgid "Moving…"
+msgstr "正在移動…"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Cancel and try again with the latest version."
+msgstr "此公司已變更。請取消並使用最新版本重試。"
+
+#. js-lingui-explicit-id
+msgid "Unable to move this company to trash. Try again."
+msgstr "無法將此公司移至垃圾桶。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Company restored. It is available in Companies."
+msgstr "公司已還原。現在可在「公司」中檢視。"
+
+#. js-lingui-explicit-id
+msgid "Restore"
+msgstr "還原"
+
+#. js-lingui-explicit-id
+msgid "Restoring…"
+msgstr "正在還原…"
+
+#. js-lingui-explicit-id
+msgid "Assign owner"
+msgstr "指派負責人"
+
+#. js-lingui-explicit-id
+msgid "Assigning…"
+msgstr "正在指派…"
+
+#. js-lingui-explicit-id
+msgid "New owner"
+msgstr "新負責人"
+
+#. js-lingui-explicit-id
+msgid "Choose an active owner"
+msgstr "選擇一位在職負責人"
+
+#. js-lingui-explicit-id
+msgid "Loading trash…"
+msgstr "正在載入垃圾桶…"
+
+#. js-lingui-explicit-id
+msgid "Trash is empty"
+msgstr "垃圾桶是空的"
+
+#. js-lingui-explicit-id
+msgid "Unable to load trash. Try again."
+msgstr "無法載入垃圾桶。請重試。"
+
+#. js-lingui-explicit-id
+msgid "The owner is unavailable. A manager must assign an active owner before restoring this company."
+msgstr "負責人無法使用。主管必須先指派一位在職負責人，才能還原此公司。"
+
+#. js-lingui-explicit-id
+msgid "changed before your restore was saved. Your request was not applied."
+msgstr "在您的還原儲存前發生了變更。您的要求未套用。"
+
+#. js-lingui-explicit-id
+msgid "Unable to update this company. Try again."
+msgstr "無法更新此公司。請重試。"
+
+#. js-lingui-explicit-id
+msgid "This company changed. Review the latest details and try again."
+msgstr "此公司已變更。請檢視最新詳情後重試。"
+
+#. js-lingui-explicit-id
+msgid "Show history"
+msgstr "顯示歷程"
+
+#. js-lingui-explicit-id
+msgid "Hide history"
+msgstr "隱藏歷程"
+
+#. js-lingui-explicit-id
+msgid "Company history"
+msgstr "公司歷程"
+
+#. js-lingui-explicit-id
+msgid "Loading history…"
+msgstr "正在載入歷程…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load history. Try again."
+msgstr "無法載入歷程記錄。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Revision"
+msgstr "修訂版本"
+
+#. js-lingui-explicit-id
+msgid "Changed by"
+msgstr "修改者"
+
+#. js-lingui-explicit-id
+msgid "Before"
+msgstr "修改前"
+
+#. js-lingui-explicit-id
+msgid "After"
+msgstr "修改後"
+
+#. js-lingui-explicit-id
+msgid "Not created yet"
+msgstr "尚未建立"
+
+#. js-lingui-explicit-id
+msgid "Additional domain"
+msgstr "其他網域"
+
+#. js-lingui-explicit-id
+msgid "State"
+msgstr "狀態"
+
+#. js-lingui-explicit-id
+msgid "Active"
+msgstr "啟用中"
+
+#. js-lingui-explicit-id
+msgid "Trashed"
+msgstr "已刪除"
+
+#. js-lingui-explicit-id
+msgid "No history yet"
+msgstr "尚無歷程"
+
+#. js-lingui-explicit-id
+msgid "Load more history"
+msgstr "載入更多歷程"
+
+#. js-lingui-explicit-id
+msgid "Loading people…"
+msgstr "正在載入聯絡人…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load people. Try again."
+msgstr "無法載入聯絡人。請重試。"
+
+#. js-lingui-explicit-id
+msgid "No people linked to this company yet."
+msgstr "尚無聯絡人連結到此公司。"
+
+#. js-lingui-explicit-id
+msgid "Load more people"
+msgstr "載入更多聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Activities"
+msgstr "活動紀錄"
+
+#. js-lingui-explicit-id
+msgid "Loading activities…"
+msgstr "正在載入活動…"
+
+#. js-lingui-explicit-id
+msgid "Unable to load activities. Try again."
+msgstr "無法載入活動紀錄。請重試。"
+
+#. js-lingui-explicit-id
+msgid "No tasks or notes yet."
+msgstr "尚無任務或備註。"
+
+#. js-lingui-explicit-id
+msgid "Task title"
+msgstr "任務標題"
+
+#. js-lingui-explicit-id
+msgid "Due date"
+msgstr "截止日期"
+
+#. js-lingui-explicit-id
+msgid "Add task"
+msgstr "新增任務"
+
+#. js-lingui-explicit-id
+msgid "Enter a task title between 1 and 200 characters."
+msgstr "請輸入 1 到 200 個字元的任務標題。"
+
+#. js-lingui-explicit-id
+msgid "Enter a due date as YYYY-MM-DD."
+msgstr "請以 YYYY-MM-DD 格式輸入截止日期。"
+
+#. js-lingui-explicit-id
+msgid "Note"
+msgstr "備註"
+
+#. js-lingui-explicit-id
+msgid "Add note"
+msgstr "新增備註"
+
+#. js-lingui-explicit-id
+msgid "Enter a note between 1 and 10,000 characters."
+msgstr "請輸入 1 到 10,000 個字元的備註。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this activity. Try again."
+msgstr "無法儲存此活動。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Unable to update this task. Try again."
+msgstr "無法更新此任務。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Task"
+msgstr "任務"
+
+#. js-lingui-explicit-id
+msgid "Done"
+msgstr "已完成"
+
+#. js-lingui-explicit-id
+msgid "Open"
+msgstr "進行中"
+
+#. js-lingui-explicit-id
+msgid "Due"
+msgstr "截止"
+
+#. js-lingui-explicit-id
+msgid "Unable to load this page. Try reloading."
+msgstr "無法載入此頁面。請重新載入。"
+
+#. js-lingui-explicit-id
+msgid "Unable to assign that owner. Choose an active workspace member."
+msgstr "無法指派該負責人。請選擇在職的工作區成員。"
+
+#. js-lingui-explicit-id
+msgid "Manage the people in your workspace."
+msgstr "管理您工作區中的聯絡人。"
+
+#. js-lingui-explicit-id
+msgid "New person"
+msgstr "新增聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Create person"
+msgstr "建立聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Edit person"
+msgstr "編輯聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Person details"
+msgstr "聯絡人詳情"
+
+#. js-lingui-explicit-id
+msgid "Last name"
+msgstr "姓氏"
+
+#. js-lingui-explicit-id
+msgid "Company"
+msgstr "所屬公司"
+
+#. js-lingui-explicit-id
+msgid "Filter by company"
+msgstr "依公司篩選"
+
+#. js-lingui-explicit-id
+msgid "Clear company filter"
+msgstr "清除公司篩選"
+
+#. js-lingui-explicit-id
+msgid "That company filter is unavailable or invalid, so no people are shown."
+msgstr "該公司篩選條件無法使用或無效，因此未顯示聯絡人。"
+
+#. js-lingui-explicit-id
+msgid "Enter a search of up to 100 characters."
+msgstr "請輸入最多 100 個字元的搜尋字詞。"
+
+#. js-lingui-explicit-id
+msgid "Search by last name"
+msgstr "依姓氏搜尋"
+
+#. js-lingui-explicit-id
+msgid "Search people"
+msgstr "搜尋聯絡人"
+
+#. js-lingui-explicit-id
+msgid "No people match"
+msgstr "沒有符合的聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Change the search or company filter to see more people."
+msgstr "請變更搜尋或公司篩選條件以查看更多聯絡人。"
+
+#. js-lingui-explicit-id
+msgid "No people yet"
+msgstr "尚無聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Add a person and link them to a company."
+msgstr "新增聯絡人並將其關聯至公司。"
+
+#. js-lingui-explicit-id
+msgid "Enter a last name between 1 and 100 characters."
+msgstr "請輸入 1 到 100 個字元的姓氏。"
+
+#. js-lingui-explicit-id
+msgid "Enter a valid email address or leave blank."
+msgstr "請輸入有效的電子郵件或留空。"
+
+#. js-lingui-explicit-id
+msgid "That company is unavailable. Choose an accessible company."
+msgstr "該公司無法使用，請選擇可存取的公司。"
+
+#. js-lingui-explicit-id
+msgid "This person changed while you were editing. Cancel and reopen it to load the latest version."
+msgstr "編輯期間此聯絡人已被修改。請取消並重新開啟以載入最新版本。"
+
+#. js-lingui-explicit-id
+msgid "Unable to save this person. Check the details and try again."
+msgstr "無法儲存此聯絡人。請檢查資料後重試。"
+
+#. js-lingui-explicit-id
+msgid "Person not found"
+msgstr "找不到聯絡人"
+
+#. js-lingui-explicit-id
+msgid "Person unavailable"
+msgstr "聯絡人無法使用"
+
+#. js-lingui-explicit-id
+msgid "This person link is invalid or unavailable."
+msgstr "此聯絡人連結無效或無法使用。"
+
+#. js-lingui-explicit-id
+msgid "Back to people"
+msgstr "返回聯絡人列表"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your move to trash was saved. Your request was not applied."
+msgstr "在您移至回收筒前此聯絡人已變更，本次請求未套用。"
+
+#. js-lingui-explicit-id
+msgid "Move this person to trash? You can restore it later."
+msgstr "要將此聯絡人移至回收筒嗎？您稍後可以還原。"
+
+#. js-lingui-explicit-id
+msgid "This person changed. Cancel and try again with the latest version."
+msgstr "此聯絡人已變更。請取消後使用最新版本重試。"
+
+#. js-lingui-explicit-id
+msgid "Unable to move this person to trash. Try again."
+msgstr "無法將此聯絡人移至回收筒。請重試。"
+
+#. js-lingui-explicit-id
+msgid "Person history"
+msgstr "聯絡人變更記錄"
+
+#. js-lingui-explicit-id
+msgid "Restricted company"
+msgstr "受限公司"
+
+#. js-lingui-explicit-id
+msgid "Person restored. It is available in People."
+msgstr "已還原聯絡人，現在可在聯絡人列表中查看。"
+
+#. js-lingui-explicit-id
+msgid "This person changed before your restore was saved. Your request was not applied."
+msgstr "在您的還原儲存前此聯絡人已變更，本次請求未套用。"
+
+#. js-lingui-explicit-id
+msgid "Unable to restore this person. Try again."
+msgstr "無法還原此聯絡人。請重試。"
