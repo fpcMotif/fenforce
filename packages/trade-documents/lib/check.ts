@@ -116,7 +116,7 @@ const RULES: Rule[] = [
   { id: 'document-set', basis: ASSUMED, check: checkDocumentSet },
   {
     id: 'letter-of-credit',
-    basis: 'UCP 600 art. 18 and 30',
+    basis: 'Terms of the credit, UCP 600 art. 18 and 30',
     check: checkLetterOfCredit,
   },
 ];

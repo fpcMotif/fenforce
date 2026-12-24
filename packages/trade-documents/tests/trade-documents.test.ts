@@ -236,6 +236,19 @@ describe('checking documents', () => {
     },
   );
 
+  test('reports a missed shipment deadline once, naming every paper', () => {
+    const late = {
+      ...sea,
+      documents: sea.documents.map((document) => ({
+        ...document,
+        departureDate: '2026-12-02',
+      })),
+    };
+    const { findings } = checkSet(late);
+    expect(findings.map(({ field }) => field)).toEqual(['departureDate']);
+    expect(findings[0]?.values).toHaveLength(5);
+  });
+
   test('warns when a sea term is used for air freight', () => {
     const { report } = generateDocuments({
       ...AIR_SHIPMENT,

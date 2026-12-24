@@ -73,12 +73,15 @@ export const checkClassificationHistory = (
       return read(hsCode) === read(known.hsCode)
         ? []
         : [
-            finding(
-              document.kind,
-              'lines.hsCode',
-              hsCode,
-              `Item ${itemCode} was cleared before under ${known.hsCode}, but the ${DOCUMENT_TITLES[document.kind]} uses ${hsCode}.`,
-            ),
+            {
+              ...finding(
+                document.kind,
+                'lines.hsCode',
+                hsCode,
+                `Item ${itemCode} was cleared before under ${known.hsCode}, but the ${DOCUMENT_TITLES[document.kind]} uses ${hsCode}.`,
+              ),
+              item: `item ${itemCode}`,
+            },
           ];
     }),
   );
@@ -422,6 +425,46 @@ const checkCreditInvoice = (
   return checks.flatMap(([isWrong, build]) => (isWrong ? [build()] : []));
 };
 
+const checkCreditShipmentDate = (
+  documents: TradeDocument[],
+  latestShipmentDate: string,
+): RuleFinding[] => {
+  const late = documents.flatMap(({ kind, departureDate }) =>
+    departureDate !== undefined && departureDate > latestShipmentDate
+      ? [{ document: kind, value: departureDate }]
+      : [],
+  );
+  const departures = [...new Set(late.map(({ value }) => value))].toSorted();
+  return late.length === 0
+    ? []
+    : [
+        {
+          severity: 'error',
+          field: 'departureDate',
+          message: `The goods leave on ${departures.join(' or ')}, after the credit's last shipment date ${latestShipmentDate}.`,
+          values: late,
+        },
+      ];
+};
+
+const checkCreditNumber = (
+  documents: TradeDocument[],
+  creditNumber: string,
+): RuleFinding[] =>
+  documents.flatMap(({ kind, letterOfCreditNumber }) =>
+    letterOfCreditNumber === undefined ||
+    normalizeText(letterOfCreditNumber) === normalizeText(creditNumber)
+      ? []
+      : [
+          finding(
+            kind,
+            'letterOfCreditNumber',
+            letterOfCreditNumber,
+            `The ${DOCUMENT_TITLES[kind]} quotes credit ${letterOfCreditNumber}, but the credit is ${creditNumber}.`,
+          ),
+        ],
+  );
+
 export const checkLetterOfCredit = (
   documents: TradeDocument[],
   { letterOfCredit }: CheckRequest,
@@ -432,30 +475,7 @@ export const checkLetterOfCredit = (
     ...(invoice === undefined
       ? []
       : checkCreditInvoice(invoice, letterOfCredit)),
-    ...documents.flatMap((document) => [
-      ...(document.departureDate !== undefined &&
-      document.departureDate > letterOfCredit.latestShipmentDate
-        ? [
-            finding(
-              document.kind,
-              'departureDate',
-              document.departureDate,
-              `The goods leave on ${document.departureDate}, after the credit's last shipment date ${letterOfCredit.latestShipmentDate}.`,
-            ),
-          ]
-        : []),
-      ...(document.letterOfCreditNumber !== undefined &&
-      normalizeText(document.letterOfCreditNumber) !==
-        normalizeText(letterOfCredit.number)
-        ? [
-            finding(
-              document.kind,
-              'letterOfCreditNumber',
-              document.letterOfCreditNumber,
-              `The ${DOCUMENT_TITLES[document.kind]} quotes credit ${document.letterOfCreditNumber}, but the credit is ${letterOfCredit.number}.`,
-            ),
-          ]
-        : []),
-    ]),
+    ...checkCreditShipmentDate(documents, letterOfCredit.latestShipmentDate),
+    ...checkCreditNumber(documents, letterOfCredit.number),
   ];
 };

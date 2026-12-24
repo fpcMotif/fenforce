@@ -252,7 +252,7 @@ export const checkGrossOverNet = (documents: TradeDocument[]) =>
           {
             severity: 'error',
             field: 'grossWeightKg',
-            message: `The ${DOCUMENT_TITLES[document.kind]} shows goods heavier than the goods with their packaging.`,
+            message: `The ${DOCUMENT_TITLES[document.kind]} shows a net weight above the gross weight.`,
             values: [
               {
                 document: document.kind,
@@ -334,7 +334,7 @@ const checkStatedFob = (documents: TradeDocument[]): RuleFinding[] => {
           {
             severity: 'error',
             field: 'fobAmount',
-            message: `The ${DOCUMENT_TITLES[document.kind]} gives an FOB value of ${document.fobAmount}, but the invoice works out to ${formatDecimal(calculated)}.`,
+            message: `The ${DOCUMENT_TITLES[document.kind]} gives an FOB value of ${document.fobAmount}, but the invoice works out to ${formatDecimal(calculated, 2)}.`,
             values: [
               { document: document.kind, value: document.fobAmount },
               {
